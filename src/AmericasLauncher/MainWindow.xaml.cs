@@ -1860,7 +1860,7 @@ public partial class MainWindow : Window
 
         try
         {
-            var gitAvailable = await CanCheckRunnerUpdatesAsync();
+            var gitAvailable = LinuxBridge.IsLinuxRunner(profile) || await CanCheckRunnerUpdatesAsync();
             if (ticket != _refreshCounter) return;
             if (!gitAvailable)
             {
@@ -2180,7 +2180,7 @@ public partial class MainWindow : Window
 
         var folder = Path.GetFullPath(_config.GameFolder).TrimEnd('\\') + "\\";
         var exe = Path.GetFullPath(_config.GameExe);
-        if (!exe.StartsWith(folder, StringComparison.OrdinalIgnoreCase))
+        if (!LinuxBridge.IsLinuxRunner(profile) && !exe.StartsWith(folder, StringComparison.OrdinalIgnoreCase))
         {
             Log("The game exe must be inside the selected game folder.");
             return;

@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.IO;
+#if !AVALONIA
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+#endif
 using AmericasLauncher.Models;
 using AmericasLauncher.Services;
 
@@ -152,7 +154,12 @@ public partial class MainWindow
         var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
         next.Click += (_, _) => { picked = list.SelectedItem as RunnerProfile; if (picked != null) win.Close(); };
         cancel.Click += (_, _) => win.Close();
-        list.MouseDoubleClick += (_, _) => { picked = list.SelectedItem as RunnerProfile; if (picked != null) win.Close(); };
+#if AVALONIA
+        list.DoubleTapped += (_, _) =>
+#else
+        list.MouseDoubleClick += (_, _) =>
+#endif
+ { picked = list.SelectedItem as RunnerProfile; if (picked != null) win.Close(); };
         win.Content = DialogLayout(new UIElement[] { Txt("1. Choose the runner for Quick Play:", 14, "#F8FAFC"), list }, next, cancel);
         win.ShowDialog();
         if (picked != null) ShowRunnerSettingsPopup(picked, finishSetup: true);

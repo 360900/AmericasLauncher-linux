@@ -80,7 +80,7 @@ Change Settings ||| Cambiar ajustes
 New Setup ||| Nueva configuración
 Delete Setup ||| Eliminar configuración
 Planned / Future Updates ||| Actualizaciones planificadas / futuras
-•  More launcher languages will be added over time (English, Russian, Spanish, French and Turkish are already available). ||| •  Se añadirán más idiomas al launcher (ya están disponibles inglés, ruso, español, francés y turco).
+•  More launcher languages will be added over time (English, Russian, Spanish, French, Turkish, Polish, Portuguese and Simplified Chinese are already available). ||| •  Se añadirán más idiomas al launcher (ya están disponibles inglés, ruso, español, francés, turco, polaco, portugués y chino simplificado).
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  Se añadirá el runner Kelvaroq. Su desarrollador todavía lo está creando y se añadirá aquí cuando se publique.
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Se admitirán las actualizaciones de los runners, y el launcher se mantendrá al día con ellas.
 Release Notes ||| Notas de la versión
@@ -494,5 +494,25 @@ Failed to load: ||| No se pudo cargar:
 Install failed: ||| La instalación falló:
 Loaded from ||| Cargado desde
 Update failed: ||| La actualización falló:
+Custom Runner 1 ||| Runner personalizado 1
+Custom Runner 2 ||| Runner personalizado 2
+Custom Runner 3 ||| Runner personalizado 3
+Prebuilt: Install last or Install old downloads leila.exe. Nothing is built. ||| Archivo ya compilado: «Instalar la última» o «Instalar una antigua» descarga leila.exe. No se compila nada.
+Could not load the FoxHound releases: {0} ||| No se pudieron cargar las versiones de FoxHound: {0}
+(experimental) ||| (experimental)
+(installed) ||| (instalada)
+No releases with a foxhound zip were found. ||| No se encontró ninguna versión con el zip de foxhound.
+Choose a FoxHound release to download: ||| Elige una versión de FoxHound para descargar:
+Install last downloads the newest stable FoxHound. Install old lets you pick any release, experimental ones included. ||| «Instalar la última» descarga la FoxHound estable más reciente. «Instalar una antigua» te deja elegir cualquier versión, incluidas las experimentales.
+Downloads the newest stable foxhound-windows-x64.zip. Experimental releases are not used. ||| Descarga el foxhound-windows-x64.zip estable más reciente. No se usan las versiones experimentales.
+Pick any FoxHound release, including experimental ones. ||| Elige cualquier versión de FoxHound, incluidas las experimentales.
+Darner Save ||| Partidas de Darner
+VIctory Based Runners Save ||| Partidas de runners basados en VIctory
+Darner Mods ||| Mods de Darner
+VIctory Based Runners Mods ||| Mods de runners basados en VIctory
+Works with the Victory based runners. ||| Funciona con los runners basados en Victory.
+No save folder yet. Run a Victory-based runner once; the folder is created automatically. ||| Aún no hay carpeta de partidas. Ejecuta un runner basado en Victory una vez; la carpeta se crea automáticamente.
+Found automatically: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Se encuentra automáticamente: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. El title ID es distinto en cada ordenador, así que el launcher lo busca por ti. La carpeta no se puede cambiar aquí.
+%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\victory\mods. El launcher la crea si falta. La carpeta no se puede cambiar aquí.
 """;
 }

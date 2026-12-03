@@ -1,4 +1,4 @@
-name: Build & Release (Linux)
+name: Build & Release
 
 on:
   push:
@@ -9,9 +9,9 @@ permissions:
   contents: write
 
 jobs:
-  build-linux:
-    name: Build Linux release
-    runs-on: ubuntu-latest
+  build-windows:
+    name: Build Windows Release
+    runs-on: windows-latest
 
     steps:
       - name: Checkout repository
@@ -22,35 +22,73 @@ jobs:
         with:
           dotnet-version: "8.0.x"
 
-      # The tag (e.g. v2.2.0) is the single source of truth for the version shown in the app.
+      # The tag (e.g. v1.7.0) is the single source of truth for the version shown in the app.
       - name: Resolve version from tag
         id: ver
-        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart('v', 'V')
+          "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Restore dependencies
-        run: dotnet restore src/AmericasLauncher/AmericasLauncher.csproj -r linux-x64
+        run: dotnet restore src/AmericasLauncher/AmericasLauncher.csproj
 
       - name: Publish (self-contained, single-file)
         run: >
           dotnet publish src/AmericasLauncher/AmericasLauncher.csproj
           -c Release
-          -r linux-x64
+          -r win-x64
           --self-contained true
           -p:Version=${{ steps.ver.outputs.version }}
           -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
           -p:DebugType=none
           -o publish
 
-      - name: Package
-        run: |
-          cp linux/americas-bridge.sh publish/
-          tar -C publish -czf AmericasLauncher-${GITHUB_REF_NAME}-linux-x64.tar.gz .
+      - name: Zip output
+        run: Compress-Archive -Path publish\* -DestinationPath AmericasLauncher-${{ github.ref_name }}-win-x64.zip
 
-      - name: Create GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: >
-          gh release create "$GITHUB_REF_NAME"
-          "AmericasLauncher-${GITHUB_REF_NAME}-linux-x64.tar.gz"
-          --title "$GITHUB_REF_NAME"
-          --generate-notes
+      # These notes are also what the launcher shows in its "Updated to ..." popup.
+      - name: Prepare release notes
+        shell: pwsh
+        run: |
+          $file = "release-notes/${{ github.ref_name }}.md"
+          if (Test-Path $file) {
+            Copy-Item $file notes.md
+          } else {
+            "See the README for installation instructions: https://github.com/${{ github.repository }}#readme" | Out-File notes.md -Encoding utf8
+          }
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Americas Launcher ${{ github.ref_name }}
+          body_path: notes.md
+          files: AmericasLauncher-${{ github.ref_name }}-win-x64.zip
+          draft: false
+          prerelease: false
+
+  build-linux:
+    name: Build Linux Release
+    needs: build-windows
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      # tar.gz and AppImage, named as the launcher's self-update expects
+      - name: Package
+        run: packaging/linux/build.sh "${GITHUB_REF_NAME#v}"
+
+      - name: Add to the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/AmericasLauncher-${{ github.ref_name }}-linux-x64.tar.gz
+            dist/AmericasLauncher-${{ github.ref_name }}-linux-x64.AppImage

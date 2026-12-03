@@ -7,8 +7,19 @@ namespace AmericasLauncher.Services;
 
 public static class Paths
 {
-    public static readonly string Root = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AmericasLauncher");
+    // Create: on Unix an absent folder would otherwise come back as "".
+    private static readonly string LocalAppData =
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create);
+
+    public static readonly string Root = Path.Combine(LocalAppData, "AmericasLauncher");
+
+    /// <summary>The Wine (Proton) prefix the runners run in on Linux.</summary>
+    public static string Prefix => Path.Combine(Root, "prefix");
+
+    /// <summary>%LOCALAPPDATA% as the runners see it: inside the prefix on Linux.</summary>
+    public static string GameLocalAppData => OperatingSystem.IsWindows()
+        ? LocalAppData
+        : Path.Combine(Prefix, "drive_c", "users", "steamuser", "AppData", "Local");
 
     public static string ConfigFile => Path.Combine(Root, "config.json");
 }

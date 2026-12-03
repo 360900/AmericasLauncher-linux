@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.Diagnostics;
 using System.IO;
+using System.Formats.Tar;
 using System.IO.Compression;
 using System.Net;
 using System.Net.Http;
@@ -26,6 +27,7 @@ public sealed record LauncherUpdateResult(
 /// becomes *.update-old and the new one is copied next to it (rolled back if a copy fails half way). The new
 /// version is then started with "--wait-pid &lt;pid&gt;"; once this process has exited it deletes the *.update-old files.
 /// The player's settings live in %LocalAppData%\AmericasLauncher, so the install folder only holds release files.
+/// Linux: the linux-x64 tar.gz is swapped in the same way; an AppImage is replaced by the new AppImage.
 /// </summary>
 public sealed class LauncherUpdateService
 {
@@ -43,7 +45,11 @@ public sealed class LauncherUpdateService
     }
 
     private const string LatestReleaseApi = "https://api.github.com/repos/isaac-btw/AmericasLauncher/releases/latest";
-    private const string ExeName = "AmericasLauncher.exe";
+    private static readonly string ExeName = OperatingSystem.IsWindows() ? "AmericasLauncher.exe" : "AmericasLauncher";
+
+    /// <summary>The AppImage this launcher runs from (Linux), or null.</summary>
+    private static string? AppImage =>
+        OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("APPIMAGE") is { Length: > 0 } a && File.Exists(a) ? a : null;
     private const string OldSuffix = ".update-old";
 
     /// <summary>"--wait-pid &lt;pid&gt;": the updated launcher waits for the old one to exit, then cleans up.</summary>
@@ -59,11 +65,9 @@ public sealed class LauncherUpdateService
         return client;
     }
 
-    private static string DataDir =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AmericasLauncher");
 
     /// <summary>The *.update-old files the last update left behind, deleted on the next start.</summary>
-    private static string CleanupListPath => Path.Combine(DataDir, "update-cleanup.txt");
+    private static string CleanupListPath => Path.Combine(Paths.Root, "update-cleanup.txt");
 
     /// <summary>
     /// The folder of the real exe on disk. Environment.ProcessPath is correct for single-file publish too,
@@ -87,10 +91,23 @@ public sealed class LauncherUpdateService
     {
         get
         {
+            if (AppImage != null) return true;
             for (var dir = new DirectoryInfo(InstallDir); dir != null; dir = dir.Parent)
-                if (File.Exists(Path.Combine(dir.FullName, "AmericasLauncher.csproj"))) return false;
+                if (File.Exists(Path.Combine(dir.FullName, "AmericasLauncher.csproj")) ||
+                    File.Exists(Path.Combine(dir.FullName, "AmericasLauncher.Linux.csproj"))) return false;
+            // Linux: a package manager's install (read-only for the user) is updated by the package manager.
+            return OperatingSystem.IsWindows() || Writable(InstallDir);
+        }
+    }
+
+    private static bool Writable(string dir)
+    {
+        try
+        {
+            using (File.Create(Path.Combine(dir, $".write-test-{Environment.ProcessId}"), 1, FileOptions.DeleteOnClose)) { }
             return true;
         }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
     }
 
     public async Task<LauncherUpdateResult> CheckForUpdateAsync(CancellationToken ct = default)
@@ -115,7 +132,7 @@ public sealed class LauncherUpdateService
         var tag = Str(root, "tag_name")?.Trim() ?? "";
         var url = Str(root, "html_url");
         var notes = Str(root, "body");
-        var asset = FindZipAsset(root);
+        var asset = FindAsset(root);
         var downloadUrl = asset is { } a ? Str(a, "browser_download_url") : null;
         long size = asset is { } s && s.TryGetProperty("size", out var sizeEl) && sizeEl.TryGetInt64(out var n) ? n : 0;
         // GitHub adds "digest": "sha256:<hex>" to every asset; the download is checked against it.
@@ -138,14 +155,23 @@ public sealed class LauncherUpdateService
         return Result(false, $"Latest release: {tag} (current: v{CurrentVersionString}).");
     }
 
-    /// <summary>Releases are Windows-only: the win-x64 zip, or any zip (pre-v1.7.0 single-asset releases).</summary>
-    private static JsonElement? FindZipAsset(JsonElement release)
+    /// <summary>
+    /// Windows: the win-x64 zip, or any zip (pre-v1.7.0 single-asset releases).
+    /// Linux: the linux-x64 AppImage when running as one, else the linux-x64 tar.gz.
+    /// </summary>
+    private static JsonElement? FindAsset(JsonElement release)
     {
         if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) return null;
+        var linuxSuffix = AppImage != null ? "-linux-x64.AppImage" : "-linux-x64.tar.gz";
         JsonElement? anyZip = null;
         foreach (var asset in assets.EnumerateArray())
         {
             var name = Str(asset, "name") ?? "";
+            if (!OperatingSystem.IsWindows())
+            {
+                if (name.EndsWith(linuxSuffix, StringComparison.OrdinalIgnoreCase) && Str(asset, "browser_download_url") != null) return asset;
+                continue;
+            }
             if (!name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) || Str(asset, "browser_download_url") == null) continue;
             if (name.Contains("win-x64", StringComparison.OrdinalIgnoreCase)) return asset;
             anyZip ??= asset;
@@ -164,8 +190,8 @@ public sealed class LauncherUpdateService
     {
         try
         {
-            Directory.CreateDirectory(DataDir);
-            File.AppendAllText(Path.Combine(DataDir, "update.log"), $"[{DateTime.Now}] v{CurrentVersionString}: {text}{Environment.NewLine}");
+            Directory.CreateDirectory(Paths.Root);
+            File.AppendAllText(Path.Combine(Paths.Root, "update.log"), $"[{DateTime.Now}] v{CurrentVersionString}: {text}{Environment.NewLine}");
         }
         catch { /* logging must never break the launcher */ }
     }
@@ -182,7 +208,7 @@ public sealed class LauncherUpdateService
         var work = Path.Combine(Path.GetTempPath(), "AmericasLauncherUpdate");
         if (Directory.Exists(work)) Directory.Delete(work, recursive: true);
         Directory.CreateDirectory(work);
-        var zip = Path.Combine(work, "update.zip");
+        var zip = Path.Combine(work, "update.download");
 
         onStatus("Downloading update...");
         using (var resp = await Http.GetAsync(release.DownloadUrl, HttpCompletionOption.ResponseHeadersRead, ct))
@@ -218,21 +244,43 @@ public sealed class LauncherUpdateService
             if (hash != release.Sha256) throw new InvalidDataException("The download does not match the release checksum.");
         }
 
-        onStatus("Extracting update...");
-        var staging = Path.Combine(work, "files");
-        await Task.Run(() => ZipFile.ExtractToDirectory(zip, staging), ct);
-        var newRoot = FindAppRoot(staging) ?? throw new InvalidDataException(
-            $"{ExeName} was not found in the downloaded zip. The wrong platform zip may have been downloaded. Please update manually.");
+        string restart;
+        if (OperatingSystem.IsLinux() && AppImage is { } appImage)
+        {
+            onStatus("Installing update...");
+            var next = appImage + ".new";
+            File.Copy(zip, next, overwrite: true);
+            File.SetUnixFileMode(next, (UnixFileMode)0b111_101_101);
+            File.Move(next, appImage, overwrite: true);   // a rename: the running AppImage keeps its old file
+            restart = appImage;
+        }
+        else
+        {
+            onStatus("Extracting update...");
+            var staging = Path.Combine(work, "files");
+            await Task.Run(async () =>
+            {
+                if (OperatingSystem.IsWindows()) ZipFile.ExtractToDirectory(zip, staging);
+                else
+                {
+                    Directory.CreateDirectory(staging);
+                    await using var gz = new GZipStream(File.OpenRead(zip), CompressionMode.Decompress);
+                    await TarFile.ExtractToDirectoryAsync(gz, staging, overwriteFiles: true, ct);
+                }
+            }, ct);
+            var newRoot = FindAppRoot(staging) ?? throw new InvalidDataException(
+                $"{ExeName} was not found in the download. The wrong platform file may have been downloaded. Please update manually.");
 
-        onStatus("Installing update...");
-        var installDir = InstallDir;
-        await Task.Run(() => Apply(newRoot, installDir), ct);
+            onStatus("Installing update...");
+            await Task.Run(() => Apply(newRoot, InstallDir), ct);
+            restart = Path.Combine(InstallDir, ExeName);
+        }
 
         onStatus("Restarting launcher...");
-        Process.Start(new ProcessStartInfo(Path.Combine(installDir, ExeName), $"{WaitPidArg} {Environment.ProcessId}")
+        Process.Start(new ProcessStartInfo(restart, $"{WaitPidArg} {Environment.ProcessId}")
         {
             UseShellExecute = false,
-            WorkingDirectory = installDir,
+            WorkingDirectory = Path.GetDirectoryName(restart)!,
         });
 
         try { Directory.Delete(work, recursive: true); }
@@ -290,7 +338,7 @@ public sealed class LauncherUpdateService
         // remembered so the next start deletes them (only these: the install folder may be a shared one)
         try
         {
-            Directory.CreateDirectory(DataDir);
+            Directory.CreateDirectory(Paths.Root);
             File.AppendAllLines(CleanupListPath, done.Where(d => d.Old != null).Select(d => d.Old!));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { /* only leaves *.update-old files */ }

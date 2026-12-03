@@ -18,7 +18,8 @@ public sealed class RunnerService
     public static string EffectiveRunnersRoot =>
         !string.IsNullOrWhiteSpace(CustomRunnersRoot) ? CustomRunnersRoot : Paths.Root;
 
-    public static string SourceDir(RunnerProfile p) => Path.Combine(EffectiveRunnersRoot, "sources", p.Id);
+    public static string SourceDir(RunnerProfile p) =>
+        LinuxBridge.IsLinuxRunner(p) ? LinuxBridge.SourceDirWindows : Path.Combine(EffectiveRunnersRoot, "sources", p.Id);
     public static string ExePath(RunnerProfile p) => Path.Combine(SourceDir(p), p.Exe);
     public static string PipelineCacheDir =>
         !string.IsNullOrWhiteSpace(CustomCacheRoot)
@@ -66,7 +67,8 @@ public sealed class RunnerService
         Directory.Delete(path, recursive: true);
     }
 
-    public bool IsInstalled(RunnerProfile p) => File.Exists(ExePath(p));
+    public bool IsInstalled(RunnerProfile p) =>
+        LinuxBridge.IsLinuxRunner(p) ? LinuxBridge.HasBridge && HasSource(p) : File.Exists(ExePath(p));
 
     /// <summary>
     /// Stops every running process that was started from this runner's own built exe
@@ -76,6 +78,11 @@ public sealed class RunnerService
     /// </summary>
     public static int KillRunnerProcesses(RunnerProfile p)
     {
+        if (LinuxBridge.IsLinuxRunner(p))
+        {
+            LinuxBridge.Fire("stop");   // like Ctrl+C on the Linux side, then Wine leftovers
+            return 1;
+        }
         var killed = 0;
         foreach (var proc in FindRunnerProcesses(p))
         {
@@ -97,6 +104,7 @@ public sealed class RunnerService
     /// </summary>
     public static (TimeSpan Cpu, int Count) GetRunnerCpuTime(RunnerProfile p)
     {
+        if (LinuxBridge.IsLinuxRunner(p)) return (TimeSpan.Zero, 0);
         var total = TimeSpan.Zero;
         var count = 0;
         foreach (var proc in FindRunnerProcesses(p))
@@ -141,6 +149,7 @@ public sealed class RunnerService
     /// <summary>Short git revision of the installed source, or "" if unknown.</summary>
     public async Task<string> GetInstalledVersionAsync(RunnerProfile p, CancellationToken ct = default)
     {
+        if (LinuxBridge.IsLinuxRunner(p)) return await LinuxHeadAsync(ct);
         var dir = SourceDir(p);
         if (!Directory.Exists(Path.Combine(dir, ".git"))) return "";
         try { return await GetHeadAsync(dir, ct); }
@@ -150,6 +159,7 @@ public sealed class RunnerService
     /// <summary>Compares the installed revision with the remote default branch (needs internet).</summary>
     public async Task<UpdateStatus> CheckForUpdateAsync(RunnerProfile p, CancellationToken ct = default, bool sourceOnly = false)
     {
+        if (LinuxBridge.IsLinuxRunner(p)) return await LinuxCheckAsync(ct);
         // sourceOnly: runners without a built exe (Nvidia page) count as installed when the git clone exists.
         if (sourceOnly ? !HasSource(p) : !IsInstalled(p)) return UpdateStatus.NotInstalled;
         try
@@ -186,6 +196,12 @@ public sealed class RunnerService
 
     public async Task<RunnerHealthState> CheckHealthAsync(RunnerProfile p, CancellationToken ct = default)
     {
+        if (LinuxBridge.IsLinuxRunner(p))
+        {
+            if (!IsInstalled(p)) return RunnerHealthState.NotInstalled;
+            return await LinuxCheckAsync(ct) == UpdateStatus.UpdateAvailable
+                ? RunnerHealthState.UpdateAvailable : RunnerHealthState.UpToDate;
+        }
         try
         {
             using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -226,6 +242,7 @@ public sealed class RunnerService
     /// <summary>Short git revision of the downloaded source, or "" if there is none.</summary>
     public async Task<string> GetSourceVersionAsync(RunnerProfile p, CancellationToken ct = default)
     {
+        if (LinuxBridge.IsLinuxRunner(p)) return await LinuxHeadAsync(ct);
         if (!HasSource(p)) return "";
         try { return await GetHeadAsync(SourceDir(p), ct); }
         catch { return ""; }
@@ -239,6 +256,11 @@ public sealed class RunnerService
     public async Task<bool> UpdateSourceAsync(
         RunnerProfile p, Action<string> log, bool reviewStep = true, CancellationToken ct = default)
     {
+        if (LinuxBridge.IsLinuxRunner(p))
+        {
+            log($"=== {p.Name}: git pull on the Linux side (nothing is built) ===");
+            return await LinuxBridge.RunAsync("update", log, ct) == 0;
+        }
         // With Review Before Build off this is only the first half of Install / Update: say nothing about reviewing.
         var notBuilt = reviewStep ? " Nothing was built." : "";
         // Only git is needed here; the build tools are installed by BuildAsync.
@@ -328,6 +350,11 @@ public sealed class RunnerService
     public async Task<bool> BuildAsync(
         RunnerProfile p, AppConfig config, Action<string> log, CancellationToken ct = default)
     {
+        if (LinuxBridge.IsLinuxRunner(p))
+        {
+            log($"=== {p.Name}: building in the distrobox (base.sh victory-corgi) ===");
+            return await LinuxBridge.RunAsync("build", log, ct) == 0;
+        }
         if (!HasSource(p))
         {
             log($"[!!] {p.Name} has no source yet. Click 'Update Source' first.");
@@ -443,6 +470,35 @@ public sealed class RunnerService
         config.InstalledVersions[p.Id] = after;
         log($"[ok] {p.Name} is ready ({after}).");
         return true;
+    }
+
+    private static async Task<string> LinuxHeadAsync(CancellationToken ct)
+    {
+        try
+        {
+            var (code, output) = await LinuxBridge.CaptureAsync("head", ct);
+            return code == 0 ? output.Trim() : "";
+        }
+        catch { return ""; }
+    }
+
+    private static async Task<UpdateStatus> LinuxCheckAsync(CancellationToken ct)
+    {
+        try
+        {
+            using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            cts.CancelAfter(TimeSpan.FromSeconds(30));
+            var (code, output) = await LinuxBridge.CaptureAsync("check", cts.Token);
+            if (code != 0) return UpdateStatus.Unknown;
+            return output.Trim() switch
+            {
+                "uptodate" => UpdateStatus.UpToDate,
+                "update" => UpdateStatus.UpdateAvailable,
+                "missing" => UpdateStatus.NotInstalled,
+                _ => UpdateStatus.Unknown,
+            };
+        }
+        catch { return UpdateStatus.Unknown; }
     }
 
     private static async Task<string> GetHeadAsync(string dir, CancellationToken ct, bool full = false)

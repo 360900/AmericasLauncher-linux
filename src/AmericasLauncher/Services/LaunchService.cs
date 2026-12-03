@@ -17,6 +17,9 @@ public sealed class LaunchService
         Action? onExited = null, CancellationToken ct = default,
         RunnerLaunchOptions? options = null, string consoleMode = "x", string gpu = "amd", bool useRecommended = true)
     {
+        if (LinuxBridge.IsLinuxRunner(p))
+            return LaunchOnLinux(log, onExited, options, consoleMode);
+
         var exe = RunnerService.ExePath(p);
         if (!File.Exists(exe)) throw new FileNotFoundException($"{p.Name} is not installed yet.", exe);
         if (!Directory.Exists(gameFolder)) throw new DirectoryNotFoundException("Game folder not found: " + gameFolder);
@@ -124,6 +127,39 @@ public sealed class LaunchService
         }
 
         tail = Task.Run(() => TailAsync(GameLogPath, log, tailDone.Token));
+        return process;
+    }
+
+    /// <summary>
+    /// Linux mode: the game is started on the Linux side by ~/americas-bridge.sh (run-nvidia.sh with the user's
+    /// settings). Its log is followed here, and a small watcher process stands for the game so Play / Stop Game work.
+    /// </summary>
+    private static Process LaunchOnLinux(Action<string> log, Action? onExited, RunnerLaunchOptions? options, string consoleMode)
+    {
+        if (!LinuxBridge.HasBridge)
+            throw new FileNotFoundException("The Linux helper is missing.", LinuxBridge.BridgeScript);
+        var console = consoleMode == "s" ? "s" : "x";
+        var vars = options?.Env
+            .Where(e => !string.IsNullOrWhiteSpace(e.Key) && !e.Key.Contains('|') && !(e.Value ?? "").Contains('|'))
+            .Select(e => $"{e.Key.Trim()}={e.Value}") ?? Enumerable.Empty<string>();
+        var extra = string.Join("|", new[] { console }.Concat(vars));
+        log($"Linux mode: starting the game through {LinuxBridge.BridgeScript} (console {console}).");
+
+        var done = LinuxBridge.StartPlay(extra);
+        var process = LinuxBridge.StartPlayWatcher(done);
+        var tailDone = new CancellationTokenSource();
+        Task? tail = null;
+        process.Exited += (_, _) =>
+        {
+            try { tailDone.Cancel(); tail?.Wait(2000); log("The game has ended."); } catch { }
+            try { onExited?.Invoke(); } catch { }
+        };
+        if (!process.Start())
+        {
+            process.Dispose();
+            throw new InvalidOperationException("Failed to start the watcher process.");
+        }
+        tail = Task.Run(() => TailAsync(LinuxBridge.ToWindows(LinuxBridge.PlayLogUnix!), log, tailDone.Token));
         return process;
     }
 

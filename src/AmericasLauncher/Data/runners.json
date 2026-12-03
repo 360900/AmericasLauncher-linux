@@ -93,6 +93,17 @@
     "recommended": {}
   },
   {
+    "id": "bazzite",
+    "name": "Linux - Bazzite (corgi)",
+    "gitUrl": "https://github.com/BrayanOfficiel/VIctory-linux.git",
+    "dependencies": [],
+    "buildCommands": [],
+    "exe": "run-nvidia.sh",
+    "launchArgs": "run \"{gameExe}\" --execute",
+    "notes": "Linux mode (Wine/Proton only): git pull, distrobox build and run-nvidia.sh through ~/americas-bridge.sh",
+    "recommended": {}
+  },
+  {
     "id": "xcl",
     "name": "XCL",
     "gitUrl": "https://github.com/xcl-dev/xcl.git",

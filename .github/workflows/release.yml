@@ -27,7 +27,8 @@ jobs:
         id: ver
         shell: pwsh
         run: |
-          $v = "${{ github.ref_name }}".TrimStart('v', 'V')
+          # Strip the leading 'v' and any dots: a tag like v.0.0.0.2 would otherwise give an invalid version.
+          $v = "${{ github.ref_name }}".TrimStart('v', 'V').TrimStart('.')
           "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Show SDKs
@@ -99,7 +100,9 @@ jobs:
 
       # tar.gz and AppImage, named as the launcher's self-update expects
       - name: Package
-        run: packaging/linux/build.sh "${GITHUB_REF_NAME#v}"
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          packaging/linux/build.sh "${VERSION#.}"
 
       - name: Add to the GitHub Release
         uses: softprops/action-gh-release@v2

@@ -13,6 +13,7 @@ public sealed class DependencyService
     /// </summary>
     public static void RefreshPath()
     {
+        if (OperatingSystem.IsLinux()) { Tools.AddToPath(); return; }
         var machine = Environment.GetEnvironmentVariable("Path", EnvironmentVariableTarget.Machine) ?? "";
         var user = Environment.GetEnvironmentVariable("Path", EnvironmentVariableTarget.User) ?? "";
         var combined = Environment.ExpandEnvironmentVariables(machine + ";" + user);
@@ -21,6 +22,7 @@ public sealed class DependencyService
 
     public async Task<bool> IsInstalledAsync(Dependency d, CancellationToken ct = default)
     {
+        if (OperatingSystem.IsLinux()) return Tools.IsInstalled(d);
         if (d.Check.StartsWith("command:", StringComparison.Ordinal))
         {
             var command = d.Check["command:".Length..];
@@ -35,6 +37,7 @@ public sealed class DependencyService
 
     public static async Task<bool> IsCommandAvailableAsync(string command, CancellationToken ct = default)
     {
+        if (OperatingSystem.IsLinux()) return Tools.Find(Path.GetFileNameWithoutExtension(command)) != null;   // "git.exe" is "git"
         var code = await ProcessRunner.RunAsync("where.exe", command, null, _ => { }, ct);
         return code == 0;
     }
@@ -235,6 +238,7 @@ public sealed class DependencyService
     /// <summary>Installs the dependency with winget if it is missing. Returns true if it is available afterwards.</summary>
     public async Task<bool> EnsureAsync(Dependency d, Action<string> log, CancellationToken ct = default)
     {
+        if (OperatingSystem.IsLinux()) return await Tools.EnsureAsync(d, log, ct);
         if (await IsInstalledAsync(d, ct))
         {
             log($"[ok] {d.Name} is already installed.");

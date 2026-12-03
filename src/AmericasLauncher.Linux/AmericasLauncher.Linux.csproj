@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Linux build: Avalonia UI over the Windows app's shared Services and Models (linked, not copied). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>14</LangVersion>
+    <AssemblyName>AmericasLauncher</AssemblyName>
+    <RootNamespace>AmericasLauncher</RootNamespace>
+    <!-- The Windows app's version, kept in one place. -->
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../AmericasLauncher/AmericasLauncher.csproj')), '&lt;Version&gt;([^&lt;]+)').Groups[1].Value)</Version>
+    <DefineConstants>$(DefineConstants);AVALONIA</DefineConstants>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationIcon>..\AmericasLauncher\assets\americas-logo.ico</ApplicationIcon>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">linux-x64</RuntimeIdentifier>
+    <SelfContained Condition="'$(SelfContained)' == ''">false</SelfContained>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- Avalonia's nullable annotations on the shared WPF code (WPF has none there) -->
+    <NoWarn>$(NoWarn);CS8602;CS8604;CS8622</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <!-- (Avalonia.FreeDesktop's): the idle inhibit while a game runs -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.94.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\AmericasLauncher\Models\**\*.cs" LinkBase="Shared\Models" />
+    <Compile Include="..\AmericasLauncher\Services\**\*.cs" LinkBase="Shared\Services"
+             Exclude="..\AmericasLauncher\Services\Localizer.Screen.cs" />
+    <Compile Include="..\AmericasLauncher\MainWindow*.cs;..\AmericasLauncher\KeybindsWindow.xaml.cs" LinkBase="Shared" />
+    <Content Include="..\AmericasLauncher\Data\runners.json" Link="Data\runners.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="..\..\release-notes\v*.md" LogicalName="relnotes/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="..\AmericasLauncher\assets\logo.png" Link="assets\logo.png" />
+    <AvaloniaResource Include="..\AmericasLauncher\assets\background.jpg" Link="assets\background.jpg" />
+    <AvaloniaResource Include="..\AmericasLauncher\assets\americas-logo.ico" Link="assets\americas-logo.ico" />
+    <AvaloniaResource Include="assets\fonts\*.ttf" />
+  </ItemGroup>
+
+</Project>

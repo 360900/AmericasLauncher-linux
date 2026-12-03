@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Americas Launcher
+Comment=Install, build and launch the community runners
+Exec=AmericasLauncher
+Icon=americas-launcher
+Categories=Game;
+Terminal=false
+StartupWMClass=AmericasLauncher

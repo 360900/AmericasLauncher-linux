@@ -8,15 +8,6 @@ public partial class App : Application
 {
     public App()
     {
-        // Linux mode: "--wait-file PATH" stands for the game running on the Linux side; it exits when PATH appears.
-        var args = Environment.GetCommandLineArgs();
-        var i = Array.IndexOf(args, "--wait-file");
-        if (i >= 0 && i + 1 < args.Length)
-        {
-            while (!File.Exists(args[i + 1])) Thread.Sleep(1000);
-            Environment.Exit(0);
-        }
-
         DispatcherUnhandledException += (_, e) =>
         {
             ReportCrash(e.Exception);

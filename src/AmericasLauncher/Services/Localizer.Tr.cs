@@ -77,7 +77,7 @@ Change Settings ||| Ayarları değiştir
 New Setup ||| Yeni kurulum
 Delete Setup ||| Kurulumu sil
 Planned / Future Updates ||| Planlanan / gelecek güncellemeler
-•  More launcher languages will be added over time (English, Russian, Spanish, French and Turkish are already available). ||| •  Zamanla daha fazla launcher dili eklenecek (İngilizce, Rusça, İspanyolca, Fransızca ve Türkçe zaten mevcut).
+•  More launcher languages will be added over time (English, Russian, Spanish, French, Turkish, Polish, Portuguese and Simplified Chinese are already available). ||| •  Zamanla daha fazla launcher dili eklenecek (İngilizce, Rusça, İspanyolca, Fransızca, Türkçe, Lehçe, Portekizce ve Basitleştirilmiş Çince zaten mevcut).
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  Kelvaroq runner'ı eklenecek. Hâlâ geliştiricisi tarafından yapılıyor ve yayınlandığında buraya eklenecek.
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Runner güncellemeleri desteklenecek ve launcher bunlarla güncel tutulacak.
 Release Notes ||| Sürüm notları
@@ -484,5 +484,25 @@ Failed to load: ||| Yüklenemedi:
 Install failed: ||| Kurulum başarısız:
 Loaded from ||| Şuradan yüklendi:
 Update failed: ||| Güncelleme başarısız:
+Custom Runner 1 ||| Özel Runner 1
+Custom Runner 2 ||| Özel Runner 2
+Custom Runner 3 ||| Özel Runner 3
+Prebuilt: Install last or Install old downloads leila.exe. Nothing is built. ||| Hazır dosya: "Son sürümü kur" ya da "Eski sürümü kur" leila.exe indirir. Hiçbir şey derlenmez.
+Could not load the FoxHound releases: {0} ||| FoxHound sürümleri yüklenemedi: {0}
+(experimental) ||| (deneysel)
+(installed) ||| (kurulu)
+No releases with a foxhound zip were found. ||| foxhound zip'i içeren hiçbir sürüm bulunamadı.
+Choose a FoxHound release to download: ||| İndirmek için bir FoxHound sürümü seçin:
+Install last downloads the newest stable FoxHound. Install old lets you pick any release, experimental ones included. ||| «Son sürümü kur» en yeni kararlı FoxHound'u indirir. «Eski sürümü kur» deneysel olanlar dahil her sürümü seçmenizi sağlar.
+Downloads the newest stable foxhound-windows-x64.zip. Experimental releases are not used. ||| En yeni kararlı foxhound-windows-x64.zip'i indirir. Deneysel sürümler kullanılmaz.
+Pick any FoxHound release, including experimental ones. ||| Deneysel olanlar dahil herhangi bir FoxHound sürümünü seçin.
+Darner Save ||| Darner Kayıtları
+VIctory Based Runners Save ||| VIctory tabanlı runner'ların kayıtları
+Darner Mods ||| Darner Modları
+VIctory Based Runners Mods ||| VIctory tabanlı runner'ların modları
+Works with the Victory based runners. ||| Victory tabanlı runner'larla çalışır.
+No save folder yet. Run a Victory-based runner once; the folder is created automatically. ||| Henüz kayıt klasörü yok. Bir Victory tabanlı runner'ı bir kez çalıştırın; klasör otomatik oluşturulur.
+Found automatically: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Otomatik bulunur: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. Title ID her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Klasör burada değiştirilemez.
+%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\victory\mods. Yoksa launcher oluşturur. Klasör burada değiştirilemez.
 """;
 }

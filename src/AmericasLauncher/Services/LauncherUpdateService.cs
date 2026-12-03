@@ -44,7 +44,9 @@ public sealed class LauncherUpdateService
         return v == null ? "0.0.0" : $"{v.Major}.{v.Minor}.{Math.Max(v.Build, 0)}";
     }
 
-    private const string LatestReleaseApi = "https://api.github.com/repos/isaac-btw/AmericasLauncher/releases/latest";
+    // Linux builds are released from their own repository.
+    private static readonly string LatestReleaseApi =
+        $"https://api.github.com/repos/isaac-btw/{(OperatingSystem.IsLinux() ? "AmericasLauncher-linux" : "AmericasLauncher")}/releases/latest";
     private static readonly string ExeName = OperatingSystem.IsWindows() ? "AmericasLauncher.exe" : "AmericasLauncher";
 
     /// <summary>The AppImage this launcher runs from (Linux), or null.</summary>

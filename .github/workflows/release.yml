@@ -30,8 +30,11 @@ jobs:
           $v = "${{ github.ref_name }}".TrimStart('v', 'V')
           "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
+      - name: Show SDKs
+        run: dotnet --list-sdks
+
       - name: Restore dependencies
-        run: dotnet restore src/AmericasLauncher/AmericasLauncher.csproj
+        run: dotnet restore src/AmericasLauncher/AmericasLauncher.csproj --verbosity normal
 
       - name: Publish (self-contained, single-file)
         run: >
@@ -70,7 +73,10 @@ jobs:
 
   build-linux:
     name: Build Linux Release
+    # Waits for the Windows job (so the two never race to create the same release),
+    # but still runs when it fails, so a Windows problem does not block the Linux files.
     needs: build-windows
+    if: always()
     runs-on: ubuntu-latest
 
     steps:
@@ -82,6 +88,15 @@ jobs:
         with:
           dotnet-version: "10.0.x"
 
+      - name: Prepare release notes
+        shell: bash
+        run: |
+          if [ -f "release-notes/${GITHUB_REF_NAME}.md" ]; then
+            cp "release-notes/${GITHUB_REF_NAME}.md" notes.md
+          else
+            echo "See the README for installation instructions: https://github.com/${GITHUB_REPOSITORY}#readme" > notes.md
+          fi
+
       # tar.gz and AppImage, named as the launcher's self-update expects
       - name: Package
         run: packaging/linux/build.sh "${GITHUB_REF_NAME#v}"
@@ -89,6 +104,8 @@ jobs:
       - name: Add to the GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          name: Americas Launcher ${{ github.ref_name }}
+          body_path: notes.md
           files: |
             dist/AmericasLauncher-${{ github.ref_name }}-linux-x64.tar.gz
             dist/AmericasLauncher-${{ github.ref_name }}-linux-x64.AppImage

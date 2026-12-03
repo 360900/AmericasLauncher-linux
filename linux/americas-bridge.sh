@@ -40,23 +40,36 @@ case "$action" in
             echo "Click Build to rebuild the emulator with them."
         fi ;;
     build)
-        if pgrep -f "victory.exe run" >/dev/null; then echo "[!!] Close the game before building."; finish 1; fi
-        distrobox enter victory -- "$REPO/scripts/base.sh" victory-corgi || { echo "[!!] Build failed."; finish 1; }
+        if pgrep -f "victory\.exe (run|play)" >/dev/null; then echo "[!!] Close the game before building."; finish 1; fi
+        distrobox enter victory -- "$REPO/scripts/base.sh" "${VICTORY_BUILD:-victory-neo}" || { echo "[!!] Build failed."; finish 1; }
         echo "[ok] Built. On the next launch, let the shaders finish (being made at 0)." ;;
     play)
         IFS='|' read -r -a parts <<< "$extra"
         console="series-x"; [[ "${parts[0]}" == "s" ]] && console="series-s"
-        export VICTORY_RENDER_SCALE=0.4 VICTORY_POOL_NO_ASSERT=1
         for kv in "${parts[@]:1}"; do [[ "$kv" == *=* ]] && export "${kv%%=*}=${kv#*=}"; done
-        echo "Linux side: run-nvidia.sh --console $console (VICTORY_RENDER_SCALE=$VICTORY_RENDER_SCALE)"
-        "$REPO/run-nvidia.sh" "$GAME" --console "$console" 2>&1 | tee "$HOME/victory-corgi.log"
+        # VIctory-Neo (Brayan's default since 30/11) has its own play options: anything after the game's
+        # path replaces them, so --console is only given to victory-corgi.
+        build="${VICTORY_BUILD:-victory-neo}"
+        args=()
+        if [[ "$build" == victory-corgi ]]; then
+            args=(--console "$console")
+            # corgi defaults (a launcher value wins). Neo clears VICTORY_* itself, so they are not set for it.
+            export VICTORY_RENDER_SCALE="${VICTORY_RENDER_SCALE:-0.4}" VICTORY_POOL_NO_ASSERT="${VICTORY_POOL_NO_ASSERT:-1}"
+        fi
+        # VICTORY_ARGS: Neo play options from the launcher (spaces or commas: "--dlss,performance,--framegen,2").
+        [[ "$build" == victory-neo && -n "${VICTORY_ARGS:-}" ]] && IFS=" ," read -r -a args <<< "$VICTORY_ARGS"
+        echo "Linux side: run-nvidia.sh, build $build ${args[*]}"
+        # VICTORY_CPUS (e.g. 0-11): the game only on those processors (taskset), such as the P-cores.
+        pin=()
+        [[ -n "${VICTORY_CPUS:-}" ]] && pin=(taskset -c "$VICTORY_CPUS") && echo "Linux side: on processors $VICTORY_CPUS only"
+        "${pin[@]}" "$REPO/run-nvidia.sh" "$GAME" "${args[@]}" 2>&1 | tee "$HOME/victory-corgi.log"
         code="${PIPESTATUS[0]}"
         WINEPREFIX="$GAME_PREFIX" "$WINESERVER" -k 2>/dev/null
         finish "$code" ;;
     stop)
-        pkill -INT -f "victory.exe run"
-        for _ in $(seq 1 30); do pgrep -f "victory.exe run" >/dev/null || break; sleep 1; done
-        pgrep -f "victory.exe run" >/dev/null && { pkill -f "victory.exe run"; sleep 3; }
+        pkill -INT -f "victory\.exe (run|play)"
+        for _ in $(seq 1 30); do pgrep -f "victory\.exe (run|play)" >/dev/null || break; sleep 1; done
+        pgrep -f "victory\.exe (run|play)" >/dev/null && { pkill -f "victory\.exe (run|play)"; sleep 3; }
         WINEPREFIX="$GAME_PREFIX" "$WINESERVER" -k 2>/dev/null
         grep -aq "pipeline library saved" "$HOME/victory-corgi.log" && echo "[ok] Pipelines saved." ;;
     *)

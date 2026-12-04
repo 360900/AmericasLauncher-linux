@@ -115,7 +115,7 @@ Delete the Quick Play setup? Installed runners and their settings are kept. ||| 
 Start a new setup? It replaces the current one. ||| Iniciar uma nova configuração? Ela substitui a atual.
 # ---- nvidia page
   by TrustNo1-Coder |||   por TrustNo1-Coder
-Formerly Nvidia - VIctory: renamed to Darner, but it still runs the same. Best with Nvidia. Install downloads the newest darner.exe from the Darner releases on Codefloe; Play with Framegen starts it and shows its log below. ||| Antigo Nvidia - VIctory: agora se chama Darner, mas continua funcionando igual. Melhor com Nvidia. Instalar baixa o darner.exe mais recente das versões do Darner no Codefloe; Jogar com Framegen o inicia e mostra o log dele abaixo.
+Formerly Nvidia - VIctory: renamed to Darner, but it still runs the same. Best with Nvidia. Install downloads the newest darner.exe from the Darner releases on git.gtahub.st; Play with Framegen starts it and shows its log below. ||| Antigo Nvidia - VIctory: agora se chama Darner, mas continua funcionando igual. Melhor com Nvidia. Instalar baixa o darner.exe mais recente das versões do Darner no git.gtahub.st; Jogar com Framegen o inicia e mostra o log dele abaixo.
 1. Get the runner ||| 1. Obter o runner
 Install ▾ ||| Instalar ▾
 Install last ||| Instalar a mais recente

@@ -17,6 +17,12 @@ public sealed class AnsiLogBox : RichTextBox
 
     public AnsiLogBox()
     {
+        // RichTextBox records every document change for undo, with no limit by default
+        // (UndoLimit -1). Each AppendLines batch became an undo unit holding its new
+        // paragraphs, and each trim kept the removed paragraphs alive too, so the
+        // MaxChars/MaxLines bounds never released memory and a long session grew to GBs.
+        // A read-only log needs no undo.
+        IsUndoEnabled = false;
         Document.PagePadding = new Thickness(0);
         Document.Blocks.Clear();
     }

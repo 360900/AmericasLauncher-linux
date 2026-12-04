@@ -73,11 +73,11 @@ public sealed class LaunchService
         // With a pipe, a slow reader (the launcher's UI) fills the small pipe buffer and the game's logging threads
         // block inside victory.exe. A file never blocks the game, and the game also survives the launcher closing.
         ct.ThrowIfCancellationRequested();
-        var args = FormatArgs(LaunchOptionsService.ComposeArgs(p.LaunchArgs, options), gameFolder, gameExe);
+        var args = FormatArgs(LaunchOptionsService.ComposeArgs(p.LaunchArgs, options), gameFolder, gameExe, p.IsNativeLinux);
         var envConsole = (p.UsesConsoleEnv && consoleMode != "off")
             ? (consoleMode == "s" ? "lockhart" : "anaconda")
             : null;
-        if (p.SupportsConsole && !p.UsesConsoleEnv && consoleMode != "off")
+        if (p.SupportsConsole && !p.UsesConsoleEnv && !p.IsNativeLinux && consoleMode != "off")
             args += consoleMode == "s" ? " --console series-s" : " --console series-x";
         if (p.SupportsConsole)
             log($"Console: {(consoleMode == "off" ? "OFF" : consoleMode == "s" ? "Xbox Series S" : "Xbox Series X")}");
@@ -101,7 +101,21 @@ public sealed class LaunchService
         psi.Environment["AL_EXE"] = exe;
         psi.Environment["AL_ARGS"] = args;
         psi.Environment["AL_LOG"] = GameLogPath;
-        if (OperatingSystem.IsLinux())
+        if (OperatingSystem.IsLinux() && p.IsNativeLinux)
+        {
+            // A native Linux runner starts its own program (it runs the game through its own Proton setup).
+            // The game folder and console go in as GAME and CONSOLE; sh does the redirect that cmd does on Windows.
+            psi.Environment["GAME"] = gameFolder.TrimEnd('/');
+            if (consoleMode != "off") psi.Environment["CONSOLE"] = consoleMode == "s" ? "series-s" : "series-x";
+            psi.FileName = "/bin/sh";
+            psi.Arguments = "";
+            psi.ArgumentList.Add("-c");
+            psi.ArgumentList.Add("exec \"$0\" \"$@\" >>\"$AL_LOG\" 2>&1");
+            psi.ArgumentList.Add(Path.Combine(RunnerService.SourceDir(p), p.Launch));
+            foreach (var a in Proton.SplitArgs(args)) psi.ArgumentList.Add(a);
+            psi.WorkingDirectory = RunnerService.SourceDir(p);
+        }
+        else if (OperatingSystem.IsLinux())
         {
             // umu-run (Proton) runs the exe; sh does the redirect that cmd does on Windows.
             if (!await Proton.EnsureAsync(log, ct)) throw new InvalidOperationException("umu-run is needed to run the runner.");
@@ -185,8 +199,8 @@ public sealed class LaunchService
         catch { /* the log is only a convenience; never affect the game */ }
     }
 
-    private static string FormatArgs(string template, string gameFolder, string gameExe) =>
+    private static string FormatArgs(string template, string gameFolder, string gameExe, bool native = false) =>
         template
-            .Replace("{gameFolder}", Proton.WinPath(gameFolder.TrimEnd('\\', '/')))
-            .Replace("{gameExe}", Proton.WinPath(gameExe));
+            .Replace("{gameFolder}", native ? gameFolder.TrimEnd('/') : Proton.WinPath(gameFolder.TrimEnd('\\', '/')))
+            .Replace("{gameExe}", native ? gameExe : Proton.WinPath(gameExe));
 }

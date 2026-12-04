@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 namespace AmericasLauncher.Services;
 
 /// <summary>
-/// Launcher language (English, Russian, Spanish, French, Turkish, Polish or Portuguese). The interface text is written in English in XAML and in code; this class
+/// Launcher language (English, Russian, Spanish, French, Turkish, Polish, Portuguese, Simplified Chinese or Italian). The interface text is written in English in XAML and in code; this class
 /// swaps it for the translation on screen: <see cref="T"/> translates one string, and <see cref="ApplyAll"/> walks every open
 /// window and translates the text it finds (it keeps the English original, so switching back restores it). While a translation is
 /// on, a timer repeats the walk so text that code sets later is translated too. Logs and release notes stay in English.
@@ -16,6 +16,7 @@ public static partial class Localizer
     public const string English = "en";
     public const string Russian = "ru";
     public const string Spanish = "es";
+    public const string Italian = "it";
     public const string French = "fr";
     public const string Turkish = "tr";
     public const string Polish = "pl";
@@ -36,7 +37,7 @@ public static partial class Localizer
     private static readonly Regex Placeholder = new(@"\{(n?)(\d)\}", RegexOptions.CultureInvariant);
     private static string _loadedFor = "";
 
-    // The translation table of the language on (Russian, Spanish, French, Turkish, Polish or Portuguese), read again when the language changes.
+    // The translation table of the language on (Russian, Spanish, French, Turkish, Polish, Portuguese, Simplified Chinese or Italian), read again when the language changes.
     private static void Load()
     {
         if (_loadedFor == Language) return;
@@ -47,6 +48,7 @@ public static partial class Localizer
         var data = Language switch
         {
             Spanish => EsData,
+            Italian => ItData,
             French => FrData,
             Turkish => TrData,
             Polish => PlData,
@@ -154,13 +156,13 @@ public static partial class Localizer
 
     private static Dictionary<string, string>? _toEnglish;
 
-    // Every translated text of the Russian and Spanish tables, mapped to its English original (exact entries only).
+    // Every translated text of the translation tables, mapped to its English original (exact entries only).
     private static string ToEnglish(string text)
     {
         if (_toEnglish == null)
         {
             var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var data in new[] { RuData, EsData, FrData, TrData, PlData, PtData, ZhData })
+            foreach (var data in new[] { RuData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData })
                 foreach (var raw in data.Split('\n'))
                 {
                     var line = raw.TrimEnd('\r');

@@ -48,6 +48,6 @@ public sealed class ConfigService
     public static List<RunnerProfile> LoadProfiles()
     {
         var path = Path.Combine(AppContext.BaseDirectory, "Data", "runners.json");
-        return JsonSerializer.Deserialize<List<RunnerProfile>>(File.ReadAllText(path)) ?? new();
+        return (JsonSerializer.Deserialize<List<RunnerProfile>>(File.ReadAllText(path)) ?? new()).Where(p => p.RunsHere).ToList();
     }
 }

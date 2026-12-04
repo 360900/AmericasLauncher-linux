@@ -27,6 +27,7 @@ public static partial class Localizer
         {
             Russian => Russian,
             Spanish => Spanish,
+            Italian => Italian,
             French => French,
             Turkish => Turkish,
             Polish => Polish,

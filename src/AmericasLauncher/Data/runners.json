@@ -131,7 +131,7 @@
   {
     "id": "nvidia",
     "name": "Darner (Old Nvidia-VIctory)",
-    "gitUrl": "https://codefloe.com/TrustNo1/Darner.git",
+    "gitUrl": "https://git.gtahub.st/TrustNo1/Darner.git",
     "dependencies": [
       {
         "name": "Git",
@@ -344,46 +344,7 @@
     ],
     "exe": "target\\release\\victory.exe",
     "launchArgs": "run \"{gameExe}\" --execute",
-    "notes": "Best with Both",
-    "recommended": {
-      "amd": {
-        "summary": "DexNom 'Experimental RT' launch: ray tracing on, with local GPU memory, sparse texture mips and no upload-ahead. The FSR Quality 4K variant needs AMD's FSR 4.1.2 provider and a GPU that has it, so it is not forced; add VICTORY_FSR_4K and VICTORY_FIDELITYFX_DIR in Launch Options.",
-        "args": "--rt",
-        "env": [
-          {
-            "name": "VICTORY_LOCAL_GPU_INPUTS",
-            "value": "1",
-            "desc": "Keeps GPU inputs in local video memory (--local-gpu-memory)."
-          },
-          {
-            "name": "VICTORY_LEVELS_ON_DEMAND",
-            "value": "1",
-            "desc": "Requests sparse texture mips (--sparse-textures)."
-          },
-          {
-            "name": "VICTORY_UPLOAD_AHEAD",
-            "value": "0",
-            "desc": "No upload-ahead (--no-upload-ahead)."
-          }
-        ]
-      },
-      "nvidia": {
-        "summary": "DexNom's 'Experimental NVIDIA' launch: ray tracing off and the game's own display path, with an ambient-light fill instead of ray-traced light. NVIDIA gameplay is untested upstream.",
-        "args": "--no-rt",
-        "env": [
-          {
-            "name": "VICTORY_FSR_4K",
-            "value": "0",
-            "desc": "No PC FSR 4K upscaler (it is AMD's)."
-          },
-          {
-            "name": "VICTORY_AMBIENT_FALLBACK",
-            "value": "1",
-            "desc": "Lightweight ambient light so interiors are not black without ray tracing."
-          }
-        ]
-      }
-    }
+    "notes": "Best with Both"
   },
   {
     "id": "leila",

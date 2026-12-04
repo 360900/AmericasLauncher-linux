@@ -2338,7 +2338,8 @@ public partial class MainWindow : Window
             return;
         }
 
-        var folder = Path.GetFullPath(_config.GameFolder).TrimEnd('\\') + "\\";
+        var folder = Path.GetFullPath(_config.GameFolder).TrimEnd(Path.DirectorySeparatorChar)
+    + Path.DirectorySeparatorChar;
         var exe = Path.GetFullPath(_config.GameExe);
         if (!exe.StartsWith(folder, StringComparison.OrdinalIgnoreCase))
         {

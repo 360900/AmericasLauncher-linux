@@ -26,14 +26,23 @@ public static class Proton
     private static string DxcDir => Path.Combine(Paths.Root, "tools", "dxc");
     private static bool HasDxc => File.Exists(Path.Combine(DxcDir, "dxcompiler.dll"));
     private static bool _dxcFailed;   // tried once this session; Wrap does not retry every start
+
+    // Microsoft's d3dcompiler_47.dll (64-bit), as Mozilla's fxc2 redistributes it; pinned by commit and SHA-256.
+    private const string D3dCompilerUrl =
+        "https://raw.githubusercontent.com/mozilla/fxc2/9aba9b11079303d5577e0e3eb455f4d00f3b5946/dll/d3dcompiler_47.dll";
+    private const string D3dCompilerSha256 = "4432bbd1a390874f3f0a503d45cc48d346abc3a8c0213c289f4b615bf0ee84f3";
+    private static string D3dCompilerFile => Path.Combine(Paths.Root, "tools", "d3dcompiler", "d3dcompiler_47.dll");
+    private static bool HasD3dCompiler => File.Exists(D3dCompilerFile);
+    private static bool _d3dCompilerFailed;
     private static string System32 => Path.Combine(Paths.Prefix, "drive_c", "windows", "system32");
-    private static bool Ready => UmuRun != null && Directory.Exists(System32) && (HasDxc || _dxcFailed);
+    private static bool Ready => UmuRun != null && Directory.Exists(System32) && (HasDxc || _dxcFailed) && (HasD3dCompiler || _d3dCompilerFailed);
 
     /// <summary>Gets what Wrap needs: umu-run, the prefix and DXC in it. Returns false if umu-run is missing.</summary>
     public static async Task<bool> EnsureAsync(Action<string> log, CancellationToken ct = default)
     {
         if (!OperatingSystem.IsLinux()) return true;
         await EnsureDxcAsync(log, ct);
+        await EnsureD3dCompilerAsync(log, ct);
         if (!await EnsureUmuAsync(log, ct)) return false;
         if (!Directory.Exists(System32))
         {
@@ -46,6 +55,7 @@ public static class Proton
             log(Directory.Exists(System32) ? "[ok] Proton prefix ready." : $"[!!] The Proton prefix was not created (exit code {p.ExitCode}).");
         }
         InstallDxc();
+        InstallD3dCompiler();
         return true;
     }
 
@@ -63,6 +73,53 @@ public static class Proton
             }
         }
         catch (IOException) { /* in use by a running runner: the copy there works */ }
+    }
+
+    /// <summary>Copies Microsoft's d3dcompiler_47.dll into the prefix's system32 (SetEnv makes Wine load it instead of its own).</summary>
+    private static void InstallD3dCompiler()
+    {
+        if (!HasD3dCompiler || !Directory.Exists(System32)) return;
+        try
+        {
+            var dst = Path.Combine(System32, "d3dcompiler_47.dll");
+            if (!File.Exists(dst) || new FileInfo(dst).Length != new FileInfo(D3dCompilerFile).Length) File.Copy(D3dCompilerFile, dst, true);
+        }
+        catch (IOException) { /* in use by a running runner: the copy there works */ }
+    }
+
+    /// <summary>
+    /// Microsoft's d3dcompiler_47.dll. Runners compile some of their own shaders from HLSL at run time with D3DCompile;
+    /// Wine's compiler rejects parts of them (ReVIctory's indirect-draw argument clamp: "E5017 ... Unhandled attribute
+    /// 'allow_uav_condition'"), and the runner then drops every indirect draw: the menus show, the 3D world stays black.
+    /// </summary>
+    private static async Task EnsureD3dCompilerAsync(Action<string> log, CancellationToken ct)
+    {
+        if (HasD3dCompiler || _d3dCompilerFailed) return;
+        await DownloadLock.WaitAsync(ct);
+        var tmp = D3dCompilerFile + ".part";
+        try
+        {
+            if (HasD3dCompiler) return;
+            log("[..] Downloading Microsoft's d3dcompiler_47 (shader compiler some runners need under Proton)...");
+            Directory.CreateDirectory(Path.GetDirectoryName(D3dCompilerFile)!);
+            using var http = Tools.Http();
+            var bytes = await http.GetByteArrayAsync(D3dCompilerUrl, ct);
+            var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant();
+            if (hash != D3dCompilerSha256) throw new InvalidDataException($"SHA-256 mismatch ({hash})");
+            await File.WriteAllBytesAsync(tmp, bytes, ct);
+            File.Move(tmp, D3dCompilerFile, true);
+            log("[ok] d3dcompiler_47 downloaded.");
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _d3dCompilerFailed = true;
+            log("[!!] Could not download d3dcompiler_47, so some runners may show a black 3D world: " + ex.Message);
+        }
+        finally
+        {
+            try { if (File.Exists(tmp)) File.Delete(tmp); } catch (IOException) { }
+            DownloadLock.Release();
+        }
     }
 
     /// <summary>
@@ -155,6 +212,7 @@ public static class Proton
         if (!OperatingSystem.IsLinux() || !psi.FileName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) return psi;
         if (!Ready) EnsureAsync(_ => { }).GetAwaiter().GetResult();   // callers normally await EnsureAsync first
         InstallDxc();
+        InstallD3dCompiler();
         var umu = UmuRun ?? throw new InvalidOperationException(
             "umu-run was not found and could not be downloaded. Install umu-launcher (and python3) with your package manager.");
 
@@ -200,6 +258,13 @@ public static class Proton
             env.TryAdd("__GL_SHADER_DISK_CACHE_SKIP_CLEANUP", "1");
         }
         env.TryAdd("VKD3D_SHADER_CACHE_PATH", ShaderCache("vkd3d"));
+        // Microsoft's d3dcompiler_47 (InstallD3dCompiler) before Wine's built-in one.
+        if (HasD3dCompiler)
+        {
+            var overrides = env.TryGetValue("WINEDLLOVERRIDES", out var o) && !string.IsNullOrEmpty(o) ? o : Environment.GetEnvironmentVariable("WINEDLLOVERRIDES");
+            if (overrides == null || !overrides.Contains("d3dcompiler_47", StringComparison.OrdinalIgnoreCase))
+                env["WINEDLLOVERRIDES"] = string.IsNullOrEmpty(overrides) ? "d3dcompiler_47=n" : overrides + ";d3dcompiler_47=n";
+        }
         // Without hidraw, DualShock 4 / DualSense pads show up as XInput pads (Valve's list, as in Proton's own script).
         env.TryAdd("PROTON_DISABLE_HIDRAW", "0x054C/0x05C4,0x054C/0x09CC,0x054C/0x0BA0,0x054C/0x0CE6,0x054C/0x0DF2");
     }

@@ -347,6 +347,22 @@
     "notes": "Best with Both"
   },
   {
+    "id": "xmem",
+    "name": "VIctory xmem (Linux, AMD)",
+    "platform": "linux",
+    "gitUrl": "https://github.com/lobomfz/VIctory-xmem.git",
+    "dependencies": [],
+    "buildCommands": [
+      "bash setup.sh"
+    ],
+    "exe": "target/x86_64-pc-windows-msvc/release/victory.exe",
+    "launch": "run.sh",
+    "launchArgs": "play",
+    "stopCommand": "systemctl --user stop 'um-*.scope'",
+    "notes": "Best with AMD. Linux only: a patched RADV maps the game's memory straight into the GPU, so nothing is copied back every frame. setup.sh builds Mesa, vkd3d-proton and VIctory (tools it needs: see its docs/BUILD.md); the first Play prepares every pipeline (several minutes).",
+    "recommended": {}
+  },
+  {
     "id": "leila",
     "name": "Leila",
     "gitUrl": "https://github.com/tshadofr/Leila.git",

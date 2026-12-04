@@ -85,6 +85,18 @@ public sealed class RunnerService
             catch { /* the process already exited */ }
             finally { proc.Dispose(); }
         }
+        if (OperatingSystem.IsLinux() && p.StopCommand.Length > 0)
+        {
+            try
+            {
+                var psi = new ProcessStartInfo("bash") { WorkingDirectory = SourceDir(p), UseShellExecute = false };
+                psi.ArgumentList.Add("-c");
+                psi.ArgumentList.Add(p.StopCommand);
+                using var stop = Process.Start(psi);
+                stop?.WaitForExit(15000);
+            }
+            catch { /* the runner keeps its own way to stop */ }
+        }
 
         return killed;
     }
@@ -364,7 +376,7 @@ public sealed class RunnerService
         log($"=== Building {after} from the local source (this can take several minutes) ===");
         if (OperatingSystem.IsLinux())
         {
-            if (!await BuildLinuxAsync(p, dir, log, ct)) return false;
+            if (!await (p.IsNativeLinux ? BuildNativeAsync(p, dir, log, ct) : BuildLinuxAsync(p, dir, log, ct))) return false;
             config.InstalledVersions[p.Id] = after;
             log($"[ok] {p.Name} is ready ({after}).");
             return true;
@@ -449,6 +461,24 @@ public sealed class RunnerService
         config.InstalledVersions[p.Id] = after;
         log($"[ok] {p.Name} is ready ({after}).");
         return true;
+    }
+
+    /// <summary>Native Linux runners: the build commands as written, in bash, with the launcher's environment.</summary>
+    private static async Task<bool> BuildNativeAsync(RunnerProfile p, string dir, Action<string> log, CancellationToken ct)
+    {
+        foreach (var command in p.BuildCommands)
+        {
+            log($"> {command}");
+            var code = await ProcessRunner.RunAsync("bash", $"-c \"{command.Replace("\"", "\\\"")}\"", dir, log, ct, null);
+            if (code != 0)
+            {
+                log($"[!!] Command failed with exit code {code}.");
+                return false;
+            }
+        }
+        if (File.Exists(ExePath(p))) return true;
+        log($"[!!] Build finished, but '{p.Exe}' was not found.");
+        return false;
     }
 
     /// <summary>Linux: the build commands, as cargo-xwin commands, in bash.</summary>

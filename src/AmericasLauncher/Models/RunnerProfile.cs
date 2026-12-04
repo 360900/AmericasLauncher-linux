@@ -115,12 +115,29 @@ public sealed class RunnerProfile : INotifyPropertyChanged
     [JsonPropertyName("launchArgs")] public string LaunchArgs { get; set; } = "";
 
     /// <summary>True when the runner can choose between Xbox Series S and Series X (all VIctory forks and XCL).</summary>
-    [JsonIgnore] public bool SupportsConsole => UsesConsoleEnv || LaunchArgs.Contains("--execute");
+    [JsonIgnore] public bool SupportsConsole => UsesConsoleEnv || IsNativeLinux || LaunchArgs.Contains("--execute");
 
     /// <summary>XCL picks the console from the XCL_DEVICE_TYPE environment variable; VIctory forks use --console.</summary>
     [JsonIgnore] public bool UsesConsoleEnv => string.Equals(Id, "xcl", StringComparison.OrdinalIgnoreCase);
 
     [JsonPropertyName("notes")] public string? Notes { get; set; }
+
+    /// <summary>
+    /// "linux": a native Linux runner, listed on Linux only. Its build commands run in bash as written (not translated
+    /// for cargo-xwin) and <see cref="Launch"/> is started directly, not through Proton. Empty: a Windows runner.
+    /// </summary>
+    [JsonPropertyName("platform")] public string Platform { get; set; } = "";
+
+    /// <summary>Native Linux runners: the program to start, relative to the source folder, with <see cref="LaunchArgs"/>.</summary>
+    [JsonPropertyName("launch")] public string Launch { get; set; } = "";
+
+    /// <summary>Optional bash command, run in the source folder, that stops the runner (after its processes are stopped).</summary>
+    [JsonPropertyName("stopCommand")] public string StopCommand { get; set; } = "";
+
+    [JsonIgnore] public bool IsNativeLinux => string.Equals(Platform, "linux", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Whether this runner can run on the current operating system.</summary>
+    [JsonIgnore] public bool RunsHere => Platform.Length == 0 || (IsNativeLinux && OperatingSystem.IsLinux());
 
     public override string ToString() => Name;
 }

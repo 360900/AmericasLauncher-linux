@@ -207,7 +207,7 @@ public static class Proton
     /// Rewrites a start of a .exe into a start through umu-run (Linux only; anything else is returned unchanged).
     /// Shell-execute is turned off, since the .exe is run, not opened.
     /// </summary>
-    public static ProcessStartInfo Wrap(ProcessStartInfo psi)
+    public static ProcessStartInfo Wrap(ProcessStartInfo psi, Action<string>? log = null)
     {
         if (!OperatingSystem.IsLinux() || !psi.FileName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) return psi;
         if (!Ready) EnsureAsync(_ => { }).GetAwaiter().GetResult();   // callers normally await EnsureAsync first
@@ -226,7 +226,50 @@ public static class Proton
         if (string.IsNullOrEmpty(psi.WorkingDirectory)) psi.WorkingDirectory = Path.GetDirectoryName(args[0]);
 
         SetEnv(psi);
+        LimitMemory(psi, log);
         return psi;
+    }
+
+    /// <summary>
+    /// Runs the start in a systemd scope limited to the RAM available now less AL_KEEP_FREE_MB (4096; 0: no limit),
+    /// without swap: a runner that outgrows it is stopped instead of the whole system freezing.
+    /// Nothing changes without systemd-run or a user session that takes the scope.
+    /// </summary>
+    private static void LimitMemory(ProcessStartInfo psi, Action<string>? log)
+    {
+        var keep = psi.Environment.TryGetValue("AL_KEEP_FREE_MB", out var set) && int.TryParse(set, out var mb) ? mb : 4096;
+        if (keep <= 0 || Tools.Find("systemd-run") is not { } run || AvailableMb() is not { } available) return;
+        var limit = Math.Max(available - keep, 1024);
+        string[] scope = ["--user", "--scope", "--quiet", "-p", $"MemoryMax={limit}M", "-p", "MemorySwapMax=0", "--"];
+        if (!Runs(run, [.. scope, "true"])) return;
+        psi.ArgumentList.Insert(0, psi.FileName);
+        for (var i = scope.Length - 1; i >= 0; i--) psi.ArgumentList.Insert(0, scope[i]);
+        psi.FileName = run;
+        log?.Invoke($"Memory limit for this start: {limit / 1024.0:0.0} GB ({available / 1024.0:0.0} GB of RAM are free). If the game closes while it loads, close other programs first.");
+    }
+
+    /// <summary>MemAvailable of /proc/meminfo in MB, or null if it cannot be read.</summary>
+    private static int? AvailableMb()
+    {
+        try
+        {
+            var line = File.ReadLines("/proc/meminfo").First(l => l.StartsWith("MemAvailable:", StringComparison.Ordinal));
+            return (int)(long.Parse(line.Split(' ', StringSplitOptions.RemoveEmptyEntries)[1]) / 1024);
+        }
+        catch (Exception) { return null; }
+    }
+
+    /// <summary>Whether the program ends with exit code 0 within 5 s.</summary>
+    private static bool Runs(string program, string[] args)
+    {
+        try
+        {
+            using var p = Process.Start(new ProcessStartInfo(program, args) { UseShellExecute = false, RedirectStandardError = true })!;
+            if (p.WaitForExit(5000)) return p.ExitCode == 0;
+            p.Kill(true);
+        }
+        catch (Exception) { }
+        return false;
     }
 
     /// <summary>The environment every start in the launcher's prefix gets.</summary>

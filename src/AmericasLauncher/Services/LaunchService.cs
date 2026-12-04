@@ -122,7 +122,7 @@ public sealed class LaunchService
             if (string.Equals(p.Id, "nvidia", StringComparison.OrdinalIgnoreCase)) await DarnerSdks.EnsureAsync(log, ct);
             psi.FileName = exe;
             psi.Arguments = args;
-            Proton.Wrap(psi);
+            Proton.Wrap(psi, log);
             psi.ArgumentList.Insert(0, psi.FileName);
             psi.ArgumentList.Insert(0, "exec \"$0\" \"$@\" >>\"$AL_LOG\" 2>&1");
             psi.ArgumentList.Insert(0, "-c");

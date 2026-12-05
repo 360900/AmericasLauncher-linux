@@ -254,7 +254,7 @@ public partial class MainWindow
             _configService.Save(_config);
             _cnfLatestTag = tag;
             _cnfNote = null;
-            CnfLog($"Installed CNF {tag} into {dir}. game-dir.txt: {_config.GameFolder}");
+            CnfLog($"Installed CNF {tag} into {dir}. game-dir.txt: {Proton.WinPath(_config.GameFolder)}");
         }
         catch (Exception ex)
         {
@@ -301,8 +301,10 @@ public partial class MainWindow
                     cts.Cancel();
                 }
             }
-            var code = await ProcessRunner.RunInteractiveAsync("cmd.exe", $"/c {script}", CnfFolderPath, Line,
-                send => { _cnfSend = send; }, cts.Token);
+            var code = OperatingSystem.IsLinux()
+                ? await CnfRunLinuxAsync(script == "series-s.cmd", Line, cts.Token)
+                : await ProcessRunner.RunInteractiveAsync("cmd.exe", $"/c {script}", CnfFolderPath, Line,
+                    send => { _cnfSend = send; }, cts.Token);
             CnfLog(autoStopped ? $"{script} closed: the game has exited, so the window was stopped." : $"{script} finished with code {code}.");
         }
         catch (OperationCanceledException)
@@ -324,6 +326,76 @@ public partial class MainWindow
     }
 
     private void CnfStop_Click(object sender, RoutedEventArgs e) => _cnfCts?.Cancel();
+
+    /// <summary>
+    /// Linux: what bin\launch.ps1 (started by series-s.cmd / series-x.cmd) does, since Proton has no PowerShell.
+    /// Reads game-dir.txt and options.ini, sets the LARP_* switches and starts bin\larp.exe through Proton.
+    /// Its output goes to the log and to logs\play.log, as the script writes it.
+    /// </summary>
+    private async Task<int> CnfRunLinuxAsync(bool seriesS, Action<string> line, CancellationToken ct)
+    {
+        var here = CnfFolderPath;
+        var bin = Path.Combine(here, "bin");
+        var gameFile = Path.Combine(here, "game-dir.txt");
+        if (!File.Exists(gameFile)) throw new InvalidOperationException("no game-dir.txt: install CNF again");
+        var gameDir = (File.ReadLines(gameFile).FirstOrDefault() ?? "").Trim();
+        // game-dir.txt holds the path as the game sees it (Z:\... under Proton).
+        var gameDirUnix = gameDir.StartsWith("Z:", StringComparison.OrdinalIgnoreCase) ? gameDir[2..].Replace('\\', '/') : gameDir;
+        var title = Path.Combine(gameDirUnix, "game_scarlett_master.exe");
+        if (!File.Exists(title)) throw new InvalidOperationException($"no game at {title}: set the Game Folder in Settings and install CNF again");
+
+        // options.ini: `key = value` lines, `;` (or #) starts a comment. A key left out keeps the value below.
+        var ini = Path.Combine(here, "options.ini");
+        var opt = new Dictionary<string, string> { ["frame_rate"] = "60", ["stream_budget"] = "default" };
+        if (File.Exists(ini))
+            foreach (var raw in File.ReadLines(ini))
+            {
+                var t = System.Text.RegularExpressions.Regex.Replace(raw, "[;#].*$", "").Trim();
+                if (t.Length == 0) continue;
+                var kv = t.Split('=', 2);
+                var k = kv[0].Trim().ToLowerInvariant();
+                if (kv.Length < 2 || !opt.ContainsKey(k)) throw new InvalidOperationException($"{ini}: not an option: {raw}");
+                opt[k] = kv[1].Trim().ToLowerInvariant();
+            }
+        if (opt["frame_rate"] is not ("30" or "40" or "60"))
+            throw new InvalidOperationException($"{ini}: frame_rate is 30, 40 or 60, not {opt["frame_rate"]}");
+        if (!System.Text.RegularExpressions.Regex.IsMatch(opt["stream_budget"], "^(default|[1-9][0-9]{0,6})$"))
+            throw new InvalidOperationException($"{ini}: stream_budget is default or a number of MB (as 2000), not {opt["stream_budget"]}");
+
+        // Only these switches: none taken over from the environment the launcher was started in.
+        var env = new Dictionary<string, string?>();
+        foreach (System.Collections.DictionaryEntry e in Environment.GetEnvironmentVariables())
+            if (e.Key is string name && name.StartsWith("LARP_", StringComparison.Ordinal)) env[name] = null;
+        env["LARP_CACHE_DIR"] = Proton.WinPath(Path.Combine(here, "cache"));
+        env["LARP_DATA_DIR"] = Proton.WinPath(Path.Combine(here, "data"));
+        env["LARP_FRAME_RATE"] = opt["frame_rate"];
+        env["LARP_DLSS_PATH"] = Proton.WinPath(Path.Combine(bin, "dlss"));
+        env["LARP_FSR_PATH"] = Proton.WinPath(Path.Combine(bin, "fsr"));
+
+        var logs = Path.Combine(here, "logs");
+        foreach (var d in new[] { Path.Combine(here, "cache"), Path.Combine(here, "data"), logs }) Directory.CreateDirectory(d);
+        var log = Path.Combine(logs, "play.log");
+
+        var args = $"run \"{Proton.WinPath(title)}\" --execute";
+        if (seriesS) args += " --console series-s";
+        if (opt["stream_budget"] != "default") args += $" --stream-budget {opt["stream_budget"]}";
+        args += " -- -skipToIIS";
+        line($"game: {Proton.WinPath(title)}, as an Xbox Series {(seriesS ? "S" : "X")}");
+        line($"options.ini: {opt["frame_rate"]} frames a second, stream budget {opt["stream_budget"]}");
+        line($"log:  {log}");
+
+        await using var playLog = new StreamWriter(log, append: false) { AutoFlush = true };
+        var gate = new object();
+        void Both(string text)
+        {
+            lock (gate) playLog.WriteLine(text);
+            line(text);
+        }
+        var code = await ProcessRunner.RunInteractiveAsync(Path.Combine(bin, "larp.exe"), args, here, Both,
+            send => { _cnfSend = send; }, ct, env);
+        line($"exit {code}");
+        return code;
+    }
 
     /// <summary>The CNF saves folder: %LOCALAPPDATA%\CNF-Larp\data\TITLE_ID\saves, or null until the game has made it.</summary>
     private static string? CnfSavesPath => FindSavesFolderIn(Path.Combine(CnfFolderPath, "data"));

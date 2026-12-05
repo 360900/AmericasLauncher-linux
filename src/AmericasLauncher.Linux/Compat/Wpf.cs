@@ -116,12 +116,15 @@ public sealed class OpenFolderDialog
 
     public bool? ShowDialog(Avalonia.Controls.Window? owner = null)
     {
-        if (WpfCompat.Storage is not { } storage) return false;
-        var options = new FolderPickerOpenOptions { Title = Title, AllowMultiple = false };
         var start = Directory.Exists(InitialDirectory) ? InitialDirectory : Directory.Exists(FolderName) ? FolderName : null;
-        if (start != null) options.SuggestedStartLocation = WpfCompat.Wait(storage.TryGetFolderFromPathAsync(start));
-        var picked = WpfCompat.Wait(storage.OpenFolderPickerAsync(options));
-        if (picked.Count == 0 || picked[0].TryGetLocalPath() is not { } path) return false;
+        var path = NativePicker.Pick(storage =>
+        {
+            var options = new FolderPickerOpenOptions { Title = Title, AllowMultiple = false };
+            if (start != null) options.SuggestedStartLocation = WpfCompat.Wait(storage.TryGetFolderFromPathAsync(start));
+            var picked = WpfCompat.Wait(storage.OpenFolderPickerAsync(options));
+            return picked.Count == 0 ? null : picked[0].TryGetLocalPath();
+        }, folder: true, Title, start, null);
+        if (path == null) return false;
         FolderName = path;
         return true;
     }
@@ -138,12 +141,17 @@ public sealed class OpenFileDialog
 
     public bool? ShowDialog(Avalonia.Controls.Window? owner = null)
     {
-        if (WpfCompat.Storage is not { } storage) return false;
-        var options = new FilePickerOpenOptions { Title = Title, AllowMultiple = false, FileTypeFilter = ParseFilter(Filter) };
+        var types = ParseFilter(Filter);
         var start = Directory.Exists(InitialDirectory) ? InitialDirectory : Path.GetDirectoryName(FileName);
-        if (Directory.Exists(start)) options.SuggestedStartLocation = WpfCompat.Wait(storage.TryGetFolderFromPathAsync(start!));
-        var picked = WpfCompat.Wait(storage.OpenFilePickerAsync(options));
-        if (picked.Count == 0 || picked[0].TryGetLocalPath() is not { } path) return false;
+        if (!Directory.Exists(start)) start = null;
+        var path = NativePicker.Pick(storage =>
+        {
+            var options = new FilePickerOpenOptions { Title = Title, AllowMultiple = false, FileTypeFilter = types };
+            if (start != null) options.SuggestedStartLocation = WpfCompat.Wait(storage.TryGetFolderFromPathAsync(start));
+            var picked = WpfCompat.Wait(storage.OpenFilePickerAsync(options));
+            return picked.Count == 0 ? null : picked[0].TryGetLocalPath();
+        }, folder: false, Title, start, types);
+        if (path == null) return false;
         FileName = path;
         return true;
     }
@@ -157,6 +165,79 @@ public sealed class OpenFileDialog
             types.Add(new FilePickerFileType(parts[i]) { Patterns = parts[i + 1].Split(';', StringSplitOptions.RemoveEmptyEntries) });
         return types;
     }
+}
+
+/// <summary>
+/// Runs Avalonia's picker (the xdg-desktop-portal FileChooser), and falls back to zenity or kdialog
+/// when the portal is missing or broken. A broken portal backend (e.g. xdg-desktop-portal-gnome whose
+/// Nautilus crashes) makes Avalonia return "nothing picked" at once, so an empty answer that comes back
+/// faster than anyone could cancel is treated as a failure, not a cancel.
+/// </summary>
+internal static class NativePicker
+{
+    private static readonly TimeSpan TooFastToBeACancel = TimeSpan.FromMilliseconds(1200);
+    private static bool _portalBroken;
+
+    public static string? Pick(Func<IStorageProvider, string?> portal, bool folder, string title, string? start, List<FilePickerFileType>? types)
+    {
+        if (!_portalBroken && WpfCompat.Storage is { } storage)
+        {
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            try
+            {
+                var path = portal(storage);
+                if (path != null || sw.Elapsed >= TooFastToBeACancel) return path;
+            }
+            catch (Exception ex) { Console.Error.WriteLine("[picker] portal failed: " + ex.Message); }
+            Console.Error.WriteLine("[picker] the desktop portal file chooser did not open; trying zenity/kdialog.");
+            if (!HasTool("zenity") && !HasTool("kdialog")) return null;
+            _portalBroken = true;   // skip the dead portal for the rest of the session
+        }
+        return Helper(folder, title, start, types);
+    }
+
+    private static string? Helper(bool folder, string title, string? start, List<FilePickerFileType>? types)
+    {
+        var kde = (Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? "").Contains("KDE", StringComparison.OrdinalIgnoreCase);
+        var order = kde ? new[] { "kdialog", "zenity" } : new[] { "zenity", "kdialog" };
+        foreach (var tool in order)
+        {
+            if (!HasTool(tool)) continue;
+            var psi = new System.Diagnostics.ProcessStartInfo(tool) { RedirectStandardOutput = true, UseShellExecute = false };
+            if (tool == "zenity")
+            {
+                psi.ArgumentList.Add("--file-selection");
+                psi.ArgumentList.Add("--title=" + title);
+                if (folder) psi.ArgumentList.Add("--directory");
+                if (start != null) psi.ArgumentList.Add("--filename=" + start.TrimEnd('/') + "/");
+                foreach (var t in types ?? [])
+                    psi.ArgumentList.Add("--file-filter=" + t.Name + " | " + string.Join(' ', t.Patterns ?? ["*"]));
+            }
+            else
+            {
+                psi.ArgumentList.Add(folder ? "--getexistingdirectory" : "--getopenfilename");
+                psi.ArgumentList.Add(start ?? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
+                if (!folder && types is { Count: > 0 })
+                    psi.ArgumentList.Add(string.Join('\n', types.Select(t => string.Join(' ', t.Patterns ?? ["*"]) + "|" + t.Name)));
+                psi.ArgumentList.Add("--title");
+                psi.ArgumentList.Add(title);
+            }
+            try
+            {
+                using var p = System.Diagnostics.Process.Start(psi)!;
+                var output = p.StandardOutput.ReadToEndAsync();
+                WpfCompat.Wait(p.WaitForExitAsync());   // keeps the window painting while the dialog is up
+                var path = WpfCompat.Wait(output).Trim();
+                return p.ExitCode == 0 && path.Length > 0 ? path : null;   // 1 = cancelled
+            }
+            catch (Exception ex) { Console.Error.WriteLine($"[picker] {tool} failed: {ex.Message}"); }
+        }
+        return null;
+    }
+
+    private static bool HasTool(string name) =>
+        (Environment.GetEnvironmentVariable("PATH") ?? "").Split(':', StringSplitOptions.RemoveEmptyEntries)
+            .Any(d => File.Exists(Path.Combine(d, name)));
 }
 
 public enum ResizeMode { NoResize, CanMinimize, CanResize, CanResizeWithGrip }

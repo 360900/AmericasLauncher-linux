@@ -25,6 +25,50 @@ public partial class MainWindow
             Dispatcher.UIThread.Post(() => { if (b.IsChecked == true) Nav_Checked(b, e); }, DispatcherPriority.Send);
     }
 
+    // The Game Folder / Game Exe boxes take a typed or pasted path too, for when no file chooser opens.
+    private void GamePathBox_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter) { GamePathBox_Commit(sender, e); e.Handled = true; }
+        else if (e.Key == Key.Escape && sender is TextBox box)
+        {
+            box.Text = box == GameFolderBox ? _config.GameFolder : _config.GameExe;
+            e.Handled = true;
+        }
+    }
+
+    private void GamePathBox_Commit(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not TextBox box) return;
+        var isFolder = box == GameFolderBox;
+        var current = isFolder ? _config.GameFolder : _config.GameExe;
+        var text = (box.Text ?? "").Trim().Trim('"', '\'');
+        if (text.StartsWith("file://", StringComparison.Ordinal)) text = Uri.UnescapeDataString(new Uri(text).LocalPath);
+        if (text == "~" || text.StartsWith("~/", StringComparison.Ordinal))
+            text = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) + text[1..];
+        if (text.Length > 0) text = Path.GetFullPath(text);
+        if (isFolder && text.Length > 1) text = text.TrimEnd('/');
+        if (text == current) { box.Text = current; return; }
+
+        if (text.Length > 0 && !(isFolder ? Directory.Exists(text) : File.Exists(text)))
+        {
+            Log((isFolder ? "Game folder not found: " : "Game exe not found: ") + text);
+            box.Text = current;
+            return;
+        }
+
+        if (isFolder) _config.GameFolder = text;
+        else
+        {
+            _config.GameExe = text;
+            // Same convenience as the picker: no folder yet, use the exe's folder.
+            if (text.Length > 0 && string.IsNullOrWhiteSpace(_config.GameFolder))
+                GameFolderBox.Text = _config.GameFolder = Path.GetDirectoryName(text) ?? "";
+        }
+        box.Text = text;
+        _configService.Save(_config);
+        UpdateMissingPathsBanner();
+    }
+
     // No WindowChrome overhang to pad when maximized.
     protected override void OnStateChanged()
     {

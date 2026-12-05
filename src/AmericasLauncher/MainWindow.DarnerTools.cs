@@ -16,7 +16,7 @@ public partial class MainWindow
 
     /// <summary>
     /// Runs "darner.exe &lt;command&gt;" in its own window, which stays open after it finishes.
-    /// Linux has no cmd.exe: there it runs through Proton like the game does, with its output in the Darner log.
+    /// Linux has no cmd.exe (nor the PowerShell darner.exe uses for these): there the launcher fetches the files itself.
     /// </summary>
     private void RunDarnerCommand(string command)
     {
@@ -44,7 +44,10 @@ public partial class MainWindow
         }
     }
 
-    /// <summary>Linux: "darner.exe &lt;command&gt;" through umu-run, its output in the Darner log; Stop and the input box work as for the game.</summary>
+    /// <summary>
+    /// Linux: darner.exe fetches these with a Windows PowerShell script, which Proton does not have, so the launcher
+    /// fetches the same files into the same folders itself. Output goes to the Darner log; Stop cancels.
+    /// </summary>
     private async Task RunDarnerCommandInLogAsync(string command)
     {
         if (_nvidiaRunning || _nvidiaBusy)
@@ -52,17 +55,17 @@ public partial class MainWindow
             LocBox.Show("Stop the game before running this.", "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
-        var exe = NvidiaExe;
         var cts = new CancellationTokenSource();
         _nvidiaCts = cts;
         _nvidiaRunning = true;
         UpdateNvidiaState();
-        NvidiaLog($"> {exe} {command}");
+        NvidiaLog($"> darner {command}");
         try
         {
-            var code = await ProcessRunner.RunInteractiveAsync(
-                exe, command, _config.NvidiaFolder, NvidiaLog, send => { _nvidiaSend = send; }, cts.Token);
-            NvidiaLog($"darner.exe {command} exited with code {code}.");
+            var ok = command == "get-dlss"
+                ? await DarnerSdkService.GetDlssAsync(NvidiaLog, cts.Token)
+                : await DarnerSdkService.GetFsrAsync(NvidiaLog, cts.Token);
+            if (!ok) NvidiaLog("[!!] The files did not all arrive (see above).");
         }
         catch (OperationCanceledException)
         {
@@ -74,7 +77,6 @@ public partial class MainWindow
         }
         finally
         {
-            _nvidiaSend = null;
             _nvidiaCts = null;
             cts.Dispose();
             _nvidiaRunning = false;

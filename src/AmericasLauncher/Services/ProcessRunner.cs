@@ -132,7 +132,7 @@ public static class ProcessRunner
         if (environment != null) LaunchOptionsService.Apply(psi.Environment, environment);
         if (fileName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) await Proton.EnsureAsync(log, ct);
 
-        using var process = new Process { StartInfo = Proton.Wrap(psi) };
+        using var process = new Process { StartInfo = Proton.Wrap(psi, log) };
         process.Start();
 
         var pumps = new[]

@@ -183,6 +183,7 @@ Download `AmericasLauncher-vX.Y.Z-linux-x64.AppImage` (or the `.tar.gz`) from th
 - Install sets up what is missing: Rust and cargo-xwin in your home folder; git, clang, lld and llvm through your package manager (pacman, apt, dnf or zypper; a password prompt appears). On immutable systems (SteamOS, Fedora Atomic) install those yourself, for example in a Distrobox.
 - umu-launcher is used if installed, otherwise downloaded (needs `python3`). The first game start downloads [GE-Proton](https://github.com/GloriousEggroll/proton-ge-custom) (about 600 MB).
 - Needs a Vulkan driver with D3D12 support (vkd3d-proton). On NVIDIA the known vkd3d-proton fixes are set automatically.
+- With systemd, a game start may use the RAM that is free at that moment less 4 GB, without swap: a game that needs more is stopped instead of freezing the system. Set `AL_KEEP_FREE_MB` in the runner's launch options to keep another amount free (`0`: no limit).
 - Game data (saves, mods, caches) is in the prefix: `~/.local/share/AmericasLauncher/prefix/drive_c/users/steamuser/AppData/Local`.
 
 To build: `dotnet run --project src/AmericasLauncher.Linux` (.NET 10 SDK), or `packaging/linux/build.sh <version>` for the AppImage and tar.gz.

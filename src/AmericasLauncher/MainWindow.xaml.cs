@@ -47,6 +47,7 @@ public partial class MainWindow : Window
         Width = Math.Min(1600, SystemParameters.WorkArea.Width);
         Height = Math.Min(900, SystemParameters.WorkArea.Height);
         BuildNvOtherSettings();
+        BuildCnfSettings();
 
         // The version always comes from the assembly (csproj / release tag), never from hard-coded text.
         var version = LauncherUpdateService.CurrentVersionString;
@@ -73,8 +74,6 @@ public partial class MainWindow : Window
         ApplyCustomRunnerNames();
         _launchProfiles = _profiles.Where(p => !IsNvidiaProfile(p)).ToList();
         RunnerBox.ItemsSource = _launchProfiles;
-        if (RunnersDirectoryList != null)
-            RunnersDirectoryList.ItemsSource = _profiles;   // every runner, the Darner one too
         RunnerService.CustomRunnersRoot = _config.CustomRunnersDir;
         RunnerService.CustomCacheRoot = _config.CustomCacheDir;
 
@@ -154,6 +153,8 @@ public partial class MainWindow : Window
         {
             FlushLog(_logQueue, LogBox);
             FlushLog(_nvidiaLogQueue, NvidiaLogBox);
+            FlushLog(_reviLogQueue, ReVIctoryLogBox);
+            FlushLog(_cnfLogQueue, CnfLogBox);
         };
         _logTimer.Start();
         Closed += (_, _) => _logTimer!.Stop();
@@ -686,20 +687,29 @@ public partial class MainWindow : Window
     private async Task NvidiaInstallAsync(string? releaseTag, string? downloadUrl)
     {
         if (_nvidiaBusy || _nvidiaRunning) return;
-        LocBox.Show(
-            "darner.exe must be downloaded into the folder where your game files and the game's exe are " +
-            "(the folder that contains game_scarlett_master.exe).\n\nNext, choose that folder.",
-            "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
 
-        var dlg = new OpenFolderDialog
+        // Asked only the first time: later updates reuse the folder darner.exe was saved in.
+        string folder;
+        if (!string.IsNullOrWhiteSpace(_config.NvidiaFolder) && Directory.Exists(_config.NvidiaFolder))
         {
-            Title = Localizer.T("Choose the folder with your game files and exe"),
-            InitialDirectory = Directory.Exists(_config.NvidiaFolder) ? _config.NvidiaFolder
-                : Directory.Exists(_config.GameFolder) ? _config.GameFolder : ""
-        };
-        if (dlg.ShowDialog(this) != true || string.IsNullOrWhiteSpace(dlg.FolderName)) return;
+            folder = _config.NvidiaFolder;
+        }
+        else
+        {
+            LocBox.Show(
+                "darner.exe must be downloaded into the folder where your game files and the game's exe are " +
+                "(the folder that contains game_scarlett_master.exe).\n\nNext, choose that folder.",
+                "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
 
-        var folder = dlg.FolderName;
+            var dlg = new OpenFolderDialog
+            {
+                Title = Localizer.T("Choose the folder with your game files and exe"),
+                InitialDirectory = Directory.Exists(_config.GameFolder) ? _config.GameFolder : ""
+            };
+            if (dlg.ShowDialog(this) != true || string.IsNullOrWhiteSpace(dlg.FolderName)) return;
+            folder = dlg.FolderName;
+        }
+
         var target = Path.Combine(folder, "darner.exe");
         var part = target + ".part";
         _nvidiaBusy = true;
@@ -768,6 +778,123 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>Gear > Check manually added exe: uses a darner.exe the user put in place, as if it had been downloaded.
+    /// Its release is found by its SHA-256 among all releases (asset digest or a hash in the release notes); when no
+    /// release has that hash, the version is "unknown".</summary>
+    /// <summary>Gear > Change folder: sets the folder darner.exe is kept in. Nothing is downloaded or moved.</summary>
+    private void NvidiaChangeFolder_Click(object sender, RoutedEventArgs e)
+    {
+        NvidiaGearMenu.IsOpen = false;
+        if (_nvidiaBusy || _nvidiaRunning)
+        {
+            LocBox.Show("Wait until darner has finished.", "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var dlg = new OpenFolderDialog
+        {
+            Title = Localizer.T("Choose the folder with your game files and exe"),
+            InitialDirectory = Directory.Exists(_config.NvidiaFolder) ? _config.NvidiaFolder
+                : Directory.Exists(_config.GameFolder) ? _config.GameFolder : ""
+        };
+        if (dlg.ShowDialog(this) != true || string.IsNullOrWhiteSpace(dlg.FolderName)) return;
+
+        _config.NvidiaFolder = dlg.FolderName;
+        _configService.Save(_config);
+        if (!File.Exists(NvidiaExe))
+            LocBox.Show("No darner.exe is in that folder yet. Click Install to download it there.", "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
+        UpdateNvidiaState();
+    }
+
+    private async void NvidiaCheckManual_Click(object sender, RoutedEventArgs e)
+    {
+        NvidiaGearMenu.IsOpen = false;
+        if (_nvidiaBusy || _nvidiaRunning)
+        {
+            LocBox.Show("Wait until darner has finished.", "Darner", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var dlg = new OpenFileDialog
+        {
+            Title = "Choose the darner.exe you added yourself",
+            Filter = "darner.exe|darner.exe",
+            InitialDirectory = Directory.Exists(_config.NvidiaFolder) ? _config.NvidiaFolder : ""
+        };
+        if (dlg.ShowDialog(this) != true) return;
+
+        var path = dlg.FileName;
+        if (!string.Equals(Path.GetFileName(path), "darner.exe", StringComparison.OrdinalIgnoreCase))
+        {
+            LocBox.Show("The file must be darner.exe.", "Darner", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        _nvidiaBusy = true;
+        UpdateNvidiaState();
+        NvidiaStatusText.Text = "Checking darner.exe against all releases...";
+        string tag = "unknown";
+        string? problem = null;
+        try
+        {
+            using (var fs = File.OpenRead(path))
+            {
+                var hash = Convert.ToHexString(await System.Security.Cryptography.SHA256.HashDataAsync(fs)).ToLowerInvariant();
+                tag = await FindNvidiaReleaseByHashAsync(hash) ?? "unknown";
+            }
+        }
+        catch (Exception ex)
+        {
+            problem = ex.Message;
+        }
+        finally
+        {
+            _nvidiaBusy = false;
+        }
+        if (problem != null)
+        {
+            LocBox.Show("Could not check the release page: " + problem, "Darner", MessageBoxButton.OK, MessageBoxImage.Warning);
+            tag = "unknown";
+        }
+
+        _config.NvidiaFolder = Path.GetDirectoryName(path)!;
+        _config.NvidiaTag = tag;
+        _configService.Save(_config);
+        if (!File.Exists(Path.Combine(_config.NvidiaFolder, "game_scarlett_master.exe")))
+            LocBox.Show("darner.exe is set. Note: game_scarlett_master.exe was not found in that folder; darner must be in the game's folder.",
+                "Darner", MessageBoxButton.OK, MessageBoxImage.Warning);
+        UpdateNvidiaState();
+    }
+
+    /// <summary>
+    /// The release tag whose darner.exe has this SHA-256: from the asset's digest ("sha256:&lt;hex&gt;") or a hash in the
+    /// release notes. Reads every page of the releases. Null when no release has it.
+    /// </summary>
+    private static async Task<string?> FindNvidiaReleaseByHashAsync(string sha256)
+    {
+        for (var page = 1; page <= 50; page++)
+        {
+            var releases = await GetNvidiaApiAsync($"releases?limit=50&page={page}");
+            if (releases.ValueKind != System.Text.Json.JsonValueKind.Array) break;
+            var count = 0;
+            foreach (var release in releases.EnumerateArray())
+            {
+                count++;
+                var tag = JsonText(release, "tag_name");
+                if (tag.Length == 0) continue;
+                if (release.TryGetProperty("assets", out var assets) && assets.ValueKind == System.Text.Json.JsonValueKind.Array)
+                    foreach (var asset in assets.EnumerateArray())
+                    {
+                        var digest = JsonText(asset, "digest");
+                        if (digest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase)
+                            && string.Equals(digest[7..], sha256, StringComparison.OrdinalIgnoreCase))
+                            return tag;
+                    }
+                if (JsonText(release, "body").Contains(sha256, StringComparison.OrdinalIgnoreCase)) return tag;
+            }
+            if (count < 50) break;
+        }
+        return null;
+    }
+
     private async void NvidiaCheck_Click(object sender, RoutedEventArgs e)
     {
         _nvidiaBusy = true;
@@ -779,6 +906,7 @@ public partial class MainWindow : Window
             var latest = (await GetLatestNvidiaAsync()).Tag;
             if (latest.Length == 0) message = "Could not read the latest release.";
             else if (string.IsNullOrEmpty(_config.NvidiaTag)) message = $"Latest release: {latest}. The installed version is unknown: click Install to update.";
+            else if (string.Equals(_config.NvidiaTag, "unknown", StringComparison.OrdinalIgnoreCase)) message = $"The installed version is unknown. Latest release: {latest}. Click Install to get it.";
             else if (string.Equals(latest, _config.NvidiaTag, StringComparison.OrdinalIgnoreCase)) message = $"Up to date (release {latest}).";
             else message = $"An update is available ({_config.NvidiaTag} -> {latest}). Click Install to update.";
         }
@@ -966,6 +1094,7 @@ public partial class MainWindow : Window
             NvSelectTag(NvReflexBox, Get("DARNER_REFLEX", ""), "");
             NvSelectTag(NvConsoleBox, Get("DARNER_MENU_CONSOLE", "series-x"), "series-x");
             NvSelectTag(NvXResBox, Get("DARNER_MENU_RES", "1440"), "1440");
+            NvSelectTag(NvAspectBox, Get("DARNER_ASPECT", ""), "");
             NvSelectTag(NvSResBox, dlss, "quality");   // Series S input is the DLSS mode too
             NvSelectTag(NvSOutBox, Get("DARNER_MENU_S_OUT", ""), "");
             NvSelectTag(NvModelBox, Get("DARNER_DLSS_PRESET", ""), "");
@@ -1133,6 +1262,7 @@ public partial class MainWindow : Window
         NvSOutRow.Visibility = s ? Visibility.Visible : Visibility.Collapsed;
         NvXInputRow.Visibility = s ? Visibility.Collapsed : Visibility.Visible;
         NvXResRow.Visibility = s ? Visibility.Collapsed : Visibility.Visible;
+        NvAspectRow.Visibility = s ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void NvSetting_Changed(object sender, RoutedEventArgs e)
@@ -1224,6 +1354,7 @@ public partial class MainWindow : Window
             }
             else
                 wanted.Add(("DARNER_MENU_RES", NvSelectedTag(NvXResBox), "1440"));
+                wanted.Add(("DARNER_ASPECT", NvSelectedTag(NvAspectBox), ""));
 
             wanted.AddRange(NvOtherWanted());
 
@@ -1321,7 +1452,7 @@ public partial class MainWindow : Window
 
     private async void Nav_Checked(object sender, RoutedEventArgs e)
     {
-        if (LaunchView == null || PortStatusView == null || RunnersView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || HomeView == null || SaveView == null || ModsView == null) return;
+        if (LaunchView == null || PortStatusView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null) return;
         FlushLaunchOptionsSave();   // an edit made just before leaving Settings is saved
         HomeView.Visibility = HomeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (HomeNavButton.IsChecked == true) { LoadReleaseNotes(); UpdateOneClickState(); }
@@ -1329,13 +1460,17 @@ public partial class MainWindow : Window
         if (SaveNavButton.IsChecked == true) { RefreshSavePage(); RefreshVictorySavePage(); _ = RefreshAutoSaveListAsync(); }
         ModsView.Visibility = ModsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (ModsNavButton.IsChecked == true) { RefreshModsPage(); RefreshVictoryModsPage(); }
+        if (SaveNavButton.IsChecked == true || ModsNavButton.IsChecked == true) RefreshCnfPaths();
         LaunchView.Visibility = LaunchNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         NvidiaView.Visibility = NvidiaNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (NvidiaNavButton.IsChecked == true) { UpdateNvidiaState(); LoadNvidiaSettings(); }
         FoxHoundView.Visibility = FoxHoundNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (FoxHoundNavButton.IsChecked == true) { UpdateFoxHoundState(); LoadFoxSettings(); }
+        ReVIctoryView.Visibility = ReVIctoryNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        CnfView.Visibility = CnfNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (CnfNavButton.IsChecked == true) { UpdateCnfState(); LoadCnfSettings(); }
+        if (ReVIctoryNavButton.IsChecked == true) UpdateReVIctoryState();
         PortStatusView.Visibility = PortStatusNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-        RunnersView.Visibility = RunnersNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         SettingsView.Visibility = SettingsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (Localizer.Translating) Localizer.ApplyAll();
 
@@ -1954,10 +2089,47 @@ public partial class MainWindow : Window
         UpdateRunnerLegendAndButtons(Selected);
     }
 
+    /// <summary>One line of the Runners card: the runner's name, its address and the page it opens.</summary>
+    private sealed record RunnerLink(string Name, string Description, string Url);
+
+    /// <summary>Custom Runners first, then Darner, FoxHound, ReVIctory, CNF, Leila and VIctory - SandBar.</summary>
+    private List<RunnerLink> BuildRunnerLinks()
+    {
+        var links = new List<RunnerLink>();
+        foreach (var p in _profiles.Where(p => p.IsCustom))
+        {
+            var url = (p.GitUrl ?? "").Trim();
+            links.Add(new RunnerLink(p.Name, url.Length == 0 ? "No GitHub URL set yet. Set it in Custom Runners above." : url, url));
+        }
+        foreach (var (name, url) in new[]
+        {
+            ("Darner", "https://git.gtahub.st/TrustNo1/Darner"),
+            ("FoxHound", FoxHoundPage),
+            ("ReVIctory", "https://github.com/ReTerryDavis/ReVIctory"),
+            ("CNF", CnfPage),
+            ("Leila", "https://github.com/tshadofr/Leila"),
+            ("VIctory - SandBar", "https://github.com/SandBar-developer/VIctory-SandBar"),
+        })
+            links.Add(new RunnerLink(name, url, url));
+        // Runners this build still has in runners.json beyond those above (the Linux build keeps XCL, CGBJ and xmem).
+        foreach (var p in _profiles.Where(p => !p.IsCustom && !string.IsNullOrWhiteSpace(p.GitUrl)))
+        {
+            var url = p.GitUrl!.Trim();
+            if (url.EndsWith(".git", StringComparison.OrdinalIgnoreCase)) url = url[..^4];
+            if (!links.Any(l => string.Equals(l.Url.TrimEnd('/'), url.TrimEnd('/'), StringComparison.OrdinalIgnoreCase)))
+                links.Add(new RunnerLink(p.Name, url, url));
+        }
+        return links;
+    }
+
+    /// <summary>Rebuilt each time the card opens, so a custom URL or name set since then shows.</summary>
+    private void RunnersExpander_Expanded(object sender, RoutedEventArgs e) =>
+        RunnersDirectoryList.ItemsSource = BuildRunnerLinks();
+
     private void OpenRunnerGithub_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not Button { Tag: RunnerProfile profile }) return;
-        var url = (profile.GitUrl ?? "").Trim();
+        if (sender is not Button { Tag: RunnerLink link }) return;
+        var url = link.Url.Trim();
         if (string.IsNullOrWhiteSpace(url))
         {
             LocBox.Show("No GitHub URL is set for this runner yet.", "Runners", MessageBoxButton.OK, MessageBoxImage.Information);

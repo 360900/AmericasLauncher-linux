@@ -512,5 +512,108 @@ Works with the Victory based runners. ||| Funciona com os runners baseados em Vi
 No save folder yet. Run a Victory-based runner once; the folder is created automatically. ||| Ainda não há pasta de salvamentos. Execute um runner baseado em Victory uma vez; a pasta é criada automaticamente.
 Found automatically: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Encontrada automaticamente: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. O title ID é diferente em cada computador, por isso o launcher o procura para você. A pasta não pode ser alterada aqui.
 %LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\victory\mods. O launcher a cria se estiver faltando. A pasta não pode ser alterada aqui.
+Recommended Runners for now ||| Runners recomendados por enquanto
+NVIDIA ||| NVIDIA
+AMD ||| AMD
+•  Darner ||| •  Darner
+•  Foxhound ||| •  Foxhound
+•  ReVIctory ||| •  ReVIctory
+Auto Mod Installer ||| Instalador automático de mods
+ViceX-Darner ||| ViceX-Darner
+GitHub ||| GitHub
+Check for updates ||| Verificar atualizações
+Delete ||| Apagar
+Clear all mods ||| Limpar todos os mods
+Darner Mods Folder ||| Pasta de mods do Darner
+VIctory Based Runners Mods Folder ||| Pasta de mods dos runners baseados em VIctory
+Not installed for any runner. ||| Não instalado para nenhum runner.
+Warning: the mods listed here are the responsibility of their authors. Check the GitHub page yourself and make sure you trust a mod before you install or update it. This launcher does not check them for safety. ||| Aviso: os mods listados aqui são de responsabilidade de seus autores. Verifique você mesmo a página do GitHub e confirme que confia em um mod antes de instalá-lo ou atualizá-lo. Este launcher não verifica a segurança deles.
+Working... ||| Trabalhando...
+Check manually added exe ||| Verificar o exe adicionado manualmente
+Pick a darner.exe you put in place yourself. It counts as downloaded; its version is shown as unknown. ||| Escolha um darner.exe que você mesmo colocou. Ele conta como baixado; a versão aparece como desconhecida.
+Delete everything about darner ||| Apagar tudo sobre o Darner
+Deletes darner.exe and the darner folder in %LOCALAPPDATA% (settings, cache, NVIDIA files, saves). ||| Apaga darner.exe e a pasta darner em %LOCALAPPDATA% (configurações, cache, arquivos NVIDIA, saves).
+Stop the game before deleting darner. ||| Feche o jogo antes de apagar o darner.
+There is nothing to delete yet. Install the runner first. ||| Ainda não há nada para apagar. Instale o runner primeiro.
+Wait until darner has finished. ||| Aguarde o darner terminar.
+Choose the darner.exe you added yourself ||| Escolha o darner.exe que você adicionou
+The file must be darner.exe. ||| O arquivo deve ser darner.exe.
+Checking darner.exe against all releases... ||| Verificando darner.exe com todas as versões...
+darner.exe is set. Note: game_scarlett_master.exe was not found in that folder; darner must be in the game's folder. ||| darner.exe definido. Observação: game_scarlett_master.exe não foi encontrado nessa pasta; o darner precisa estar na pasta do jogo.
+NVIDIA REFLEX ||| NVIDIA REFLEX
+On ||| Ligado
+On + Boost ||| Ligado + Boost
+UPSCALE ||| UPSCALE
+SERIES X INPUT (sets the DLSS mode) ||| ENTRADA SERIES X (define o modo DLSS)
+SERIES S INPUT (sets the DLSS mode) ||| ENTRADA SERIES S (define o modo DLSS)
+SERIES X OUTPUT ||| SAÍDA SERIES X
+SERIES S OUTPUT ||| SAÍDA SERIES S
+Off (no DLSS) ||| Desligado (sem DLSS)
+Off (no DLSS): 1280x720 ||| Desligado (sem DLSS): 1280x720
+DLAA: 1920x1080 (not supported on Series S) ||| DLAA: 1920x1080 (não suportado no Series S)
+Quality: 1280x720 ||| Qualidade: 1280x720
+Balanced: 1113x626 ||| Equilibrado: 1113x626
+Performance: 960x540 ||| Desempenho: 960x540
+Ultra Performance: 640x360 ||| Ultra desempenho: 640x360
+1920x1080 (the game's) ||| 1920x1080 (o do jogo)
+2560x1440 (experimental) ||| 2560x1440 (experimental)
+3840x2160 (experimental, 8 GB cards may run out of memory) ||| 3840x2160 (experimental, placas de 8 GB podem ficar sem memória)
+Needs DLSS on, or FSR 4 as the frame generation type. ||| Precisa de DLSS ativado, ou FSR 4 como tipo de geração de quadros.
+Get NVIDIA DLSS files ||| Obter arquivos NVIDIA DLSS
+Get AMD FSR files ||| Obter arquivos AMD FSR
+Open darner-settings.txt ||| Abrir darner-settings.txt
+Preloads the shaders once, for this start only, then launches the game. ||| Pré-carrega os shaders uma vez, só para esta inicialização, e depois abre o jogo.
+Downloads: each button opens a window that runs the Darner command (darner get-dlss, or darner get-fsr) and stays open until you close it. ||| Downloads: cada botão abre uma janela que executa o comando do Darner (darner get-dlss ou darner get-fsr) e fica aberta até você fechá-la.
+Pipeline / shared cache for Darner ||| Cache de pipeline / compartilhado do Darner
+Storage & Cache ||| Armazenamento e cache
+Auto Save ||| Salvamento automático
+Re-Save ||| Restaurar salvamento
+Darner Save folder ||| Pasta de salvamentos do Darner
+VIctory Based Runners Save folder ||| Pasta de salvamentos dos runners baseados em VIctory
+Saves from the saves folder of the GitHub repository. Install puts the chosen save into Darner, the Victory based runners, or both. ||| Salvamentos da pasta saves do repositório do GitHub. Instalar coloca o salvamento escolhido no Darner, nos runners baseados em VIctory ou em ambos.
+Controls and display ||| Controles e tela
+Performance (advanced) ||| Desempenho (avançado)
+FPS and stats position ||| Posição de FPS e estatísticas
+Which corner the frame-rate line and the stats panel sit in. Pick one where they do not cover the game's own display, such as health (top left) or cash and ammo (top right). ||| O canto onde ficam a linha de FPS e o painel de estatísticas. Escolha um que não cubra os indicadores do jogo, como a vida (canto superior esquerdo) ou dinheiro e munição (canto superior direito).
+Top left ||| Canto superior esquerdo
+Top right ||| Canto superior direito
+Bottom left ||| Canto inferior esquerdo
+Bottom right ||| Canto inferior direito
+Stats panel transparency ||| Transparência do painel de estatísticas
+How see-through the stats panel is. ||| O quanto o painel de estatísticas é transparente.
+HDR (turn on Windows HDR first) ||| HDR (ative primeiro o HDR do Windows)
+On: The game renders HDR for your screen's brightness. Off: SDR, as before. ||| Ligado: o jogo renderiza HDR conforme o brilho da tela. Desligado: SDR, como antes.
+Map key speed ||| Velocidade das teclas no mapa
+How far the keys push the stick in the map and menus, so WASD moves the selection slower. 1 is full speed, as the game has it. On foot keys are not changed. ||| Quanto as teclas empurram o analógico no mapa e nos menus, então o WASD move a seleção mais devagar. 1 é a velocidade total do jogo. As teclas a pé não mudam.
+0.5 (default) ||| 0,5 (padrão)
+1 (full) ||| 1 (total)
+Skip intro videos ||| Pular vídeos de introdução
+On: Skips the logos and intro videos at the start. Videos during play still play. ||| Ligado: pula os logotipos e vídeos de introdução no início. Os vídeos durante o jogo continuam sendo reproduzidos.
+Sharpen amount ||| Quantidade de nitidez
+Sharpens the picture DLSS makes, before the interface is drawn. Higher is sharper. Only with DLSS on. ||| Deixa mais nítida a imagem que o DLSS gera, antes de desenhar a interface. Valor maior é mais nítido. Somente com DLSS ligado.
+Sharpener ||| Sharpener
+NIS follows edges. CAS sharpens fine texture too. CAS only works on a picture of 8-bit colour; else NIS. ||| NIS segue as bordas. CAS também deixa nítidas as texturas finas. CAS só funciona com imagem de cor de 8 bits; caso contrário, NIS.
+Texture LOD bias ||| Viés de LOD de texturas
+A texture level-of-detail bias added to the samplers the game makes. OFF is the game's own. ||| Um viés de nível de detalhe de textura somado aos amostradores do jogo. OFF é o valor do próprio jogo.
+AUTO (DLSS) ||| AUTO (DLSS)
+AUTO SOFT ||| AUTO SUAVE
+Card reads game memory ||| A placa lê a memória do jogo
+On: The card reads parts of the game memory where they are, not a copy. Less PC memory. May be slower or not work with every card. Off: copies, as before. ||| Ligado: a placa lê partes da memória do jogo onde elas estão, sem copiar. Menos memória do PC. Pode ser mais lento ou não funcionar com todas as placas. Desligado: cópias, como antes.
+Off (copies) ||| Desligado (cópias)
+Part ||| Parcial
+Part and buffers ||| Parcial e buffers
+World Smith Trainer VI ||| World Smith Trainer VI
+Install worldsmith.dll into: ||| Instalar worldsmith.dll em:
+Choose at least one runner. ||| Escolha pelo menos um runner.
+WARNING: This warning applies to ALL mods in this list. The mods are the responsibility of their authors. Check each mod's GitHub page yourself and make sure you trust it before you install it. ||| AVISO: este aviso vale para TODOS os mods desta lista. Os mods são de responsabilidade de seus autores. Verifique você mesmo a página do GitHub de cada mod e confirme que confia nele antes de instalá-lo.
+1. Get ReVIctory ||| 1. Obter ReVIctory
+Launch ReVIctory ||| Iniciar ReVIctory
+Running... ||| Em execução...
+Choose a ReVIctory release to download: ||| Escolha uma versão do ReVIctory para baixar:
+Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install baixa o victory.exe na sua Pasta do jogo (em Configurações). Launch ReVIctory o inicia; Stop o encerra.
+Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Defina primeiro a Pasta do jogo em Configurações. O victory.exe será baixado nela.
+Delete victory.exe in folder ||| Excluir victory.exe na pasta
+Delete everything about ReVIctory ||| Excluir tudo sobre o ReVIctory
+ASPECT RATIO (Series X 1440p picture) ||| PROPORÇÃO (imagem 1440p Series X)
 """;
 }

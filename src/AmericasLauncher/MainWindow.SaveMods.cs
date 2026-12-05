@@ -49,13 +49,13 @@ public partial class MainWindow
         return FindSavesFolderIn(string.IsNullOrWhiteSpace(dataOverride) ? Path.Combine(VictoryHome(), "data") : dataOverride);
     }
 
-    private static string FileListText(string root, out int count, bool filesOnly)
+    private static string FileListText(string root, out int count, bool filesOnly, bool topLevelOnly = false)
     {
         var names = new List<string>();
         count = 0;
         try
         {
-            foreach (var entry in Directory.EnumerateFileSystemEntries(root, "*", SearchOption.AllDirectories))
+            foreach (var entry in Directory.EnumerateFileSystemEntries(root, "*", topLevelOnly ? SearchOption.TopDirectoryOnly : SearchOption.AllDirectories))
             {
                 if (filesOnly && Directory.Exists(entry)) continue;
                 count++;
@@ -107,24 +107,55 @@ public partial class MainWindow
     private void RefreshModsPage()
     {
         if (ModsPathBox == null) return;
+        RefreshViceXPanel();
+        RefreshWorldSmithPanel();
         _modsFolder = Path.Combine(VictoryHome(), "mods");
         try { Directory.CreateDirectory(_modsFolder); }
         catch (Exception ex)
         {
             ModsOpenButton.IsEnabled = false;
             ModsPathBox.Text = _modsFolder;
-            ModsInfoText.Text = "The mods folder could not be created: " + ex.Message;
-            ModsListBox.Text = "";
             return;
         }
         ModsOpenButton.IsEnabled = true;
         ModsPathBox.Text = _modsFolder;
-        var text = FileListText(_modsFolder, out var count, filesOnly: false);
-        ModsInfoText.Text = count == 0 ? "No mods are installed." : $"Installed in the mods folder: {count}";
-        ModsListBox.Text = count == 0 ? "No mods are installed." : text;
     }
 
     private void ModsRefresh_Click(object sender, RoutedEventArgs e) => RefreshModsPage();
+
+    private void ModsClear_Click(object sender, RoutedEventArgs e) =>
+        ClearModsFolder(_modsFolder, "Darner", () =>
+        {
+            _config.ViceXInstalled.Remove("Darner");
+            _config.WorldSmithInstalled.Remove("Darner");
+        });
+
+    private void ModsVicClear_Click(object sender, RoutedEventArgs e) =>
+        ClearModsFolder(_vicModsFolder, "VIctory Based Runners", () => _config.WorldSmithInstalled.Remove("VIctory"));
+
+    /// <summary>Deletes everything inside one runner's mods folder (the folder itself stays).</summary>
+    private void ClearModsFolder(string? folder, string runner, Action? alsoForget)
+    {
+        if (folder == null || !Directory.Exists(folder)) return;
+        if (LocBox.Show("Delete everything in the mods folder of " + runner + "?\n\n" + folder,
+                "Mods", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+            return;
+        var errors = new List<string>();
+        foreach (var entry in Directory.EnumerateFileSystemEntries(folder))
+        {
+            try
+            {
+                if (Directory.Exists(entry)) Directory.Delete(entry, true);
+                else File.Delete(entry);
+            }
+            catch (Exception ex) { errors.Add(Path.GetFileName(entry) + ": " + ex.Message); }
+        }
+        alsoForget?.Invoke();
+        _configService.Save(_config);
+        RefreshModsPage();
+        if (errors.Count > 0)
+            LocBox.Show("Some files could not be deleted:\n" + string.Join("\n", errors), "Mods", MessageBoxButton.OK, MessageBoxImage.Error);
+    }
 
     private void ModsOpen_Click(object sender, RoutedEventArgs e)
     {
@@ -170,15 +201,10 @@ public partial class MainWindow
         {
             ModsVicOpenButton.IsEnabled = false;
             ModsVicPathBox.Text = _vicModsFolder;
-            ModsVicInfoText.Text = "The mods folder could not be created: " + ex.Message;
-            ModsVicListBox.Text = "";
             return;
         }
         ModsVicOpenButton.IsEnabled = true;
         ModsVicPathBox.Text = _vicModsFolder;
-        var text = FileListText(_vicModsFolder, out var count, filesOnly: false);
-        ModsVicInfoText.Text = count == 0 ? "No mods are installed." : $"Installed in the mods folder: {count}";
-        ModsVicListBox.Text = count == 0 ? "No mods are installed." : text;
     }
 
     private void ModsVicRefresh_Click(object sender, RoutedEventArgs e) => RefreshVictoryModsPage();

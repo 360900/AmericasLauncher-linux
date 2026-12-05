@@ -69,8 +69,12 @@ public static partial class Localizer
     private static void Walk(DependencyObject d, HashSet<DependencyObject> seen)
     {
         if (!seen.Add(d)) return;
-        Handle(d);
-        foreach (var child in LogicalTreeHelper.GetChildren(d))
+        // One control that can't be translated must not stop the walk: the controls after it would keep the old language.
+        try { Handle(d); }
+        catch { /* the interface must never break over a translation */ }
+        // The children are copied first: setting a Run's text changes the inline collection being enumerated, which
+        // threw and ended the walk there. Switching back to English runs one pass only, so later pages kept the old language.
+        foreach (var child in LogicalTreeHelper.GetChildren(d).Cast<object>().ToArray())
             if (child is DependencyObject c) Walk(c, seen);
         if (d is Visual or System.Windows.Media.Media3D.Visual3D)
         {

@@ -556,5 +556,108 @@ Works with the Victory based runners. ||| 适用于基于 Victory 的运行器�
 No save folder yet. Run a Victory-based runner once; the folder is created automatically. ||| 尚无存档文件夹。运行一次基于 Victory 的运行器，文件夹会自动创建。
 Found automatically: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自动查找：%LOCALAPPDATA%\victory\data\<TITLE_ID>\saves。每台电脑的 title ID 不同，启动器会为您查找。此处无法更改该文件夹。
 %LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\victory\mods。缺失时启动器会自动创建。此处无法更改该文件夹。
+Recommended Runners for now ||| 目前推荐的运行器
+NVIDIA ||| NVIDIA
+AMD ||| AMD
+•  Darner ||| •  Darner
+•  Foxhound ||| •  Foxhound
+•  ReVIctory ||| •  ReVIctory
+Auto Mod Installer ||| 自动模组安装器
+ViceX-Darner ||| ViceX-Darner
+GitHub ||| GitHub
+Check for updates ||| 检查更新
+Delete ||| 删除
+Clear all mods ||| 清空所有模组
+Darner Mods Folder ||| Darner 模组文件夹
+VIctory Based Runners Mods Folder ||| VIctory 系列运行器模组文件夹
+Not installed for any runner. ||| 未安装到任何运行器。
+Warning: the mods listed here are the responsibility of their authors. Check the GitHub page yourself and make sure you trust a mod before you install or update it. This launcher does not check them for safety. ||| 警告：此处列出的模组由其作者负责。在安装或更新模组前，请自行查看 GitHub 页面，并确认您信任该模组。本启动器不检查模组的安全性。
+Working... ||| 处理中...
+Check manually added exe ||| 检查手动添加的 exe
+Pick a darner.exe you put in place yourself. It counts as downloaded; its version is shown as unknown. ||| 选择您自行放置的 darner.exe。它将视为已下载，版本显示为未知。
+Delete everything about darner ||| 删除与 Darner 相关的所有内容
+Deletes darner.exe and the darner folder in %LOCALAPPDATA% (settings, cache, NVIDIA files, saves). ||| 删除 darner.exe 以及 %LOCALAPPDATA% 中的 darner 文件夹（设置、缓存、NVIDIA 文件、存档）。
+Stop the game before deleting darner. ||| 删除 darner 前请先关闭游戏。
+There is nothing to delete yet. Install the runner first. ||| 暂无可删除的内容。请先安装运行器。
+Wait until darner has finished. ||| 请等待 darner 完成。
+Choose the darner.exe you added yourself ||| 选择您自行添加的 darner.exe
+The file must be darner.exe. ||| 文件必须是 darner.exe。
+Checking darner.exe against all releases... ||| 正在将 darner.exe 与所有版本进行比对...
+darner.exe is set. Note: game_scarlett_master.exe was not found in that folder; darner must be in the game's folder. ||| darner.exe 已设置。注意：该文件夹中未找到 game_scarlett_master.exe；darner 必须位于游戏文件夹中。
+NVIDIA REFLEX ||| NVIDIA REFLEX
+On ||| 开
+On + Boost ||| 开 + Boost
+UPSCALE ||| 超分辨率
+SERIES X INPUT (sets the DLSS mode) ||| SERIES X 输入（设置 DLSS 模式）
+SERIES S INPUT (sets the DLSS mode) ||| SERIES S 输入（设置 DLSS 模式）
+SERIES X OUTPUT ||| SERIES X 输出
+SERIES S OUTPUT ||| SERIES S 输出
+Off (no DLSS) ||| 关闭（无 DLSS）
+Off (no DLSS): 1280x720 ||| 关闭（无 DLSS）：1280x720
+DLAA: 1920x1080 (not supported on Series S) ||| DLAA：1920x1080（Series S 不支持）
+Quality: 1280x720 ||| 质量：1280x720
+Balanced: 1113x626 ||| 平衡：1113x626
+Performance: 960x540 ||| 性能：960x540
+Ultra Performance: 640x360 ||| 超级性能：640x360
+1920x1080 (the game's) ||| 1920x1080（游戏原生）
+2560x1440 (experimental) ||| 2560x1440（实验性）
+3840x2160 (experimental, 8 GB cards may run out of memory) ||| 3840x2160（实验性，8 GB 显卡可能内存不足）
+Needs DLSS on, or FSR 4 as the frame generation type. ||| 需要开启 DLSS，或将帧生成类型设为 FSR 4。
+Get NVIDIA DLSS files ||| 获取 NVIDIA DLSS 文件
+Get AMD FSR files ||| 获取 AMD FSR 文件
+Open darner-settings.txt ||| 打开 darner-settings.txt
+Preloads the shaders once, for this start only, then launches the game. ||| 仅本次启动时预加载一次着色器，然后启动游戏。
+Downloads: each button opens a window that runs the Darner command (darner get-dlss, or darner get-fsr) and stays open until you close it. ||| 下载：每个按钮都会打开一个窗口运行 Darner 命令（darner get-dlss 或 darner get-fsr），直到您关闭它为止。
+Pipeline / shared cache for Darner ||| Darner 的管线 / 共享缓存
+Storage & Cache ||| 存储与缓存
+Auto Save ||| 自动存档
+Re-Save ||| 恢复存档
+Darner Save folder ||| Darner 存档文件夹
+VIctory Based Runners Save folder ||| VIctory 系列运行器存档文件夹
+Saves from the saves folder of the GitHub repository. Install puts the chosen save into Darner, the Victory based runners, or both. ||| 来自 GitHub 仓库 saves 文件夹的存档。“安装”会把所选存档放入 Darner、VIctory 系列运行器，或两者。
+Controls and display ||| 控制与显示
+Performance (advanced) ||| 性能（高级）
+FPS and stats position ||| FPS 与统计信息位置
+Which corner the frame-rate line and the stats panel sit in. Pick one where they do not cover the game's own display, such as health (top left) or cash and ammo (top right). ||| 帧率行和统计面板所在的角落。请选择不会遮挡游戏自身显示的位置，例如生命值（左上）或金钱和弹药（右上）。
+Top left ||| 左上
+Top right ||| 右上
+Bottom left ||| 左下
+Bottom right ||| 右下
+Stats panel transparency ||| 统计面板透明度
+How see-through the stats panel is. ||| 统计面板的透明程度。
+HDR (turn on Windows HDR first) ||| HDR（请先开启 Windows 的 HDR）
+On: The game renders HDR for your screen's brightness. Off: SDR, as before. ||| 开：游戏根据屏幕亮度输出 HDR。关：与之前一样使用 SDR。
+Map key speed ||| 地图按键速度
+How far the keys push the stick in the map and menus, so WASD moves the selection slower. 1 is full speed, as the game has it. On foot keys are not changed. ||| 按键在地图和菜单中推动摇杆的幅度，因此 WASD 移动选择会更慢。1 为游戏原本的全速。步行时的按键不变。
+0.5 (default) ||| 0.5（默认）
+1 (full) ||| 1（全速）
+Skip intro videos ||| 跳过开场视频
+On: Skips the logos and intro videos at the start. Videos during play still play. ||| 开：跳过开始时的标志和开场视频。游戏中的视频仍会播放。
+Sharpen amount ||| 锐化强度
+Sharpens the picture DLSS makes, before the interface is drawn. Higher is sharper. Only with DLSS on. ||| 在绘制界面之前锐化 DLSS 生成的画面。数值越高越锐利。仅在开启 DLSS 时有效。
+Sharpener ||| 锐化器
+NIS follows edges. CAS sharpens fine texture too. CAS only works on a picture of 8-bit colour; else NIS. ||| NIS 沿边缘锐化。CAS 也会锐化细小纹理。CAS 仅适用于 8 位色彩画面，否则使用 NIS。
+Texture LOD bias ||| 纹理 LOD 偏移
+A texture level-of-detail bias added to the samplers the game makes. OFF is the game's own. ||| 添加到游戏采样器的纹理细节层级偏移。OFF 为游戏自身的设置。
+AUTO (DLSS) ||| 自动（DLSS）
+AUTO SOFT ||| 自动柔和
+Card reads game memory ||| 显卡读取游戏内存
+On: The card reads parts of the game memory where they are, not a copy. Less PC memory. May be slower or not work with every card. Off: copies, as before. ||| 开：显卡直接读取游戏内存的部分内容，而不是复制。占用更少的电脑内存。可能较慢，或在某些显卡上无法工作。关：与之前一样使用复制。
+Off (copies) ||| 关（复制）
+Part ||| 部分
+Part and buffers ||| 部分及缓冲区
+World Smith Trainer VI ||| World Smith Trainer VI
+Install worldsmith.dll into: ||| 将 worldsmith.dll 安装到：
+Choose at least one runner. ||| 请至少选择一个运行器。
+WARNING: This warning applies to ALL mods in this list. The mods are the responsibility of their authors. Check each mod's GitHub page yourself and make sure you trust it before you install it. ||| 警告：此警告适用于本列表中的所有模组。模组由其作者负责。安装前请自行查看每个模组的 GitHub 页面，并确认您信任它。
+1. Get ReVIctory ||| 1. 获取 ReVIctory
+Launch ReVIctory ||| 启动 ReVIctory
+Running... ||| 运行中...
+Choose a ReVIctory release to download: ||| 选择要下载的 ReVIctory 版本：
+Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| 安装会将 victory.exe 下载到设置中的游戏文件夹。启动 ReVIctory 会运行它；停止会结束它。
+Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| 请先在设置中选择游戏文件夹，victory.exe 将下载到那里。
+Delete victory.exe in folder ||| 删除文件夹中的 victory.exe
+Delete everything about ReVIctory ||| 删除有关 ReVIctory 的所有内容
+ASPECT RATIO (Series X 1440p picture) ||| 宽高比（Series X 1440p 画面）
 """;
 }

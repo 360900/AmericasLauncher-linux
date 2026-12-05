@@ -514,5 +514,108 @@ Works with the Victory based runners. ||| Funciona con los runners basados en Vi
 No save folder yet. Run a Victory-based runner once; the folder is created automatically. ||| Aún no hay carpeta de partidas. Ejecuta un runner basado en Victory una vez; la carpeta se crea automáticamente.
 Found automatically: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Se encuentra automáticamente: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. El title ID es distinto en cada ordenador, así que el launcher lo busca por ti. La carpeta no se puede cambiar aquí.
 %LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\victory\mods. El launcher la crea si falta. La carpeta no se puede cambiar aquí.
+Recommended Runners for now ||| Runners recomendados por ahora
+NVIDIA ||| NVIDIA
+AMD ||| AMD
+•  Darner ||| •  Darner
+•  Foxhound ||| •  Foxhound
+•  ReVIctory ||| •  ReVIctory
+Auto Mod Installer ||| Instalador automático de mods
+ViceX-Darner ||| ViceX-Darner
+GitHub ||| GitHub
+Check for updates ||| Buscar actualizaciones
+Delete ||| Borrar
+Clear all mods ||| Borrar todos los mods
+Darner Mods Folder ||| Carpeta de mods de Darner
+VIctory Based Runners Mods Folder ||| Carpeta de mods de los runners basados en VIctory
+Not installed for any runner. ||| No está instalado para ningún runner.
+Warning: the mods listed here are the responsibility of their authors. Check the GitHub page yourself and make sure you trust a mod before you install or update it. This launcher does not check them for safety. ||| Advertencia: los mods de esta lista son responsabilidad de sus autores. Revisa tú mismo la página de GitHub y asegúrate de confiar en un mod antes de instalarlo o actualizarlo. Este launcher no comprueba su seguridad.
+Working... ||| Trabajando...
+Check manually added exe ||| Comprobar el exe añadido manualmente
+Pick a darner.exe you put in place yourself. It counts as downloaded; its version is shown as unknown. ||| Elige un darner.exe que hayas colocado tú mismo. Se considera descargado; su versión se muestra como desconocida.
+Delete everything about darner ||| Borrar todo lo relacionado con Darner
+Deletes darner.exe and the darner folder in %LOCALAPPDATA% (settings, cache, NVIDIA files, saves). ||| Elimina darner.exe y la carpeta darner en %LOCALAPPDATA% (ajustes, caché, archivos de NVIDIA, partidas guardadas).
+Stop the game before deleting darner. ||| Cierra el juego antes de borrar darner.
+There is nothing to delete yet. Install the runner first. ||| Todavía no hay nada que borrar. Instala primero el runner.
+Wait until darner has finished. ||| Espera a que darner termine.
+Choose the darner.exe you added yourself ||| Elige el darner.exe que añadiste tú
+The file must be darner.exe. ||| El archivo debe ser darner.exe.
+Checking darner.exe against all releases... ||| Comprobando darner.exe con todas las versiones...
+darner.exe is set. Note: game_scarlett_master.exe was not found in that folder; darner must be in the game's folder. ||| darner.exe está configurado. Nota: no se encontró game_scarlett_master.exe en esa carpeta; darner debe estar en la carpeta del juego.
+NVIDIA REFLEX ||| NVIDIA REFLEX
+On ||| Activado
+On + Boost ||| Activado + Boost
+UPSCALE ||| ESCALADO
+SERIES X INPUT (sets the DLSS mode) ||| ENTRADA SERIES X (define el modo DLSS)
+SERIES S INPUT (sets the DLSS mode) ||| ENTRADA SERIES S (define el modo DLSS)
+SERIES X OUTPUT ||| SALIDA SERIES X
+SERIES S OUTPUT ||| SALIDA SERIES S
+Off (no DLSS) ||| Desactivado (sin DLSS)
+Off (no DLSS): 1280x720 ||| Desactivado (sin DLSS): 1280x720
+DLAA: 1920x1080 (not supported on Series S) ||| DLAA: 1920x1080 (no compatible con Series S)
+Quality: 1280x720 ||| Calidad: 1280x720
+Balanced: 1113x626 ||| Equilibrado: 1113x626
+Performance: 960x540 ||| Rendimiento: 960x540
+Ultra Performance: 640x360 ||| Rendimiento ultra: 640x360
+1920x1080 (the game's) ||| 1920x1080 (la del juego)
+2560x1440 (experimental) ||| 2560x1440 (experimental)
+3840x2160 (experimental, 8 GB cards may run out of memory) ||| 3840x2160 (experimental, las tarjetas de 8 GB pueden quedarse sin memoria)
+Needs DLSS on, or FSR 4 as the frame generation type. ||| Requiere DLSS activado o FSR 4 como tipo de generación de fotogramas.
+Get NVIDIA DLSS files ||| Obtener archivos NVIDIA DLSS
+Get AMD FSR files ||| Obtener archivos AMD FSR
+Open darner-settings.txt ||| Abrir darner-settings.txt
+Preloads the shaders once, for this start only, then launches the game. ||| Precarga los shaders una vez, solo para este inicio, y luego abre el juego.
+Downloads: each button opens a window that runs the Darner command (darner get-dlss, or darner get-fsr) and stays open until you close it. ||| Descargas: cada botón abre una ventana que ejecuta el comando de Darner (darner get-dlss o darner get-fsr) y permanece abierta hasta que la cierres.
+Pipeline / shared cache for Darner ||| Caché de pipeline / compartida para Darner
+Storage & Cache ||| Almacenamiento y caché
+Auto Save ||| Guardado automático
+Re-Save ||| Volver a guardar
+Darner Save folder ||| Carpeta de guardado de Darner
+VIctory Based Runners Save folder ||| Carpeta de guardado de los runners basados en VIctory
+Saves from the saves folder of the GitHub repository. Install puts the chosen save into Darner, the Victory based runners, or both. ||| Partidas guardadas de la carpeta saves del repositorio de GitHub. Instalar coloca la partida elegida en Darner, en los runners basados en VIctory o en ambos.
+Controls and display ||| Controles y pantalla
+Performance (advanced) ||| Rendimiento (avanzado)
+FPS and stats position ||| Posición de FPS y estadísticas
+Which corner the frame-rate line and the stats panel sit in. Pick one where they do not cover the game's own display, such as health (top left) or cash and ammo (top right). ||| En qué esquina se muestran la línea de FPS y el panel de estadísticas. Elige una que no tape los indicadores del juego, como la salud (arriba a la izquierda) o el dinero y la munición (arriba a la derecha).
+Top left ||| Arriba a la izquierda
+Top right ||| Arriba a la derecha
+Bottom left ||| Abajo a la izquierda
+Bottom right ||| Abajo a la derecha
+Stats panel transparency ||| Transparencia del panel de estadísticas
+How see-through the stats panel is. ||| Cuán transparente es el panel de estadísticas.
+HDR (turn on Windows HDR first) ||| HDR (activa primero el HDR de Windows)
+On: The game renders HDR for your screen's brightness. Off: SDR, as before. ||| Activado: el juego renderiza HDR según el brillo de tu pantalla. Desactivado: SDR, como antes.
+Map key speed ||| Velocidad de teclas en el mapa
+How far the keys push the stick in the map and menus, so WASD moves the selection slower. 1 is full speed, as the game has it. On foot keys are not changed. ||| Cuánto empujan las teclas el stick en el mapa y los menús, así WASD mueve la selección más despacio. 1 es la velocidad completa del juego. Las teclas al caminar no cambian.
+0.5 (default) ||| 0.5 (predeterminado)
+1 (full) ||| 1 (completa)
+Skip intro videos ||| Omitir vídeos de introducción
+On: Skips the logos and intro videos at the start. Videos during play still play. ||| Activado: omite los logotipos y vídeos de introducción al inicio. Los vídeos durante la partida siguen reproduciéndose.
+Sharpen amount ||| Cantidad de nitidez
+Sharpens the picture DLSS makes, before the interface is drawn. Higher is sharper. Only with DLSS on. ||| Afila la imagen que genera DLSS antes de dibujar la interfaz. Más alto es más nítido. Solo con DLSS activado.
+Sharpener ||| Sharpener
+NIS follows edges. CAS sharpens fine texture too. CAS only works on a picture of 8-bit colour; else NIS. ||| NIS sigue los bordes. CAS también afila las texturas finas. CAS solo funciona con imagen de color de 8 bits; si no, NIS.
+Texture LOD bias ||| Sesgo de LOD de texturas
+A texture level-of-detail bias added to the samplers the game makes. OFF is the game's own. ||| Un sesgo de nivel de detalle de textura que se suma a los muestreadores del juego. OFF es el valor original del juego.
+AUTO (DLSS) ||| AUTO (DLSS)
+AUTO SOFT ||| AUTO SUAVE
+Card reads game memory ||| La tarjeta lee la memoria del juego
+On: The card reads parts of the game memory where they are, not a copy. Less PC memory. May be slower or not work with every card. Off: copies, as before. ||| Activado: la tarjeta lee partes de la memoria del juego donde están, sin copiarlas. Usa menos memoria del PC. Puede ser más lento o no funcionar con todas las tarjetas. Desactivado: copias, como antes.
+Off (copies) ||| Desactivado (copias)
+Part ||| Parcial
+Part and buffers ||| Parcial y búferes
+World Smith Trainer VI ||| World Smith Trainer VI
+Install worldsmith.dll into: ||| Instalar worldsmith.dll en:
+Choose at least one runner. ||| Elige al menos un runner.
+WARNING: This warning applies to ALL mods in this list. The mods are the responsibility of their authors. Check each mod's GitHub page yourself and make sure you trust it before you install it. ||| ADVERTENCIA: Esta advertencia se aplica a TODOS los mods de esta lista. Los mods son responsabilidad de sus autores. Revisa tú mismo la página de GitHub de cada mod y asegúrate de confiar en él antes de instalarlo.
+1. Get ReVIctory ||| 1. Obtener ReVIctory
+Launch ReVIctory ||| Iniciar ReVIctory
+Running... ||| Ejecutándose...
+Choose a ReVIctory release to download: ||| Elige una versión de ReVIctory para descargar:
+Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install descarga victory.exe en tu Carpeta del juego (en Ajustes). Launch ReVIctory lo inicia; Stop lo detiene.
+Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Primero configura la Carpeta del juego en Ajustes. victory.exe se descarga ahí.
+Delete victory.exe in folder ||| Borrar victory.exe de la carpeta
+Delete everything about ReVIctory ||| Borrar todo sobre ReVIctory
+ASPECT RATIO (Series X 1440p picture) ||| RELACIÓN DE ASPECTO (imagen 1440p de Series X)
 """;
 }

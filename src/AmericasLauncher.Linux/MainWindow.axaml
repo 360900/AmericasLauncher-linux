@@ -184,6 +184,31 @@
                             </StackPanel>
                         </RadioButton>
 
+                        <!-- ReVIctory: a sub-page of Launch (third, after FoxHound) -->
+                        <RadioButton x:Name="ReVIctoryNavButton" GroupName="Nav"
+                                     Theme="{StaticResource NavRadioStyle}"
+                                     Margin="22,-2,0,4"
+                                     Height="38"
+                                     FontSize="13"
+                                     IsCheckedChanged="Nav_IsCheckedChanged">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="#64748B"/>
+                                <TextBlock Text="ReVIctory" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+                        <!-- CNF: a sub-page of Launch, after ReVIctory -->
+                        <RadioButton x:Name="CnfNavButton" GroupName="Nav"
+                                     Theme="{StaticResource NavRadioStyle}"
+                                     Margin="22,-2,0,4"
+                                     Height="38"
+                                     FontSize="13"
+                                     IsCheckedChanged="Nav_IsCheckedChanged">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="#64748B"/>
+                                <TextBlock Text="CNF" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </RadioButton>
+
                         <!-- Save and Mods -->
                         <RadioButton x:Name="SaveNavButton" GroupName="Nav" Theme="{StaticResource NavRadioStyle}" IsCheckedChanged="Nav_IsCheckedChanged">
                             <StackPanel Orientation="Horizontal">
@@ -208,16 +233,6 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="📡" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Port Status" VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </RadioButton>
-
-                        <!-- Runners -->
-                        <RadioButton x:Name="RunnersNavButton" GroupName="Nav"
-                                     Theme="{StaticResource NavRadioStyle}"
-                                     IsCheckedChanged="Nav_IsCheckedChanged">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="📦" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="Runners" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
 
@@ -614,6 +629,18 @@
                                                        Text="•  Runner updates will be supported, and the launcher will be kept up to date with them."/>
                                         </StackPanel>
                                     </Border>
+                                    <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="Recommended Runners for now" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                            <TextBlock Text="NVIDIA" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  CNF"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Darner"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  FoxHound"/>
+                                            <TextBlock Text="AMD" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  ReVIctory"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Foxhound"/>
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
                                     <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="14,8">
@@ -674,6 +701,10 @@
                                    HorizontalOffset="-6" IsLightDismissEnabled="True">
                                 <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
                                     <StackPanel MinWidth="200">
+                                        <Button Theme="{StaticResource SecondaryButton}" Content="Change folder" Margin="0,0,0,6"
+                                                ToolTip.Tip="Pick the folder where darner.exe is (the folder with the game's exe). Nothing is downloaded." Click="NvidiaChangeFolder_Click"/>
+                                        <Button Theme="{StaticResource SecondaryButton}" Content="Check manually added exe"
+                                                ToolTip.Tip="Pick a darner.exe you put in place yourself. It counts as downloaded; its version is shown as unknown." Click="NvidiaCheckManual_Click"/>
                                         <Button Theme="{StaticResource SecondaryButton}" Content="Delete darner.exe in folder"
                                                 ToolTip.Tip="Deletes the darner.exe in the folder you chose." Click="NvidiaDeleteExe_Click"/>
                                         <Button Theme="{StaticResource SecondaryButton}" Content="Delete everything about darner" Margin="0,6,0,0"
@@ -775,6 +806,16 @@
                                             <ComboBoxItem Tag="1440" Content="2560x1440"/>
                                             <ComboBoxItem Tag="1080to1440" Content="1080p to 1440p"/>
                                             <ComboBoxItem Tag="4k" Content="3840x2160"/>
+                                        </ComboBox>
+                                    </StackPanel>
+<StackPanel x:Name="NvAspectRow" Margin="0,0,24,12" Width="270">
+                                        <TextBlock Text="ASPECT RATIO (Series X 1440p picture)" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="NvAspectBox" Theme="{StaticResource ModernComboBox}" Width="260" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="NvSetting_Changed">
+                                            <ComboBoxItem Tag="" Content="16:9"/>
+                                            <ComboBoxItem Tag="16:10" Content="16:10 (2304x1440)"/>
+                                            <ComboBoxItem Tag="21:9" Content="21:9 (3440x1440)"/>
+                                            <ComboBoxItem Tag="32:9" Content="32:9 (5120x1440)"/>
+                                            <ComboBoxItem Tag="4:3" Content="4:3 (1920x1440)"/>
                                         </ComboBox>
                                     </StackPanel>
 <StackPanel x:Name="NvSOutRow" Margin="0,0,24,12" Width="270">
@@ -1084,61 +1125,180 @@
                     </ScrollViewer>
                 </Grid>
 
-                <!-- VIEW 2.5: RUNNERS -->
-                <Grid x:Name="RunnersView" IsVisible="False">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    <StackPanel Grid.Row="0" Margin="0,0,0,16">
-                        <TextBlock Text="Runners" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
-                        <TextBlock Text="Click any runner to open its GitHub repository in your browser."
-                                   FontSize="13" Foreground="#94A3B8" Margin="0,4,0,0"/>
-                        <Button Tag="https://github.com/readmet3xt-lab/foxhound" Click="PortRepo_Click"
-                                HorizontalContentAlignment="Stretch" Background="#212838" BorderBrush="#2E3A52"
-                                BorderThickness="1" Padding="16,12" Margin="0,12,0,0" Cursor="Hand">
+                <!-- VIEW: REVICTORY (a sub-page of Launch; Get ReVIctory and Play only, no settings yet) -->
+                <ScrollViewer x:Name="ReVIctoryView" IsVisible="False" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock VerticalAlignment="Center">
+                            <Run Text="ReVIctory" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <Run Text="  by ReTerryDavis" FontSize="11.5" FontWeight="Normal" Foreground="#94A3B8"/>
+                        </TextBlock>
+                        <TextBlock Text="Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it."
+                                   FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
+
+                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
                             <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0">
-                                    <TextBlock Text="FoxHound" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                    <TextBlock Text="Standalone program. Opens its GitHub repository." FontSize="12" Foreground="#94A3B8" Margin="0,2,0,0"/>
-                                </StackPanel>
-                                <TextBlock Grid.Column="1" Text="Open GitHub ↗" FontSize="12.5" Foreground="#60A5FA" VerticalAlignment="Center"/>
-                            </Grid>
-                        </Button>
-                    </StackPanel>
-                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-                        <ItemsControl x:Name="RunnersDirectoryList">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Button Tag="{Binding}"
-                                            Click="OpenRunnerGithub_Click"
-                                            HorizontalContentAlignment="Stretch"
-                                            Background="#212838"
-                                            BorderBrush="#2E3A52"
-                                            BorderThickness="1"
-                                            Padding="16,12"
-                                            Margin="0,0,0,10"
-                                            Cursor="Hand">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
-                                            <StackPanel Grid.Column="0">
-                                                <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                                <TextBlock Text="{Binding Notes}" FontSize="12" Foreground="#94A3B8" Margin="0,2,0,0"/>
+                            <Button x:Name="ReVIctoryGearButton" HorizontalAlignment="Right" VerticalAlignment="Top" Theme="{StaticResource SecondaryButton}"
+                                    Padding="10,4" ToolTip.Tip="More options" Click="ReVIctoryGear_Click" ZIndex="5">
+                                <PathIcon Data="{StaticResource IconGear}" Width="14" Height="14"/>
+                            </Button>
+                            <Popup x:Name="ReVIctoryGearMenu" PlacementTarget="{Binding #ReVIctoryGearButton}" Placement="LeftEdgeAlignedTop"
+                                   HorizontalOffset="-6" IsLightDismissEnabled="True">
+                                <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8">
+                                    <StackPanel MinWidth="200">
+                                        <Button Theme="{StaticResource SecondaryButton}" Content="Check manually added exe"
+                                                ToolTip.Tip="Pick a victory.exe you put in place yourself. It counts as downloaded; its version is shown as unknown if no release matches." Click="ReVIctoryCheckManual_Click"/>
+                                        <Button Theme="{StaticResource SecondaryButton}" Content="Delete victory.exe in folder"
+                                                ToolTip.Tip="Deletes the victory.exe in the game folder." Click="ReVIctoryDeleteExe_Click"/>
+                                        <Button Theme="{StaticResource SecondaryButton}" Content="Delete everything about ReVIctory" Margin="0,6,0,0"
+                                                ToolTip.Tip="Deletes victory.exe and the revictory folder in %LOCALAPPDATA% (settings, cache, saves)." Click="ReVIctoryDeleteAll_Click"/>
+                                    </StackPanel>
+                                </Border>
+                            </Popup>
+                            <StackPanel>
+                                <TextBlock Text="1. Get ReVIctory" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <TextBlock x:Name="ReVIctoryStatusText" Text="" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,8"/>
+                                <WrapPanel>
+                                    <Button x:Name="ReVIctoryInstallButton" Theme="{StaticResource PatriotBlueButton}" Content="Install ▾"
+                                            Margin="0,0,10,0" ToolTip.Tip="Install last downloads the newest victory.exe. Install old lets you pick any release." Click="ReVIctoryInstall_Click"/>
+                                    <Popup x:Name="ReVIctoryInstallMenu" PlacementTarget="{Binding #ReVIctoryInstallButton}" Placement="BottomEdgeAlignedLeft" IsLightDismissEnabled="True">
+                                        <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,4,0,0">
+                                            <StackPanel MinWidth="170">
+                                                <Button Theme="{StaticResource SecondaryButton}" Content="Install last" Margin="0,0,0,6"
+                                                        ToolTip.Tip="Downloads the newest victory.exe." Click="ReVIctoryInstallLast_Click"/>
+                                                <Button Theme="{StaticResource SecondaryButton}" Content="Install old"
+                                                        ToolTip.Tip="Pick any ReVIctory release." Click="ReVIctoryInstallOld_Click"/>
                                             </StackPanel>
-                                            <TextBlock Grid.Column="1" Text="Open GitHub ↗" FontSize="12.5" Foreground="#60A5FA" VerticalAlignment="Center"/>
-                                        </Grid>
-                                    </Button>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </ScrollViewer>
+                                        </Border>
+                                    </Popup>
+                                    <Button x:Name="ReVIctoryCheckButton" Theme="{StaticResource SecondaryButton}" Content="Check for updates"
+                                            Margin="0,0,10,0" Click="ReVIctoryCheck_Click"/>
+                                    <Button Theme="{StaticResource SecondaryButton}" Content="Releases page"
+                                            Margin="0,0,10,0" Click="ReVIctoryReleases_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="2. Play" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <WrapPanel Margin="0,8,0,0">
+                                    <Button x:Name="ReVIctoryPlayButton" Theme="{StaticResource PatriotRedButton}" Content="Launch ReVIctory"
+                                            Margin="0,0,10,0" Click="ReVIctoryPlay_Click"/>
+                                    <Button x:Name="ReVIctoryStopButton" Theme="{StaticResource SecondaryButton}" Content="Stop"
+                                            Margin="0,0,10,0" IsEnabled="False" Click="ReVIctoryStop_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Log: the same as Darner's; the input line can be used at any time -->
+                        <Border Height="300" Background="#0F131C" BorderBrush="#273145" BorderThickness="1" CornerRadius="10" Padding="4" Margin="0,0,0,10">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <controls:AnsiLogBox x:Name="ReVIctoryLogBox" Grid.Row="0" Background="Transparent" Foreground="#E2E8F0" BorderThickness="0"
+                                         IsReadOnly="True" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                         FontFamily="{StaticResource MonoFont}" FontSize="12.5" Padding="10"/>
+                                <Grid Grid.Row="1" Margin="6,4,6,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="ReVIctoryInputBox" Grid.Column="0" Background="#141822" Foreground="#F8FAFC" CaretBrush="#F8FAFC"
+                                             BorderBrush="#2E3A52" BorderThickness="1" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Padding="8,5"
+                                             KeyDown="ReVIctoryInputBox_KeyDown"/>
+                                    <Button Grid.Column="1" Content="Send" Theme="{StaticResource PatriotBlueButton}" Padding="14,5"
+                                            Margin="8,0,0,0" Click="ReVIctorySend_Click"/>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- VIEW: CNF (a sub-page of Launch: Get the runner, Play, and a log at the bottom) -->
+                <Grid x:Name="CnfView" IsVisible="False">
+                  <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                      <TextBlock VerticalAlignment="Center">
+                        <Run Text="CNF" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
+                        <Run Text="  by recklessfish" FontSize="11.5" FontWeight="Normal" Foreground="#94A3B8"/>
+                      </TextBlock>
+                      <TextBlock Text="Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd." FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
+
+                      <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
+                        <StackPanel>
+                          <TextBlock Text="1. Get the runner" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                          <TextBlock x:Name="CnfStatusText" Text="" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,8"/>
+                          <WrapPanel>
+                            <Button x:Name="CnfInstallButton" Theme="{StaticResource PatriotBlueButton}" Content="Install ▾" Margin="0,0,10,0" Click="CnfInstall_Click"/>
+                            <Popup x:Name="CnfInstallMenu" PlacementTarget="{Binding #CnfInstallButton}" Placement="BottomEdgeAlignedLeft" IsLightDismissEnabled="True">
+                              <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,4,0,0">
+                                <StackPanel MinWidth="170">
+                                  <Button Theme="{StaticResource SecondaryButton}" Content="Install last" Margin="0,0,0,6" ToolTip.Tip="Downloads the newest larp.zip." Click="CnfInstallLast_Click"/>
+                                  <Button Theme="{StaticResource SecondaryButton}" Content="Install old" ToolTip.Tip="Pick any release." Click="CnfInstallOld_Click"/>
+                                </StackPanel>
+                              </Border>
+                            </Popup>
+                            <Button x:Name="CnfCheckButton" Theme="{StaticResource SecondaryButton}" Content="Check for updates" Margin="0,0,10,0" Click="CnfCheck_Click"/>
+                            <Button Theme="{StaticResource SecondaryButton}" Content="GitHub" Margin="0,0,10,0" ToolTip.Tip="https://git.gtahub.st/recklessfish/CNF-Larp/" Click="CnfGitHub_Click"/>
+                          </WrapPanel>
+                        </StackPanel>
+                      </Border>
+
+                      <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,14" Margin="0,0,0,10">
+                        <StackPanel>
+                          <TextBlock Text="2. Play" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                          <WrapPanel Margin="0,8,0,0">
+                            <Button x:Name="CnfPlaySButton" Theme="{StaticResource PatriotBlueButton}" Content="Play Series S" Margin="0,0,10,0" Click="CnfPlayS_Click"/>
+                            <Button x:Name="CnfPlayXButton" Theme="{StaticResource PatriotBlueButton}" Content="Play Series X" Margin="0,0,10,0" Click="CnfPlayX_Click"/>
+                            <Button x:Name="CnfStopButton" Theme="{StaticResource SecondaryButton}" Content="Stop" Margin="0,0,0,0" IsEnabled="False" Click="CnfStop_Click"/>
+                          </WrapPanel>
+                          <TextBlock Foreground="#4ADE80" FontSize="12.5" TextWrapping="Wrap" Margin="0,12,0,0"
+                                     Text="F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch."/>
+                        </StackPanel>
+                      </Border>
+                      <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12"
+                              Padding="20,16,20,18" Margin="0,0,0,10">
+                        <Expander Theme="{StaticResource CardExpanderStyle}" IsExpanded="False">
+                          <Expander.Header>
+                            <StackPanel>
+                              <TextBlock Text="3. Game settings" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                              <TextBlock Text="The options of the game's F10 menu. Each change is written to settings.ini." FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            </StackPanel>
+                          </Expander.Header>
+                          <StackPanel Margin="0,12,0,0">
+                              <TextBlock x:Name="CnfSettingsStatusText" Text="" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
+                            <WrapPanel x:Name="CnfPicturePanel"/>
+                            <Expander x:Name="CnfOtherExpander" Header="Other settings" Foreground="#F8FAFC" FontWeight="SemiBold" Margin="0,4,0,0">
+                              <WrapPanel x:Name="CnfOtherPanel" Margin="0,10,0,0"/>
+                            </Expander>
+                          </StackPanel>
+                        </Expander>
+                      </Border>
+                      <!-- Log and input line: they scroll with the page -->
+                    <Border Height="260" Background="#0F131C" BorderBrush="#273145" BorderThickness="1" CornerRadius="10" Padding="4" Margin="0,8,0,0">
+                      <Grid>
+                        <Grid.RowDefinitions>
+                          <RowDefinition Height="*"/>
+                          <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <controls:AnsiLogBox x:Name="CnfLogBox" Grid.Row="0" Background="Transparent" Foreground="#E2E8F0" BorderThickness="0"
+                                             IsReadOnly="True" ScrollViewer.VerticalScrollBarVisibility="Auto" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Padding="10"/>
+                        <Grid Grid.Row="1" Margin="6,4,6,6">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                          </Grid.ColumnDefinitions>
+                          <TextBox x:Name="CnfInputBox" Grid.Column="0" Background="#141822" Foreground="#F8FAFC" CaretBrush="#F8FAFC"
+                                   BorderBrush="#2E3A52" BorderThickness="1" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Padding="8,5" KeyDown="CnfInputBox_KeyDown"/>
+                          <Button Grid.Column="1" Content="Send" Theme="{StaticResource PatriotBlueButton}" Padding="14,5" Margin="8,0,0,0" Click="CnfSend_Click"/>
+                        </Grid>
+                      </Grid>
+                    </Border>
+                    </StackPanel>
+                  </ScrollViewer>
                 </Grid>
 
                 <!-- VIEW: FOXHOUND (a sub-page of Launch; a standalone program with its own settings window) -->
@@ -1315,6 +1475,18 @@
                                 <TextBlock x:Name="SaveVicInfoText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" IsVisible="False"/>
                             </StackPanel>
                         </Border>
+                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
+                            <StackPanel>
+                                <TextBlock Text="CNF Save folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <TextBlock Text="Found automatically: %LOCALAPPDATA%\CNF-Larp\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."
+                                           FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
+                                <TextBox x:Name="CnfSavePathBox" IsReadOnly="True" Theme="{StaticResource ModernTextBox}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Margin="0,0,0,10"/>
+                                <WrapPanel>
+                                    <Button x:Name="CnfSaveOpenButton" Theme="{StaticResource PatriotBlueButton}" Content="Open save folder" Margin="0,0,10,0" Click="CnfSaveOpen_Click"/>
+                                    <Button Theme="{StaticResource SecondaryButton}" Content="Refresh" Click="CnfSaveRefresh_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
                     </StackPanel>
 
                         <!-- Auto Save: the saves of the GitHub saves folder -->
@@ -1362,14 +1534,9 @@
                                 <TextBox x:Name="ModsPathBox" IsReadOnly="True" Theme="{StaticResource ModernTextBox}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Margin="0,0,0,10"/>
                                 <WrapPanel Margin="0,0,0,12">
                                     <Button x:Name="ModsOpenButton" Theme="{StaticResource PatriotBlueButton}" Content="Open mods folder" Margin="0,0,10,0" Click="ModsOpen_Click"/>
-                                    <Button Theme="{StaticResource SecondaryButton}" Content="Refresh" Click="ModsRefresh_Click"/>
+                                    <Button Theme="{StaticResource SecondaryButton}" Content="Refresh" Margin="0,0,10,0" Click="ModsRefresh_Click"/>
+                                    <Button Theme="{StaticResource SecondaryButton}" Content="Clear all mods" Click="ModsClear_Click"/>
                                 </WrapPanel>
-                                <TextBlock x:Name="ModsInfoText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,6"/>
-                                <Border Background="#0F131C" BorderBrush="#273145" BorderThickness="1" CornerRadius="10" Padding="4">
-                                    <TextBox x:Name="ModsListBox" IsReadOnly="True" Height="110" Background="Transparent" BorderThickness="0"
-                                             Foreground="#E2E8F0" FontFamily="{StaticResource MonoFont}" FontSize="12.5" TextWrapping="NoWrap"
-                                             ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
-                                </Border>
                             </StackPanel>
                         </Border>
 
@@ -1381,25 +1548,61 @@
                                 <TextBox x:Name="ModsVicPathBox" IsReadOnly="True" Theme="{StaticResource ModernTextBox}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Margin="0,0,0,10"/>
                                 <WrapPanel Margin="0,0,0,12">
                                     <Button x:Name="ModsVicOpenButton" Theme="{StaticResource PatriotBlueButton}" Content="Open mods folder" Margin="0,0,10,0" Click="ModsVicOpen_Click"/>
-                                    <Button Theme="{StaticResource SecondaryButton}" Content="Refresh" Click="ModsVicRefresh_Click"/>
+                                    <Button Theme="{StaticResource SecondaryButton}" Content="Refresh" Margin="0,0,10,0" Click="ModsVicRefresh_Click"/>
+                                    <Button Theme="{StaticResource SecondaryButton}" Content="Clear all mods" Click="ModsVicClear_Click"/>
                                 </WrapPanel>
-                                <TextBlock x:Name="ModsVicInfoText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,6"/>
-                                <Border Background="#0F131C" BorderBrush="#273145" BorderThickness="1" CornerRadius="10" Padding="4">
-                                    <TextBox x:Name="ModsVicListBox" IsReadOnly="True" Height="110" Background="Transparent" BorderThickness="0"
-                                             Foreground="#E2E8F0" FontFamily="{StaticResource MonoFont}" FontSize="12.5" TextWrapping="NoWrap"
-                                             ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
-                                </Border>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
+                            <StackPanel>
+                                <TextBlock Text="CNF Mods Folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <TextBlock Text="%LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here."
+                                           FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
+                                <TextBox x:Name="CnfModsPathBox" IsReadOnly="True" Theme="{StaticResource ModernTextBox}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Margin="0,0,0,10"/>
+                                <WrapPanel Margin="0,0,0,10">
+                                    <Button x:Name="CnfModsOpenButton" Theme="{StaticResource PatriotBlueButton}" Content="Open mods folder" Click="CnfModsOpen_Click"/>
+                                </WrapPanel>
+                                <TextBlock Text="Mods for CNF may not work yet. This has not been tested."
+                                           FontSize="13" FontWeight="SemiBold" Foreground="#FBBF24" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
 
-                        <!-- Auto Mod Installer (coming later) -->
-                        <Border Grid.Column="1" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="16,0,0,16" VerticalAlignment="Stretch">
+                        <!-- Auto Mod Installer: a list of mods (see MainWindow.ViceX.cs and MainWindow.WorldSmith.cs) -->
+                        <StackPanel Grid.Column="1" Margin="16,0,0,16">
+                        <TextBlock Text="Auto Mod Installer" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC" Margin="4,0,0,10"/>
+                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" VerticalAlignment="Stretch">
                             <StackPanel>
-                                <TextBlock Text="Auto Mod Installer" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                <TextBlock Text="Soon" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                <StackPanel>
+                                    <TextBlock Text="ViceX-Darner" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                        <Button x:Name="ViceXInstallButton" Theme="{StaticResource PatriotBlueButton}" Content="Install" Margin="0,0,10,0" Click="ViceXInstall_Click"/>
+                                        <Button x:Name="ViceXCheckButton" Theme="{StaticResource SecondaryButton}" Content="Check for updates" Margin="0,0,10,0" Click="ViceXCheck_Click"/>
+                                        <Button x:Name="ViceXGitHubButton" Theme="{StaticResource SecondaryButton}" Content="GitHub" Margin="0,0,10,0" Click="ViceXGitHub_Click"/>
+                                        <Button x:Name="ViceXDeleteButton" Theme="{StaticResource SecondaryButton}" Content="Delete" Click="ViceXDelete_Click"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="ViceXStatusText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                                    <TextBlock x:Name="ViceXRunnersText" FontSize="12" Foreground="#E2E8F0" TextWrapping="Wrap" Margin="0,8,0,0" Text="Not installed for any runner."/>
+                                </StackPanel>
+                                <Separator Margin="0,18,0,18" Background="#2E3A52"/>
+                                <StackPanel>
+                                    <TextBlock Text="World Smith Trainer VI" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                        <Button x:Name="WorldSmithInstallButton" Theme="{StaticResource PatriotBlueButton}" Content="Install" Margin="0,0,10,0" Click="WorldSmithInstall_Click"/>
+                                        <Button x:Name="WorldSmithCheckButton" Theme="{StaticResource SecondaryButton}" Content="Check for updates" Margin="0,0,10,0" Click="WorldSmithCheck_Click"/>
+                                        <Button x:Name="WorldSmithGitHubButton" Theme="{StaticResource SecondaryButton}" Content="GitHub" Margin="0,0,10,0" Click="WorldSmithGitHub_Click"/>
+                                        <Button x:Name="WorldSmithDeleteButton" Theme="{StaticResource SecondaryButton}" Content="Delete" Click="WorldSmithDelete_Click"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="WorldSmithStatusText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                                    <TextBlock x:Name="WorldSmithRunnersText" FontSize="12" Foreground="#E2E8F0" TextWrapping="Wrap" Margin="0,8,0,0" Text="Not installed for any runner."/>
+                                </StackPanel>
                             </StackPanel>
                         </Border>
+                        <Border Background="#33EF4444" BorderBrush="#EF4444" BorderThickness="2" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
+                            <TextBlock FontSize="16" FontWeight="Bold" Foreground="#EF4444" TextWrapping="Wrap"
+                                       Text="WARNING: This warning applies to ALL mods in this list. The mods are the responsibility of their authors. Check each mod's GitHub page yourself and make sure you trust it before you install it."/>
+                        </Border>
+                        </StackPanel>
                     </Grid>
                 </ScrollViewer>
 
@@ -1613,6 +1816,42 @@
                             </Expander>
                         </Border>
 
+
+                        <!-- Runners: the GitHub addresses of the runners, after Custom Runners -->
+                        <Border Background="#212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12"
+                                Padding="20,16,20,18" Margin="0,0,0,16">
+                            <Expander x:Name="RunnersExpander" Theme="{StaticResource CardExpanderStyle}" IsExpanded="False"
+                                      Expanded="RunnersExpander_Expanded">
+                                <Expander.Header>
+                                    <StackPanel>
+                                        <TextBlock Text="Runners" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                        <TextBlock Text="The GitHub addresses of the runners are here. Click a runner to open its page in your browser."
+                                                   FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Expander.Header>
+                                <ItemsControl x:Name="RunnersDirectoryList" Margin="0,12,0,0">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Tag="{Binding}" Click="OpenRunnerGithub_Click"
+                                                    HorizontalContentAlignment="Stretch" Background="#1A2030" BorderBrush="#2E3A52"
+                                                    BorderThickness="1" Padding="16,10" Margin="0,0,0,8" Cursor="Hand">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0">
+                                                        <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                                        <TextBlock Text="{Binding Description}" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="1" Text="Open GitHub ↗" FontSize="12.5" Foreground="#60A5FA" VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Expander>
+                        </Border>
 
 <!-- Recommended settings + Launch options in one collapsible card -->
                         <Border x:Name="LaunchOptionsCard"

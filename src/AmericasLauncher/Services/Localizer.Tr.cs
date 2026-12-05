@@ -504,5 +504,108 @@ Works with the Victory based runners. ||| Victory tabanlı runner'larla çalış
 No save folder yet. Run a Victory-based runner once; the folder is created automatically. ||| Henüz kayıt klasörü yok. Bir Victory tabanlı runner'ı bir kez çalıştırın; klasör otomatik oluşturulur.
 Found automatically: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Otomatik bulunur: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. Title ID her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Klasör burada değiştirilemez.
 %LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\victory\mods. Yoksa launcher oluşturur. Klasör burada değiştirilemez.
+Recommended Runners for now ||| Şimdilik önerilen runner'lar
+NVIDIA ||| NVIDIA
+AMD ||| AMD
+•  Darner ||| •  Darner
+•  Foxhound ||| •  Foxhound
+•  ReVIctory ||| •  ReVIctory
+Auto Mod Installer ||| Otomatik mod kurucu
+ViceX-Darner ||| ViceX-Darner
+GitHub ||| GitHub
+Check for updates ||| Güncellemeleri kontrol et
+Delete ||| Sil
+Clear all mods ||| Tüm modları temizle
+Darner Mods Folder ||| Darner mod klasörü
+VIctory Based Runners Mods Folder ||| VIctory tabanlı runner'ların mod klasörü
+Not installed for any runner. ||| Hiçbir runner'a kurulu değil.
+Warning: the mods listed here are the responsibility of their authors. Check the GitHub page yourself and make sure you trust a mod before you install or update it. This launcher does not check them for safety. ||| Uyarı: buradaki modların sorumluluğu yazarlarına aittir. Bir modu kurmadan veya güncellemeden önce GitHub sayfasını kendiniz kontrol edin ve modu güvendiğinizden emin olun. Bu launcher modların güvenliğini kontrol etmez.
+Working... ||| Çalışıyor...
+Check manually added exe ||| Elle eklenen exe'yi kontrol et
+Pick a darner.exe you put in place yourself. It counts as downloaded; its version is shown as unknown. ||| Kendiniz yerleştirdiğiniz bir darner.exe seçin. İndirilmiş sayılır; sürümü bilinmiyor olarak gösterilir.
+Delete everything about darner ||| Darner ile ilgili her şeyi sil
+Deletes darner.exe and the darner folder in %LOCALAPPDATA% (settings, cache, NVIDIA files, saves). ||| darner.exe ve %LOCALAPPDATA% içindeki darner klasörünü siler (ayarlar, önbellek, NVIDIA dosyaları, kayıtlar).
+Stop the game before deleting darner. ||| Darner'ı silmeden önce oyunu kapatın.
+There is nothing to delete yet. Install the runner first. ||| Henüz silinecek bir şey yok. Önce runner'ı kurun.
+Wait until darner has finished. ||| Darner işlemi bitene kadar bekleyin.
+Choose the darner.exe you added yourself ||| Kendiniz eklediğiniz darner.exe'yi seçin
+The file must be darner.exe. ||| Dosya darner.exe olmalı.
+Checking darner.exe against all releases... ||| darner.exe tüm sürümlerle karşılaştırılıyor...
+darner.exe is set. Note: game_scarlett_master.exe was not found in that folder; darner must be in the game's folder. ||| darner.exe ayarlandı. Not: bu klasörde game_scarlett_master.exe bulunamadı; darner oyunun klasöründe olmalı.
+NVIDIA REFLEX ||| NVIDIA REFLEX
+On ||| Açık
+On + Boost ||| Açık + Boost
+UPSCALE ||| ÖLÇEKLEME
+SERIES X INPUT (sets the DLSS mode) ||| SERIES X GİRİŞİ (DLSS modunu belirler)
+SERIES S INPUT (sets the DLSS mode) ||| SERIES S GİRİŞİ (DLSS modunu belirler)
+SERIES X OUTPUT ||| SERIES X ÇIKIŞI
+SERIES S OUTPUT ||| SERIES S ÇIKIŞI
+Off (no DLSS) ||| Kapalı (DLSS yok)
+Off (no DLSS): 1280x720 ||| Kapalı (DLSS yok): 1280x720
+DLAA: 1920x1080 (not supported on Series S) ||| DLAA: 1920x1080 (Series S'te desteklenmez)
+Quality: 1280x720 ||| Kalite: 1280x720
+Balanced: 1113x626 ||| Dengeli: 1113x626
+Performance: 960x540 ||| Performans: 960x540
+Ultra Performance: 640x360 ||| Ultra Performans: 640x360
+1920x1080 (the game's) ||| 1920x1080 (oyunun kendisi)
+2560x1440 (experimental) ||| 2560x1440 (deneysel)
+3840x2160 (experimental, 8 GB cards may run out of memory) ||| 3840x2160 (deneysel, 8 GB kartlar bellek yetersizliği yaşayabilir)
+Needs DLSS on, or FSR 4 as the frame generation type. ||| DLSS açık olmalı veya kare üretim türü FSR 4 olmalı.
+Get NVIDIA DLSS files ||| NVIDIA DLSS dosyalarını al
+Get AMD FSR files ||| AMD FSR dosyalarını al
+Open darner-settings.txt ||| darner-settings.txt dosyasını aç
+Preloads the shaders once, for this start only, then launches the game. ||| Shader'ları yalnızca bu başlatma için bir kez önceden yükler, sonra oyunu açar.
+Downloads: each button opens a window that runs the Darner command (darner get-dlss, or darner get-fsr) and stays open until you close it. ||| İndirmeler: her düğme, Darner komutunu (darner get-dlss veya darner get-fsr) çalıştıran bir pencere açar ve siz kapatana kadar açık kalır.
+Pipeline / shared cache for Darner ||| Darner için pipeline / paylaşılan önbellek
+Storage & Cache ||| Depolama ve önbellek
+Auto Save ||| Otomatik kayıt
+Re-Save ||| Yeniden kaydet
+Darner Save folder ||| Darner kayıt klasörü
+VIctory Based Runners Save folder ||| VIctory tabanlı runner'ların kayıt klasörü
+Saves from the saves folder of the GitHub repository. Install puts the chosen save into Darner, the Victory based runners, or both. ||| GitHub deposusundaki kayıtlar klasöründen kayıtlar. Kur, seçilen kaydı Darner'a, VIctory tabanlı runner'lara veya ikisine birden yerleştirir.
+Controls and display ||| Kontroller ve ekran
+Performance (advanced) ||| Performans (gelişmiş)
+FPS and stats position ||| FPS ve istatistik konumu
+Which corner the frame-rate line and the stats panel sit in. Pick one where they do not cover the game's own display, such as health (top left) or cash and ammo (top right). ||| Kare hızı satırı ve istatistik panelinin hangi köşede duracağı. Oyunun kendi göstergelerini (ör. can: sol üst, para ve mermi: sağ üst) kapatmayan bir köşe seçin.
+Top left ||| Sol üst
+Top right ||| Sağ üst
+Bottom left ||| Sol alt
+Bottom right ||| Sağ alt
+Stats panel transparency ||| İstatistik paneli saydamlığı
+How see-through the stats panel is. ||| İstatistik panelinin ne kadar saydam olduğu.
+HDR (turn on Windows HDR first) ||| HDR (önce Windows HDR'yi açın)
+On: The game renders HDR for your screen's brightness. Off: SDR, as before. ||| Açık: oyun HDR'yi ekranınızın parlaklığına göre çizer. Kapalı: önceki gibi SDR.
+Map key speed ||| Harita tuş hızı
+How far the keys push the stick in the map and menus, so WASD moves the selection slower. 1 is full speed, as the game has it. On foot keys are not changed. ||| Tuşların harita ve menülerde analog çubuğu ne kadar ittiği; WASD seçimi daha yavaş hareket ettirir. 1 oyunun kendi tam hızıdır. Yürürken tuşlar değişmez.
+0.5 (default) ||| 0.5 (varsayılan)
+1 (full) ||| 1 (tam)
+Skip intro videos ||| Giriş videolarını atla
+On: Skips the logos and intro videos at the start. Videos during play still play. ||| Açık: başlangıçtaki logo ve giriş videolarını atlar. Oyun içi videolar yine oynar.
+Sharpen amount ||| Keskinleştirme miktarı
+Sharpens the picture DLSS makes, before the interface is drawn. Higher is sharper. Only with DLSS on. ||| Arayüz çizilmeden önce DLSS'in ürettiği görüntüyü keskinleştirir. Yüksek değer daha keskin demektir. Yalnızca DLSS açıkken.
+Sharpener ||| Keskinleştirici
+NIS follows edges. CAS sharpens fine texture too. CAS only works on a picture of 8-bit colour; else NIS. ||| NIS kenarları izler. CAS ince dokuyu da keskinleştirir. CAS yalnızca 8 bit renkli görüntüde çalışır; aksi halde NIS.
+Texture LOD bias ||| Doku LOD sapması
+A texture level-of-detail bias added to the samplers the game makes. OFF is the game's own. ||| Oyunun sampler'larına eklenen bir doku detay seviyesi (LOD) sapması. OFF, oyunun kendi değeridir.
+AUTO (DLSS) ||| OTOMATİK (DLSS)
+AUTO SOFT ||| OTOMATİK YUMUŞAK
+Card reads game memory ||| Kart oyun belleğini okusun
+On: The card reads parts of the game memory where they are, not a copy. Less PC memory. May be slower or not work with every card. Off: copies, as before. ||| Açık: kart, oyun belleğinin bölümlerini kopya yerine olduğu yerden okur. Daha az PC belleği kullanır. Daha yavaş olabilir veya her kartta çalışmayabilir. Kapalı: önceki gibi kopyalar.
+Off (copies) ||| Kapalı (kopyalar)
+Part ||| Kısmi
+Part and buffers ||| Kısmi ve tamponlar
+World Smith Trainer VI ||| World Smith Trainer VI
+Install worldsmith.dll into: ||| worldsmith.dll şuraya kurulsun:
+Choose at least one runner. ||| En az bir runner seçin.
+WARNING: This warning applies to ALL mods in this list. The mods are the responsibility of their authors. Check each mod's GitHub page yourself and make sure you trust it before you install it. ||| UYARI: Bu uyarı listedeki TÜM modlar için geçerlidir. Modlar yazarlarının sorumluluğundadır. Kurmadan önce her modun GitHub sayfasını kendiniz kontrol edin ve moda güvendiğinizden emin olun.
+1. Get ReVIctory ||| 1. ReVIctory'yi al
+Launch ReVIctory ||| ReVIctory'yi başlat
+Running... ||| Çalışıyor...
+Choose a ReVIctory release to download: ||| İndirmek için bir ReVIctory sürümü seçin:
+Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install, victory.exe'yi Ayarlar'daki Oyun Klasörü'ne indirir. Launch ReVIctory'yi başlatır; Stop durdurur.
+Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Önce Ayarlar'da Oyun Klasörü'nü seçin. victory.exe oraya indirilir.
+Delete victory.exe in folder ||| Klasördeki victory.exe'yi sil
+Delete everything about ReVIctory ||| ReVIctory hakkında her şeyi sil
+ASPECT RATIO (Series X 1440p picture) ||| EN BOY ORANI (Series X 1440p görüntü)
 """;
 }

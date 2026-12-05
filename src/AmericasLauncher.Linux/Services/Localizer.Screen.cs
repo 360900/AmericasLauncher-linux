@@ -67,14 +67,17 @@ public static partial class Localizer
     private static void Walk(AvaloniaObject d, HashSet<AvaloniaObject> seen)
     {
         if (!seen.Add(d)) return;
-        Handle(d);
+        // One control that can't be translated must not stop the walk: the controls after it would keep the old language.
+        try { Handle(d); }
+        catch { /* the interface must never break over a translation */ }
+        // The children are copied first: setting a Run's text changes the collection being enumerated.
         if (d is TextBlock { Inlines: { } inlines })
-            foreach (var inline in inlines) Walk(inline, seen);
+            foreach (var inline in inlines.ToArray()) Walk(inline, seen);
         if (d is ILogical logical)
-            foreach (var child in logical.GetLogicalChildren())
+            foreach (var child in logical.GetLogicalChildren().ToArray())
                 if (child is AvaloniaObject c) Walk(c, seen);
         if (d is Visual visual)
-            foreach (var child in visual.GetVisualChildren())
+            foreach (var child in visual.GetVisualChildren().ToArray())
                 Walk(child, seen);
     }
 

@@ -11,11 +11,13 @@ using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
 
-// FoxHound (github.com/readmet3xt-lab/foxhound): a standalone program. The launcher only downloads, unpacks and starts
+// FoxHound (git.gtahub.st/github/readmet3xt-lab--foxhound): a standalone program. The launcher only downloads, unpacks and starts
 // it; its settings stay in its own window and its own files (%LOCALAPPDATA%\foxhound, %LOCALAPPDATA%\victory).
 public partial class MainWindow
 {
-    private const string FoxHoundRepo = "readmet3xt-lab/foxhound";
+    private const string FoxHoundSite = "https://git.gtahub.st";
+    private const string FoxHoundRepo = "github/readmet3xt-lab--foxhound";
+    private const string FoxHoundPage = FoxHoundSite + "/" + FoxHoundRepo + "/releases";
     private const string FoxHoundZipName = "foxhound-windows-x64.zip";
 
     private bool _foxBusy;
@@ -43,7 +45,7 @@ public partial class MainWindow
     /// <summary>The newest release's tag and the download address of the Windows zip (empty when the release has none).</summary>
     private static async Task<(string Tag, string Url)> GetLatestFoxHoundAsync()
     {
-        using var resp = await NvidiaHttp.GetAsync($"https://api.github.com/repos/{FoxHoundRepo}/releases/latest");
+        using var resp = await NvidiaHttp.GetAsync($"{FoxHoundSite}/api/v1/repos/{FoxHoundRepo}/releases/latest");
         resp.EnsureSuccessStatusCode();
         using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         var root = doc.RootElement;
@@ -60,7 +62,7 @@ public partial class MainWindow
     private static async Task<List<(string Tag, string Url, bool Prerelease)>> FoxHoundReleasesAsync()
     {
         var list = new List<(string Tag, string Url, bool Prerelease)>();
-        using var resp = await NvidiaHttp.GetAsync($"https://api.github.com/repos/{FoxHoundRepo}/releases?per_page=30");
+        using var resp = await NvidiaHttp.GetAsync($"{FoxHoundSite}/api/v1/repos/{FoxHoundRepo}/releases?limit=30");
         resp.EnsureSuccessStatusCode();
         using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         foreach (var rel in doc.RootElement.EnumerateArray())
@@ -242,7 +244,7 @@ public partial class MainWindow
     }
 
     private void FoxHoundReleases_Click(object sender, RoutedEventArgs e) =>
-        Process.Start(new ProcessStartInfo($"https://github.com/{FoxHoundRepo}/releases") { UseShellExecute = true });
+        Process.Start(new ProcessStartInfo(FoxHoundPage) { UseShellExecute = true });
 }
 
 // ---- FoxHound settings: %LOCALAPPDATA%\foxhound\launcher.ini (the file its own window writes) ----

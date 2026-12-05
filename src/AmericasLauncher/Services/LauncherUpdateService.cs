@@ -45,13 +45,25 @@ public sealed class LauncherUpdateService
     }
 
     // Linux builds are released from their own repository.
-    private static readonly string LatestReleaseApi =
-        $"https://api.github.com/repos/isaac-btw/{(OperatingSystem.IsLinux() ? "AmericasLauncher-linux" : "AmericasLauncher")}/releases/latest";
+    private static readonly string Repo = OperatingSystem.IsLinux() ? "isaac-btw/AmericasLauncher-linux" : "isaac-btw/AmericasLauncher";
+    private static readonly string LatestReleaseApi = $"https://api.github.com/repos/{Repo}/releases/latest";
+
+    /// <summary>
+    /// The web page redirects to /releases/tag/&lt;tag&gt; of the newest release. github.com pages are not counted
+    /// against the API's rate limit (60 requests an hour per IP without a token), so this is the fallback when the
+    /// API answers 403/429.
+    /// </summary>
+    private static readonly string LatestReleasePage = $"https://github.com/{Repo}/releases/latest";
+
     private static readonly string ExeName = OperatingSystem.IsWindows() ? "AmericasLauncher.exe" : "AmericasLauncher";
 
     /// <summary>The AppImage this launcher runs from (Linux), or null.</summary>
     private static string? AppImage =>
         OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("APPIMAGE") is { Length: > 0 } a && File.Exists(a) ? a : null;
+
+    /// <summary>The end of this platform's release file name, as release.yml uploads it.</summary>
+    private static string AssetSuffix => OperatingSystem.IsWindows() ? "-win-x64.zip"
+        : AppImage != null ? "-linux-x64.AppImage" : "-linux-x64.tar.gz";
     private const string OldSuffix = ".update-old";
 
     /// <summary>"--wait-pid &lt;pid&gt;": the updated launcher waits for the old one to exit, then cleans up.</summary>
@@ -115,16 +127,22 @@ public sealed class LauncherUpdateService
     public async Task<LauncherUpdateResult> CheckForUpdateAsync(CancellationToken ct = default)
     {
         using var resp = await Http.GetAsync(LatestReleaseApi, ct);
-        if (resp.StatusCode == HttpStatusCode.NotFound)
+        if (resp.StatusCode == HttpStatusCode.NotFound) return NoRelease();
+
+        if (resp.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests)
         {
-            return new LauncherUpdateResult(
-                HasRelease: false,
-                IsUpdateAvailable: false,
-                LatestVersion: null,
-                ReleaseUrl: null,
-                DownloadUrl: null,
-                ReleaseNotes: null,
-                Message: $"No releases published yet (current: v{CurrentVersionString}).");
+            var reset = RateLimitResetNote(resp);
+            LogProblem($"update check: the GitHub API answered {(int)resp.StatusCode}{reset}, using the release page instead");
+            try
+            {
+                return await CheckViaReleasePageAsync(ct);
+            }
+            catch (Exception ex) when ((ex is HttpRequestException or TaskCanceledException) && !ct.IsCancellationRequested)
+            {
+                LogProblem("update check: the release page fallback failed: " + ex.Message);
+                throw new HttpRequestException(
+                    $"GitHub's request limit for this network was reached{reset}. Please try again later.", ex, resp.StatusCode);
+            }
         }
 
         resp.EnsureSuccessStatusCode();
@@ -143,6 +161,73 @@ public sealed class LauncherUpdateService
             ? digest[7..].ToLowerInvariant()
             : null;
 
+        return Compare(tag, url, downloadUrl, notes, size, sha256);
+    }
+
+    /// <summary>
+    /// The same check without the API: the tag comes from where the release page redirects to, and the zip is the
+    /// one release.yml uploads (AmericasLauncher-&lt;tag&gt;-win-x64.zip, or the linux-x64 AppImage / tar.gz). A HEAD request tells whether it is there
+    /// yet and its size, which the download is checked against. The API's SHA-256 digest is not available here.
+    /// </summary>
+    private static async Task<LauncherUpdateResult> CheckViaReleasePageAsync(CancellationToken ct)
+    {
+        Uri? page;
+        using (var req = HeadRequest(LatestReleasePage, "text/html"))
+        using (var resp = await Http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct))
+        {
+            if (resp.StatusCode == HttpStatusCode.NotFound) return NoRelease();
+            resp.EnsureSuccessStatusCode();
+            page = resp.RequestMessage?.RequestUri;
+        }
+
+        // Without any release, GitHub redirects to /releases instead of /releases/tag/<tag>.
+        const string marker = "/releases/tag/";
+        var path = page?.AbsolutePath ?? "";
+        var at = path.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
+        if (page == null || at < 0) return NoRelease();
+        var tag = Uri.UnescapeDataString(path[(at + marker.Length)..].Trim('/'));
+        if (tag.Length == 0) return NoRelease();
+
+        var escapedTag = Uri.EscapeDataString(tag);
+        var zipUrl = $"https://github.com/{Repo}/releases/download/{escapedTag}/AmericasLauncher-{escapedTag}{AssetSuffix}";
+        string? downloadUrl = null;
+        long size = 0;
+        using (var req = HeadRequest(zipUrl, "*/*"))
+        using (var resp = await Http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct))
+        {
+            // Not there yet (the release workflow is still uploading it): reported like a release without its zip.
+            if (resp.IsSuccessStatusCode)
+            {
+                downloadUrl = zipUrl;
+                size = resp.Content.Headers.ContentLength ?? 0;
+            }
+        }
+
+        return Compare(tag, page.GetLeftPart(UriPartial.Path), downloadUrl, null, size, null);
+    }
+
+    /// <summary>
+    /// A HEAD request to github.com. It sets its own Accept header: the client's default (the API's JSON type)
+    /// makes some github.com pages answer 406.
+    /// </summary>
+    private static HttpRequestMessage HeadRequest(string url, string accept)
+    {
+        var req = new HttpRequestMessage(HttpMethod.Head, url);
+        req.Headers.Accept.ParseAdd(accept);
+        return req;
+    }
+
+    private static LauncherUpdateResult NoRelease() => new(
+        HasRelease: false,
+        IsUpdateAvailable: false,
+        LatestVersion: null,
+        ReleaseUrl: null,
+        DownloadUrl: null,
+        ReleaseNotes: null,
+        Message: $"No releases published yet (current: v{CurrentVersionString}).");
+
+    private static LauncherUpdateResult Compare(string tag, string? url, string? downloadUrl, string? notes, long size, string? sha256)
+    {
         LauncherUpdateResult Result(bool available, string message) =>
             new(true, available, tag, url, downloadUrl, notes, message, size, sha256);
 
@@ -155,6 +240,15 @@ public sealed class LauncherUpdateService
         }
 
         return Result(false, $"Latest release: {tag} (current: v{CurrentVersionString}).");
+    }
+
+    /// <summary>" (resets at 14:05)" from the X-RateLimit-Reset header (Unix seconds), or "" when it is missing.</summary>
+    private static string RateLimitResetNote(HttpResponseMessage resp)
+    {
+        if (resp.Headers.TryGetValues("X-RateLimit-Reset", out var values) &&
+            long.TryParse(values.FirstOrDefault(), out var unix))
+            return $" (resets at {DateTimeOffset.FromUnixTimeSeconds(unix).ToLocalTime():HH:mm})";
+        return "";
     }
 
     /// <summary>

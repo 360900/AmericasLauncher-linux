@@ -334,6 +334,21 @@
     "recommended": {}
   },
   {
+    "id": "bazzite",
+    "name": "VIctory-linux (Brayan, Linux, NVIDIA)",
+    "platform": "linux",
+    "gitUrl": "https://github.com/BrayanOfficiel/VIctory-linux.git",
+    "dependencies": [],
+    "buildCommands": [
+      "set -o pipefail; ln -sfn \"$(distrobox enter victory -- \"$PWD/scripts/base.sh\" victory-neo | tail -n1)\" victory-neo.exe"
+    ],
+    "exe": "victory-neo.exe",
+    "launch": "run.sh",
+    "launchArgs": "\"{gameExe}\"",
+    "notes": "Best with NVIDIA. Linux only: BrayanOfficiel/VIctory-linux runs VIctory-Neo under Proton (Series S, AMD frame generation in F1). Needs a distrobox named 'victory' with clang, lld, Rust and cargo-xwin, and Windows 10/11's d3dcompiler_47.dll (10.0.x) in ~/.local/share/victory/ (an older 6.x one gives a black world). The first Play prepares about 1,500 shaders (a few minutes).",
+    "recommended": {}
+  },
+  {
     "id": "leila",
     "name": "Leila",
     "gitUrl": "https://github.com/tshadofr/Leila.git",

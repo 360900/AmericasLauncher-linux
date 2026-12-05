@@ -1483,7 +1483,10 @@
                                     <TextBox x:Name="GameFolderBox"
                                              Grid.Column="1"
                                              Theme="{StaticResource ModernTextBox}"
-                                             IsReadOnly="True"
+                                             PlaceholderText="/path/to/game folder"
+                                             ToolTip.Tip="Pick with the button, or type/paste a path and press Enter."
+                                             LostFocus="GamePathBox_Commit"
+                                             KeyDown="GamePathBox_KeyDown"
                                              Margin="12,0,0,0"/>
                                 </Grid>
 
@@ -1505,7 +1508,10 @@
                                     <TextBox x:Name="GameExeBox"
                                              Grid.Column="1"
                                              Theme="{StaticResource ModernTextBox}"
-                                             IsReadOnly="True"
+                                             PlaceholderText="/path/to/game_scarlett_master.exe"
+                                             ToolTip.Tip="Pick with the button, or type/paste a path and press Enter."
+                                             LostFocus="GamePathBox_Commit"
+                                             KeyDown="GamePathBox_KeyDown"
                                              Margin="12,0,0,0"/>
                                 </Grid>
                             </StackPanel>

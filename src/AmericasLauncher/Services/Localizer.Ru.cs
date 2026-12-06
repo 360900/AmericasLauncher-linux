@@ -726,6 +726,7 @@ Install "{0}" into: ||| Установить «{0}» в:
 Top 10 of The race, from ||| Топ-10 в The race, с
 The options of the game's F10 menu. Each change is written to settings.ini. ||| Параметры меню F10 игры. Каждое изменение записывается в settings.ini.
 F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 показывает панель производительности (частота кадров и время, память); F10 — меню настроек: апскейлер (DLSS или FSR) с его режимом и резкостью, генерация кадров (через DLSS или FSR) и Reflex, сохраняются до следующего запуска.
+First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Только при первом запуске: CNF компилирует шейдеры — это может занять десятки минут (сообщается о 30–40 мин на карте 16 ГБ); загрузки медленные, не закрывайте. Если после компиляции экран останется серым/простаивающим, один раз нажмите Enter в окне игры.
 FSR 4 (experimental) ||| FSR 4 (экспериментально)
 Frame rate ||| Частота кадров
 Graphical fidelity ||| Качество графики
@@ -740,6 +741,14 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| Проверить вручную добавленный CNF
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Выберите папку CNF-Larp, которую вы разместили сами. Обновления, общий кэш и сохранения будут использовать эту папку.
 Move CNF folder ||| Переместить папку CNF
+•  Community CNF-Larp ||| •  Community CNF-Larp
+•  Original CNF ||| •  Original CNF
+•  Larp-AMD ||| •  Larp-AMD
+Original CNF save folder ||| Папка сохранений оригинального CNF
+Community CNF-Larp save folder ||| Папка сохранений CNF-Larp от сообщества
+Larp-AMD save folder ||| Папка сохранений Larp-AMD
+Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Находится автоматически в папке CNF-Larp-Community: data\<TITLE_ID>\saves. ID игры разный на каждом компьютере, поэтому лаунчер находит его сам. Папку здесь нельзя изменить.
+Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Находится автоматически в папке CNF-Larp-AMD: data\<TITLE_ID>\saves. ID игры разный на каждом компьютере, поэтому лаунчер находит его сам. Папку здесь нельзя изменить.
 Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install скачивает zip-релиз с github.com/iceboerg00/larp-amd, затем запускает configure.cmd в логе ниже. Play запускает series-s.cmd или series-x.cmd.
 Original CNF ||| Оригинальный CNF
 original CNF build ||| оригинальная сборка CNF

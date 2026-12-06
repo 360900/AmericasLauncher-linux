@@ -674,6 +674,7 @@ Downloads the newest larp.zip. ||| جدیدترین larp.zip را دریافت �
 Downloads the newest leila.exe into the folder you choose. ||| جدیدترین leila.exe را در پوشهٔ انتخابی شما دریافت می‌کند.
 Downloads the newest victory.exe. ||| جدیدترین victory.exe را دریافت می‌کند.
 F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 پنل عملکرد را نشان می‌دهد (نرخ و زمان فریم و حافظه)؛ F10 منوی تنظیمات را باز می‌کند: افزایش وضوح (DLSS یا FSR) با حالت و وضوح‌بخشی آن، تولید فریم (با DLSS یا FSR) و Reflex. تنظیمات برای اجرای بعدی حفظ می‌شوند.
+First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| فقط در اولین اجرا: CNF سایه‌زن‌ها را کامپایل می‌کند — ممکن است ده‌ها دقیقه طول بکشد (در کارت ۱۶ گیگابایتی حدود ۳۰ تا ۴۰ دقیقه گزارش شده است)؛ بارگذاری‌ها کند هستند، آن را نبندید. اگر پس از کامپایل صفحه خاکستری/بی‌کار ماند، یک‌بار در پنجرهٔ بازی Enter را فشار دهید.
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌طور خودکار پیدا می‌شود: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. شناسهٔ بازی در هر رایانه متفاوت است، بنابراین لانچر آن را پیدا می‌کند. این پوشه در اینجا قابل تغییر نیست.
 GPU: AMD ||| کارت گرافیک: AMD
 GPU: Nvidia ||| کارت گرافیک: Nvidia
@@ -1049,6 +1050,14 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| بررسی CNF که دستی اضافه شده
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| یک پوشهٔ CNF-Larp را که خودتان گذاشته‌اید انتخاب کنید. به‌روزرسانی‌ها، کش مشترک و ذخیره‌ها از آن پوشه استفاده می‌کنند.
 Move CNF folder ||| انتقال پوشهٔ CNF
+•  Community CNF-Larp ||| •  Community CNF-Larp
+•  Original CNF ||| •  Original CNF
+•  Larp-AMD ||| •  Larp-AMD
+Original CNF save folder ||| پوشهٔ ذخیرهٔ CNF اصلی
+Community CNF-Larp save folder ||| پوشهٔ ذخیرهٔ CNF-Larp جامعه
+Larp-AMD save folder ||| پوشهٔ ذخیرهٔ Larp-AMD
+Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌طور خودکار در پوشهٔ CNF-Larp-Community پیدا می‌شود: data\<TITLE_ID>\saves. شناسهٔ بازی روی هر رایانه متفاوت است، بنابراین لانچر آن را برای شما پیدا می‌کند. پوشه را اینجا نمی‌توان تغییر داد.
+Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌طور خودکار در پوشهٔ CNF-Larp-AMD پیدا می‌شود: data\<TITLE_ID>\saves. شناسهٔ بازی روی هر رایانه متفاوت است، بنابراین لانچر آن را برای شما پیدا می‌کند. پوشه را اینجا نمی‌توان تغییر داد.
 Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install نسخهٔ zip را از github.com/iceboerg00/larp-amd دانلود می‌کند، سپس configure.cmd را در لاگ زیر اجرا می‌کند. Play فایل series-s.cmd یا series-x.cmd را اجرا می‌کند.
 Original CNF ||| CNF اصلی
 original CNF build ||| نسخهٔ اصلی CNF

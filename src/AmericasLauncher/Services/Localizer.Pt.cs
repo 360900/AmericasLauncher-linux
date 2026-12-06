@@ -724,6 +724,7 @@ Install "{0}" into: ||| Instalar "{0}" em:
 Top 10 of The race, from ||| Top 10 de The race, de
 The options of the game's F10 menu. Each change is written to settings.ini. ||| As opções do menu F10 do jogo. Cada alteração é gravada em settings.ini.
 F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 mostra o painel de desempenho (taxa de quadros e tempo, memória); F10 o menu de configurações: o upscaler (DLSS ou FSR) com seu modo e nitidez, a geração de quadros (por DLSS ou FSR) e o Reflex, mantidos para a próxima inicialização.
+First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Apenas na primeira inicialização: o CNF compila shaders — pode levar dezenas de minutos (cerca de 30–40 min relatados numa placa de 16 GB); os carregamentos são lentos, não feche. Se o ecrã ficar cinzento/inativo após a compilação, prima Enter uma vez na janela do jogo.
 FSR 4 (experimental) ||| FSR 4 (experimental)
 Frame rate ||| Taxa de quadros
 Graphical fidelity ||| Fidelidade gráfica
@@ -738,6 +739,14 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| Verificar CNF adicionado manualmente
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Escolha uma pasta CNF-Larp que você colocou no lugar. Atualizações, o cache compartilhado e os saves passarão a usar essa pasta.
 Move CNF folder ||| Mover pasta do CNF
+•  Community CNF-Larp ||| •  Community CNF-Larp
+•  Original CNF ||| •  Original CNF
+•  Larp-AMD ||| •  Larp-AMD
+Original CNF save folder ||| Pasta de saves do CNF original
+Community CNF-Larp save folder ||| Pasta de saves do CNF-Larp da comunidade
+Larp-AMD save folder ||| Pasta de saves do Larp-AMD
+Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Encontrada automaticamente na pasta CNF-Larp-Community: data\<TITLE_ID>\saves. O ID do título é diferente em cada computador, então o launcher o procura para você. A pasta não pode ser alterada aqui.
+Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Encontrada automaticamente na pasta CNF-Larp-AMD: data\<TITLE_ID>\saves. O ID do título é diferente em cada computador, então o launcher o procura para você. A pasta não pode ser alterada aqui.
 Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install baixa a versão zip de github.com/iceboerg00/larp-amd e depois executa configure.cmd no log abaixo. Play executa series-s.cmd ou series-x.cmd.
 Original CNF ||| CNF original
 original CNF build ||| build original do CNF

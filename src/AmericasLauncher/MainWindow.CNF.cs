@@ -95,7 +95,14 @@ public partial class MainWindow
 
     private bool _cnfExpanded;
 
-    private bool CnfInstalled => !string.IsNullOrEmpty(CnfActiveTag) && Directory.Exists(CnfFolderPath);
+    /// <summary>CNF files are present. The launcher's own Install also records a tag in the
+    /// config, but a manual zip extract (see the manual-install hint) may not have one.</summary>
+    private bool CnfFilesPresent => Directory.Exists(CnfFolderPath)
+        && File.Exists(Path.Combine(CnfFolderPath, "series-s.cmd"))
+        && File.Exists(Path.Combine(CnfFolderPath, "bin", "larp.exe"));
+
+    private bool CnfInstalled => CnfFilesPresent
+        || (!string.IsNullOrEmpty(CnfActiveTag) && Directory.Exists(CnfFolderPath));
 
     private void CnfLog(string msg) => _cnfLogQueue.Enqueue(msg);
 
@@ -121,13 +128,14 @@ public partial class MainWindow
             }
         }
         var installed = CnfInstalled;
-        var hasUpdate = _cnfLatestTag != null && installed && !string.Equals(CnfActiveTag, _cnfLatestTag, StringComparison.OrdinalIgnoreCase);
+        var hasUpdate = _cnfLatestTag != null && installed && !string.IsNullOrEmpty(CnfActiveTag) && !string.Equals(CnfActiveTag, _cnfLatestTag, StringComparison.OrdinalIgnoreCase);
 
         if (_cnfNote != null) CnfStatusText.Text = _cnfNote;
         else if (_cnfBusy) CnfStatusText.Text = "Working...";
         else if (_cnfRunning) CnfStatusText.Text = "Running...";
         else if (!installed) CnfStatusText.Text = "Not installed yet. Click Install.";
         else if (hasUpdate) CnfStatusText.Text = $"Installed: {CnfActiveTag}. Update available: {_cnfLatestTag}.";
+        else if (string.IsNullOrEmpty(CnfActiveTag)) CnfStatusText.Text = "Installed (manual install).";
         else CnfStatusText.Text = $"Installed: {CnfActiveTag}" + (_cnfLatestTag == null ? "" : " (up to date).");
 
         CnfInstallButton.IsEnabled = !_cnfBusy && !_cnfRunning;
@@ -1009,10 +1017,7 @@ public partial class MainWindow
     private void RefreshCnfPaths()
     {
         if (CnfSavePathBox == null || CnfModsPathBox == null) return;
-        var saves = CnfSavesPath;
-        CnfSavePathBox.Text = saves ?? Localizer.T("Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh.");
-        CnfSavePathBox.FlowDirection = saves == null && Localizer.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-        CnfSaveOpenButton.IsEnabled = saves != null;
+        RefreshCnfSavePaths();
         CnfModsPathBox.Text = CnfModsPath;
         try
         {
@@ -1026,12 +1031,39 @@ public partial class MainWindow
         }
     }
 
-    private void CnfSaveOpen_Click(object sender, RoutedEventArgs e)
+    /// <summary>The Original CNF folder: the custom folder when one is set, else the default CNF-Larp folder.</summary>
+    private static string CnfOriginalFolder =>
+        string.IsNullOrWhiteSpace(CnfFolderOverride) ? CnfDefaultFolder : CnfFolderOverride;
+
+    /// <summary>Shows the saves folder of each CNF runner on the Save page. Each box shows its own runner's folder.</summary>
+    private void RefreshCnfSavePaths()
     {
-        if (CnfSavesPath is string saves) OpenFolder(saves);
+        SetCnfSaveBox(CnfSavePathBox, CnfSaveOpenButton, CnfOriginalFolder);
+        SetCnfSaveBox(CnfCommunitySavePathBox, CnfCommunitySaveOpenButton, CnfCommunityFolder);
+        SetCnfSaveBox(CnfAmdSavePathBox, CnfAmdSaveOpenButton, CnfAmdFolder);
     }
 
-    private void CnfSaveRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfPaths();
+    private static void SetCnfSaveBox(TextBox? box, Button? open, string folder)
+    {
+        if (box == null || open == null) return;
+        var saves = FindSavesFolderIn(Path.Combine(folder, "data"));
+        box.Text = saves ?? Localizer.T("Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh.");
+        box.FlowDirection = saves == null && Localizer.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        open.IsEnabled = saves != null;
+    }
+
+    private static void OpenCnfSaves(string folder)
+    {
+        if (FindSavesFolderIn(Path.Combine(folder, "data")) is string saves) OpenFolder(saves);
+    }
+
+    private void CnfSaveOpen_Click(object sender, RoutedEventArgs e) => OpenCnfSaves(CnfOriginalFolder);
+
+    private void CnfCommunitySaveOpen_Click(object sender, RoutedEventArgs e) => OpenCnfSaves(CnfCommunityFolder);
+
+    private void CnfAmdSaveOpen_Click(object sender, RoutedEventArgs e) => OpenCnfSaves(CnfAmdFolder);
+
+    private void CnfSaveRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfSavePaths();
 
     private void CnfModsOpen_Click(object sender, RoutedEventArgs e)
     {

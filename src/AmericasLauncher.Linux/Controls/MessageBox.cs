@@ -45,8 +45,6 @@ public static class MessageBox
             CanResize = false,
             ShowInTaskbar = owner == null,
             WindowStartupLocation = owner == null ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner,
-            Background = Avalonia.Media.Brush.Parse("#191E29"),
-            Foreground = Avalonia.Media.Brush.Parse("#F8FAFC"),
             FontFamily = owner?.FontFamily ?? FontFamily.Default,
         };
 
@@ -58,11 +56,15 @@ public static class MessageBox
                 Content = Localizer.T(label),
                 MinWidth = 88,
                 HorizontalContentAlignment = HorizontalAlignment.Center,
-                Background = Avalonia.Media.Brush.Parse(primary ? "#2563EB" : "#334155"),
-                Foreground = Brushes.White,
                 IsDefault = primary,
                 IsCancel = value == cancel,
             };
+            // Primary: PatriotBlueButton's colours; the others keep the theme's Button.
+            if (primary)
+            {
+                b.Bind(Button.BackgroundProperty, b.GetResourceObservable("Accent.BlueFill"));
+                b.Bind(Button.BorderBrushProperty, b.GetResourceObservable("Accent.BlueHover"));
+            }
             b.Click += (_, _) => { result = value; window.Close(); };
             buttons.Children.Add(b);
         }

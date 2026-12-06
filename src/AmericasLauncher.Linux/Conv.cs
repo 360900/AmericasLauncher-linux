@@ -12,5 +12,5 @@ public static class Conv
         new FuncValueConverter<RunnerHealthState, bool>(s => s != RunnerHealthState.NotInstalled);
 
     public static readonly IValueConverter ErrorBorder =
-        new FuncValueConverter<bool, IBrush>(e => Avalonia.Media.Brush.Parse(e ? "#EF4444" : "#2F3B52"));
+        new FuncValueConverter<bool, IBrush>(e => Avalonia.Media.Brush.Parse(e ? "#EF4444" : "#484848"));
 }

@@ -9,8 +9,9 @@
         MinWidth="1024"
         MinHeight="620"
         WindowStartupLocation="CenterScreen"
-        Background="#191E29"
-        Foreground="#F8FAFC"
+        UseLayoutRounding="True"
+        Background="{DynamicResource Surface.Window}"
+        Foreground="{DynamicResource Text.Primary}"
         FontFamily="{StaticResource ContentControlThemeFontFamily}"
         WindowDecorations="None">
 
@@ -32,7 +33,7 @@
         </Grid.RowDefinitions>
 
         <!-- CUSTOM DARK TITLE BAR -->
-        <Border Grid.Row="0" Background="#141822" BorderBrush="#252E42" BorderThickness="0,0,0,1"
+        <Border Grid.Row="0" Background="{DynamicResource Surface.Sidebar}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="0,0,0,1"
                 PointerPressed="TitleBar_PointerPressed" DoubleTapped="TitleBar_DoubleTapped">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -100,12 +101,12 @@
             </Grid.ColumnDefinitions>
 
             <!-- Background picture: slightly transparent, behind everything -->
-            <Image Grid.ColumnSpan="2" Source="/assets/background.jpg" FlowDirection="LeftToRight" Stretch="UniformToFill" Opacity="0.30" IsHitTestVisible="False"/>
+            <Image Grid.ColumnSpan="2" Source="/assets/background.jpg" FlowDirection="LeftToRight" Stretch="UniformToFill" Opacity="0.10" IsHitTestVisible="False"/>
 
             <!-- LEFT SIDEBAR -->
             <Border Grid.Column="0"
-                    Background="#EB141822"
-                    BorderBrush="#252E42"
+                    Background="{DynamicResource Surface.Sidebar}"
+                    BorderBrush="{DynamicResource Border.Subtle}"
                     BorderThickness="0,0,1,0"
                     Padding="18,20">
                 <!-- Scrolls when the fixed sections are taller than the sidebar (#241); MinHeight keeps the bottom-pinned layout. -->
@@ -168,7 +169,7 @@
                                      FontSize="13"
                                      IsCheckedChanged="Nav_IsCheckedChanged">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="#64748B"/>
+                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}"/>
                                 <TextBlock Text="Darner" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
@@ -181,7 +182,7 @@
                                      FontSize="13"
                                      IsCheckedChanged="Nav_IsCheckedChanged">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="#64748B"/>
+                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}"/>
                                 <TextBlock Text="FoxHound" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
@@ -194,7 +195,7 @@
                                      FontSize="13"
                                      IsCheckedChanged="Nav_IsCheckedChanged">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="#64748B"/>
+                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}"/>
                                 <TextBlock Text="ReVIctory" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
@@ -206,7 +207,7 @@
                                      FontSize="13"
                                      IsCheckedChanged="Nav_IsCheckedChanged">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="#64748B"/>
+                                <TextBlock Text="↳" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}"/>
                                 <TextBlock Text="CNF" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
@@ -261,7 +262,7 @@
                         <TextBlock x:Name="SidebarVersionText"
                                    Text=""
                                    FontSize="12"
-                                   Foreground="#64748B"
+                                   Foreground="{DynamicResource Text.Tertiary}"
                                    HorizontalAlignment="Center"/>
                         <!-- Launcher language -->
                         <ComboBox x:Name="LanguageBox" Theme="{StaticResource ModernComboBox}" Width="130" Margin="0,8,0,0"
@@ -578,7 +579,7 @@
                     <Grid>
                     <StackPanel>
 
-                            <TextBlock Text="Welcome to Americas Launcher" FontSize="36" FontWeight="Bold" Foreground="#F8FAFC"
+                            <TextBlock Text="Welcome to Americas Launcher" FontSize="32" FontWeight="Bold" Foreground="#F8FAFC"
                                        TextWrapping="Wrap" Margin="0,6,150,8"/>
                             <TextBlock Text="Install a runner, choose your settings and launch your own copy of the game. The Launcher is free and will always remain free."
                                        FontSize="13.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,0,0,20"/>
@@ -830,7 +831,7 @@
                                             <ComboBoxItem Tag="1440" Content="2560x1440 (experimental)"/>
                                             <ComboBoxItem Tag="4k" Content="3840x2160 (experimental, 8 GB cards may run out of memory)"/>
                                         </ComboBox>
-                                        <TextBlock Text="Needs DLSS on, or FSR 4 as the frame generation type." FontSize="11" Foreground="#64748B" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock Text="Needs DLSS on, or FSR 4 as the frame generation type." FontSize="11" Foreground="{DynamicResource Text.Tertiary}" Margin="0,4,0,0" TextWrapping="Wrap"/>
                                     </StackPanel>
 <Border x:Name="UpscaleBox" Margin="0,0,24,12" Width="270" Background="#182030" BorderBrush="#2B364D" BorderThickness="1" CornerRadius="10" Padding="14,10" VerticalAlignment="Top">
     <StackPanel>
@@ -1013,7 +1014,7 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                            <TextBlock Text="Port Status" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <TextBlock Text="Port Status" FontSize="32" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <TextBlock FontSize="12.5" Foreground="#94A3B8" Margin="0,4,0,0">
                                 <Run Text="Top 10 of The race, from "/>
                                 <InlineUIContainer BaselineAlignment="TextBottom"><controls:LinkText NavigateUri="https://portwatch-vi.xyz/" RequestNavigate="Hyperlink_RequestNavigate" Text="portwatch-vi.xyz"/></InlineUIContainer>
@@ -1066,7 +1067,7 @@
                                             </Grid.RowDefinitions>
 
                                             <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
-                                                <TextBlock Text="{Binding Rank, StringFormat='#{0}'}" FontSize="13" FontWeight="Bold" Foreground="#64748B" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                                <TextBlock Text="{Binding Rank, StringFormat='#{0}'}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource Text.Tertiary}" VerticalAlignment="Center" Margin="0,0,10,0"/>
                                                 <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC" VerticalAlignment="Center"/>
                                                 <Border Background="#1E3A8A" CornerRadius="4" Padding="6,2" Margin="10,0,0,0" VerticalAlignment="Center">
                                                     <TextBlock Text="{Binding Reached}" FontSize="11" FontWeight="SemiBold" Foreground="#DBEAFE"/>
@@ -1496,7 +1497,7 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0" MaxWidth="820" HorizontalAlignment="Left" Width="820">
-                        <TextBlock Text="Save" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
+                        <TextBlock Text="Save" FontSize="32" FontWeight="Bold" Foreground="#F8FAFC"/>
                         <TextBlock Text="All Victory-based runners support this page."
                                    FontSize="13" FontWeight="SemiBold" Foreground="#FBBF24" TextWrapping="Wrap" Margin="0,6,0,12"/>
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,0,0,16">
@@ -1576,7 +1577,7 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0" MaxWidth="820" HorizontalAlignment="Left" Width="820">
-                        <TextBlock Text="Mods" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,12"/>
+                        <TextBlock Text="Mods" FontSize="32" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,12"/>
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,0,0,16">
                             <StackPanel>
                                 <TextBlock Text="Darner Mods Folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
@@ -1970,8 +1971,8 @@
                                             <ColumnDefinition Width="2*"/>
                                             <ColumnDefinition Width="44"/>
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="Name" FontSize="11.5" Foreground="#64748B" Margin="4,0,0,0"/>
-                                        <TextBlock Grid.Column="2" Text="Value" FontSize="11.5" Foreground="#64748B" Margin="4,0,0,0"/>
+                                        <TextBlock Grid.Column="0" Text="Name" FontSize="11" Foreground="{DynamicResource Text.Tertiary}" Margin="4,0,0,0"/>
+                                        <TextBlock Grid.Column="2" Text="Value" FontSize="11" Foreground="{DynamicResource Text.Tertiary}" Margin="4,0,0,0"/>
                                     </Grid>
 
                                     <!-- One row per variable -->
@@ -1993,7 +1994,7 @@
                                                                Text="="
                                                                FontFamily="{StaticResource MonoFont}"
                                                                FontSize="14"
-                                                               Foreground="#64748B"
+                                                               Foreground="{DynamicResource Text.Tertiary}"
                                                                HorizontalAlignment="Center"
                                                                VerticalAlignment="Center"/>
                                                     <TextBox Grid.Column="2"
@@ -2018,7 +2019,7 @@
                                     <TextBlock x:Name="LaunchEnvEmptyText"
                                                Text="None yet. Add one, or paste a list of NAME=value lines."
                                                FontSize="12"
-                                               Foreground="#64748B"
+                                               Foreground="{DynamicResource Text.Tertiary}"
                                                Margin="2,2,0,10"/>
 
                                     <WrapPanel Margin="0,6,0,12">

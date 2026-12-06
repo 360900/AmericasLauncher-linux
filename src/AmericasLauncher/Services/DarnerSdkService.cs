@@ -13,7 +13,7 @@ namespace AmericasLauncher.Services;
 /// </summary>
 public static class DarnerSdkService
 {
-    private static readonly HttpClient Http = CreateClient();
+    internal static readonly HttpClient Http = CreateClient();
 
     private static HttpClient CreateClient()
     {
@@ -32,7 +32,7 @@ public static class DarnerSdkService
     /// The files the game loads, with the SHA-256 of NVIDIA's copies in the Streamline v2.14.16 release (each checked
     /// to carry NVIDIA's Authenticode signature). darner.exe checks the signature on Windows; here the hash stands in.
     /// </summary>
-    private static readonly (string Name, string Sha256)[] StreamlineDlls =
+    internal static readonly (string Name, string Sha256)[] StreamlineDlls =
     [
         ("sl.interposer.dll", "b1d7395aebd7b9722841d64dcf7433680020b6a8e421f851c16d5ba0c2182edf"),
         ("sl.common.dll", "38eea3b4209afc455636ea372b5933d65fcc13becec6c84d101dcfc4d8648f75"),
@@ -148,7 +148,7 @@ public static class DarnerSdkService
 
     // ---- helpers ----------------------------------------------------------------------------------------------
 
-    private static async Task DownloadAsync(string url, string to, CancellationToken ct)
+    internal static async Task DownloadAsync(string url, string to, CancellationToken ct)
     {
         using var resp = await Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct);
         resp.EnsureSuccessStatusCode();
@@ -157,20 +157,20 @@ public static class DarnerSdkService
         await src.CopyToAsync(dst, ct);
     }
 
-    private static bool HashMatches(string path, string sha256)
+    internal static bool HashMatches(string path, string sha256)
     {
         if (!File.Exists(path)) return false;
         using var f = File.OpenRead(path);
         return Convert.ToHexString(SHA256.HashData(f)).ToLowerInvariant() == sha256;
     }
 
-    private static void TryDelete(string path)
+    internal static void TryDelete(string path)
     {
         try { File.Delete(path); } catch { /* best effort */ }
     }
 
     /// <summary>A read-only, seekable view of a file on a web server that serves byte ranges (enough for ZipArchive).</summary>
-    private sealed class HttpRangeStream : Stream
+    internal sealed class HttpRangeStream : Stream
     {
         private const int Chunk = 1 << 20;
         private readonly HttpClient _http;

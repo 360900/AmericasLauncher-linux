@@ -20,18 +20,20 @@ public static partial class Localizer
     private static readonly ConditionalWeakTable<object, Entry> Entries = new();
     private static DispatcherTimer? _timer;
 
-    /// <summary>Sets the language and updates every open window. Russian keeps a timer running for text that code sets later.</summary>
+    /// <summary>Sets the language and updates every open window. Translations use a timer for text set later.</summary>
     public static void SetLanguage(string language)
     {
         Language = language switch
         {
             Russian => Russian,
             Spanish => Spanish,
+            Thai => Thai,
             Italian => Italian,
             French => French,
             Turkish => Turkish,
             Polish => Polish,
             Portuguese => Portuguese,
+            Persian => Persian,
             SimplifiedChinese or SimplifiedChineseRegion => SimplifiedChinese,
             _ => English
         };
@@ -62,6 +64,15 @@ public static partial class Localizer
     /// <summary>Translates (or, in English, restores) the text under <paramref name="root"/>.</summary>
     public static void Apply(DependencyObject root)
     {
+        if (root is Window window)
+        {
+            var direction = RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            if (window.FlowDirection != direction) window.SetCurrentValue(FrameworkElement.FlowDirectionProperty, direction);
+            if (RightToLeft)
+                window.SetCurrentValue(FrameworkElement.LanguageProperty, System.Windows.Markup.XmlLanguage.GetLanguage("fa-IR"));
+            else if (window.Language.IetfLanguageTag == "fa-IR")
+                window.ClearValue(FrameworkElement.LanguageProperty);
+        }
         try { Walk(root, new HashSet<DependencyObject>()); }
         catch { /* the interface must never break over a translation */ }
     }
@@ -69,6 +80,8 @@ public static partial class Localizer
     private static void Walk(DependencyObject d, HashSet<DependencyObject> seen)
     {
         if (!seen.Add(d)) return;
+        // These are third-party output and the original release notes, not launcher UI.
+        if (d is AmericasLauncher.Controls.AnsiLogBox || d is FrameworkElement { Name: "ReleaseNotesPanel" }) return;
         // One control that can't be translated must not stop the walk: the controls after it would keep the old language.
         try { Handle(d); }
         catch { /* the interface must never break over a translation */ }
@@ -86,7 +99,7 @@ public static partial class Localizer
     private static void Handle(DependencyObject d)
     {
         // Text set by code or binding is set with SetCurrentValue, so a binding stays in place.
-        if (d is TextBlock tb && tb.ReadLocalValue(TextBlock.TextProperty) != DependencyProperty.UnsetValue)
+        if (d is TextBlock tb && (tb.ReadLocalValue(TextBlock.TextProperty) != DependencyProperty.UnsetValue || Language == Thai || Entries.TryGetValue(tb, out _)))
         {
             var t = Next(tb, 0, tb.Text);
             if (t != null) tb.SetCurrentValue(TextBlock.TextProperty, t);
@@ -183,8 +196,12 @@ public static partial class Localizer
 public static class LocBox
 {
     public static MessageBoxResult Show(string text, string caption, MessageBoxButton button, MessageBoxImage icon) =>
-        MessageBox.Show(Localizer.T(text), Localizer.T(caption), button, icon);
+        Localizer.RightToLeft
+            ? PersianMessageBox.Show(null, Localizer.T(text), Localizer.T(caption), button, icon)
+            : MessageBox.Show(Localizer.T(text), Localizer.T(caption), button, icon);
 
     public static MessageBoxResult Show(Window owner, string text, string caption, MessageBoxButton button, MessageBoxImage icon) =>
-        MessageBox.Show(owner, Localizer.T(text), Localizer.T(caption), button, icon);
+        Localizer.RightToLeft
+            ? PersianMessageBox.Show(owner, Localizer.T(text), Localizer.T(caption), button, icon)
+            : MessageBox.Show(owner, Localizer.T(text), Localizer.T(caption), button, icon);
 }

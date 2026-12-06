@@ -27,11 +27,13 @@ public static partial class Localizer
         {
             Russian => Russian,
             Spanish => Spanish,
+            Thai => Thai,
             Italian => Italian,
             French => French,
             Turkish => Turkish,
             Polish => Polish,
             Portuguese => Portuguese,
+            Persian => Persian,
             SimplifiedChinese or SimplifiedChineseRegion => SimplifiedChinese,
             _ => English
         };
@@ -60,6 +62,11 @@ public static partial class Localizer
     /// <summary>Translates (or, in English, restores) the text under <paramref name="root"/>.</summary>
     public static void Apply(AvaloniaObject root)
     {
+        if (root is Window window)
+        {
+            var direction = RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            if (window.FlowDirection != direction) window.SetCurrentValue(Visual.FlowDirectionProperty, direction);
+        }
         try { Walk(root, new HashSet<AvaloniaObject>()); }
         catch { /* the interface must never break over a translation */ }
     }
@@ -67,6 +74,8 @@ public static partial class Localizer
     private static void Walk(AvaloniaObject d, HashSet<AvaloniaObject> seen)
     {
         if (!seen.Add(d)) return;
+        // Third-party output and the original release notes, not launcher UI.
+        if (d is AmericasLauncher.Controls.AnsiLogBox || d is Control { Name: "ReleaseNotesPanel" }) return;
         // One control that can't be translated must not stop the walk: the controls after it would keep the old language.
         try { Handle(d); }
         catch { /* the interface must never break over a translation */ }
@@ -83,7 +92,7 @@ public static partial class Localizer
 
     private static void Handle(AvaloniaObject d)
     {
-        if (d is TextBlock tb && tb.IsSet(TextBlock.TextProperty))
+        if (d is TextBlock tb && (tb.IsSet(TextBlock.TextProperty) || Language == Thai || Entries.TryGetValue(tb, out _)))
         {
             var t = Next(tb, 0, tb.Text);
             if (t != null) tb.SetCurrentValue(TextBlock.TextProperty, t);

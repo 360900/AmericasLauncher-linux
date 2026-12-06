@@ -36,6 +36,6 @@ public partial class App : Application
         }
         catch { /* logging must never crash the app */ }
 
-        MessageBox.Show(text, "Americas Launcher crashed", MessageBoxButton.OK, MessageBoxImage.Error);
+        Services.LocBox.Show(text, "Americas Launcher crashed", MessageBoxButton.OK, MessageBoxImage.Error);
     }
 }

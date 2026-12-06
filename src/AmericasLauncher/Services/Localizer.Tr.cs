@@ -607,5 +607,157 @@ Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Ö
 Delete victory.exe in folder ||| Klasördeki victory.exe'yi sil
 Delete everything about ReVIctory ||| ReVIctory hakkında her şeyi sil
 ASPECT RATIO (Series X 1440p picture) ||| EN BOY ORANI (Series X 1440p görüntü)
+1.5. Get Community Fix ||| 1.5. Community Fix'i al
+3. Game settings ||| 3. Oyun ayarları
+A community patch/fix for larp.exe, but it is not required. When you update the runner normally, you need to apply this patch again. ||| larp.exe için topluluk yaması/fix'i, ama zorunlu değil. Runner'ı normal şekilde güncellediğinizde bu yamayı tekrar uygulamanız gerekir.
+(Patch applied) ||| (Yama uygulandı)
+(Not applied, but not required) ||| (Uygulanmadı, ama zorunlu değil)
+Install V ||| Install V
+Delete Community fix ||| Community fix'i sil
+Change game folder ||| Oyun klasörünü değiştir
+Change folder ||| Klasörü değiştir
+Pick the game folder. It is also the Game Folder in Settings, and game-dir.txt is rewritten with it. ||| Oyun klasörünü seçin. Bu, Ayarlar'daki Oyun Klasörü'dür ve game-dir.txt bu yolla yeniden yazılır.
+Choose the game folder ||| Oyun klasörünü seçin
+Choose a fix release (newest first): ||| Bir fix sürümü seçin (en yeniden eskiye):
+Choose a CNF release to download: ||| İndirmek için bir CNF sürümü seçin:
+Download the normal runner first: 1. Get the runner. ||| Önce normal runner'ı indirin: 1. Get the runner.
+Not applied yet. Click Install V. ||| Henüz uygulanmadı. Install V'ye tıklayın.
+Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| Normal larp.exe'yi geri koyar (larp-original.exe). Yalnızca fix uygulanmışken çalışır.
+Pipeline / shared cache for CNF ||| CNF için pipeline / ortak önbellek
+Mods for CNF may not work yet. This has not been tested. ||| CNF modları henüz çalışmayabilir. Test edilmedi.
+%LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Eksikse launcher oluşturur. Klasör burada değiştirilemez.
+Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Otomatik bulunur: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Klasör burada değiştirilemez.
+Not found yet. Start CNF once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Henüz bulunamadı. data\TITLE_ID\saves klasörü oluşsun diye CNF'i bir kez açın, sonra Refresh'e basın.
+Not found yet. Start CNF once, so its data\TITLE_ID folder is made, then open this page again. ||| Henüz bulunamadı. data\TITLE_ID klasörü oluşsun diye CNF'i bir kez açın, sonra bu sayfayı tekrar açın.
+Play Series S ||| Series S ile oyna
+Play Series X ||| Series X ile oyna
+The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| Runner'ların GitHub adresleri burada. Sayfasını tarayıcıda açmak için bir runner'a tıklayın.
+Which runner's saves do you want to bring back? ||| Hangi runner'ın kayıtlarını geri getirmek istiyorsunuz?
+There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Henüz geri getirilecek bir saves.old yedeği yok. Yedek, ilk Install'a bastığınızda oluşturulur.
+Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Re-Save, {0} için Install öncesi kayıtları geri getirir. Mevcut kayıt klasörü silinir. Devam edilsin mi?
+Re-Saved: {0}. ||| Geri getirildi: {0}.
+Installed {0} into {1}. ||| {0}, {1} içine kuruldu.
+Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| Önce {0} bir kez açın; kayıt klasörü (data\<TITLE_ID>\saves) oluşsun. Oraya hiçbir şey kurulmadı.
+Choose a save in the list first. ||| Önce listeden bir kayıt seçin.
+Loading saves... ||| Kayıtlar yükleniyor...
+No saves in the list yet. ||| Listede henüz kayıt yok.
+Wait until CNF has finished. ||| CNF bitene kadar bekleyin.
+Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Önce Ayarlar'dan Game Folder'ı belirleyin. game-dir.txt bununla yazılır.
+Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install, larp.zip'i indirir, açar ve game-dir.txt'yi Game Folder'ınızla yazar. Play, series-s.cmd veya series-x.cmd'yi çalıştırır.
+Downloads the newest larp.zip. ||| En yeni larp.zip'i indirir.
+Install save ||| Kayıt kurulumu
+(applied) ||| (uygulandı)
+This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| victory.exe ve {0} klasörünün tamamı, ayarları, önbelleği ve kayıtlarıyla birlikte silinir. Devam edilsin mi?
+This deletes darner.exe and the whole folder {0}, including its settings, cache, NVIDIA files and any Darner saves. Continue? ||| darner.exe ve {0} klasörünün tamamı; ayarları, önbelleği, NVIDIA dosyaları ve tüm Darner kayıtlarıyla birlikte silinir. Devam edilsin mi?
+Delete ViceX-Darner (vicex.dll and the vicex folder) from: {0}? Other mods are not touched. ||| ViceX-Darner (vicex.dll ve vicex klasörü) şuradan silinsin mi: {0}? Diğer modlara dokunulmaz.
+Delete worldsmith.dll from: {0}? Other mods are not touched. ||| worldsmith.dll şuradan silinsin mi: {0}? Diğer modlara dokunulmaz.
+Could not check for updates (offline?). ||| Güncellemeler kontrol edilemedi (çevrimdışı mı?).
+Could not check the release page: {0} ||| Sürüm sayfası kontrol edilemedi: {0}
+Could not delete everything about ReVIctory: {0} ||| ReVIctory ile ilgili her şey silinemedi: {0}
+Could not delete everything about darner: {0} ||| darner ile ilgili her şey silinemedi: {0}
+Could not delete everything: {0} ||| Her şey silinemedi: {0}
+Could not delete victory.exe: {0} ||| victory.exe silinemedi: {0}
+Could not install ViceX-Darner: {0} ||| ViceX-Darner kurulamadı: {0}
+Could not install World Smith Trainer VI: {0} ||| World Smith Trainer VI kurulamadı: {0}
+Could not load the CNF releases: {0} ||| CNF sürümleri yüklenemedi: {0}
+Could not load the ReVIctory releases: {0} ||| ReVIctory sürümleri yüklenemedi: {0}
+Could not load the fix releases: {0} ||| Fix sürümleri yüklenemedi: {0}
+Could not load the other releases from the release page: {0} ||| Sayfadaki diğer sürümler yüklenemedi: {0}
+Could not load the saves list: {0} ||| Kayıt listesi yüklenemedi: {0}
+Could not make the saves.old backup: {0} ||| saves.old yedeği oluşturulamadı: {0}
+Could not open the file: {0} ||| Dosya açılamadı: {0}
+Could not read the CNF release page: {0} ||| CNF sürüm sayfası okunamadı: {0}
+Could not read the ViceX-Darner release page: {0} ||| ViceX-Darner sürüm sayfası okunamadı: {0}
+Could not read the World Smith Trainer VI release page: {0} ||| World Smith Trainer VI sürüm sayfası okunamadı: {0}
+Could not read the fix releases: {0} ||| Fix sürümleri okunamadı: {0}
+Could not start Foxhound.exe: {0} ||| Foxhound.exe başlatılamadı: {0}
+Could not start darner.exe: {0} ||| darner.exe başlatılamadı: {0}
+Re-Save failed: {0} ||| Re-Save başarısız: {0}
+Failed to delete Darner cache: {0} ||| Darner önbelleği silinemedi: {0}
+Failed to delete the CNF cache: {0} ||| CNF önbelleği silinemedi: {0}
+Changes are written to {0} at once. Some take effect at the next start. ||| Değişiklikler hemen {0} dosyasına yazılır. Bazıları bir sonraki başlatmada etkili olur.
+Not written: {0} ||| Yazılamadı: {0}
+Install failed (is the game still running?): {0} ||| Kurulum başarısız (oyun hâlâ çalışıyor mu?): {0}
+Delete failed (is the game still running?): {0} ||| Silme başarısız (oyun hâlâ çalışıyor mu?): {0}
+Downloading larp.zip... ||| larp.zip indiriliyor...
+Downloading victory.exe... ||| victory.exe indiriliyor...
+Downloads the newest leila.exe into the folder you choose. ||| En yeni leila.exe'yi seçtiğiniz klasöre indirir.
+Downloads the newest victory.exe. ||| En yeni victory.exe'yi indirir.
+Deletes the victory.exe in the game folder. ||| Oyun klasöründeki victory.exe'yi siler.
+Deletes victory.exe and the revictory folder in %LOCALAPPDATA% (settings, cache, saves). ||| victory.exe'yi ve %LOCALAPPDATA% içindeki revictory klasörünü siler (ayarlar, önbellek, kayıtlar).
+Install darner.exe first (Install last or Install old). ||| Önce darner.exe'yi kurun (Install last veya Install old).
+Install last downloads the newest victory.exe. Install old lets you pick any release. ||| Install last, en yeni victory.exe'yi indirir. Install old ise istediğiniz sürümü seçmenizi sağlar.
+No Windows fix was found in the releases. ||| Sürümlerde Windows fix'i bulunamadı.
+No darner.exe is in that folder yet. Click Install to download it there. ||| Bu klasörde henüz darner.exe yok. Oraya indirmek için Install'a tıklayın.
+No releases with a larp.zip were found. ||| larp.zip içeren sürüm bulunamadı.
+No releases with a leila.exe were found. ||| leila.exe içeren sürüm bulunamadı.
+No releases with a victory.exe were found. ||| victory.exe içeren sürüm bulunamadı.
+Open Release ||| Sürümü aç
+Open this build's test report on portwatch-vi.xyz ||| Bu derlemenin test raporunu portwatch-vi.xyz'de aç
+Open this project's repository ||| Projenin deposunu aç
+Opens portwatch-vi.xyz in your browser to report a test. ||| Bir testi bildirmek için portwatch-vi.xyz'i tarayıcıda açar.
+Pick a victory.exe you put in place yourself. It counts as downloaded; its version is shown as unknown if no release matches. ||| Kendiniz yerleştirdiğiniz bir victory.exe seçin. İndirilmiş sayılır; hiçbir sürüm eşleşmezse sürümü bilinmiyor olarak gösterilir.
+Pick an earlier release of leila.exe. ||| Daha önceki bir leila.exe sürümü seçin.
+Pick any ReVIctory release. ||| Herhangi bir ReVIctory sürümü seçin.
+Pick any release. ||| Herhangi bir sürüm seçin.
+Pick the folder where darner.exe is (the folder with the game's exe). Nothing is downloaded. ||| darner.exe'nin bulunduğu klasörü seçin (oyunun exe'sinin olduğu klasör). Hiçbir şey indirilmez.
+Stop the game before deleting ReVIctory. ||| ReVIctory'yi silmeden önce oyunu durdurun.
+Stop the game before deleting victory.exe. ||| victory.exe'yi silmeden önce oyunu durdurun.
+The file must be victory.exe. ||| Dosya victory.exe olmalı.
+Wait until victory.exe has finished. ||| victory.exe bitene kadar bekleyin.
+Choose the victory.exe you added yourself ||| Kendiniz eklediğiniz victory.exe'yi seçin
+Checking victory.exe against all releases... ||| victory.exe tüm sürümlerle karşılaştırılıyor...
+Choose a release of leila.exe to download: ||| İndirmek için bir leila.exe sürümü seçin:
+Choose the folder for leila.exe (Leila sets up its game folder on first start) ||| leila.exe için klasörü seçin (Leila, oyun klasörünü ilk açılışta ayarlar)
+Closest effort to playable ||| Oynanabilire en yakın çaba
+CNF Mods Folder ||| CNF mod klasörü
+CNF Save folder ||| CNF kayıt klasörü
+Install "{0}" into: ||| "{0}" şuraya kurulsun:
+Top 10 of The race, from ||| The race için ilk 10, kaynak:
+The options of the game's F10 menu. Each change is written to settings.ini. ||| Oyunun F10 menüsündeki seçenekler. Her değişiklik settings.ini'ye yazılır.
+F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 performans panelini (kare hızı ve süre, bellek) gösterir; F10 ayarlar menüsünü: upscaler'ı (DLSS veya FSR) modu ve keskinliğiyle, kare üretimini (DLSS veya FSR ile) ve Reflex'i gösterir; bir sonraki başlatma için saklanır.
+FSR 4 (experimental) ||| FSR 4 (deneysel)
+Frame rate ||| Kare hızı
+Graphical fidelity ||| Grafik kalitesi
+Memory use ||| Bellek kullanımı
+GPU: N/A ||| GPU: Yok
+Game executable (*.exe) ||| Oyun çalıştırılabilir dosyası (*.exe)
+DLSS {0} draws the input size and upscales it to the output. ||| DLSS {0} giriş boyutunda çizer ve çıktı boyutuna ölçekler.
+DLSS {0} draws this size and upscales it to 1080p. ||| DLSS {0} bu boyutta çizer ve 1080p'ye ölçekler.
+by {0} ||| {0} tarafından
+darner-settings.txt does not exist yet. Start Darner once: the game creates it. ||| darner-settings.txt henüz yok. Darner'ı bir kez açın: oyun dosyayı oluşturur.
+Could not connect to git.gtahub.st. The site may be blocked on your network or temporarily unavailable. Check your internet connection (or try a different network), then try again. ||| git.gtahub.st'e bağlanılamadı. Site ağınızda engellenmiş olabilir ya da geçici olarak erişilemiyor olabilir. İnternet bağlantınızı kontrol edin (veya başka bir ağı deneyin) ve tekrar deneyin.
+Check manually added CNF ||| Elle eklenen CNF'yi kontrol et
+Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Kendiniz yerleştirdiğiniz bir CNF-Larp klasörünü seçin. Güncellemeler, ortak önbellek ve kayıtlar bu klasörü kullanır.
+Move CNF folder ||| CNF klasörünü taşı
+Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install, github.com/iceboerg00/larp-amd üzerinden zip sürümünü indirir, ardından aşağıdaki logda configure.cmd çalıştırır. Play, series-s.cmd veya series-x.cmd çalıştırır.
+Original CNF ||| Orijinal CNF
+original CNF build ||| orijinal CNF derlemesi
+Community CNF-Larp ||| Topluluk CNF-Larp
+Larp-AMD ||| Larp-AMD
+Community Larp for AMD Gpu ||| AMD Gpu için topluluk Larp'ı
+Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install, github.com/gamingwithhomie/larp üzerinden nvidia-FULL veya amd-FULL sürümünü indirir, ardından aşağıdaki logda configure.cmd çalıştırır. Play, series-s.cmd veya series-x.cmd çalıştırır.
+Broken for now. It will be fixed later. ||| Şu an bozuk. İleride düzeltilecek.
+Please continue from the log below. ||| Lütfen aşağıdaki logdan ilerleyiniz.
+Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install, larp.zip'i indirir, açar ve ardından aşağıdaki logda configure.cmd'yi çalıştırır. Play, series-s.cmd veya series-x.cmd'yi çalıştırır.
+Set the Game Folder in Settings first. configure.cmd asks for it as its first question. ||| Önce Ayarlar'dan Game Folder'ı belirleyin. configure.cmd bunu ilk soru olarak sorar.
+Download it manually and set it up by choosing the CNF folder with the gear icon at the top right. ||| Manuel olarak indirip sağ üstteki çark simgesinden CNF klasörünü seçerek ayarlayabilirsiniz.
+(please extract the file from the zip) ||| (lütfen zipten dosyayı çıkarın)
+Set default folder ||| Varsayılan klasörü ayarla
+Use the standard CNF-Larp folder in your AppData again. Files are not moved. ||| AppData içindeki standart CNF-Larp klasörünü yeniden kullan. Dosyalar taşınmaz.
+Move the whole CNF-Larp folder to another place. Updates, the shared cache and the saves then use the new place. ||| Tüm CNF-Larp klasörünü başka bir yere taşıyın. Güncellemeler, ortak önbellek ve kayıtlar yeni yeri kullanır.
+Choose the CNF-Larp folder ||| CNF-Larp klasörünü seçin
+Choose where to move CNF-Larp ||| CNF-Larp'ın taşınacağı yeri seçin
+This folder does not look like CNF-Larp. Pick the folder that contains bin\larp.exe, series-s.cmd or series-x.cmd. ||| Bu klasör CNF-Larp'a benzemiyor. bin\larp.exe, series-s.cmd veya series-x.cmd içeren klasörü seçin.
+The CNF-Larp folder will be moved to a new place. Moving it can break system settings that point to the old folder, for example shortcuts or links. Continue carefully? ||| CNF-Larp klasörü yeni bir yere taşınacak. Taşıma, eski klasöre işaret eden sistem ayarlarını (örneğin kısayolları veya bağlantıları) bozabilir. Dikkatli şekilde devam edilsin mi?
+CNF is not installed here, so there is nothing to move. ||| CNF burada kurulu değil, taşınacak bir şey yok.
+A folder named CNF-Larp already exists in {0}. Pick another place. ||| {0} içinde zaten CNF-Larp adlı bir klasör var. Başka bir yer seçin.
+Could not move CNF-Larp: {0} ||| CNF-Larp taşınamadı: {0}
+CNF-Larp was moved to: {0} ||| CNF-Larp şuraya taşındı: {0}
+Pick a place outside the CNF-Larp folder. ||| CNF-Larp klasörünün dışında bir yer seçin.
+Preparing the move... ||| Taşıma hazırlanıyor...
+Moving CNF-Larp: {0}% ({1} of {2}) ||| CNF-Larp taşınıyor: %{0} ({1} / {2})
+Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp klasörü içinde otomatik bulunur: data\<TITLE_ID>\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Klasör burada değiştirilemez.
+The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| CNF-Larp klasörü içindeki mod klasörü. Eksikse launcher oluşturur. Klasör burada değiştirilemez.
 """;
 }

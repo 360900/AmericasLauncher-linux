@@ -290,7 +290,7 @@ public partial class MainWindow
         if (_reviBusy || _reviRunning) { LocBox.Show("Wait until victory.exe has finished.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information); return; }
         var dlg = new OpenFileDialog
         {
-            Title = "Choose the victory.exe you added yourself",
+            Title = Localizer.T("Choose the victory.exe you added yourself"),
             Filter = "victory.exe|victory.exe",
             InitialDirectory = Directory.Exists(_config.ReVIctoryFolder) ? _config.ReVIctoryFolder : ""
         };

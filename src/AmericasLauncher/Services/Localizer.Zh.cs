@@ -659,5 +659,165 @@ Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| �
 Delete victory.exe in folder ||| 删除文件夹中的 victory.exe
 Delete everything about ReVIctory ||| 删除有关 ReVIctory 的所有内容
 ASPECT RATIO (Series X 1440p picture) ||| 宽高比（Series X 1440p 画面）
+1.5. Get Community Fix ||| 1.5. 获取社区补丁
+3. Game settings ||| 3. 游戏设置
+A community patch/fix for larp.exe, but it is not required. When you update the runner normally, you need to apply this patch again. ||| larp.exe 的社区补丁/修复，但不是必需的。正常更新 runner 后，需要重新应用此补丁。
+(Patch applied) ||| （已应用补丁）
+(Not applied, but not required) ||| （未应用，但不是必需的）
+Install V ||| 安装 V
+Delete Community fix ||| 删除社区补丁
+Change game folder ||| 更改游戏文件夹
+Change folder ||| 更改文件夹
+Pick the game folder. It is also the Game Folder in Settings, and game-dir.txt is rewritten with it. ||| 选择游戏文件夹。它同时也是设置中的 Game Folder，并会用它重写 game-dir.txt。
+Choose the game folder ||| 选择游戏文件夹
+Choose a fix release (newest first): ||| 选择一个修复版本（最新的在前）：
+Choose a CNF release to download: ||| 选择要下载的 CNF 版本：
+Download the normal runner first: 1. Get the runner. ||| 请先下载普通 runner：1. 获取 runner。
+Not applied yet. Click Install V. ||| 尚未应用。请点击“安装 V”。
+Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| 恢复普通的 larp.exe（larp-original.exe）。仅在已应用补丁时可用。
+Pipeline / shared cache for CNF ||| CNF 的管线/共享缓存
+Mods for CNF may not work yet. This has not been tested. ||| CNF 的模组可能暂时无法使用，尚未测试。
+%LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods。如果缺失，启动器会创建它。此处无法更改该文件夹。
+Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自动查找：%LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves。每台电脑的标题 ID 不同，因此启动器会自动为你查找。此处无法更改该文件夹。
+Not found yet. Start CNF once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| 尚未找到。请先启动一次 CNF 以创建 data\TITLE_ID\saves 文件夹，然后点击 Refresh。
+Not found yet. Start CNF once, so its data\TITLE_ID folder is made, then open this page again. ||| 尚未找到。请先启动一次 CNF 以创建 data\TITLE_ID 文件夹，然后重新打开此页面。
+Play Series S ||| 运行 Series S
+Play Series X ||| 运行 Series X
+The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| 这里是各 runner 的 GitHub 地址。点击某个 runner 即可在浏览器中打开其页面。
+Which runner's saves do you want to bring back? ||| 要恢复哪个 runner 的存档？
+There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| 尚没有可恢复的 saves.old 备份。第一次点击 Install 时会创建备份。
+Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Re-Save 将为 {0} 恢复安装前的存档。当前存档文件夹将被删除。继续吗？
+Re-Saved: {0}. ||| 已恢复：{0}
+Installed {0} into {1}. ||| 已将 {0} 安装到 {1}。
+Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| 请先启动一次 {0}，以创建其存档文件夹（data\<TITLE_ID>\saves）。未在那里安装任何内容。
+Choose a save in the list first. ||| 请先在列表中选择一个存档。
+Loading saves... ||| 正在加载存档...
+No saves in the list yet. ||| 列表中暂无存档。
+Wait until CNF has finished. ||| 请等待 CNF 完成。
+Set the Game Folder in Settings first. game-dir.txt is written with it. ||| 请先在设置中设置 Game Folder，game-dir.txt 将据此写入。
+Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install 会下载 larp.zip 并解压，同时用你的 Game Folder 写入 game-dir.txt。Play 会运行 series-s.cmd 或 series-x.cmd。
+Downloads the newest larp.zip. ||| 下载最新的 larp.zip。
+Install save ||| 安装存档
+(applied) ||| （已应用）
+This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| 这将删除 victory.exe 和整个文件夹 {0}，包括其设置、缓存和存档。继续吗？
+This deletes darner.exe and the whole folder {0}, including its settings, cache, NVIDIA files and any Darner saves. Continue? ||| 这将删除 darner.exe 和整个文件夹 {0}，包括其设置、缓存、NVIDIA 文件和所有 Darner 存档。继续吗？
+Delete ViceX-Darner (vicex.dll and the vicex folder) from: {0}? Other mods are not touched. ||| 从 {0} 中删除 ViceX-Darner（vicex.dll 和 vicex 文件夹）？其他模组不会被改动。
+Delete worldsmith.dll from: {0}? Other mods are not touched. ||| 从 {0} 中删除 worldsmith.dll？其他模组不会被改动。
+Could not check for updates (offline?). ||| 无法检查更新（是否离线？）
+Could not check the release page: {0} ||| 无法检查发布页面：{0}
+Could not delete everything about ReVIctory: {0} ||| 无法完全删除 ReVIctory：{0}
+Could not delete everything about darner: {0} ||| 无法完全删除 darner：{0}
+Could not delete everything: {0} ||| 无法全部删除：{0}
+Could not delete victory.exe: {0} ||| 无法删除 victory.exe：{0}
+Could not install ViceX-Darner: {0} ||| 无法安装 ViceX-Darner：{0}
+Could not install World Smith Trainer VI: {0} ||| 无法安装 World Smith Trainer VI：{0}
+Could not load the CNF releases: {0} ||| 无法加载 CNF 版本：{0}
+Could not load the ReVIctory releases: {0} ||| 无法加载 ReVIctory 版本：{0}
+Could not load the fix releases: {0} ||| 无法加载修复版本：{0}
+Could not load the other releases from the release page: {0} ||| 无法从发布页面加载其他版本：{0}
+Could not load the saves list: {0} ||| 无法加载存档列表：{0}
+Could not make the saves.old backup: {0} ||| 无法创建 saves.old 备份：{0}
+Could not open the file: {0} ||| 无法打开文件：{0}
+Could not read the CNF release page: {0} ||| 无法读取 CNF 发布页面：{0}
+Could not read the ViceX-Darner release page: {0} ||| 无法读取 ViceX-Darner 发布页面：{0}
+Could not read the World Smith Trainer VI release page: {0} ||| 无法读取 World Smith Trainer VI 发布页面：{0}
+Could not read the fix releases: {0} ||| 无法读取修复版本：{0}
+Could not start Foxhound.exe: {0} ||| 无法启动 Foxhound.exe：{0}
+Could not start darner.exe: {0} ||| 无法启动 darner.exe：{0}
+Re-Save failed: {0} ||| Re-Save 失败：{0}
+Failed to delete Darner cache: {0} ||| 无法删除 Darner 缓存：{0}
+Failed to delete the CNF cache: {0} ||| 无法删除 CNF 缓存：{0}
+Changes are written to {0} at once. Some take effect at the next start. ||| 更改会立即写入 {0}。部分更改将在下次启动时生效。
+Not written: {0} ||| 未写入：{0}
+Install failed (is the game still running?): {0} ||| 安装失败（游戏是否仍在运行？）：{0}
+Delete failed (is the game still running?): {0} ||| 删除失败（游戏是否仍在运行？）：{0}
+Downloading larp.zip... ||| 正在下载 larp.zip...
+Downloading victory.exe... ||| 正在下载 victory.exe...
+Downloads the newest leila.exe into the folder you choose. ||| 将最新的 leila.exe 下载到所选文件夹。
+Downloads the newest victory.exe. ||| 下载最新的 victory.exe。
+Deletes the victory.exe in the game folder. ||| 删除游戏文件夹中的 victory.exe。
+Deletes victory.exe and the revictory folder in %LOCALAPPDATA% (settings, cache, saves). ||| 删除 victory.exe 以及 %LOCALAPPDATA% 中的 revictory 文件夹（设置、缓存、存档）。
+Install darner.exe first (Install last or Install old). ||| 请先安装 darner.exe（Install last 或 Install old）。
+Install last downloads the newest victory.exe. Install old lets you pick any release. ||| Install last 会下载最新的 victory.exe。Install old 可让你选择任意版本。
+No Windows fix was found in the releases. ||| 发布中未找到适用于 Windows 的修复。
+No darner.exe is in that folder yet. Click Install to download it there. ||| 该文件夹中还没有 darner.exe。点击 Install 即可下载到此处。
+No releases with a larp.zip were found. ||| 未找到包含 larp.zip 的发布。
+No releases with a leila.exe were found. ||| 未找到包含 leila.exe 的发布。
+No releases with a victory.exe were found. ||| 未找到包含 victory.exe 的发布。
+Open Release ||| 打开发布
+Open this build's test report on portwatch-vi.xyz ||| 在 portwatch-vi.xyz 上打开此版本的测试报告
+Open this project's repository ||| 打开项目仓库
+Opens portwatch-vi.xyz in your browser to report a test. ||| 在浏览器中打开 portwatch-vi.xyz 以报告测试。
+Pick a victory.exe you put in place yourself. It counts as downloaded; its version is shown as unknown if no release matches. ||| 选择你自己放入的 victory.exe。它会被视为已下载；如果没有匹配的发布，其版本将显示为未知。
+Pick an earlier release of leila.exe. ||| 选择较早的 leila.exe 版本。
+Pick any ReVIctory release. ||| 选择任意 ReVIctory 发布。
+Pick any release. ||| 选择任意发布。
+Pick the folder where darner.exe is (the folder with the game's exe). Nothing is downloaded. ||| 选择 darner.exe 所在的文件夹（即游戏 exe 所在的文件夹）。不会下载任何内容。
+Stop the game before deleting ReVIctory. ||| 删除 ReVIctory 之前请先停止游戏。
+Stop the game before deleting victory.exe. ||| 删除 victory.exe 之前请先停止游戏。
+The file must be victory.exe. ||| 文件必须是 victory.exe。
+Wait until victory.exe has finished. ||| 请等待 victory.exe 完成。
+Choose the victory.exe you added yourself ||| 选择你自己添加的 victory.exe
+Checking victory.exe against all releases... ||| 正在将 victory.exe 与所有发布进行比对...
+Choose a release of leila.exe to download: ||| 选择要下载的 leila.exe 版本：
+Choose the folder for leila.exe (Leila sets up its game folder on first start) ||| 选择 leila.exe 的文件夹（Leila 会在首次启动时设置其游戏文件夹）
+Closest effort to playable ||| 最接近可玩的程度
+CNF Mods Folder ||| CNF 模组文件夹
+CNF Save folder ||| CNF 存档文件夹
+Install "{0}" into: ||| 将“{0}”安装到：
+Top 10 of The race, from ||| The race 前 10，来自
+The options of the game's F10 menu. Each change is written to settings.ini. ||| 游戏 F10 菜单的选项。每次更改都会写入 settings.ini。
+F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 显示性能面板（帧率、时间、内存）；F10 显示设置菜单：超分辨率（DLSS 或 FSR）及其模式和锐化、帧生成（DLSS 或 FSR）和 Reflex，并保留到下次启动。
+First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| 仅首次启动时：CNF 会编译着色器——这可能需要几十分钟（16 GB 显卡上报告约 30–40 分钟）；加载缓慢，请勿关闭。若编译完成后屏幕保持灰色/空闲，请在游戏窗口中按一次回车键。
+Frame rate ||| 帧率
+Graphical fidelity ||| 画质
+Memory use ||| 内存占用
+GPU: N/A ||| GPU: 无
+Game executable (*.exe) ||| 游戏可执行文件 (*.exe)
+DLSS {0} draws the input size and upscales it to the output. ||| DLSS {0} 以输入尺寸渲染，并放大到输出尺寸。
+DLSS {0} draws this size and upscales it to 1080p. ||| DLSS {0} 以此尺寸渲染，并放大到 1080p。
+by {0} ||| 作者：{0}
+darner-settings.txt does not exist yet. Start Darner once: the game creates it. ||| darner-settings.txt 尚不存在。请先启动一次 Darner，游戏会创建它。
+Could not connect to git.gtahub.st. The site may be blocked on your network or temporarily unavailable. Check your internet connection (or try a different network), then try again. ||| 无法连接到 git.gtahub.st。该网站可能在你的网络中被屏蔽，或暂时无法访问。请检查网络连接（或尝试其他网络）后重试。
+Check manually added CNF ||| 检查手动添加的 CNF
+Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| 选择你自己放置的 CNF-Larp 文件夹。之后的更新、共享缓存和存档都将使用该文件夹。
+Move CNF folder ||| 移动 CNF 文件夹
+•  Community CNF-Larp ||| •  Community CNF-Larp
+•  Original CNF ||| •  Original CNF
+•  Larp-AMD ||| •  Larp-AMD
+Original CNF save folder ||| 原版 CNF 存档文件夹
+Community CNF-Larp save folder ||| 社区 CNF-Larp 存档文件夹
+Larp-AMD save folder ||| Larp-AMD 存档文件夹
+Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自动位于 CNF-Larp-Community 文件夹中：data\<TITLE_ID>\saves。每台电脑的标题 ID 都不同，因此启动器会为您查找。此处无法更改该文件夹。
+Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自动位于 CNF-Larp-AMD 文件夹中：data\<TITLE_ID>\saves。每台电脑的标题 ID 都不同，因此启动器会为您查找。此处无法更改该文件夹。
+Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| 安装会从 github.com/iceboerg00/larp-amd 下载 zip 版本，然后在下方日志中运行 configure.cmd。Play 运行 series-s.cmd 或 series-x.cmd。
+Original CNF ||| 原版 CNF
+original CNF build ||| 原版 CNF 构建
+Community CNF-Larp ||| 社区 CNF-Larp
+Larp-AMD ||| Larp-AMD
+Community Larp for AMD Gpu ||| 适用于 AMD 显卡的社区 Larp
+Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| 安装会从 github.com/gamingwithhomie/larp 下载 nvidia-FULL 或 amd-FULL 版本，然后在下方日志中运行 configure.cmd。Play 运行 series-s.cmd 或 series-x.cmd。
+Broken for now. It will be fixed later. ||| 目前已损坏，之后会修复。
+Please continue from the log below. ||| 请继续查看下方日志。
+Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install 会下载 larp.zip 并解压，然后在下方日志中运行 configure.cmd。Play 会运行 series-s.cmd 或 series-x.cmd。
+Set the Game Folder in Settings first. configure.cmd asks for it as its first question. ||| 请先在设置中设置 Game Folder。configure.cmd 会把它作为第一个问题询问。
+Download it manually and set it up by choosing the CNF folder with the gear icon at the top right. ||| 请手动下载，然后点击右上角的齿轮图标选择 CNF 文件夹进行设置。
+(please extract the file from the zip) ||| （请先从 zip 中解压文件）
+Set default folder ||| 设置默认文件夹
+Use the standard CNF-Larp folder in your AppData again. Files are not moved. ||| 重新使用 AppData 中的标准 CNF-Larp 文件夹。文件不会被移动。
+Move the whole CNF-Larp folder to another place. Updates, the shared cache and the saves then use the new place. ||| 将整个 CNF-Larp 文件夹移动到其他位置。之后的更新、共享缓存和存档都将使用新位置。
+Choose the CNF-Larp folder ||| 选择 CNF-Larp 文件夹
+Choose where to move CNF-Larp ||| 选择 CNF-Larp 的移动位置
+This folder does not look like CNF-Larp. Pick the folder that contains bin\larp.exe, series-s.cmd or series-x.cmd. ||| 此文件夹看起来不像 CNF-Larp。请选择包含 bin\larp.exe、series-s.cmd 或 series-x.cmd 的文件夹。
+The CNF-Larp folder will be moved to a new place. Moving it can break system settings that point to the old folder, for example shortcuts or links. Continue carefully? ||| CNF-Larp 文件夹将被移动到新位置。移动可能会破坏指向旧文件夹的系统设置，例如快捷方式或链接。请谨慎继续吗？
+CNF is not installed here, so there is nothing to move. ||| 此处未安装 CNF，因此没有可移动的内容。
+A folder named CNF-Larp already exists in {0}. Pick another place. ||| {0} 中已存在名为 CNF-Larp 的文件夹。请选择其他位置。
+Could not move CNF-Larp: {0} ||| 无法移动 CNF-Larp：{0}
+CNF-Larp was moved to: {0} ||| CNF-Larp 已移动到：{0}
+Pick a place outside the CNF-Larp folder. ||| 请选择 CNF-Larp 文件夹之外的位置。
+Preparing the move... ||| 正在准备移动...
+Moving CNF-Larp: {0}% ({1} of {2}) ||| 正在移动 CNF-Larp：{0}%（{1} / {2}）
+Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自动查找于 CNF-Larp 文件夹中：data\<TITLE_ID>\saves。每台电脑的标题 ID 不同，因此启动器会自动为你查找。此处无法更改该文件夹。
+The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| CNF-Larp 文件夹内的模组文件夹。如果缺失，启动器会创建它。此处无法更改该文件夹。
 """;
 }

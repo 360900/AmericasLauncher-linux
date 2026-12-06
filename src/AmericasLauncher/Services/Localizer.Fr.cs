@@ -617,5 +617,166 @@ Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| D�
 Delete victory.exe in folder ||| Supprimer victory.exe du dossier
 Delete everything about ReVIctory ||| Supprimer tout ce qui concerne ReVIctory
 ASPECT RATIO (Series X 1440p picture) ||| FORMAT D'IMAGE (image 1440p Series X)
+1.5. Get Community Fix ||| 1.5. Obtenir le Community Fix
+3. Game settings ||| 3. Paramètres du jeu
+A community patch/fix for larp.exe, but it is not required. When you update the runner normally, you need to apply this patch again. ||| Un correctif communautaire pour larp.exe, mais il n'est pas obligatoire. Quand vous mettez à jour le runner normalement, il faut réappliquer ce patch.
+(Patch applied) ||| (Patch appliqué)
+(Not applied, but not required) ||| (Non appliqué, mais pas obligatoire)
+Install V ||| Installer V
+Delete Community fix ||| Supprimer le Community Fix
+Change game folder ||| Changer le dossier du jeu
+Change folder ||| Changer de dossier
+Pick the game folder. It is also the Game Folder in Settings, and game-dir.txt is rewritten with it. ||| Choisissez le dossier du jeu. C'est aussi le Game Folder des Paramètres, et game-dir.txt est réécrit avec lui.
+Choose the game folder ||| Choisissez le dossier du jeu
+Choose a fix release (newest first): ||| Choisissez une version du fix (les plus récentes d'abord) :
+Choose a CNF release to download: ||| Choisissez une version de CNF à télécharger :
+Download the normal runner first: 1. Get the runner. ||| Téléchargez d'abord le runner normal : 1. Obtenir le runner.
+Not applied yet. Click Install V. ||| Pas encore appliqué. Cliquez sur Installer V.
+Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| Remet le larp.exe normal (larp-original.exe). Ne fonctionne que tant que le fix est appliqué.
+Pipeline / shared cache for CNF ||| Pipeline / cache partagé pour CNF
+Mods for CNF may not work yet. This has not been tested. ||| Les mods pour CNF ne fonctionnent peut-être pas encore. Cela n'a pas été testé.
+%LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Le lanceur la crée si elle manque. Le dossier ne peut pas être modifié ici.
+Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trouvé automatiquement : %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. L'ID du jeu est différent sur chaque ordinateur, le lanceur le cherche donc pour vous. Le dossier ne peut pas être modifié ici.
+Not found yet. Start CNF once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Pas encore trouvé. Lancez CNF une fois pour créer le dossier data\TITLE_ID\saves, puis cliquez sur Refresh.
+Not found yet. Start CNF once, so its data\TITLE_ID folder is made, then open this page again. ||| Pas encore trouvé. Lancez CNF une fois pour créer le dossier data\TITLE_ID, puis rouvrez cette page.
+Play Series S ||| Jouer Series S
+Play Series X ||| Jouer Series X
+The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| Voici les adresses GitHub des runners. Cliquez sur un runner pour ouvrir sa page dans le navigateur.
+Which runner's saves do you want to bring back? ||| Les sauvegardes de quel runner voulez-vous restaurer ?
+There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Aucune sauvegarde saves.old à restaurer pour l'instant. Elle est créée la première fois que vous cliquez sur Install.
+Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Re-Save restaure les sauvegardes d'avant Install pour : {0}. Le dossier de sauvegardes actuel sera supprimé. Continuer ?
+Re-Saved: {0}. ||| Restauré : {0}.
+Installed {0} into {1}. ||| {0} installé dans {1}.
+Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| Lancez d'abord {0} une fois, pour créer son dossier de sauvegardes (data\<TITLE_ID>\saves). Rien n'a été installé là-bas.
+Choose a save in the list first. ||| Choisissez d'abord une sauvegarde dans la liste.
+Loading saves... ||| Chargement des sauvegardes...
+No saves in the list yet. ||| Aucune sauvegarde dans la liste pour l'instant.
+Wait until CNF has finished. ||| Attendez que CNF ait terminé.
+Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Définissez d'abord le Game Folder dans les Paramètres. game-dir.txt y sera écrit.
+Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install télécharge larp.zip, l'extrait et écrit game-dir.txt avec votre Game Folder. Play lance series-s.cmd ou series-x.cmd.
+Downloads the newest larp.zip. ||| Télécharge le larp.zip le plus récent.
+Install save ||| Installer la sauvegarde
+(applied) ||| (appliqué)
+This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| Cela supprime victory.exe et tout le dossier {0}, y compris ses paramètres, son cache et ses sauvegardes. Continuer ?
+This deletes darner.exe and the whole folder {0}, including its settings, cache, NVIDIA files and any Darner saves. Continue? ||| Cela supprime darner.exe et tout le dossier {0}, y compris ses paramètres, son cache, les fichiers NVIDIA et toutes les sauvegardes Darner. Continuer ?
+Delete ViceX-Darner (vicex.dll and the vicex folder) from: {0}? Other mods are not touched. ||| Supprimer ViceX-Darner (vicex.dll et le dossier vicex) de : {0} ? Les autres mods ne sont pas touchés.
+Delete worldsmith.dll from: {0}? Other mods are not touched. ||| Supprimer worldsmith.dll de : {0} ? Les autres mods ne sont pas touchés.
+Could not check for updates (offline?). ||| Impossible de vérifier les mises à jour (hors ligne ?).
+Could not check the release page: {0} ||| Impossible de consulter la page des versions : {0}
+Could not delete everything about ReVIctory: {0} ||| Impossible de tout supprimer de ReVIctory : {0}
+Could not delete everything about darner: {0} ||| Impossible de tout supprimer de darner : {0}
+Could not delete everything: {0} ||| Impossible de tout supprimer : {0}
+Could not delete victory.exe: {0} ||| Impossible de supprimer victory.exe : {0}
+Could not install ViceX-Darner: {0} ||| Impossible d'installer ViceX-Darner : {0}
+Could not install World Smith Trainer VI: {0} ||| Impossible d'installer World Smith Trainer VI : {0}
+Could not load the CNF releases: {0} ||| Impossible de charger les versions de CNF : {0}
+Could not load the ReVIctory releases: {0} ||| Impossible de charger les versions de ReVIctory : {0}
+Could not load the fix releases: {0} ||| Impossible de charger les versions du fix : {0}
+Could not load the other releases from the release page: {0} ||| Impossible de charger les autres versions depuis la page : {0}
+Could not load the saves list: {0} ||| Impossible de charger la liste des sauvegardes : {0}
+Could not make the saves.old backup: {0} ||| Impossible de créer la sauvegarde saves.old : {0}
+Could not open the file: {0} ||| Impossible d'ouvrir le fichier : {0}
+Could not read the CNF release page: {0} ||| Impossible de lire la page des versions de CNF : {0}
+Could not read the ViceX-Darner release page: {0} ||| Impossible de lire la page des versions de ViceX-Darner : {0}
+Could not read the World Smith Trainer VI release page: {0} ||| Impossible de lire la page des versions de World Smith Trainer VI : {0}
+Could not read the fix releases: {0} ||| Impossible de lire les versions du fix : {0}
+Could not start Foxhound.exe: {0} ||| Impossible de lancer Foxhound.exe : {0}
+Could not start darner.exe: {0} ||| Impossible de lancer darner.exe : {0}
+Re-Save failed: {0} ||| Échec de Re-Save : {0}
+Failed to delete Darner cache: {0} ||| Impossible de supprimer le cache de Darner : {0}
+Failed to delete the CNF cache: {0} ||| Impossible de supprimer le cache de CNF : {0}
+Changes are written to {0} at once. Some take effect at the next start. ||| Les modifications sont écrites dans {0} immédiatement. Certaines prennent effet au prochain lancement.
+Not written: {0} ||| Non écrit : {0}
+Install failed (is the game still running?): {0} ||| Échec de l'installation (le jeu tourne-t-il encore ?) : {0}
+Delete failed (is the game still running?): {0} ||| Échec de la suppression (le jeu tourne-t-il encore ?) : {0}
+Downloading larp.zip... ||| Téléchargement de larp.zip...
+Downloading victory.exe... ||| Téléchargement de victory.exe...
+Downloads the newest leila.exe into the folder you choose. ||| Télécharge le leila.exe le plus récent dans le dossier choisi.
+Downloads the newest victory.exe. ||| Télécharge le victory.exe le plus récent.
+Deletes the victory.exe in the game folder. ||| Supprime le victory.exe du dossier du jeu.
+Deletes victory.exe and the revictory folder in %LOCALAPPDATA% (settings, cache, saves). ||| Supprime victory.exe et le dossier revictory dans %LOCALAPPDATA% (paramètres, cache, sauvegardes).
+Install darner.exe first (Install last or Install old). ||| Installez d'abord darner.exe (Install last ou Install old).
+Install last downloads the newest victory.exe. Install old lets you pick any release. ||| Install last télécharge le victory.exe le plus récent. Install old permet de choisir n'importe quelle version.
+No Windows fix was found in the releases. ||| Aucun fix Windows trouvé dans les versions.
+No darner.exe is in that folder yet. Click Install to download it there. ||| Il n'y a pas encore de darner.exe dans ce dossier. Cliquez sur Install pour le télécharger ici.
+No releases with a larp.zip were found. ||| Aucune version avec larp.zip trouvée.
+No releases with a leila.exe were found. ||| Aucune version avec leila.exe trouvée.
+No releases with a victory.exe were found. ||| Aucune version avec victory.exe trouvée.
+Open Release ||| Ouvrir la version
+Open this build's test report on portwatch-vi.xyz ||| Ouvrir le rapport de test de cette version sur portwatch-vi.xyz
+Open this project's repository ||| Ouvrir le dépôt du projet
+Opens portwatch-vi.xyz in your browser to report a test. ||| Ouvre portwatch-vi.xyz dans le navigateur pour signaler un test.
+Pick a victory.exe you put in place yourself. It counts as downloaded; its version is shown as unknown if no release matches. ||| Choisissez un victory.exe que vous avez placé vous-même. Il est considéré comme téléchargé ; si aucune version ne correspond, sa version s'affiche comme inconnue.
+Pick an earlier release of leila.exe. ||| Choisissez une version antérieure de leila.exe.
+Pick any ReVIctory release. ||| Choisissez n'importe quelle version de ReVIctory.
+Pick any release. ||| Choisissez n'importe quelle version.
+Pick the folder where darner.exe is (the folder with the game's exe). Nothing is downloaded. ||| Choisissez le dossier où se trouve darner.exe (celui qui contient l'exe du jeu). Rien n'est téléchargé.
+Stop the game before deleting ReVIctory. ||| Arrêtez le jeu avant de supprimer ReVIctory.
+Stop the game before deleting victory.exe. ||| Arrêtez le jeu avant de supprimer victory.exe.
+The file must be victory.exe. ||| Le fichier doit être victory.exe.
+Wait until victory.exe has finished. ||| Attendez que victory.exe ait terminé.
+Choose the victory.exe you added yourself ||| Choisissez le victory.exe que vous avez ajouté vous-même
+Checking victory.exe against all releases... ||| Vérification de victory.exe par rapport à toutes les versions...
+Choose a release of leila.exe to download: ||| Choisissez une version de leila.exe à télécharger :
+Choose the folder for leila.exe (Leila sets up its game folder on first start) ||| Choisissez le dossier de leila.exe (Leila configure son dossier de jeu au premier lancement)
+Closest effort to playable ||| Le plus proche d'être jouable
+CNF Mods Folder ||| Dossier des mods CNF
+CNF Save folder ||| Dossier des sauvegardes CNF
+Install "{0}" into: ||| Installer « {0} » dans :
+Top 10 of The race, from ||| Top 10 de The race, depuis
+The options of the game's F10 menu. Each change is written to settings.ini. ||| Les options du menu F10 du jeu. Chaque modification est écrite dans settings.ini.
+F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 affiche le panneau de performance (fréquence d'images et temps, mémoire) ; F10 le menu des paramètres : l'upscaler (DLSS ou FSR) avec son mode et sa netteté, la génération d'images (par DLSS ou FSR) et Reflex, conservés pour le prochain lancement.
+First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Premier lancement uniquement : CNF compile les shaders — cela peut prendre des dizaines de minutes (environ 30 à 40 min signalées sur une carte de 16 Go) ; les chargements sont lents, ne fermez pas. Si l'écran reste gris/inactif après la compilation, appuyez une fois sur Entrée dans la fenêtre du jeu.
+FSR 4 (experimental) ||| FSR 4 (expérimental)
+Frame rate ||| Fréquence d'images
+Graphical fidelity ||| Qualité graphique
+Memory use ||| Utilisation de la mémoire
+GPU: N/A ||| GPU: N/D
+Game executable (*.exe) ||| Exécutable du jeu (*.exe)
+DLSS {0} draws the input size and upscales it to the output. ||| DLSS {0} calcule à la taille d'entrée puis agrandit jusqu'à la sortie.
+DLSS {0} draws this size and upscales it to 1080p. ||| DLSS {0} calcule à cette taille puis agrandit en 1080p.
+by {0} ||| par {0}
+darner-settings.txt does not exist yet. Start Darner once: the game creates it. ||| darner-settings.txt n'existe pas encore. Lancez Darner une fois : le jeu le crée.
+Could not connect to git.gtahub.st. The site may be blocked on your network or temporarily unavailable. Check your internet connection (or try a different network), then try again. ||| Impossible de se connecter à git.gtahub.st. Le site est peut-être bloqué sur votre réseau ou temporairement indisponible. Vérifiez votre connexion internet (ou essayez un autre réseau) puis réessayez.
+Check manually added CNF ||| Vérifier un CNF ajouté manuellement
+Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Choisissez un dossier CNF-Larp que vous avez installé vous-même. Les mises à jour, le cache partagé et les sauvegardes utiliseront ce dossier.
+Move CNF folder ||| Déplacer le dossier CNF
+•  Community CNF-Larp ||| •  Community CNF-Larp
+•  Original CNF ||| •  Original CNF
+•  Larp-AMD ||| •  Larp-AMD
+Original CNF save folder ||| Dossier des sauvegardes de CNF original
+Community CNF-Larp save folder ||| Dossier des sauvegardes de CNF-Larp communautaire
+Larp-AMD save folder ||| Dossier des sauvegardes de Larp-AMD
+Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trouvé automatiquement dans le dossier CNF-Larp-Community : data\<TITLE_ID>\saves. L'ID du titre diffère selon l'ordinateur, le launcher le recherche donc pour vous. Le dossier ne peut pas être modifié ici.
+Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trouvé automatiquement dans le dossier CNF-Larp-AMD : data\<TITLE_ID>\saves. L'ID du titre diffère selon l'ordinateur, le launcher le recherche donc pour vous. Le dossier ne peut pas être modifié ici.
+Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install télécharge la version zip depuis github.com/iceboerg00/larp-amd, puis lance configure.cmd dans le journal ci-dessous. Play lance series-s.cmd ou series-x.cmd.
+Original CNF ||| CNF original
+original CNF build ||| build CNF original
+Community CNF-Larp ||| CNF-Larp communautaire
+Larp-AMD ||| Larp-AMD
+Community Larp for AMD Gpu ||| Larp communautaire pour GPU AMD
+Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install télécharge la version nvidia-FULL ou amd-FULL depuis github.com/gamingwithhomie/larp, puis lance configure.cmd dans le journal ci-dessous. Play lance series-s.cmd ou series-x.cmd.
+Broken for now. It will be fixed later. ||| Actuellement cassé. Il sera corrigé plus tard.
+Please continue from the log below. ||| Veuillez continuer à partir du journal ci-dessous.
+Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install télécharge larp.zip, l'extrait puis lance configure.cmd dans le journal ci-dessous. Play lance series-s.cmd ou series-x.cmd.
+Set the Game Folder in Settings first. configure.cmd asks for it as its first question. ||| Définissez d'abord le Game Folder dans les Paramètres. configure.cmd le demande en première question.
+Download it manually and set it up by choosing the CNF folder with the gear icon at the top right. ||| Téléchargez-le manuellement puis configurez-le en choisissant le dossier CNF avec l'icône en forme d'engrenage en haut à droite.
+(please extract the file from the zip) ||| (extrayez d'abord le fichier du zip)
+Set default folder ||| Définir le dossier par défaut
+Use the standard CNF-Larp folder in your AppData again. Files are not moved. ||| Revenir au dossier standard de CNF-Larp dans AppData. Les fichiers ne sont pas déplacés.
+Move the whole CNF-Larp folder to another place. Updates, the shared cache and the saves then use the new place. ||| Déplacez tout le dossier CNF-Larp ailleurs. Les mises à jour, le cache partagé et les sauvegardes utiliseront le nouvel emplacement.
+Choose the CNF-Larp folder ||| Choisissez le dossier CNF-Larp
+Choose where to move CNF-Larp ||| Choisissez où déplacer CNF-Larp
+This folder does not look like CNF-Larp. Pick the folder that contains bin\larp.exe, series-s.cmd or series-x.cmd. ||| Ce dossier ne ressemble pas à CNF-Larp. Choisissez le dossier qui contient bin\larp.exe, series-s.cmd ou series-x.cmd.
+The CNF-Larp folder will be moved to a new place. Moving it can break system settings that point to the old folder, for example shortcuts or links. Continue carefully? ||| Le dossier CNF-Larp va être déplacé. Ce déplacement peut casser des paramètres système qui pointent vers l'ancien dossier, par exemple des raccourcis ou des liens. Continuer avec prudence ?
+CNF is not installed here, so there is nothing to move. ||| CNF n'est pas installé ici, il n'y a donc rien à déplacer.
+A folder named CNF-Larp already exists in {0}. Pick another place. ||| Un dossier CNF-Larp existe déjà dans {0}. Choisissez un autre emplacement.
+Could not move CNF-Larp: {0} ||| Impossible de déplacer CNF-Larp : {0}
+CNF-Larp was moved to: {0} ||| CNF-Larp a été déplacé vers : {0}
+Pick a place outside the CNF-Larp folder. ||| Choisissez un emplacement en dehors du dossier CNF-Larp.
+Preparing the move... ||| Préparation du déplacement...
+Moving CNF-Larp: {0}% ({1} of {2}) ||| Déplacement de CNF-Larp : {0} % ({1} sur {2})
+Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trouvé automatiquement dans le dossier CNF-Larp : data\<TITLE_ID>\saves. L'ID du jeu est différent sur chaque ordinateur, le lanceur le cherche donc pour vous. Le dossier ne peut pas être modifié ici.
+The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Le dossier des mods dans le dossier CNF-Larp. Le lanceur le crée s'il manque. Le dossier ne peut pas être modifié ici.
 """;
 }

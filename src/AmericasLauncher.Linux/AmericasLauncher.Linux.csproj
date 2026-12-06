@@ -32,7 +32,7 @@
   <ItemGroup>
     <Compile Include="..\AmericasLauncher\Models\**\*.cs" LinkBase="Shared\Models" />
     <Compile Include="..\AmericasLauncher\Services\**\*.cs" LinkBase="Shared\Services"
-             Exclude="..\AmericasLauncher\Services\Localizer.Screen.cs" />
+             Exclude="..\AmericasLauncher\Services\Localizer.Screen.cs;..\AmericasLauncher\Services\PersianMessageBox.cs" />
     <Compile Include="..\AmericasLauncher\MainWindow*.cs;..\AmericasLauncher\KeybindsWindow.xaml.cs" LinkBase="Shared" />
     <Content Include="..\AmericasLauncher\Data\runners.json" Link="Data\runners.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 namespace AmericasLauncher.Services;
 
 /// <summary>
-/// Launcher language (English, Russian, Spanish, French, Turkish, Polish, Portuguese, Simplified Chinese or Italian). The interface text is written in English in XAML and in code; this class
+/// Launcher language. The interface text is written in English in XAML and in code; this class
 /// swaps it for the translation on screen: <see cref="T"/> translates one string, and <see cref="ApplyAll"/> walks every open
 /// window and translates the text it finds (it keeps the English original, so switching back restores it). While a translation is
 /// on, a timer repeats the walk so text that code sets later is translated too. Logs and release notes stay in English.
@@ -14,6 +14,7 @@ namespace AmericasLauncher.Services;
 public static partial class Localizer
 {
     public const string English = "en";
+    public const string Thai = "th";
     public const string Russian = "ru";
     public const string Spanish = "es";
     public const string Italian = "it";
@@ -21,23 +22,26 @@ public static partial class Localizer
     public const string Turkish = "tr";
     public const string Polish = "pl";
     public const string Portuguese = "pt";
+    public const string Persian = "fa";
     public const string SimplifiedChinese = "zh-Hans";
     public const string SimplifiedChineseRegion = "zh-CN";
 
     /// <summary>True while a language other than English is on.</summary>
     public static bool Translating => Language != English;
 
+    public static bool RightToLeft => Language == Persian;
+
     public static string Language { get; private set; } = English;
 
     // ---------------------------------------------------------------- translation
 
     private static readonly Dictionary<string, string> Exact = new(StringComparer.OrdinalIgnoreCase);
-    private static readonly List<(Regex Pattern, string Target)> Patterns = new();
+    private static readonly List<(Regex Pattern, string Target, int Specificity)> Patterns = new();
     private static readonly ConcurrentDictionary<string, string> Cache = new();
     private static readonly Regex Placeholder = new(@"\{(n?)(\d)\}", RegexOptions.CultureInvariant);
     private static string _loadedFor = "";
 
-    // The translation table of the language on (Russian, Spanish, French, Turkish, Polish, Portuguese, Simplified Chinese or Italian), read again when the language changes.
+    // The translation table of the selected language, read again when the language changes.
     private static void Load()
     {
         if (_loadedFor == Language) return;
@@ -48,11 +52,13 @@ public static partial class Localizer
         var data = Language switch
         {
             Spanish => EsData,
+            Thai => ThData,
             Italian => ItData,
             French => FrData,
             Turkish => TrData,
             Polish => PlData,
             Portuguese => PtData,
+            Persian => FaData,
             SimplifiedChinese => ZhData,
             _ => RuData
         };
@@ -64,6 +70,10 @@ public static partial class Localizer
             if (at < 0) continue;
             Add(line[..at], line[(at + 5)..]);
         }
+        // A shorter pattern such as "Installed: {0}" must not swallow a longer
+        // message that also includes an update, a version, or a warning.
+        if (Language == Persian || Language == Thai)
+            Patterns.Sort((left, right) => right.Specificity.CompareTo(left.Specificity));
     }
 
     private static void Add(string english, string translation)
@@ -82,7 +92,8 @@ public static partial class Localizer
             pos = m.Index + m.Length;
         }
         sb.Append(Regex.Escape(english[pos..])).Append('$');
-        Patterns.Add((new Regex(sb.ToString(), RegexOptions.Singleline | RegexOptions.CultureInvariant), translation));
+        Patterns.Add((new Regex(sb.ToString(), RegexOptions.Singleline | RegexOptions.CultureInvariant), translation,
+            Placeholder.Replace(english, "").Length));
     }
 
     /// <summary>The text in the current language (the text itself when it has no translation or the language is English).</summary>
@@ -110,14 +121,18 @@ public static partial class Localizer
             }
         }
 
-        foreach (var (pattern, target) in Patterns)
+        foreach (var (pattern, target, _) in Patterns)
         {
             var m = pattern.Match(s);
             if (!m.Success) continue;
             return Placeholder.Replace(target, p =>
             {
                 var g = m.Groups["g" + p.Groups[2].Value];
-                return g.Success ? Translate(g.Value) : p.Value;
+                if (!g.Success) return p.Value;
+                var value = Translate(g.Value);
+                // Keep paths, version numbers and other inserted values in their own
+                // bidirectional context when they appear in Persian sentences.
+                return RightToLeft ? "\u2068" + value + "\u2069" : value;
             });
         }
 
@@ -162,7 +177,7 @@ public static partial class Localizer
         if (_toEnglish == null)
         {
             var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var data in new[] { RuData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData })
+            foreach (var data in new[] { RuData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData, FaData, ThData })
                 foreach (var raw in data.Split('\n'))
                 {
                     var line = raw.TrimEnd('\r');

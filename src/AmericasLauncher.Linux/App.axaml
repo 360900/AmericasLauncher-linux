@@ -3,30 +3,58 @@
              x:Class="AmericasLauncher.App"
              RequestedThemeVariant="Dark">
     <Application.Resources>
-        <FontFamily x:Key="ContentControlThemeFontFamily">Segoe UI, avares://AmericasLauncher/assets/fonts#Selawik</FontFamily>
-        <!-- WPF stretches these by default, Fluent aligns them left / center -->
-        <ControlTheme x:Key="{x:Type Button}" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-            <Setter Property="HorizontalAlignment" Value="Stretch"/>
-            <Setter Property="VerticalAlignment" Value="Stretch"/>
-        </ControlTheme>
-        <ControlTheme x:Key="{x:Type ToggleButton}" TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
-            <Setter Property="HorizontalAlignment" Value="Stretch"/>
-            <Setter Property="VerticalAlignment" Value="Stretch"/>
-        </ControlTheme>
-        <ControlTheme x:Key="{x:Type RadioButton}" TargetType="RadioButton" BasedOn="{StaticResource {x:Type RadioButton}}">
-            <Setter Property="HorizontalAlignment" Value="Stretch"/>
-            <Setter Property="VerticalAlignment" Value="Stretch"/>
-        </ControlTheme>
-        <ControlTheme x:Key="{x:Type ComboBox}" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
-            <Setter Property="HorizontalAlignment" Value="Stretch"/>
-            <Setter Property="VerticalAlignment" Value="Stretch"/>
-        </ControlTheme>
+        <ResourceDictionary>
+            <FontFamily x:Key="ContentControlThemeFontFamily">Segoe UI, avares://AmericasLauncher/assets/fonts#Selawik</FontFamily>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- The launcher's design system: colour tokens + implicit control themes. -->
+                <ResourceInclude Source="avares://AmericasLauncher/Themes/ModernTheme.axaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <!-- WPF stretches these by default, Fluent aligns them left / center -->
+            <ControlTheme x:Key="{x:Type RadioButton}" TargetType="RadioButton" BasedOn="{StaticResource {x:Type RadioButton}}">
+                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                <Setter Property="VerticalAlignment" Value="Stretch"/>
+            </ControlTheme>
+        </ResourceDictionary>
     </Application.Resources>
     <Application.Styles>
         <FluentTheme />
         <!-- WPF TextBoxes start with "" (Avalonia: null), and the shared code calls Text.Trim() -->
         <Style Selector="TextBox">
             <Setter Property="Text" Value=""/>
+        </Style>
+        <!-- ModernTheme's implicit Window, ScrollBar, ProgressBar, Separator and ToolTip styles -->
+        <Style Selector="Window">
+            <Setter Property="Background" Value="{DynamicResource Surface.Window}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Text.Primary}"/>
+        </Style>
+        <Style Selector="ScrollBar /template/ Thumb">
+            <Setter Property="Background" Value="{DynamicResource Scrollbar.Thumb}"/>
+        </Style>
+        <Style Selector="ScrollBar /template/ Thumb:pointerover, ScrollBar /template/ Thumb:pressed">
+            <Setter Property="Background" Value="{DynamicResource Scrollbar.ThumbHover}"/>
+        </Style>
+        <Style Selector="ProgressBar">
+            <Setter Property="Background" Value="{DynamicResource Surface.Input}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Accent.ProgressFill}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Border.Subtle}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="MinHeight" Value="8"/>
+        </Style>
+        <Style Selector="Separator">
+            <Setter Property="Background" Value="{DynamicResource Border.Subtle}"/>
+            <Setter Property="Height" Value="1"/>
+            <Setter Property="Margin" Value="0,8"/>
+        </Style>
+        <Style Selector="ToolTip">
+            <Setter Property="Foreground" Value="{DynamicResource Text.Primary}"/>
+            <Setter Property="Background" Value="{DynamicResource Surface.Elevated}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Border.Strong}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="MaxWidth" Value="420"/>
         </Style>
     </Application.Styles>
 </Application>

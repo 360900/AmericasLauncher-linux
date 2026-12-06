@@ -98,13 +98,13 @@ public partial class MainWindow
         if (_foxBusy) return;
         _foxBusy = true;
         _foxNote = null;
-        FoxHoundStatusText.Text = Localizer.T("Loading releases...");
+        FoxHoundStatusText.Text = "Loading releases...";
         UpdateFoxHoundState();
         List<(string Tag, string Url, bool Prerelease)> releases;
         try { releases = await FoxHoundReleasesAsync(); }
         catch (Exception ex)
         {
-            _foxNote = string.Format(Localizer.T("Could not load the FoxHound releases: {0}"), ex.Message);
+            _foxNote = $"Could not load the FoxHound releases: {ex.Message}";
             return;
         }
         finally
@@ -115,7 +115,7 @@ public partial class MainWindow
 
         if (releases.Count == 0)
         {
-            LocBox.Show(Localizer.T("No releases with a foxhound zip were found."), "Install old", MessageBoxButton.OK, MessageBoxImage.Information);
+            LocBox.Show("No releases with a foxhound zip were found.", "Install old", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -143,7 +143,7 @@ public partial class MainWindow
         }
         var scroll = new ScrollViewer { Content = list, Height = 410, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         var close = new Button { Content = "Close", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
-        win.Content = DialogLayout(new UIElement[] { Txt(Localizer.T("Choose a FoxHound release to download:"), 14, "#F8FAFC"), scroll }, close);
+        win.Content = DialogLayout(new UIElement[] { Txt("Choose a FoxHound release to download:", 14, "#F8FAFC"), scroll }, close);
         win.ShowDialog();
     }
 
@@ -305,8 +305,8 @@ public partial class MainWindow
         var exists = File.Exists(FoxIniPath);
         FoxSaveButton.IsEnabled = exists;
         FoxSettingsInfo.Text = exists
-            ? Localizer.T($"Saved in {FoxIniPath}. FoxHound reads them when it starts. Keys this page does not show are kept as they are.")
-            : Localizer.T("No FoxHound settings yet. Run Foxhound.exe once and choose its game folder; then these settings appear here.");
+            ? $"Saved in {FoxIniPath}. FoxHound reads them when it starts. Keys this page does not show are kept as they are."
+            : "No FoxHound settings yet. Run Foxhound.exe once and choose its game folder; then these settings appear here.";
 
         var lines = exists ? File.ReadAllLines(FoxIniPath).ToList() : new List<string>();
         FoxGameExeBox.Text = FoxGet(lines, "game_exe") ?? "";
@@ -354,17 +354,17 @@ public partial class MainWindow
             FoxSet(lines, "log", FoxLogBox.Text.Trim());
             if (FoxWaterBox.Text.Trim().Length > 0) FoxSet(lines, "water", FoxWaterBox.Text.Trim());
             File.WriteAllText(FoxIniPath, string.Join("\r\n", lines) + "\r\n", new System.Text.UTF8Encoding(false));
-            FoxSettingsStatus.Text = Localizer.T("Saved. FoxHound uses them the next time it starts.");
+            FoxSettingsStatus.Text = "Saved. FoxHound uses them the next time it starts.";
         }
         catch (Exception ex)
         {
-            FoxSettingsStatus.Text = Localizer.T("Could not save: ") + ex.Message;
+            FoxSettingsStatus.Text = "Could not save: " + ex.Message;
         }
     }
 
     private void FoxBrowseExe_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new OpenFileDialog { Title = Localizer.T("Game exe (game_scarlett_master.exe)"), Filter = "Game executable (*.exe)|*.exe" };
+        var dlg = new OpenFileDialog { Title = Localizer.T("Game exe (game_scarlett_master.exe)"), Filter = Localizer.T("Game executable (*.exe)") + "|*.exe" };
         if (dlg.ShowDialog(this) == true) FoxGameExeBox.Text = dlg.FileName;
     }
 

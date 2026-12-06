@@ -218,6 +218,33 @@ public partial class MainWindow
         }
     }
 
+    /// <summary>Asks which runner's saves to bring back. Returns the chosen labels, or null when cancelled.</summary>
+    private List<string>? PickReSaveTargets(List<string> labels)
+    {
+        List<string>? result = null;
+        var win = NewDialog("Re-Save", 420, 340);
+        var stack = new StackPanel();
+        void Add(string text, List<string> chosen)
+        {
+            var button = new Button
+            {
+                Content = text,
+                Style = (Style)FindResource("SecondaryButton"),
+                HorizontalContentAlignment = HorizontalAlignment.Left,
+                Padding = new Thickness(14, 8, 14, 8),
+                Margin = new Thickness(0, 0, 0, 6)
+            };
+            button.Click += (_, _) => { result = chosen; win.Close(); };
+            stack.Children.Add(button);
+        }
+        foreach (var label in labels) Add(label, new List<string> { label });
+        if (labels.Count > 1) Add("All (" + string.Join(", ", labels) + ")", new List<string>(labels));
+        var close = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
+        win.Content = DialogLayout(new UIElement[] { Txt("Which runner's saves do you want to bring back?", 14, "#F8FAFC"), stack }, close);
+        win.ShowDialog();
+        return result;
+    }
+
     private async void AutoSaveReSave_Click(object sender, RoutedEventArgs e)
     {
         if (_autoSaveBusy) return;
@@ -235,6 +262,12 @@ public partial class MainWindow
             LocBox.Show("There is no saves.old backup to bring back yet. A backup is made the first time you press Install.",
                 "Re-Save", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
+        }
+        if (backups.Count > 1)
+        {
+            var picked = PickReSaveTargets(backups.Select(b => b.Label).ToList());
+            if (picked == null) return;
+            backups = backups.Where(b => picked.Contains(b.Label)).ToList();
         }
         var names = string.Join(", ", backups.Select(b => b.Label));
         if (LocBox.Show("Re-Save brings back the saves from before Install for: " + names + ". The current saves folder is deleted. Continue?",

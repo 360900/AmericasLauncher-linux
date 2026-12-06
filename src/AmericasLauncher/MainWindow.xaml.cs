@@ -57,6 +57,7 @@ public partial class MainWindow : Window
         LauncherUpdateStatusText.Text = $"Current version: v{version}";
 
         _config = _configService.Load();
+        CnfFolderOverride = _config.CnfFolder;
         _profiles = ConfigService.LoadProfiles();
         foreach (var id in CustomIds)
         {
@@ -82,11 +83,12 @@ public partial class MainWindow : Window
         GameExeBox.Text = _config.GameExe;
         AutoUpdateToggle.IsChecked = _config.AutoUpdate;
 
-        // Launcher language (English / Russian / Spanish / French / Turkish / Polish / Portuguese / Simplified Chinese / Italian).
+        // Restore the saved launcher language.
         _languageInit = true;
-        LanguageBox.SelectedIndex = _config.Language == Localizer.Russian ? 1 : _config.Language == Localizer.Spanish ? 2 : _config.Language == Localizer.French ? 3 : _config.Language == Localizer.Turkish ? 4 : _config.Language == Localizer.Polish ? 5 : _config.Language == Localizer.Portuguese ? 6 : _config.Language == Localizer.SimplifiedChinese ? 7 : _config.Language == Localizer.Italian ? 8 : 0;
+        LanguageBox.SelectedIndex = _config.Language == Localizer.Russian ? 1 : _config.Language == Localizer.Spanish ? 2 : _config.Language == Localizer.French ? 3 : _config.Language == Localizer.Turkish ? 4 : _config.Language == Localizer.Polish ? 5 : _config.Language == Localizer.Portuguese ? 6 : _config.Language == Localizer.SimplifiedChinese ? 7 : _config.Language == Localizer.Italian ? 8 : _config.Language == Localizer.Persian ? 9 : _config.Language == Localizer.Thai ? 10 : 0;
         _languageInit = false;
         Localizer.SetLanguage(_config.Language);
+        Localizer.Apply(this);
         UseRecommendedToggle.IsChecked = _config.UseRecommended;
         UseRecommendedToggle.Content = _config.UseRecommended ? "Recommended settings: ON" : "Recommended settings: OFF";
         AutoUpdateToggle.Content = _config.AutoUpdate ? "Auto Update: ON" : "Auto Update: OFF";
@@ -244,33 +246,33 @@ public partial class MainWindow : Window
         RecommendedTitleText.Text = $"{profile.Name} — {gpuLabel}";
         if (string.Equals(profile.Id, "nvidia", StringComparison.OrdinalIgnoreCase))
         {
-            RecommendedBodyText.Text = "Recommended settings are disabled for Darner (the runner manages its own settings).";
+            RecommendedBodyText.Text = Localizer.T("Recommended settings are disabled for Darner (the runner manages its own settings).");
             return;
         }
         if (gpu == "off")
         {
-            RecommendedBodyText.Text = "GPU is set to Off — recommended settings are disabled.";
+            RecommendedBodyText.Text = Localizer.T("GPU is set to Off — recommended settings are disabled.");
             return;
         }
         var preset = profile.PresetFor(gpu);
         if (preset == null)
         {
-            RecommendedBodyText.Text = "This runner has no recommended settings.";
+            RecommendedBodyText.Text = Localizer.T("This runner has no recommended settings.");
             return;
         }
 
         var sb = new System.Text.StringBuilder();
-        sb.AppendLine(preset.Summary);
-        if (!string.IsNullOrWhiteSpace(preset.Args)) sb.AppendLine().AppendLine($"Arguments: {preset.Args}");
+        sb.AppendLine(Localizer.T(preset.Summary));
+        if (!string.IsNullOrWhiteSpace(preset.Args)) sb.AppendLine().AppendLine(Localizer.T($"Arguments: {preset.Args}"));
         if (preset.Env.Count == 0)
         {
-            sb.AppendLine().Append("Environment variables: none.");
+            sb.AppendLine().Append(Localizer.T("Environment variables: none."));
         }
         else
         {
-            sb.AppendLine().AppendLine("Environment variables:");
+            sb.AppendLine().AppendLine(Localizer.T("Environment variables:"));
             foreach (var e in preset.Env)
-                sb.AppendLine($"  {e.Name} = {e.Value}").AppendLine($"      {e.Description}");
+                sb.AppendLine($"  {e.Name} = {e.Value}").AppendLine($"      {Localizer.T(e.Description)}");
         }
         RecommendedBodyText.Text = sb.ToString().TrimEnd();
     }
@@ -407,8 +409,13 @@ public partial class MainWindow : Window
                 RunnerService.PipelineCacheDir,
                 Path.Combine(localAppData, "darner"),
                 Path.Combine(localAppData, "victory"),   // the folder before the rename, if still there
-                Path.Combine(localAppData, "xcl")
+                Path.Combine(localAppData, "xcl"),
+                Path.Combine(localAppData, "revictory"),
+                CnfDefaultFolder,      // CNF (original), incl. the folder after a move
+                CnfCommunityFolder,    // Community CNF-Larp
+                CnfAmdFolder           // Larp-AMD
             ];
+            if (!string.IsNullOrWhiteSpace(CnfFolderOverride)) dirsToDelete = dirsToDelete.Append(CnfFolderOverride).ToArray();
 
             foreach (var dir in dirsToDelete.Distinct(StringComparer.OrdinalIgnoreCase))
             {
@@ -417,6 +424,14 @@ public partial class MainWindow : Window
             }
 
             _config.InstalledVersions.Clear();
+            _config.CnfFolder = "";
+            _config.CnfTag = "";
+            _config.CnfCommunityTag = "";
+            _config.CnfAmdTag = "";
+            CnfFolderOverride = "";
+            _cnfExpanded = false;
+            CnfDetailPanel.Visibility = Visibility.Collapsed;
+            UpdateCnfCards();
             _config.CustomRunnersDir = "";
             _config.CustomCacheDir = "";
             RunnerService.CustomRunnersRoot = "";
@@ -425,6 +440,7 @@ public partial class MainWindow : Window
 
             UpdateCustomDirBoxes();
             RefreshStorage_Click(this, new RoutedEventArgs());
+            UpdateCnfState();
             _ = CheckAllRunnersHealthAsync();
             _ = RefreshVersionAsync();
             LocBox.Show("Cool Start complete. All runners and local files have been reset.", "Cool Start", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -815,7 +831,7 @@ public partial class MainWindow : Window
         }
         var dlg = new OpenFileDialog
         {
-            Title = "Choose the darner.exe you added yourself",
+            Title = Localizer.T("Choose the darner.exe you added yourself"),
             Filter = "darner.exe|darner.exe",
             InitialDirectory = Directory.Exists(_config.NvidiaFolder) ? _config.NvidiaFolder : ""
         };
@@ -1188,6 +1204,7 @@ public partial class MainWindow : Window
             var text = new TextBox
             {
                 Width = 260,
+                FlowDirection = FlowDirection.LeftToRight,
                 HorizontalAlignment = HorizontalAlignment.Left,
                 ToolTip = def.Hint,
                 FontSize = 13
@@ -1789,7 +1806,7 @@ public partial class MainWindow : Window
         LaunchOptionsStatusText.Foreground = color;
     }
 
-    private sealed record RunnerStorageItem(RunnerProfile Profile, string Name, string SizeText, bool CanDelete);
+    private sealed record RunnerStorageItem(RunnerProfile? Profile, string Name, string SizeText, bool CanDelete, string Location = "");
 
     private async void RefreshStorage_Click(object sender, RoutedEventArgs e) => await RefreshStorageAsync();
 
@@ -1812,6 +1829,14 @@ public partial class MainWindow : Window
                     exists ? RunnerService.FormatBytes(bytes) : "Not installed",
                     exists);
             }).ToList();
+            // CNF is not a profile: its row shows the folder and can't be deleted from here.
+            var cnfBytes = RunnerService.GetDirectorySize(CnfFolderPath);
+            list.Add(new RunnerStorageItem(
+                null,
+                "CNF",
+                Directory.Exists(CnfFolderPath) ? RunnerService.FormatBytes(cnfBytes) : "Not installed",
+                false,
+                CnfFolderPath));
             return (cBytes, list);
         });
 
@@ -1824,6 +1849,28 @@ public partial class MainWindow : Window
         DarnerCachePathText.Text = darnerCache;
         DarnerCacheSizeText.Text = Directory.Exists(darnerCache) ? RunnerService.FormatBytes(darnerBytes) : "0 B";
         DeleteDarnerCacheButton.IsEnabled = Directory.Exists(darnerCache);
+
+        var cnfCache = CnfCacheDir;
+        var cnfCacheBytes = await Task.Run(() => RunnerService.GetDirectorySize(cnfCache));
+        CnfCachePathText.Text = cnfCache;
+        CnfCacheSizeText.Text = Directory.Exists(cnfCache) ? RunnerService.FormatBytes(cnfCacheBytes) : "0 B";
+        DeleteCnfCacheButton.IsEnabled = Directory.Exists(cnfCache);
+    }
+
+    /// <summary>%LOCALAPPDATA%\CNF-Larp\cache: the shared cache folder of CNF.</summary>
+    private static string CnfCacheDir => Path.Combine(CnfFolderPath, "cache");
+
+    private async void DeleteCnfCache_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            await Task.Run(() => RunnerService.DeleteDirectorySafe(CnfCacheDir));
+            await RefreshStorageAsync();
+        }
+        catch (Exception ex)
+        {
+            LocBox.Show("Failed to delete the CNF cache: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
     /// <summary>%LOCALAPPDATA%\darner\cache: the shared cache folder inside the Darner folder.</summary>
@@ -1930,7 +1977,7 @@ public partial class MainWindow : Window
         CheckLauncherUpdateButton.IsEnabled = false;
         OpenReleaseButton.Visibility = Visibility.Collapsed;
         LauncherUpdateStatusText.Text = "Checking for updates...";
-        LauncherUpdateStatusText.Foreground = Brushes.LightSlateGray;
+        LauncherUpdateStatusText.Foreground = new SolidColorBrush(Color.FromRgb(0x9A, 0xA9, 0xBC)); // Text.Secondary
 
         try
         {
@@ -1939,7 +1986,7 @@ public partial class MainWindow : Window
             LauncherUpdateStatusText.Text = res.Message;
             LauncherUpdateStatusText.Foreground = res.IsUpdateAvailable
                 ? Brushes.Orange
-                : res.HasRelease ? Brushes.LimeGreen : Brushes.LightSlateGray;
+                : res.HasRelease ? Brushes.LimeGreen : new SolidColorBrush(Color.FromRgb(0x9A, 0xA9, 0xBC)); // Text.Secondary
 
             _latestReleaseUrl = res.ReleaseUrl;
             _latestUpdate = res.IsUpdateAvailable ? res : null;
@@ -1952,7 +1999,7 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             LauncherUpdateStatusText.Text = "Could not check for updates: " + ex.Message;
-            LauncherUpdateStatusText.Foreground = Brushes.IndianRed;
+            LauncherUpdateStatusText.Foreground = new SolidColorBrush(Color.FromRgb(0xF8, 0x71, 0x71)); // Status.Danger
         }
         finally
         {
@@ -1977,7 +2024,7 @@ public partial class MainWindow : Window
             {
                 LauncherUpdateService.LogProblem($"manual update to {update.LatestVersion} failed: " + ex);
                 LauncherUpdateStatusText.Text = "Update failed: " + ex.Message;
-                LauncherUpdateStatusText.Foreground = Brushes.IndianRed;
+                LauncherUpdateStatusText.Foreground = new SolidColorBrush(Color.FromRgb(0xF8, 0x71, 0x71)); // Status.Danger
                 CheckLauncherUpdateButton.IsEnabled = true;
                 OpenReleaseButton.IsEnabled = true;
             }
@@ -2055,6 +2102,12 @@ public partial class MainWindow : Window
         _config.Language = language;
         _configService.Save(_config);
         Localizer.SetLanguage(language);
+        UpdateRecommendedText();
+        if (!CnfSaveOpenButton.IsEnabled)
+        {
+            CnfSavePathBox.Text = Localizer.T("Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh.");
+            CnfSavePathBox.FlowDirection = Localizer.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        }
     }
 
     private void AutoUpdate_Changed(object sender, RoutedEventArgs e)
@@ -2400,7 +2453,7 @@ public partial class MainWindow : Window
         var dlg = new OpenFileDialog
         {
             Title = Localizer.T("Select the game exe (Game.exe)"),
-            Filter = "Game executable (*.exe)|*.exe|All files|*.*"
+            Filter = Localizer.T("Game executable (*.exe)") + "|*.exe|" + Localizer.T("All files") + "|*.*"
         };
         if (!string.IsNullOrWhiteSpace(_config.GameFolder) && Directory.Exists(_config.GameFolder))
             dlg.InitialDirectory = _config.GameFolder;

@@ -972,6 +972,8 @@ public partial class MainWindow
         var ini = Path.Combine(here, "options.ini");
 
         // options.ini: `key = value` lines, `;` or `#` starts a comment. A key left out has the value below.
+        // Original CNF's scheme (bin\options.ps1) also has the output size, add-ons and bindings.ini; Larpcity's and Larp-AMD's have not.
+        var original = File.Exists(Path.Combine(bin, "options.ps1"));
         var opt = new Dictionary<string, string>
         {
             ["game_dir"] = "", ["frame_rate"] = "60", ["resolution"] = "default", ["stream_budget"] = "default", ["licenses"] = "all"
@@ -1021,13 +1023,13 @@ public partial class MainWindow
         env["LARP_CACHE_DIR"] = Proton.WinPath(Path.Combine(here, "cache"));
         env["LARP_DATA_DIR"] = Proton.WinPath(Path.Combine(here, "data"));
         env["LARP_FRAME_RATE"] = opt["frame_rate"];
-        if (opt["resolution"] != "default") env["LARP_RESOLUTION"] = opt["resolution"];
+        if (original && opt["resolution"] != "default") env["LARP_RESOLUTION"] = opt["resolution"];
         env["LARP_DLSS_PATH"] = Proton.WinPath(Path.Combine(bin, "dlss"));
         env["LARP_FSR_PATH"] = Proton.WinPath(Path.Combine(bin, "fsr"));
-        if (owned.Count > 0) env["LARP_OWNED"] = string.Join(',', owned.Select(n => CnfAddons[n]));
+        if (original && owned.Count > 0) env["LARP_OWNED"] = string.Join(',', owned.Select(n => CnfAddons[n]));
         // Mouse and keyboard as a pad while bindings.ini sits beside options.ini.
         var bindings = Path.Combine(here, "bindings.ini");
-        if (File.Exists(bindings)) env["LARP_MNK_BINDINGS"] = Proton.WinPath(bindings);
+        if (original && File.Exists(bindings)) env["LARP_MNK_BINDINGS"] = Proton.WinPath(bindings);
         // The fixed switches of the package's launch.ps1 ($env:LARP_TRAINER = '1' and the like).
         var ps1 = Path.Combine(bin, "launch.ps1");
         if (File.Exists(ps1))
@@ -1043,7 +1045,8 @@ public partial class MainWindow
         if (opt["stream_budget"] != "default") args += $" --stream-budget {opt["stream_budget"]}";
         args += " -- -skipToIIS";
         line($"game: {Proton.WinPath(title)}, as an Xbox Series {(seriesS ? "S" : "X")}");
-        line($"options.ini: {opt["frame_rate"]} frames a second, output size {opt["resolution"]}, stream budget {opt["stream_budget"]}, add-ons owned: {(owned.Count > 0 ? string.Join(", ", owned) : "none")}");
+        line(original ? $"options.ini: {opt["frame_rate"]} frames a second, output size {opt["resolution"]}, stream budget {opt["stream_budget"]}, add-ons owned: {(owned.Count > 0 ? string.Join(", ", owned) : "none")}"
+            : $"options.ini: {opt["frame_rate"]} frames a second, stream budget {opt["stream_budget"]}");
         var absent = CnfLibraries.Missing(bin);
         if (absent.Count > 0) line($"not in bin\\: {string.Join(", ", absent)} (the game runs without)");
         line($"log:  {log}");

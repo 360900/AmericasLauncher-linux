@@ -994,6 +994,11 @@ public partial class MainWindow
         // Mouse and keyboard as a pad while bindings.ini sits beside options.ini.
         var bindings = Path.Combine(here, "bindings.ini");
         if (File.Exists(bindings)) env["LARP_MNK_BINDINGS"] = Proton.WinPath(bindings);
+        // The fixed switches of the package's launch.ps1 ($env:LARP_TRAINER = '1' and the like).
+        var ps1 = Path.Combine(bin, "launch.ps1");
+        if (File.Exists(ps1))
+            foreach (var m in File.ReadLines(ps1).Select(l => System.Text.RegularExpressions.Regex.Match(l, @"^\s*\$env:(LARP_\w+)\s*=\s*'([^']*)'\s*$")))
+                if (m.Success && env.GetValueOrDefault(m.Groups[1].Value) == null) env[m.Groups[1].Value] = m.Groups[2].Value;
 
         var logs = Path.Combine(here, "logs");
         foreach (var d in new[] { Path.Combine(here, "cache"), Path.Combine(here, "data"), logs }) Directory.CreateDirectory(d);

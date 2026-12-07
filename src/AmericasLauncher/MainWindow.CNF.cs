@@ -829,7 +829,8 @@ public partial class MainWindow
         _cnfNote = null;
         UpdateCnfState();
         CnfLog($"> {script}");
-        if (CnfIsCommunity) WatchCnfGameExit(CnfFolderPath, watch.Token);
+        // Linux: the run below ends with larp.exe, and its finally rereads settings.ini.
+        if (CnfIsCommunity && !OperatingSystem.IsLinux()) WatchCnfGameExit(CnfFolderPath, watch.Token);
         try
         {
             // The script prints "exit N" when the game has closed and then waits at a pause. The pause prompt has no line

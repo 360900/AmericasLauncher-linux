@@ -176,6 +176,7 @@ public static class ProcessRunner
         {
             if (!closeInput) setInputSender(null);
         }
+        Proton.MemoryLimitHit(psi, log);
         return process.ExitCode;
     }
 

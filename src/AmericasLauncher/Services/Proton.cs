@@ -231,8 +231,8 @@ public static class Proton
     }
 
     /// <summary>
-    /// Runs the start in a systemd scope limited to the RAM available now less AL_KEEP_FREE_MB (4096; 0: no limit),
-    /// without swap: a runner that outgrows it is stopped instead of the whole system freezing.
+    /// Runs the start in a systemd scope whose RAM is the RAM available now less AL_KEEP_FREE_MB (4096; 0: no limit):
+    /// past it the runner swaps, as Windows uses its page file, and the rest of the system keeps its RAM.
     /// Nothing changes without systemd-run or a user session that takes the scope.
     /// </summary>
     private static void LimitMemory(ProcessStartInfo psi, Action<string>? log)
@@ -240,12 +240,36 @@ public static class Proton
         var keep = psi.Environment.TryGetValue("AL_KEEP_FREE_MB", out var set) && int.TryParse(set, out var mb) ? mb : 4096;
         if (keep <= 0 || Tools.Find("systemd-run") is not { } run || AvailableMb() is not { } available) return;
         var limit = Math.Max(available - keep, 1024);
-        string[] scope = ["--user", "--scope", "--quiet", "-p", $"MemoryMax={limit}M", "-p", "MemorySwapMax=0", "--"];
+        string[] scope = ["--user", "--scope", "--quiet", "-p", $"MemoryMax={limit}M", "--"];
         if (!Runs(run, [.. scope, "true"])) return;
         psi.ArgumentList.Insert(0, psi.FileName);
         for (var i = scope.Length - 1; i >= 0; i--) psi.ArgumentList.Insert(0, scope[i]);
+        // Named, so MemoryLimitHit can ask systemd how it ended.
+        psi.ArgumentList.Insert(0, $"{ScopeArg}{Environment.ProcessId}-{Interlocked.Increment(ref _scopes)}");
         psi.FileName = run;
-        log?.Invoke($"Memory limit for this start: {limit / 1024.0:0.0} GB ({available / 1024.0:0.0} GB of RAM are free). If the game closes while it loads, close other programs first.");
+        log?.Invoke($"Memory limit for this start: {limit / 1024.0:0.0} GB of RAM ({available / 1024.0:0.0} GB are free); past it the game uses swap.");
+    }
+
+    private const string ScopeArg = "--unit=americas-launcher-";
+    private static int _scopes;
+
+    /// <summary>After a start LimitMemory capped: logs when the limit stopped it (RAM and swap used up), and clears the scope.</summary>
+    public static void MemoryLimitHit(ProcessStartInfo psi, Action<string>? log)
+    {
+        if (psi.ArgumentList.FirstOrDefault(a => a.StartsWith(ScopeArg, StringComparison.Ordinal)) is not { } arg
+            || Tools.Find("systemctl") is not { } ctl) return;
+        var unit = arg["--unit=".Length..] + ".scope";
+        try
+        {
+            using var p = Process.Start(new ProcessStartInfo(ctl, ["--user", "show", "-p", "Result", "--value", unit]) { RedirectStandardOutput = true })!;
+            var result = p.StandardOutput.ReadToEnd().Trim();
+            p.WaitForExit(5000);
+            if (result == "oom-kill")
+                log?.Invoke("[!!] The game was stopped: it used up the memory limit of this start and the swap. Close other programs " +
+                    "or add swap, then try again (AL_KEEP_FREE_MB in the launch options sets how much RAM stays free; 0: no limit).");
+        }
+        catch (Exception) { }
+        Runs(ctl, ["--user", "reset-failed", unit]);
     }
 
     /// <summary>MemAvailable of /proc/meminfo in MB, or null if it cannot be read.</summary>

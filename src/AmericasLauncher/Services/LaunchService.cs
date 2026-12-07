@@ -146,6 +146,7 @@ public sealed class LaunchService
                 tailDone.Cancel();
                 tail?.Wait(2000);
                 log($"Process exited with code {process.ExitCode}.");
+                Proton.MemoryLimitHit(psi, log);
             }
             catch { /* ignore if window already closed */ }
 

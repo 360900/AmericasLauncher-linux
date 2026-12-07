@@ -119,7 +119,7 @@ public partial class MainWindow
             if (releases.ValueKind == JsonValueKind.Array)
                 foreach (var release in releases.EnumerateArray())
                 {
-                    var url = CommunityDownloadUrl(CnfActive, release);
+                    var url = CnfLinuxBuild ? CommunityLinuxUrl(release) : CommunityDownloadUrl(CnfActive, release);
                     if (url.Length == 0) continue;
                     _cnfLatestTag = JsonText(release, "tag_name");
                     _cnfLatestUrl = url;

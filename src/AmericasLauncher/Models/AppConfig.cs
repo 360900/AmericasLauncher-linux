@@ -12,6 +12,8 @@ public sealed class AppConfig
     public string CnfTag { get; set; } = "";
     public string CnfCommunityTag { get; set; } = "";
     public string CnfAmdTag { get; set; } = "";
+    /// <summary>Linux: the installed Community CNF-Larp is its Linux build (Play runs its linux/run.sh).</summary>
+    public bool CnfCommunityLinux { get; set; }
     /// <summary>The community fix (gamingwithhomie/larp) applied to CNF's larp.exe; empty when none. Cleared when the normal runner is installed.</summary>
     public string CnfFixTag { get; set; } = "";
     /// <summary>The CNF-Larp folder the user chose or moved it to; empty = %LOCALAPPDATA%\CNF-Larp.</summary>

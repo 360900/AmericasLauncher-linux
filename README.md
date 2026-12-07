@@ -159,6 +159,7 @@ Download `AmericasLauncher-vX.Y.Z-linux-x64.AppImage` (or the `.tar.gz`) from th
 - Needs a Vulkan driver with D3D12 support (vkd3d-proton). On NVIDIA the known vkd3d-proton fixes are set automatically.
 - With systemd, a game start may use the RAM that is free at that moment less 4 GB, without swap: a game that needs more is stopped instead of freezing the system. Set `AL_KEEP_FREE_MB` in the runner's launch options to keep another amount free (`0`: no limit).
 - Game data (saves, mods, caches) is in the prefix: `~/.local/share/AmericasLauncher/prefix/drive_c/users/steamuser/AppData/Local`.
+- Larpcity (Community): **Install old** also lists its Linux builds. Play starts their `linux/run.sh`, which picks a Proton (Steam's or GE-Proton) and uses its own prefix in `~/.local/share/larp`; saves and settings stay in the CNF folder. It needs `winetricks`, which Install sets up like the other tools.
 
 To build: `dotnet run --project src/AmericasLauncher.Linux` (.NET 10 SDK), or `packaging/linux/build.sh <version>` for the AppImage and tar.gz.
 

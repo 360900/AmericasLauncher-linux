@@ -235,7 +235,8 @@ public static class Proton
     /// without swap: a runner that outgrows it is stopped instead of the whole system freezing.
     /// Nothing changes without systemd-run or a user session that takes the scope.
     /// </summary>
-    private static void LimitMemory(ProcessStartInfo psi, Action<string>? log)
+    /// <remarks>Needs the arguments in ArgumentList.</remarks>
+    public static void LimitMemory(ProcessStartInfo psi, Action<string>? log)
     {
         var keep = psi.Environment.TryGetValue("AL_KEEP_FREE_MB", out var set) && int.TryParse(set, out var mb) ? mb : 4096;
         if (keep <= 0 || Tools.Find("systemd-run") is not { } run || AvailableMb() is not { } available) return;

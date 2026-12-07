@@ -427,6 +427,7 @@ public partial class MainWindow : Window
             _config.CnfFolder = "";
             _config.CnfTag = "";
             _config.CnfCommunityTag = "";
+            _config.CnfCommunityLinux = false;
             _config.CnfAmdTag = "";
             CnfFolderOverride = "";
             _cnfExpanded = false;

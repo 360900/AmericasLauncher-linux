@@ -109,6 +109,8 @@ public static class ProcessRunner
     /// returns (curl's <c>--progress-bar</c>) shows up in the log as it moves (at most about once a second).
     /// With <paramref name="closeInput"/> the process's input is closed right away: a <c>pause</c> or a prompt
     /// then returns at once instead of waiting for a key nobody can press.
+    /// <paramref name="argumentList"/> is used in place of <paramref name="arguments"/> when given. With
+    /// <paramref name="limitMemory"/> a start that is not a .exe gets the memory limit a .exe gets (Linux).
     /// </summary>
     public static async Task<int> RunInteractiveAsync(
         string fileName, string arguments, string? workingDirectory,
@@ -116,7 +118,9 @@ public static class ProcessRunner
         CancellationToken ct = default,
         IReadOnlyDictionary<string, string?>? environment = null,
         bool closeInput = false,
-        Action<string>? partial = null)
+        Action<string>? partial = null,
+        IEnumerable<string>? argumentList = null,
+        bool limitMemory = false)
     {
         var psi = new ProcessStartInfo
         {
@@ -129,9 +133,11 @@ public static class ProcessRunner
             CreateNoWindow = true
         };
         if (!string.IsNullOrEmpty(workingDirectory)) psi.WorkingDirectory = workingDirectory;
+        foreach (var a in argumentList ?? []) psi.ArgumentList.Add(a);
         NoGitPrompts(psi.Environment);
         if (environment != null) LaunchOptionsService.Apply(psi.Environment, environment);
         if (fileName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) await Proton.EnsureAsync(log, ct);
+        else if (limitMemory && OperatingSystem.IsLinux()) Proton.LimitMemory(psi, log);
 
         using var process = new Process { StartInfo = Proton.Wrap(psi, log) };
         process.Start();

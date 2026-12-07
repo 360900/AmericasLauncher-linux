@@ -893,7 +893,7 @@ public partial class MainWindow
         Action<string> line, CancellationToken ct)
     {
         // umu-run, and a GE-Proton for a computer without Steam's.
-        if (!await Proton.EnsureAsync(line, ct)) return 1;
+        await Proton.EnsureAsync(line, ct);
         if (Tools.Find("umu-run") == null) env["PATH"] = Path.GetDirectoryName(Proton.UmuRun) + ":" + Environment.GetEnvironmentVariable("PATH");
         var linux = Path.Combine(here, "linux");
         List<string> setup = [Path.Combine(linux, "setup.sh")];

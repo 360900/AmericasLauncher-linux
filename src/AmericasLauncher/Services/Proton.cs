@@ -37,13 +37,14 @@ public static class Proton
     private static string System32 => Path.Combine(Paths.Prefix, "drive_c", "windows", "system32");
     private static bool Ready => UmuRun != null && Directory.Exists(System32) && (HasDxc || _dxcFailed) && (HasD3dCompiler || _d3dCompilerFailed);
 
-    /// <summary>Gets what Wrap needs: umu-run, the prefix and DXC in it. Returns false if umu-run is missing.</summary>
-    public static async Task<bool> EnsureAsync(Action<string> log, CancellationToken ct = default)
+    /// <summary>Gets what Wrap needs: umu-run, the prefix and DXC in it. Throws when umu-run or the prefix is missing.</summary>
+    public static async Task EnsureAsync(Action<string> log, CancellationToken ct = default)
     {
-        if (!OperatingSystem.IsLinux()) return true;
+        if (!OperatingSystem.IsLinux()) return;
         await EnsureDxcAsync(log, ct);
         await EnsureD3dCompilerAsync(log, ct);
-        if (!await EnsureUmuAsync(log, ct)) return false;
+        if (!await EnsureUmuAsync(log, ct))
+            throw new InvalidOperationException("umu-run was not found and could not be downloaded. Install umu-launcher (and python3) with your package manager.");
         if (!Directory.Exists(System32))
         {
             log("[..] Setting up the Proton prefix (first start only; it also downloads GE-Proton if it is missing, about 600 MB)...");
@@ -52,11 +53,12 @@ public static class Proton
             SetEnv(psi);
             using var p = Process.Start(psi)!;
             await p.WaitForExitAsync(ct);
-            log(Directory.Exists(System32) ? "[ok] Proton prefix ready." : $"[!!] The Proton prefix was not created (exit code {p.ExitCode}).");
+            if (!Directory.Exists(System32))
+                throw new InvalidOperationException($"the Proton prefix was not created in {Paths.Prefix} (umu-run exit code {p.ExitCode}). Check the free disk space and the network, then try again.");
+            log("[ok] Proton prefix ready.");
         }
         InstallDxc();
         InstallD3dCompiler();
-        return true;
     }
 
     /// <summary>Copies DXC into the prefix's system32: the runners load it by name from there.</summary>
@@ -210,11 +212,11 @@ public static class Proton
     public static ProcessStartInfo Wrap(ProcessStartInfo psi, Action<string>? log = null)
     {
         if (!OperatingSystem.IsLinux() || !psi.FileName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) return psi;
-        if (!Ready) EnsureAsync(_ => { }).GetAwaiter().GetResult();   // callers normally await EnsureAsync first
+        // Callers await EnsureAsync first: waiting for it here would block the UI thread it needs.
+        if (!Ready) throw new InvalidOperationException("Proton is not set up: start again to set it up.");
         InstallDxc();
         InstallD3dCompiler();
-        var umu = UmuRun ?? throw new InvalidOperationException(
-            "umu-run was not found and could not be downloaded. Install umu-launcher (and python3) with your package manager.");
+        var umu = UmuRun!;
 
         var args = new List<string> { psi.FileName };
         args.AddRange(psi.ArgumentList.Count > 0 ? psi.ArgumentList : SplitArgs(psi.Arguments));

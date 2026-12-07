@@ -639,13 +639,13 @@
                                         <StackPanel>
                                             <TextBlock Text="Recommended Runners for now" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
                                             <TextBlock Text="NVIDIA" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Community CNF-Larp"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larpcity (Community)"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Original CNF"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Darner"/>
                                             <TextBlock Text="AMD" FontSize="14" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,10,0,4"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larp-AMD"/>
                                             <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  ReVIctory"/>
-                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Community CNF-Larp"/>
+                                            <TextBlock FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" Text="•  Larpcity (Community)"/>
                                         </StackPanel>
                                     </Border>
                                 </StackPanel>
@@ -1230,7 +1230,6 @@
                     <StackPanel>
                       <TextBlock VerticalAlignment="Center">
                         <Run Text="CNF" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
-                        <Run Text="  by recklessfish" FontSize="11.5" FontWeight="Normal" Foreground="#94A3B8"/>
                       </TextBlock>
                       <TextBlock x:Name="CnfHeaderDescription" Text="Install downloads larp.zip, extracts it and then writes your Game Folder into options.ini. Play starts bin\larp.exe through Proton." FontSize="12.5" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,12"/>
 
@@ -1243,7 +1242,7 @@
                         </Border>
                         <Border x:Name="CnfCardCommunity" Grid.Column="1" Margin="8,0,8,0" Padding="18,16" Cursor="Hand" Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" PointerPressed="CnfCardCommunity_Click">
                           <StackPanel>
-                            <TextBlock Text="Community CNF-Larp" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <TextBlock Text="Larpcity (Community)" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
                             <TextBlock Text="Community CNF-Larp" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
                           </StackPanel>
                         </Border>
@@ -1556,7 +1555,7 @@
                         <Border Background="{DynamicResource Surface.Card}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,16">
                             <Expander Theme="{StaticResource CardExpanderStyle}" IsExpanded="False">
                                 <Expander.Header>
-                                    <TextBlock Text="Community CNF-Larp save folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
+                                    <TextBlock Text="Larpcity (Community) save folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
                                 </Expander.Header>
                                 <StackPanel>
                                     <TextBlock Text="Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here."
@@ -1624,76 +1623,133 @@
                         </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0" MaxWidth="820" HorizontalAlignment="Left" Width="820">
                         <TextBlock Text="Mods" FontSize="32" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,12"/>
-                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,0,0,16">
+
+                        <Border Background="{DynamicResource Surface.Card}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,16">
+                        <Expander Theme="{StaticResource CardExpanderStyle}" IsExpanded="False">
+                          <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="Darner Mods Folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                <TextBlock Text="%LOCALAPPDATA%\darner\mods. The launcher creates it if it is missing. The runner loads every .dll in it at the next start. The folder cannot be changed here."
-                                           FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
-                                <TextBox x:Name="ModsPathBox" FlowDirection="LeftToRight" IsReadOnly="True" Theme="{StaticResource ModernTextBox}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Margin="0,0,0,10"/>
-                                <WrapPanel Margin="0,0,0,12">
-                                    <Button x:Name="ModsOpenButton" Theme="{StaticResource PatriotBlueButton}" Content="Open mods folder" Margin="0,0,10,0" Click="ModsOpen_Click"/>
-                                    <Button Theme="{StaticResource SecondaryButton}" Content="Refresh" Margin="0,0,10,0" Click="ModsRefresh_Click"/>
-                                    <Button Theme="{StaticResource SecondaryButton}" Content="Clear all mods" Click="ModsClear_Click"/>
-                                </WrapPanel>
+                              <TextBlock Text="Darner Mods Folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
+                              <TextBlock Text="%LOCALAPPDATA%\darner\mods. The launcher creates it if it is missing. The runner loads every .dll in it at the next start. The folder cannot be changed here."
+                                         FontSize="12" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                             </StackPanel>
+                          </Expander.Header>
+                          <StackPanel Margin="0,12,0,0">
+                            <TextBox x:Name="ModsPathBox" FlowDirection="LeftToRight" IsReadOnly="True" Theme="{StaticResource ModernTextBox}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Margin="0,0,0,10"/>
+                            <WrapPanel Margin="0,0,0,4">
+                                <Button x:Name="ModsOpenButton" Theme="{StaticResource PatriotBlueButton}" Content="Open mods folder" Margin="0,0,10,0" Click="ModsOpen_Click"/>
+                                <Button Theme="{StaticResource SecondaryButton}" Content="Refresh" Margin="0,0,10,0" Click="ModsRefresh_Click"/>
+                                <Button Theme="{StaticResource SecondaryButton}" Content="Clear all mods" Click="ModsClear_Click"/>
+                            </WrapPanel>
+                          </StackPanel>
+                        </Expander>
                         </Border>
 
-                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16">
+                        <Border Background="{DynamicResource Surface.Card}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,16">
+                        <Expander Theme="{StaticResource CardExpanderStyle}" IsExpanded="False">
+                          <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="VIctory Based Runners Mods Folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                <TextBlock Text="%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here."
-                                           FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
-                                <TextBox x:Name="ModsVicPathBox" FlowDirection="LeftToRight" IsReadOnly="True" Theme="{StaticResource ModernTextBox}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Margin="0,0,0,10"/>
-                                <WrapPanel Margin="0,0,0,12">
-                                    <Button x:Name="ModsVicOpenButton" Theme="{StaticResource PatriotBlueButton}" Content="Open mods folder" Margin="0,0,10,0" Click="ModsVicOpen_Click"/>
-                                    <Button Theme="{StaticResource SecondaryButton}" Content="Refresh" Margin="0,0,10,0" Click="ModsVicRefresh_Click"/>
-                                    <Button Theme="{StaticResource SecondaryButton}" Content="Clear all mods" Click="ModsVicClear_Click"/>
-                                </WrapPanel>
+                              <TextBlock Text="VIctory Based Runners Mods Folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
+                              <TextBlock Text="%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here."
+                                         FontSize="12" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                             </StackPanel>
+                          </Expander.Header>
+                          <StackPanel Margin="0,12,0,0">
+                            <TextBox x:Name="ModsVicPathBox" FlowDirection="LeftToRight" IsReadOnly="True" Theme="{StaticResource ModernTextBox}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Margin="0,0,0,10"/>
+                            <WrapPanel Margin="0,0,0,4">
+                                <Button x:Name="ModsVicOpenButton" Theme="{StaticResource PatriotBlueButton}" Content="Open mods folder" Margin="0,0,10,0" Click="ModsVicOpen_Click"/>
+                                <Button Theme="{StaticResource SecondaryButton}" Content="Refresh" Margin="0,0,10,0" Click="ModsVicRefresh_Click"/>
+                                <Button Theme="{StaticResource SecondaryButton}" Content="Clear all mods" Click="ModsVicClear_Click"/>
+                            </WrapPanel>
+                          </StackPanel>
+                        </Expander>
                         </Border>
-                        <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">
+
+                        <Border Background="{DynamicResource Surface.Card}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,16">
+                        <Expander Theme="{StaticResource CardExpanderStyle}" IsExpanded="False">
+                          <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="CNF Mods Folder" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                <TextBlock Text="The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here."
-                                           FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,10"/>
-                                <TextBox x:Name="CnfModsPathBox" FlowDirection="LeftToRight" IsReadOnly="True" Theme="{StaticResource ModernTextBox}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Margin="0,0,0,10"/>
-                                <WrapPanel Margin="0,0,0,10">
-                                    <Button x:Name="CnfModsOpenButton" Theme="{StaticResource PatriotBlueButton}" Content="Open mods folder" Click="CnfModsOpen_Click"/>
-                                </WrapPanel>
-                                <TextBlock Text="Mods for CNF may not work yet. This has not been tested."
-                                           FontSize="13" FontWeight="SemiBold" Foreground="#FBBF24" TextWrapping="Wrap"/>
+                              <TextBlock Text="Original CNF Mods Folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
+                              <TextBlock Text="The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here."
+                                         FontSize="12" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                              <TextBlock Text="Mods for Original CNF do not work yet. This has not been tested."
+                                         FontSize="13" FontWeight="SemiBold" Foreground="#EF4444" TextWrapping="Wrap" Margin="0,6,0,0"/>
                             </StackPanel>
+                          </Expander.Header>
+                          <StackPanel Margin="0,12,0,0">
+                            <TextBox x:Name="CnfModsPathBox" FlowDirection="LeftToRight" IsReadOnly="True" Theme="{StaticResource ModernTextBox}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Margin="0,0,0,10"/>
+                            <WrapPanel Margin="0,0,0,4">
+                                <Button x:Name="CnfModsOpenButton" Theme="{StaticResource PatriotBlueButton}" Content="Open mods folder" Margin="0,0,10,0" Click="CnfModsOpen_Click"/>
+                                <Button Theme="{StaticResource SecondaryButton}" Content="Refresh" Margin="0,0,10,0" Click="CnfModsRefresh_Click"/>
+                                <Button Theme="{StaticResource SecondaryButton}" Content="Clear all mods" Click="CnfModsClear_Click"/>
+                            </WrapPanel>
+                          </StackPanel>
+                        </Expander>
+                        </Border>
+
+                        <Border Background="{DynamicResource Surface.Card}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,16">
+                        <Expander Theme="{StaticResource CardExpanderStyle}" IsExpanded="False">
+                          <Expander.Header>
+                            <StackPanel>
+                              <TextBlock Text="Larpcity (Community) Mods Folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
+                              <TextBlock Text="The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here."
+                                         FontSize="12" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            </StackPanel>
+                          </Expander.Header>
+                          <StackPanel Margin="0,12,0,0">
+                            <TextBox x:Name="ModsCommunityPathBox" FlowDirection="LeftToRight" IsReadOnly="True" Theme="{StaticResource ModernTextBox}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Margin="0,0,0,10"/>
+                            <WrapPanel Margin="0,0,0,4">
+                                <Button x:Name="ModsCommunityOpenButton" Theme="{StaticResource PatriotBlueButton}" Content="Open mods folder" Margin="0,0,10,0" Click="ModsCommunityOpen_Click"/>
+                                <Button Theme="{StaticResource SecondaryButton}" Content="Refresh" Margin="0,0,10,0" Click="ModsCommunityRefresh_Click"/>
+                                <Button Theme="{StaticResource SecondaryButton}" Content="Clear all mods" Click="ModsCommunityClear_Click"/>
+                            </WrapPanel>
+                          </StackPanel>
+                        </Expander>
+                        </Border>
+
+                        <Border Background="{DynamicResource Surface.Card}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="1" CornerRadius="16" Padding="20,16" Margin="0,0,0,16">
+                        <Expander Theme="{StaticResource CardExpanderStyle}" IsExpanded="False">
+                          <Expander.Header>
+                            <StackPanel>
+                              <TextBlock Text="Larp-AMD Mods Folder" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
+                              <TextBlock Text="The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here."
+                                         FontSize="12" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            </StackPanel>
+                          </Expander.Header>
+                          <StackPanel Margin="0,12,0,0">
+                            <TextBox x:Name="ModsAmdPathBox" FlowDirection="LeftToRight" IsReadOnly="True" Theme="{StaticResource ModernTextBox}" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Margin="0,0,0,10"/>
+                            <WrapPanel Margin="0,0,0,4">
+                                <Button x:Name="ModsAmdOpenButton" Theme="{StaticResource PatriotBlueButton}" Content="Open mods folder" Margin="0,0,10,0" Click="ModsAmdOpen_Click"/>
+                                <Button Theme="{StaticResource SecondaryButton}" Content="Refresh" Margin="0,0,10,0" Click="ModsAmdRefresh_Click"/>
+                                <Button Theme="{StaticResource SecondaryButton}" Content="Clear all mods" Click="ModsAmdClear_Click"/>
+                            </WrapPanel>
+                          </StackPanel>
+                        </Expander>
                         </Border>
                     </StackPanel>
 
-                        <!-- Auto Mod Installer: a list of mods (see MainWindow.ViceX.cs and MainWindow.WorldSmith.cs) -->
-                        <StackPanel Grid.Column="1" Margin="16,0,0,16">
+                                                <StackPanel Grid.Column="1" Margin="16,0,0,16">
                         <TextBlock Text="Auto Mod Installer" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC" Margin="4,0,0,10"/>
                         <Border Background="#E0212838" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="12" Padding="20,16" VerticalAlignment="Stretch">
                             <StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="ViceX-Darner" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                        <Button x:Name="ViceXInstallButton" Theme="{StaticResource PatriotBlueButton}" Content="Install" Margin="0,0,10,0" Click="ViceXInstall_Click"/>
-                                        <Button x:Name="ViceXCheckButton" Theme="{StaticResource SecondaryButton}" Content="Check for updates" Margin="0,0,10,0" Click="ViceXCheck_Click"/>
-                                        <Button x:Name="ViceXGitHubButton" Theme="{StaticResource SecondaryButton}" Content="GitHub" Margin="0,0,10,0" Click="ViceXGitHub_Click"/>
-                                        <Button x:Name="ViceXDeleteButton" Theme="{StaticResource SecondaryButton}" Content="Delete" Click="ViceXDelete_Click"/>
-                                    </StackPanel>
-                                    <TextBlock x:Name="ViceXStatusText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,10,0,0"/>
-                                    <TextBlock x:Name="ViceXRunnersText" FontSize="12" Foreground="#E2E8F0" TextWrapping="Wrap" Margin="0,8,0,0" Text="Not installed for any runner."/>
+                                <TextBlock Text="World Smith Trainer VI" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                <TextBlock Text="Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included."
+                                           FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <Button x:Name="WorldSmithInstallButton" Theme="{StaticResource PatriotBlueButton}" Content="Install ▾" Margin="0,0,10,0" Click="WorldSmithInstallMenu_Click"/>
+                                    <Popup x:Name="WorldSmithInstallMenu" PlacementTarget="{Binding #WorldSmithInstallButton}" Placement="BottomEdgeAlignedLeft" IsLightDismissEnabled="True">
+                                      <Border Background="#1A2030" BorderBrush="#2E3A52" BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,4,0,0">
+                                        <StackPanel MinWidth="170">
+                                          <Button Theme="{StaticResource SecondaryButton}" Content="Install" Margin="0,0,0,6" ToolTip.Tip="Downloads the newest worldsmith.dll." Click="WorldSmithInstallLatest_Click"/>
+                                          <Button Theme="{StaticResource SecondaryButton}" Content="Install old" ToolTip.Tip="Pick any release." Click="WorldSmithInstallOld_Click"/>
+                                        </StackPanel>
+                                      </Border>
+                                    </Popup>
+                                    <Button x:Name="WorldSmithCheckButton" Theme="{StaticResource SecondaryButton}" Content="Check for updates" Margin="0,0,10,0" Click="WorldSmithCheck_Click"/>
+                                    <Button x:Name="WorldSmithGitHubButton" Theme="{StaticResource SecondaryButton}" Content="GitHub" Margin="0,0,10,0" Click="WorldSmithGitHub_Click"/>
+                                    <Button x:Name="WorldSmithDeleteButton" Theme="{StaticResource SecondaryButton}" Content="Delete" Click="WorldSmithDelete_Click"/>
                                 </StackPanel>
-                                <Separator Margin="0,18,0,18" Background="#2E3A52"/>
-                                <StackPanel>
-                                    <TextBlock Text="World Smith Trainer VI" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
-                                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                                        <Button x:Name="WorldSmithInstallButton" Theme="{StaticResource PatriotBlueButton}" Content="Install" Margin="0,0,10,0" Click="WorldSmithInstall_Click"/>
-                                        <Button x:Name="WorldSmithCheckButton" Theme="{StaticResource SecondaryButton}" Content="Check for updates" Margin="0,0,10,0" Click="WorldSmithCheck_Click"/>
-                                        <Button x:Name="WorldSmithGitHubButton" Theme="{StaticResource SecondaryButton}" Content="GitHub" Margin="0,0,10,0" Click="WorldSmithGitHub_Click"/>
-                                        <Button x:Name="WorldSmithDeleteButton" Theme="{StaticResource SecondaryButton}" Content="Delete" Click="WorldSmithDelete_Click"/>
-                                    </StackPanel>
-                                    <TextBlock x:Name="WorldSmithStatusText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,10,0,0"/>
-                                    <TextBlock x:Name="WorldSmithRunnersText" FontSize="12" Foreground="#E2E8F0" TextWrapping="Wrap" Margin="0,8,0,0" Text="Not installed for any runner."/>
-                                </StackPanel>
+                                <TextBlock x:Name="WorldSmithStatusText" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                                <TextBlock x:Name="WorldSmithRunnersText" FontSize="12" Foreground="#E2E8F0" TextWrapping="Wrap" Margin="0,8,0,0" Text="Not installed for any runner."/>
                             </StackPanel>
                         </Border>
                         <Border Background="#33EF4444" BorderBrush="#EF4444" BorderThickness="2" CornerRadius="12" Padding="20,16" Margin="0,16,0,0">

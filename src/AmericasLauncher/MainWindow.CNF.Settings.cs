@@ -112,6 +112,55 @@ public partial class MainWindow
         }
     }
 
+    /// <summary>True while a larp.exe from the runner's bin folder is running. Unreadable processes count as running.</summary>
+    private static bool CnfGameRunning(string folder)
+    {
+        var bin = Path.Combine(folder, "bin") + Path.DirectorySeparatorChar;
+        foreach (var process in System.Diagnostics.Process.GetProcessesByName("larp"))
+        {
+            try
+            {
+                if (process.MainModule?.FileName is string file && file.StartsWith(bin, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            catch (Exception)
+            {
+                return true;
+            }
+            finally
+            {
+                process.Dispose();
+            }
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Community CNF-Larp and Larp-AMD: watches the game process after Play. When the game that was seen running has closed,
+    /// settings.ini is read again and the page shows what it holds. Stops when the token is cancelled.
+    /// </summary>
+    private void WatchCnfGameExit(string folder, CancellationToken token)
+    {
+        _ = Task.Run(async () =>
+        {
+            var seen = false;
+            try
+            {
+                while (!token.IsCancellationRequested)
+                {
+                    await Task.Delay(2000, token);
+                    if (CnfGameRunning(folder)) seen = true;
+                    else if (seen)
+                    {
+                        await Dispatcher.InvokeAsync(LoadCnfSettings);
+                        return;
+                    }
+                }
+            }
+            catch (OperationCanceledException) { }
+        });
+    }
+
     /// <summary>Key / value pairs of an ini text (comments after ; or # are dropped).</summary>
     private static Dictionary<string, string> ParseIniValues(string text)
     {

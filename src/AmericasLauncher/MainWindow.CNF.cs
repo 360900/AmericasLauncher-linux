@@ -531,7 +531,7 @@ public partial class MainWindow
         _cnfBusy = true;
         _cnfNote = "Loading releases...";
         UpdateCnfState();
-        var list = new List<(string Tag, string Url, bool Pre)>();
+        var list = new List<(string Tag, string Url, bool Pre, string Label)>();
         try
         {
             var releases = CnfIsCommunity
@@ -541,10 +541,17 @@ public partial class MainWindow
                 foreach (var release in releases.EnumerateArray())
                 {
                     var tag = JsonText(release, "tag_name");
-                    var url = CnfIsCommunity ? CommunityDownloadUrl(CnfActive, release) : CnfAssetUrl(release);
-                    if (tag.Length == 0 || url.Length == 0) continue;
+                    if (tag.Length == 0) continue;
                     var pre = release.TryGetProperty("prerelease", out var p) && p.ValueKind == System.Text.Json.JsonValueKind.True;
-                    list.Add((tag, url, pre));
+                    if (CnfActive == CnfRunner.Community)
+                    {
+                        foreach (var (build, buildUrl) in CommunityBuilds(release))
+                            list.Add((tag, buildUrl, pre, tag + " " + build));
+                        continue;
+                    }
+                    var url = CnfIsCommunity ? CommunityDownloadUrl(CnfActive, release) : CnfAssetUrl(release);
+                    if (url.Length == 0) continue;
+                    list.Add((tag, url, pre, tag));
                 }
         }
         catch (Exception ex)
@@ -565,9 +572,12 @@ public partial class MainWindow
 
         var win = NewDialog("Install an older version", 520, 560);
         var stack = new StackPanel();
-        foreach (var (tag, url, pre) in list)
+        foreach (var (tag, url, pre, baseLabel) in list)
         {
-            var label = tag + (pre ? "  (experimental)" : "") + (string.Equals(tag, CnfActiveTag, StringComparison.OrdinalIgnoreCase) ? "  (installed)" : "");
+            // The installed mark goes on the Windows build of the installed tag only.
+            var isInstalled = string.Equals(tag, CnfActiveTag, StringComparison.OrdinalIgnoreCase)
+                              && (baseLabel == tag || baseLabel.EndsWith(" Windows", StringComparison.Ordinal));
+            var label = baseLabel + (pre ? "  (experimental)" : "") + (isInstalled ? "  (installed)" : "");
             var button = new Button
             {
                 Content = label,
@@ -812,12 +822,14 @@ public partial class MainWindow
             CnfLog($"options.ini had no game folder: set to {Proton.WinPath(_config.GameFolder)}");
         }
         var cts = new CancellationTokenSource();
+        var watch = new CancellationTokenSource();
         _cnfCts = cts;
         _cnfRunning = true;
         var autoStopped = false;
         _cnfNote = null;
         UpdateCnfState();
         CnfLog($"> {script}");
+        if (CnfIsCommunity) WatchCnfGameExit(CnfFolderPath, watch.Token);
         try
         {
             // The script prints "exit N" when the game has closed and then waits at a pause. The pause prompt has no line
@@ -852,6 +864,7 @@ public partial class MainWindow
         {
             _cnfSend = null;
             _cnfCts = null;
+            watch.Cancel();
             cts.Dispose();
             _cnfRunning = false;
             UpdateCnfState();
@@ -1011,24 +1024,14 @@ public partial class MainWindow
     /// <summary>The CNF saves folder: %LOCALAPPDATA%\CNF-Larp\data\TITLE_ID\saves, or null until the game has made it.</summary>
     private static string? CnfSavesPath => FindSavesFolderIn(Path.Combine(CnfFolderPath, "data"));
 
-    private static string CnfModsPath => Path.Combine(CnfFolderPath, "mods");
+    private static string CnfModsPath => Path.Combine(CnfOriginalFolder, "mods");
 
     /// <summary>Shows the CNF saves and mods folders on the Save and Mods pages. The mods folder is created when missing.</summary>
     private void RefreshCnfPaths()
     {
-        if (CnfSavePathBox == null || CnfModsPathBox == null) return;
+        if (CnfSavePathBox == null) return;
         RefreshCnfSavePaths();
-        CnfModsPathBox.Text = CnfModsPath;
-        try
-        {
-            Directory.CreateDirectory(CnfModsPath);
-            CnfModsOpenButton.IsEnabled = true;
-        }
-        catch (Exception ex)
-        {
-            CnfModsOpenButton.IsEnabled = false;
-            CnfLog("The CNF folders could not be created: " + ex.Message);
-        }
+        RefreshCnfModsBoxes();
     }
 
     /// <summary>The Original CNF folder: the custom folder when one is set, else the default CNF-Larp folder.</summary>

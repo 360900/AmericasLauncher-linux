@@ -26,7 +26,6 @@ Nowoczesny launcher dla systemu Windows, który automatycznie konfiguruje, aktua
 
 ![Americas Launcher - Home](../docs/images/home-view.png)
 
-![Americas Launcher - Launch View](../docs/images/launch-view.png)
 
 ## Funkcje
 

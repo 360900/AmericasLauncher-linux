@@ -38,7 +38,6 @@ Un launcher Windows moderne qui installe, met à jour, compile et lance automati
 
 ![Americas Launcher - Accueil](../docs/images/home-view.png)
 
-![Americas Launcher - Page Launch](../docs/images/launch-view.png)
 
 ## Fonctionnalités
 
@@ -66,7 +65,6 @@ Un launcher Windows moderne qui installe, met à jour, compile et lance automati
 
 La page **Nvidia - VIctory** (sous **Launch**) :
 
-![Americas Launcher - Page Nvidia - VIctory](../docs/images/nvidia-view.png)
 
 ## Mode d'emploi
 

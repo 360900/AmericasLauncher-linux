@@ -739,11 +739,24 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| Verificar CNF adicionado manualmente
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Escolha uma pasta CNF-Larp que você colocou no lugar. Atualizações, o cache compartilhado e os saves passarão a usar essa pasta.
 Move CNF folder ||| Mover pasta do CNF
-•  Community CNF-Larp ||| •  Community CNF-Larp
+Larpcity (Community) ||| Larpcity (Community)
+Downloads the newest worldsmith.dll. ||| Baixa o worldsmith.dll mais recente.
+Original CNF Mods Folder ||| Pasta de mods do Original CNF
+Mods for Original CNF do not work yet. This has not been tested. ||| Os mods do Original CNF ainda não funcionam. Não foram testados.
+Larpcity (Community) Mods Folder ||| Pasta de mods do Larpcity (Community)
+The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Pasta de mods dentro da pasta do Community CNF-Larp. O launcher a cria se estiver faltando. A pasta não pode ser alterada aqui.
+Larp-AMD Mods Folder ||| Pasta de mods do Larp-AMD
+The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Pasta de mods dentro da pasta do Larp-AMD. O launcher a cria se estiver faltando. A pasta não pode ser alterada aqui.
+Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| Instala o worldsmith.dll nos runners que você escolher: Darner, VIctory Based Runners, Community CNF-Larp e Larp-AMD. O Original CNF não está incluído.
+Choose a World Smith Trainer VI version to download: ||| Escolha uma versão do World Smith Trainer VI para baixar:
+Install an older World Smith Trainer VI ||| Instalar uma versão anterior do World Smith Trainer VI
+Could not read the World Smith Trainer VI releases: {0} ||| Não foi possível ler as versões do World Smith Trainer VI: {0}
+No World Smith Trainer VI release with a worldsmith.dll was found. ||| Nenhuma versão do World Smith Trainer VI com worldsmith.dll foi encontrada.
+•  Larpcity (Community) ||| •  Larpcity (Community)
 •  Original CNF ||| •  Original CNF
 •  Larp-AMD ||| •  Larp-AMD
 Original CNF save folder ||| Pasta de saves do CNF original
-Community CNF-Larp save folder ||| Pasta de saves do CNF-Larp da comunidade
+Larpcity (Community) save folder ||| Pasta de saves do CNF-Larp da comunidade
 Larp-AMD save folder ||| Pasta de saves do Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Encontrada automaticamente na pasta CNF-Larp-Community: data\<TITLE_ID>\saves. O ID do título é diferente em cada computador, então o launcher o procura para você. A pasta não pode ser alterada aqui.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Encontrada automaticamente na pasta CNF-Larp-AMD: data\<TITLE_ID>\saves. O ID do título é diferente em cada computador, então o launcher o procura para você. A pasta não pode ser alterada aqui.

@@ -731,11 +731,24 @@ Could not connect to git.gtahub.st. The site may be blocked on your network or t
 Check manually added CNF ||| Elle eklenen CNF'yi kontrol et
 Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Kendiniz yerleştirdiğiniz bir CNF-Larp klasörünü seçin. Güncellemeler, ortak önbellek ve kayıtlar bu klasörü kullanır.
 Move CNF folder ||| CNF klasörünü taşı
-•  Community CNF-Larp ||| •  Community CNF-Larp
+Larpcity (Community) ||| Larpcity (Community)
+Downloads the newest worldsmith.dll. ||| En yeni worldsmith.dll dosyasını indirir.
+Original CNF Mods Folder ||| Original CNF mod klasörü
+Mods for Original CNF do not work yet. This has not been tested. ||| Original CNF için modlar henüz çalışmıyor. Test edilmedi.
+Larpcity (Community) Mods Folder ||| Larpcity (Community) mod klasörü
+The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Community CNF-Larp klasörünün içindeki mod klasörü. Eksikse launcher oluşturur. Klasör burada değiştirilemez.
+Larp-AMD Mods Folder ||| Larp-AMD mod klasörü
+The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Larp-AMD klasörünün içindeki mod klasörü. Eksikse launcher oluşturur. Klasör burada değiştirilemez.
+Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| worldsmith.dll'i seçtiğiniz runner'lara yükler: Darner, VIctory Based Runners, Community CNF-Larp ve Larp-AMD. Original CNF dahil değildir.
+Choose a World Smith Trainer VI version to download: ||| İndirmek için bir World Smith Trainer VI sürümü seçin:
+Install an older World Smith Trainer VI ||| Eski bir World Smith Trainer VI sürümünü kur
+Could not read the World Smith Trainer VI releases: {0} ||| World Smith Trainer VI sürümleri okunamadı: {0}
+No World Smith Trainer VI release with a worldsmith.dll was found. ||| worldsmith.dll içeren World Smith Trainer VI sürümü bulunamadı.
+•  Larpcity (Community) ||| •  Larpcity (Community)
 •  Original CNF ||| •  Original CNF
 •  Larp-AMD ||| •  Larp-AMD
 Original CNF save folder ||| Orijinal CNF kayıt klasörü
-Community CNF-Larp save folder ||| Topluluk CNF-Larp kayıt klasörü
+Larpcity (Community) save folder ||| Topluluk CNF-Larp kayıt klasörü
 Larp-AMD save folder ||| Larp-AMD kayıt klasörü
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp-Community klasöründe otomatik bulunur: data\<TITLE_ID>\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden başlatıcı onu sizin için bulur. Klasör buradan değiştirilemez.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp-AMD klasöründe otomatik bulunur: data\<TITLE_ID>\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden başlatıcı onu sizin için bulur. Klasör buradan değiştirilemez.

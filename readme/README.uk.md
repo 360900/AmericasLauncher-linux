@@ -38,7 +38,6 @@
 
 ![Americas Launcher - Головна](../docs/images/home-view.png)
 
-![Americas Launcher - Сторінка Launch](../docs/images/launch-view.png)
 
 ## Можливості
 
@@ -66,7 +65,6 @@
 
 Сторінка **Nvidia - VIctory** (у розділі **Launch**):
 
-![Americas Launcher - Сторінка Nvidia - VIctory](../docs/images/nvidia-view.png)
 
 ## Як користуватися
 

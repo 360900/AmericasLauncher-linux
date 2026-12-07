@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 #if !AVALONIA
 using System.Windows;
+using System.Windows.Controls;
 #endif
 using AmericasLauncher.Services;
 
@@ -107,31 +108,84 @@ public partial class MainWindow
     private void RefreshModsPage()
     {
         if (ModsPathBox == null) return;
-        RefreshViceXPanel();
         RefreshWorldSmithPanel();
         _modsFolder = Path.Combine(VictoryHome(), "mods");
         try { Directory.CreateDirectory(_modsFolder); }
-        catch (Exception ex)
+        catch (Exception)
         {
             ModsOpenButton.IsEnabled = false;
             ModsPathBox.Text = _modsFolder;
-            return;
         }
-        ModsOpenButton.IsEnabled = true;
-        ModsPathBox.Text = _modsFolder;
+        if (Directory.Exists(_modsFolder))
+        {
+            ModsOpenButton.IsEnabled = true;
+            ModsPathBox.Text = _modsFolder;
+        }
+        RefreshVictoryModsPage();
+        RefreshCnfModsBoxes();
     }
+
+    private static string CnfCommunityModsPath => Path.Combine(CnfCommunityFolder, "mods");
+    private static string CnfAmdModsPath => Path.Combine(CnfAmdFolder, "mods");
+
+    /// <summary>Shows one mods folder in its box and creates it when missing. Open is disabled if that fails.</summary>
+    private static void SetModsBox(TextBox? box, Button? open, string folder)
+    {
+        if (box == null || open == null) return;
+        box.Text = folder;
+        try
+        {
+            Directory.CreateDirectory(folder);
+            open.IsEnabled = true;
+        }
+        catch (Exception)
+        {
+            open.IsEnabled = false;
+        }
+    }
+
+    /// <summary>Refreshes the CNF mods boxes: Original, Community CNF-Larp and Larp-AMD.</summary>
+    private void RefreshCnfModsBoxes()
+    {
+        SetModsBox(CnfModsPathBox, CnfModsOpenButton, CnfModsPath);
+        SetModsBox(ModsCommunityPathBox, ModsCommunityOpenButton, CnfCommunityModsPath);
+        SetModsBox(ModsAmdPathBox, ModsAmdOpenButton, CnfAmdModsPath);
+    }
+
+    private void CnfModsRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();
+
+    private void CnfModsClear_Click(object sender, RoutedEventArgs e) =>
+        ClearModsFolder(CnfModsPath, "Original CNF", null);
+
+    private void ModsCommunityOpen_Click(object sender, RoutedEventArgs e)
+    {
+        Directory.CreateDirectory(CnfCommunityModsPath);
+        OpenFolder(CnfCommunityModsPath);
+    }
+
+    private void ModsCommunityRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();
+
+    private void ModsCommunityClear_Click(object sender, RoutedEventArgs e) =>
+        ClearModsFolder(CnfCommunityModsPath, "Larpcity (Community)", () => _config.WorldSmithInstalled.Remove(WorldSmithKeyCommunity));
+
+    private void ModsAmdOpen_Click(object sender, RoutedEventArgs e)
+    {
+        Directory.CreateDirectory(CnfAmdModsPath);
+        OpenFolder(CnfAmdModsPath);
+    }
+
+    private void ModsAmdRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();
+
+    private void ModsAmdClear_Click(object sender, RoutedEventArgs e) =>
+        ClearModsFolder(CnfAmdModsPath, "Larp-AMD", () => _config.WorldSmithInstalled.Remove(WorldSmithKeyAmd));
 
     private void ModsRefresh_Click(object sender, RoutedEventArgs e) => RefreshModsPage();
 
     private void ModsClear_Click(object sender, RoutedEventArgs e) =>
-        ClearModsFolder(_modsFolder, "Darner", () =>
-        {
-            _config.ViceXInstalled.Remove("Darner");
-            _config.WorldSmithInstalled.Remove("Darner");
-        });
+        ClearModsFolder(_modsFolder, "Darner", () => _config.WorldSmithInstalled.Remove(WorldSmithKeyDarner));
 
     private void ModsVicClear_Click(object sender, RoutedEventArgs e) =>
-        ClearModsFolder(_vicModsFolder, "VIctory Based Runners", () => _config.WorldSmithInstalled.Remove("VIctory"));
+        ClearModsFolder(_vicModsFolder, "VIctory Based Runners", () => _config.WorldSmithInstalled.Remove(WorldSmithKeyVictory));
 
     /// <summary>Deletes everything inside one runner's mods folder (the folder itself stays).</summary>
     private void ClearModsFolder(string? folder, string runner, Action? alsoForget)

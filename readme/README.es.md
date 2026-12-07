@@ -26,7 +26,6 @@ Un lanzador moderno para Windows que configura, actualiza, compila y ejecuta aut
 
 ![Americas Launcher - Home](../docs/images/home-view.png)
 
-![Americas Launcher - Launch View](../docs/images/launch-view.png)
 
 ## Características
 

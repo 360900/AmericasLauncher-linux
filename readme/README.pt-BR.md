@@ -26,7 +26,6 @@ Um launcher moderno para Windows que configura, atualiza, compila e executa auto
 
 ![Americas Launcher - Home](../docs/images/home-view.png)
 
-![Americas Launcher - Launch View](../docs/images/launch-view.png)
 
 ## Recursos
 

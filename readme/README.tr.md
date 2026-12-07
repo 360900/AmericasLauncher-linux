@@ -26,7 +26,6 @@ Windows üzerinde Xbox Series X|S (GDK) uyumluluk katmanlarını otomatik olarak
 
 ![Americas Launcher - Home](../docs/images/home-view.png)
 
-![Americas Launcher - Launch View](../docs/images/launch-view.png)
 
 ## Özellikler
 

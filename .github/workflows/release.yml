@@ -26,7 +26,9 @@ jobs:
         shell: bash
         run: |
           if [ -f "release-notes/${GITHUB_REF_NAME}.md" ]; then
-            cp "release-notes/${GITHUB_REF_NAME}.md" notes.md
+            # The note files link each name, which GitHub does not count as a mention. A bare "@name" is linked
+            # by GitHub and lists the person under the release's contributors.
+            sed -E 's#\[(@[A-Za-z0-9-]+)\]\(https://github\.com/[A-Za-z0-9-]+/?\)#\1#g' "release-notes/${GITHUB_REF_NAME}.md" > notes.md
           else
             echo "See the README for installation instructions: https://github.com/${GITHUB_REPOSITORY}#readme" > notes.md
           fi

@@ -33,7 +33,8 @@ MESSAGE_EMBEDS_MAX = 6000   # Discord's limit on the text of all embeds of one m
 EMBEDS_PER_MESSAGE = 10
 # The credits section of a release note ("Pull requests" and "Contributors" in older ones).
 CREDITS_HEADING = re.compile(r"^[#* ]*(contributions|pull requests|contributors?)[:* ]*$", re.IGNORECASE)
-MARKDOWN_LINK = re.compile(r"\[([^\]]+)\]\(https?://[^)\s]+\)")
+# A "@name" that is not already the text of a link.
+BARE_MENTION = re.compile(r"(?<![\[\w/`])@([A-Za-z0-9][A-Za-z0-9-]*)")
 TRAILER = re.compile(r"^(co-authored-by|signed-off-by):", re.IGNORECASE)
 
 
@@ -164,11 +165,11 @@ def release_embeds(tag, repository, notes_dir):
     title = f"🌴 MISSION PASSED · Americas Launcher {tag}"
     footer = f"{repository} · {PLATFORM}"
 
-    # The credits are always posted, in their own block, so only the change list is shortened. Their links are
-    # reduced to their text: names and PR numbers stay, and far more of the notes fits beside them.
+    # The credits are always posted, in their own block, so only the change list is shortened. Their names and
+    # PR numbers stay linked; a name written without a link gets one to the profile.
     second = None
     if credit:
-        lines = "\n".join(MARKDOWN_LINK.sub(r"\1", line) for line in credit)
+        lines = "\n".join(BARE_MENTION.sub(r"[@\1](https://github.com/\1)", line) for line in credit)
         second = {"color": ORANGE, "title": "Contributions",
                   "description": cut_lines(lines, EMBED_DESCRIPTION_MAX, page), "footer": {"text": footer}}
 

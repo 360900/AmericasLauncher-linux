@@ -56,6 +56,8 @@ Install / Update ||| ติดตั้ง / อัปเดต
 ⚙  Build ||| ⚙  คอมไพล์
 Build the source that is already downloaded. The source is not updated. ||| คอมไพล์ซอร์สโค้ดที่ดาวน์โหลดไว้แล้ว โดยไม่อัปเดตซอร์สโค้ด
 ▶  Launch Game ||| ▶  เปิดเกม
+Ultrawide (native) ||| จอกว้างพิเศษ (ความละเอียดดั้งเดิม)
+Start maximized ||| เริ่มโปรแกรมโดยขยายหน้าต่างใหญ่สุด
 Emulator version: - ||| เวอร์ชันอีมูเลเตอร์: -
 Emulator version: not installed ||| เวอร์ชันอีมูเลเตอร์: ยังไม่ได้ติดตั้ง
 Emulator version: unknown ||| เวอร์ชันอีมูเลเตอร์: ไม่ทราบ
@@ -100,6 +102,33 @@ Planned / Future Updates ||| แผนการอัปเดตในอนา
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  จะเพิ่ม Runner Kelvaroq เมื่อผู้พัฒนาสร้างเสร็จและเผยแพร่แล้ว
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  จะรองรับการอัปเดต Runner และปรับ Launcher ให้ทันกับเวอร์ชันใหม่อยู่เสมอ
 Release Notes ||| บันทึกการอัปเดต
+Record run ||| บันทึกการทดสอบ
+Frame count ||| จำนวนเฟรม
+Slowest {0} · FPS ||| ช้าที่สุด {0} · FPS
+Measure performance ||| วัดประสิทธิภาพ
+Use the same route and settings. FPS is based on PresentMon intervals. ||| ใช้เส้นทางและการตั้งค่าเดียวกัน ค่า FPS คำนวณจากช่วงเวลาของ PresentMon
+Import CSV ||| นำเข้า CSV
+Copy report ||| คัดลอกรายงาน
+Export JSON ||| ส่งออก JSON
+Clear results ||| ล้างผลลัพธ์
+Average FPS ||| FPS เฉลี่ย
+Duration (s) ||| ระยะเวลา (วินาที)
+Swap chains ||| ชุดบัฟเฟอร์ภาพ
+Start a game or import a PresentMon CSV. ||| เริ่มเกมหรือนำเข้าไฟล์ CSV ของ PresentMon
+Run this PresentMon console? Capture starts after 5 seconds. ||| เรียกใช้คอนโซล PresentMon นี้หรือไม่ การบันทึกจะเริ่มใน 5 วินาที
+Reports include measurements only. ||| รายงานมีเฉพาะค่าที่วัดได้
+Capture failed. Check the game and PresentMon. ||| บันทึกไม่สำเร็จ ตรวจสอบเกมและ PresentMon
+Choose a CSV for one process with MsBetweenPresents. ||| เลือก CSV ของโปรเซสเดียวที่มีคอลัมน์ MsBetweenPresents
+Report copied. ||| คัดลอกรายงานแล้ว
+Copy or save log ||| คัดลอกหรือบันทึกล็อก
+Copy log ||| คัดลอกล็อก
+Save log ||| บันทึกล็อก
+Log copied. ||| คัดลอกล็อกแล้ว
+Common paths are hidden. Remove any remaining personal details before sharing. ||| ซ่อนพาธที่ใช้บ่อยแล้ว โปรดลบข้อมูลส่วนบุคคลที่เหลือก่อนแชร์
+Apply ||| นำไปใช้
+Vodka in Larp Based ||| Vodka ใน Larp Based
+Gimzzy in Larp Based ||| Gimzzy ใน Larp Based
+Not every runtime is required to run the game. You can download only the ones you need. ||| ไม่จำเป็นต้องใช้รันไทม์ทั้งหมดเพื่อเล่นเกม ดาวน์โหลดเฉพาะที่คุณต้องการได้
 Buy me a coffee ||| สนับสนุนผู้พัฒนา
 Runner: {0}. Check Update, Build, then Play. ||| Runner: {0} ตรวจสอบอัปเดต คอมไพล์ แล้วเล่น
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| ตั้งค่าเพียงครั้งเดียว โดยเลือก Runner และปรับการตั้งค่า หลังจากนั้นเพียงตรวจสอบอัปเดต คอมไพล์ แล้วเล่น
@@ -262,6 +291,10 @@ Game Folder ||| โฟลเดอร์เกม
 Select Game Folder ||| เลือกโฟลเดอร์เกม
 Game Executable ||| ไฟล์เปิดเกม
 Select Game Exe ||| เลือกไฟล์เปิดเกม
+In Settings, select the folder containing your game files. ||| เลือกโฟลเดอร์ที่มีไฟล์เกมในการตั้งค่า
+In Settings, select the game's .exe file inside the Game Folder. ||| เลือกไฟล์ .exe ของเกมในโฟลเดอร์เกมที่หน้าการตั้งค่า
+Use the folder containing this .exe as your new Game Folder? ||| ใช้โฟลเดอร์ที่มีไฟล์ .exe นี้เป็นโฟลเดอร์เกมใหม่หรือไม่
+Open Settings ||| เปิดการตั้งค่า
 Custom Runners ||| Runner แบบกำหนดเอง
 Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Runner ที่คุณเพิ่มจากรายการเปิดเกม ป้อน URL ของ GitHub โดยไม่ต้องใส่ .git ต่อท้าย ตัวอย่าง: https://github.com/Marvisak/VIctory
 Its name and URL are cleared. Installed files are kept. ||| ชื่อและ URL จะถูกล้าง ไฟล์ที่ติดตั้งแล้วจะยังคงอยู่
@@ -291,9 +324,11 @@ Copy these variables as NAME=value lines ||| คัดลอกตัวแป�
 Remove all ||| ลบทั้งหมด
 Remove every variable for this runner ||| ลบตัวแปรทั้งหมดของ Runner นี้
 Storage & Cache ||| พื้นที่จัดเก็บและแคช
-Installed runners, the pipeline / shader cache and custom folders. Cool Start resets everything. ||| Runner ที่ติดตั้ง แคช Pipeline / Shader และโฟลเดอร์ที่กำหนดเอง Cool Start จะรีเซ็ตทั้งหมด
+Cool Start removes default builds and caches. Saves, mods and custom folders are kept. ||| Cool Start จะลบบิลด์และแคชในตำแหน่งเริ่มต้น โดยเก็บไฟล์เซฟ ม็อด และโฟลเดอร์ที่กำหนดเองไว้
+Remove the builds and caches listed below? ||| ลบบิลด์และแคชในรายการด้านล่างหรือไม่
+This deletes files in these folders except data, saves and mods. Your local save exports, custom folders and game files are kept. ||| ไฟล์ในโฟลเดอร์เหล่านี้จะถูกลบ ยกเว้น data, saves และ mods ไฟล์เซฟที่ส่งออก โฟลเดอร์ที่กำหนดเอง และไฟล์เกมจะยังอยู่
 Cool Start (Reset) ||| Cool Start (รีเซ็ต)
-Delete all runners, cache, and Americas Launcher local files to start fresh ||| ลบ Runner แคช และไฟล์ภายในเครื่องของ Americas Launcher ทั้งหมดเพื่อเริ่มใหม่
+Review default builds and caches before deleting them ||| ตรวจสอบบิลด์และแคชในตำแหน่งเริ่มต้นก่อนลบ
 Refresh Sizes ||| ตรวจสอบขนาดอีกครั้ง
 Custom Directories ||| โฟลเดอร์ที่กำหนดเอง
 Runners Folder ||| โฟลเดอร์ Runner
@@ -310,7 +345,7 @@ Splits Install / Update into Update Source (downloads the runner with git, build
 Select Custom Runners Directory ||| เลือกโฟลเดอร์ Runner แบบกำหนดเอง
 Select Custom Pipeline / Shader Cache Directory ||| เลือกโฟลเดอร์แคช Pipeline / Shader แบบกำหนดเอง
 Select the game folder ||| เลือกโฟลเดอร์เกม
-Select the game exe (Game.exe) ||| เลือกไฟล์เปิดเกม (Game.exe)
+Select the game exe (game_scarlett_master.exe) ||| เลือกไฟล์เปิดเกม (game_scarlett_master.exe)
 Recommended settings are disabled for Darner (the runner manages its own settings). ||| ปิดการตั้งค่าที่แนะนำสำหรับ Darner (Runner จัดการการตั้งค่าเอง)
 GPU is set to Off — recommended settings are disabled. ||| GPU ถูกตั้งเป็นปิด จึงไม่ใช้การตั้งค่าที่แนะนำ
 This runner has no recommended settings. ||| Runner นี้ไม่มีการตั้งค่าที่แนะนำ
@@ -704,6 +739,17 @@ Quit ||| ออก
 Quit Americas Launcher? ||| ออกจาก Americas Launcher หรือไม่?
 Game ||| เกม
 Runners & Storage ||| รันเนอร์และพื้นที่จัดเก็บ
+Check folders.txt and finish any pending folder move in Darner, then refresh. ||| ตรวจสอบ folders.txt และย้ายโฟลเดอร์ที่ค้างอยู่ใน Darner ให้เสร็จ จากนั้นรีเฟรชหน้า
+Check the Vodka data folder in Launch Options before managing saves. ||| ตรวจสอบโฟลเดอร์ข้อมูลของ Vodka ในตัวเลือกการเปิดเกมก่อนจัดการไฟล์บันทึก
+Limit startup update checks to once every 10 hours ||| ตรวจหาการอัปเดตเมื่อเริ่มโปรแกรมไม่เกินหนึ่งครั้งทุก 10 ชั่วโมง
+Uninstall Darner… ||| ถอนการติดตั้ง Darner…
+Uninstall ReVIctory… ||| ถอนการติดตั้ง ReVIctory…
+Saves, data and mods are kept by default. ||| ตามค่าเริ่มต้นจะเก็บไฟล์บันทึกเกม ข้อมูล และม็อดไว้
+Delete only {0}? Other files are kept. ||| ลบเฉพาะ {0} หรือไม่ ไฟล์อื่นจะยังอยู่
+Remove {0} and its local files? The game folder is kept. ||| ลบ {0} และไฟล์ในเครื่องหรือไม่ โฟลเดอร์เกมจะยังอยู่
+Clear this box to also delete saves, data and mods. ||| เอาเครื่องหมายถูกออกเพื่อลบไฟล์บันทึกเกม ข้อมูล และม็อดด้วย
+Keep saves, data and mods ||| เก็บไฟล์บันทึกเกม ข้อมูล และม็อดไว้
+Remove only bin\larp.exe? Other files in this custom folder are kept. ||| ลบเฉพาะ bin\larp.exe หรือไม่ ไฟล์อื่นในโฟลเดอร์ที่กำหนดเองนี้จะยังอยู่
 Launcher updates ||| การอัปเดตตัวเปิดเกม
 Yes ||| ใช่
 No ||| ไม่
@@ -719,7 +765,7 @@ Pipeline / shared cache for Larpcity ||| แคช Pipeline / แคชที่
 Pipeline / shared cache for Larp-AMD ||| แคช Pipeline / แคชที่ใช้ร่วมกันของ Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| แสดงสถานะ Americas Launcher บน Discord ขณะที่เปิดตัวเรียกใช้งานอยู่
 Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| แสดงชื่อ Build ที่ใช้งานอยู่บน Discord ขณะที่เกมทำงานอยู่ ปิดเพื่อแสดงเฉพาะ GTA VI
-The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| ไฟล์ Original CNF ถูกสงสัยว่ามีไวรัสจากการตรวจจับผิดพลาด (false positive) จริง ๆ แล้วปลอดภัย กรุณาปลดการบล็อกใน Defender ด้วยตนเอง
+If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| หากความปลอดภัยของ Windows แจ้งเตือนเกี่ยวกับ Original CNF ให้คงการบล็อกไฟล์ไว้ ตรวจสอบแหล่งดาวน์โหลดและขอให้ผู้ดูแลรันเนอร์ตรวจสอบคำเตือนก่อนเรียกใช้
 Mods for CNF may not work yet. This has not been tested. ||| ม็อดสำหรับ CNF อาจยังใช้ไม่ได้ เนื่องจากยังไม่ได้ทดสอบ
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods หากไม่มี Launcher จะสร้างให้ ไม่สามารถเปลี่ยนโฟลเดอร์ได้ที่นี่
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| ค้นหาอัตโนมัติ: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves เนื่องจาก Title ID ของแต่ละเครื่องต่างกัน Launcher จะค้นหาให้ ไม่สามารถเปลี่ยนโฟลเดอร์ได้ที่นี่
@@ -730,7 +776,9 @@ Play Series X ||| เล่นแบบ Series X
 The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| รวมลิงก์ GitHub ของ Runner ไว้ที่นี่ คลิก Runner เพื่อเปิดหน้าเว็บในเบราว์เซอร์
 Which runner's saves do you want to bring back? ||| ต้องการกู้คืนเซฟของ Runner ตัวใด?
 There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| ยังไม่มีข้อมูลสำรอง saves.old ให้กู้คืน ระบบจะสำรองข้อมูลเมื่อกดติดตั้งครั้งแรก
-Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| การกู้คืนจะนำเซฟก่อนกดติดตั้งกลับมาสำหรับ: {0} โฟลเดอร์เซฟปัจจุบันจะถูกลบ ต้องการดำเนินการต่อหรือไม่?
+Restore the original saves for {0}? ||| ต้องการกู้คืนเซฟเดิมของ {0} หรือไม่
+The oldest backup is from {0}. ||| สำเนาสำรองที่เก่าที่สุดสร้างเมื่อ {0}
+Your current saves will move to saves.replaced and replace any previous copy there. ||| เซฟปัจจุบันจะถูกย้ายไปยังโฟลเดอร์ saves.replaced และแทนที่สำเนาเดิมในโฟลเดอร์นั้นหากมีอยู่
 Re-Saved: {0}. ||| กู้คืนเซฟแล้ว: {0}
 Installed {0} into {1}. ||| ติดตั้ง {0} ไปยัง {1} แล้ว
 Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| เปิด {0} หนึ่งครั้งก่อนเพื่อสร้างโฟลเดอร์เซฟ (data\<TITLE_ID>\saves) ยังไม่มีการติดตั้งอะไรลงไปที่นั่น
@@ -741,6 +789,8 @@ Wait until CNF has finished. ||| รอจนกว่า CNF จะทำงา
 Set the Game Folder in Settings first. game-dir.txt is written with it. ||| ตั้งค่าโฟลเดอร์เกมในหน้าตั้งค่าก่อน ระบบจะบันทึกตำแหน่งลงใน game-dir.txt
 Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| การติดตั้งจะดาวน์โหลด larp.zip แตกไฟล์ และบันทึกตำแหน่งโฟลเดอร์เกมลงใน game-dir.txt ส่วนการเล่นจะเรียกใช้ series-s.cmd หรือ series-x.cmd
 Downloads the newest larp.zip. ||| ดาวน์โหลด larp.zip เวอร์ชันล่าสุด
+Different build ||| บิลด์ต่างกัน
+Installed build: {0}. Use Install to switch to {1}. ||| บิลด์ที่ติดตั้ง: {0} กดติดตั้งเพื่อเปลี่ยนเป็น {1}
 Install save ||| ติดตั้งเซฟเกม
 (applied) ||| (นำไปใช้แล้ว)
 This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| การดำเนินการนี้จะลบ victory.exe และโฟลเดอร์ {0} ทั้งหมด รวมถึงการตั้งค่า แคช และเซฟเกม ต้องการดำเนินการต่อหรือไม่?
@@ -1189,6 +1239,21 @@ ultra ||| สูงสุด (ultra)
 ■  Stop Game ||| ■  หยุดเกม
 Original CNF save folder ||| โฟลเดอร์เซฟของ CNF ดั้งเดิม
 Larpcity (Community) save folder ||| โฟลเดอร์เซฟของ CNF-Larp ของชุมชน
+Phone photos ||| รูปจากโทรศัพท์
+Export PNG ||| ส่งออก PNG
+No phone photos found. Choose the game's storage folder. ||| ไม่พบรูปภาพ โปรดเลือกโฟลเดอร์ storage ของเกม
+Cannot read this folder. Choose the game's storage folder. ||| อ่านโฟลเดอร์นี้ไม่ได้ โปรดเลือกโฟลเดอร์ storage ของเกม
+Cannot read this photo. Try another file or refresh. ||| อ่านรูปนี้ไม่ได้ ลองเลือกไฟล์อื่นหรือรีเฟรช
+Could not export. Choose a new PNG file name. ||| ส่งออกไม่ได้ เลือกชื่อไฟล์ PNG ใหม่
+The game may ignore files in the second saves folder. Back up both folders before making changes. ||| เกมอาจไม่อ่านไฟล์ในโฟลเดอร์ saves ที่ซ้อนอยู่ โปรดสำรองข้อมูลทั้งสองโฟลเดอร์ก่อนทำการเปลี่ยนแปลง
+Gimzzy save folder ||| โฟลเดอร์เซฟของ Gimzzy
+Not found yet. Start Gimzzy once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| ยังไม่พบ เปิด Gimzzy หนึ่งครั้งเพื่อสร้างโฟลเดอร์ data\TITLE_ID\saves แล้วกดรีเฟรช
+Achievements ||| ความสำเร็จ
+Only IDs and progress recorded on this PC are available. ||| แสดงเฉพาะรหัสและความคืบหน้าที่บันทึกไว้ในพีซีเครื่องนี้
+Recorded {0} · Completed {1} ||| บันทึกแล้ว {0} · สำเร็จแล้ว {1}
+No local progress yet. LarpCity v1.3.1 and earlier do not record achievements. ||| ยังไม่มีความคืบหน้าในเครื่อง LarpCity เวอร์ชัน 1.3.1 และเก่ากว่าไม่บันทึกความสำเร็จ
+Some records could not be read. Check the data folder and refresh. ||| อ่านบางรายการไม่ได้ ตรวจสอบโฟลเดอร์ข้อมูลแล้วรีเฟรชรายการ
+Choose data folder ||| เลือกโฟลเดอร์ข้อมูล
 Larp-AMD save folder ||| โฟลเดอร์เซฟของ Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| พบโดยอัตโนมัติในโฟลเดอร์ CNF-Larp-Community: data\<TITLE_ID>\saves รหัสเกมต่างกันในแต่ละคอมพิวเตอร์ ตัวเรียกใช้จึงค้นหาให้ คุณเปลี่ยนโฟลเดอร์นี้ที่นี่ไม่ได้
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| พบโดยอัตโนมัติในโฟลเดอร์ CNF-Larp-AMD: data\<TITLE_ID>\saves รหัสเกมต่างกันในแต่ละคอมพิวเตอร์ ตัวเรียกใช้จึงค้นหาให้ คุณเปลี่ยนโฟลเดอร์นี้ที่นี่ไม่ได้
@@ -1277,7 +1342,6 @@ Open page ||| เปิดหน้า
 Installed ||| ติดตั้งแล้ว
 Has its own page: Launch > {0} ||| มีหน้าของตัวเอง: เปิดเกม > {0}
 Settings on its own page ||| ตั้งค่าในหน้าของตัวเอง
-UI design by ||| ออกแบบ UI โดย
 Open its page: settings, updates and the log. ||| เปิดหน้าของมัน: การตั้งค่า การอัปเดต และบันทึก
 Game Settings ||| ตั้งค่าเกม
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| เวอร์ชันคอนโซลที่คุณเลือกที่นี่จะถูกบันทึก และการเปิดครั้งต่อไปจะเปิดคอนโซลที่เลือกโดยตรง คุณเปลี่ยนตัวเลือกนี้ทีหลังได้จากการตั้งค่ามุมขวาบนของ Quick Play
@@ -1320,5 +1384,64 @@ There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-g
 # Discord button
 Discord ||| Discord
 Join our Discord for support ||| เข้าร่วม Discord ของเราเพื่อขอความช่วยเหลือ
+# Portwatch Mods
+Browse Portwatch mods ||| เรียกดูม็อดจาก Portwatch
+Portwatch Mods ||| ม็อดจาก Portwatch
+Search mods or creators ||| ค้นหาม็อดหรือผู้สร้าง
+All categories ||| ทุกหมวดหมู่
+Most liked ||| ถูกใจมากที่สุด
+Newest ||| ใหม่ล่าสุด
+Mod menus ||| เมนูม็อด
+Script hooks ||| ฮุกสคริปต์
+Graphics ||| กราฟิก
+Fun ||| ความสนุก
+Multiplayer ||| ผู้เล่นหลายคน
+Launchers ||| ตัวเปิดเกม
+Other ||| อื่น ๆ
+Choose a runner ||| เลือกตัวรัน
+No eligible runners ||| ไม่มีตัวรันที่ใช้ได้
+Only reported working ||| เฉพาะม็อดที่มีรายงานว่าใช้ได้
+Creator’s page ↗ ||| หน้าผู้สร้าง ↗
+Compatibility ||| ความเข้ากันได้
+Positive reports / total reports ||| รายงานว่าใช้ได้ / รายงานทั้งหมด
+No compatibility reports yet. ||| ยังไม่มีรายงานความเข้ากันได้
+Reported working ||| มีรายงานว่าใช้ได้
+No reports for this runner. Check compatibility with the creator. ||| ไม่มีรายงานสำหรับตัวรันนี้ โปรดสอบถามผู้สร้างเรื่องความเข้ากันได้
+Compatibility is uncertain. Check the creator’s instructions. ||| ยังไม่แน่ใจว่าเข้ากันได้ โปรดอ่านคำแนะนำของผู้สร้าง
+Choose a runner in the built-in installer. ||| เลือกตัวรันในตัวติดตั้งที่มีให้
+Follow the creator’s setup instructions for this project. ||| ทำตามคำแนะนำของผู้สร้างเพื่อตั้งค่าโครงการนี้
+Install a supported runner, then refresh. ||| ติดตั้งตัวรันที่รองรับแล้วรีเฟรช
+Choose a runner to review the install. ||| เลือกตัวรันเพื่อตรวจสอบการติดตั้ง
+Open installer ||| เปิดตัวติดตั้ง
+Review install ||| ตรวจสอบการติดตั้ง
+View project ||| ดูโครงการ
+Review installation ||| ตรวจสอบการติดตั้ง
+Only install mods from creators you trust. Mods can run code when you start the runner. ||| ติดตั้งม็อดจากผู้สร้างที่คุณไว้วางใจเท่านั้น ม็อดอาจเรียกใช้โค้ดเมื่อเปิดตัวรัน
+Files to add ||| ไฟล์ที่จะเพิ่ม
+Existing files will not be replaced. ||| จะไม่เขียนทับไฟล์ที่มีอยู่
+VIctory runners share their mods folder. ||| ตัวรัน VIctory ใช้โฟลเดอร์ม็อดร่วมกัน
+No matching mods. Try a different search or filter. ||| ไม่พบม็อดที่ตรงกัน ลองเปลี่ยนคำค้นหาหรือตัวกรอง
+See the creator’s page for details. ||| ดูรายละเอียดได้ที่หน้าผู้สร้าง
+Loading Portwatch mods… ||| กำลังโหลดม็อดจาก Portwatch…
+Live reports are unavailable. Showing Portwatch’s published catalog. ||| ไม่สามารถดูรายงานล่าสุดได้ กำลังแสดงแค็ตตาล็อกที่ Portwatch เผยแพร่ไว้
+Could not load the Portwatch catalog. ||| โหลดแค็ตตาล็อก Portwatch ไม่ได้
+Checking the latest release… ||| กำลังตรวจสอบรุ่นล่าสุด…
+Choose the release file for your runner. ||| เลือกไฟล์รุ่นที่เหมาะกับตัวรันของคุณ
+Downloading and checking files… ||| กำลังดาวน์โหลดและตรวจสอบไฟล์…
+Installing… ||| กำลังติดตั้ง…
+Cancelled. ||| ยกเลิกแล้ว
+The request timed out. Try again. ||| คำขอหมดเวลา โปรดลองอีกครั้ง
+No published release was found. Open the creator’s page. ||| ไม่พบรุ่นที่เผยแพร่ โปรดเปิดหน้าผู้สร้าง
+No supported release file with a SHA-256 was found. Open the creator’s page. ||| ไม่พบไฟล์ที่รองรับพร้อมค่า SHA-256 โปรดเปิดหน้าผู้สร้าง
+This package needs a custom setup. Open the creator’s page for installation instructions. ||| แพ็กเกจนี้ต้องตั้งค่าเป็นพิเศษ โปรดดูคำแนะนำการติดตั้งในหน้าผู้สร้าง
+The runner changed or is busy. Check the selection and try again. ||| ตัวรันเปลี่ยนไปหรือกำลังทำงาน โปรดตรวจสอบตัวเลือกแล้วลองอีกครั้ง
+This file already exists. No existing files will be replaced. ||| มีไฟล์นี้อยู่แล้ว จะไม่เขียนทับไฟล์ที่มีอยู่
+Install VISE with the required plugins in this runner first. ||| ติดตั้ง VISE พร้อมปลั๊กอินที่จำเป็นในตัวรันนี้ก่อน
+This package needs ViceHook in the runner’s mods folder. ||| แพ็กเกจนี้ต้องใช้ ViceHook ในโฟลเดอร์ม็อดของตัวรัน
+This ASI needs a single identifiable loader. Check the creator’s instructions for VISE or ViceHook. ||| ไฟล์ ASI นี้ต้องมีตัวโหลดที่ระบุได้เพียงตัวเดียว โปรดดูคำแนะนำของผู้สร้างสำหรับ VISE หรือ ViceHook
+The download does not match GitHub’s SHA-256. No files were installed. ||| ค่า SHA-256 ไม่ตรงกับข้อมูลใน GitHub ไม่ได้ติดตั้งไฟล์ใด ๆ
+GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub กำลังจำกัดคำขอ โปรดลองใหม่ภายหลังหรือเปิดหน้าผู้สร้าง
+This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| ตัวรันนี้ไม่มีโฟลเดอร์ม็อดเฉพาะ โปรดตรวจสอบการตั้งค่าหรือดูคำแนะนำของผู้สร้าง
+Wait for the current operation or game to finish. ||| รอให้การทำงานปัจจุบันหรือเกมสิ้นสุดก่อน
 """;
 }

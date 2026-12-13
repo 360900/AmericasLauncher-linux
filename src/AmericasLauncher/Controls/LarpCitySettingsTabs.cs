@@ -153,7 +153,13 @@ internal sealed class LarpCitySettingsTabs(bool bindingsExpanded, Action<bool> r
                 AddSection(content, section, rows, AutomationHeadingLevel.Level2);
             }
             if (content.Children.Count == 0) continue;
-            var tab = new TabItem { Header = group.Key, Tag = group.Key, Content = content };
+            // Keep the segmented style even while a tab is being detached during a settings refresh.
+            // The default WPF tab template tries to bind to a TabControl that is no longer its parent.
+            var tab = new TabItem {
+#if !AVALONIA
+                Style = tabs.ItemContainerStyle,
+#endif
+                Header = group.Key, Tag = group.Key, Content = content };
             tabs.Items.Add(tab);
             if (group.Key == selected) tabs.SelectedItem = tab;
         }

@@ -37,6 +37,8 @@ Install / Update ||| تثبيت / تحديث
 ⚙  Build ||| ⚙  بناء
 Build the source that is already downloaded. The source is not updated. ||| بناء الكود المصدري الذي تم تنزيله مسبقًا. لا يتم تحديث الكود المصدري.
 ▶  Launch Game ||| ▶  تشغيل اللعبة
+Ultrawide (native) ||| شاشة فائقة العرض (الدقة الأصلية)
+Start maximized ||| بدء التشغيل بنافذة مكبّرة
 Emulator version: - ||| إصدار المحاكي: -
 Emulator version: not installed ||| إصدار المحاكي: غير مثبّت
 Emulator version: unknown ||| إصدار المحاكي: غير معروف
@@ -81,6 +83,32 @@ Planned / Future Updates ||| التحديثات المخطط لها / القاد
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  سيُضاف مشغّل Kelvaroq. لا يزال مطوّره يعمل عليه، وسيُضاف هنا فور نشره.
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  ستُدعم تحديثات المشغّلات، وسيبقى اللانشر محدَّثًا معها.
 Release Notes ||| ملاحظات الإصدار
+Record run ||| تسجيل الجولة
+Frame count ||| عدد الإطارات
+Slowest {0} · FPS ||| أبطأ {0} · FPS
+Measure performance ||| قياس الأداء
+Use the same route and settings. FPS is based on PresentMon intervals. ||| استخدم المسار والإعدادات ذاتها. يُحسب معدل الإطارات من فواصل PresentMon.
+Import CSV ||| استيراد CSV
+Copy report ||| نسخ التقرير
+Export JSON ||| تصدير JSON
+Clear results ||| مسح النتائج
+Average FPS ||| متوسط الإطارات في الثانية
+Duration (s) ||| المدة (ث)
+Swap chains ||| سلاسل العرض
+Start a game or import a PresentMon CSV. ||| ابدأ لعبة أو استورد ملف CSV من PresentMon.
+Run this PresentMon console? Capture starts after 5 seconds. ||| هل تريد تشغيل أداة PresentMon هذه؟ يبدأ القياس بعد 5 ثوانٍ.
+Reports include measurements only. ||| تتضمن التقارير القياسات فقط.
+Capture failed. Check the game and PresentMon. ||| فشل القياس. تحقق من اللعبة وPresentMon.
+Choose a CSV for one process with MsBetweenPresents. ||| اختر ملف CSV لعملية واحدة يتضمن MsBetweenPresents.
+Report copied. ||| تم نسخ التقرير.
+Copy or save log ||| نسخ السجل أو حفظه
+Copy log ||| نسخ السجل
+Save log ||| حفظ السجل
+Log copied. ||| تم نسخ السجل.
+Common paths are hidden. Remove any remaining personal details before sharing. ||| تم إخفاء المسارات الشائعة. احذف أي معلومات شخصية متبقية قبل المشاركة.
+Vodka in Larp Based ||| Vodka ضمن Larp Based
+Gimzzy in Larp Based ||| Gimzzy ضمن Larp Based
+Not every runtime is required to run the game. You can download only the ones you need. ||| لا تحتاج إلى كل مكونات التشغيل لتشغيل اللعبة. نزّل ما تحتاج إليه فقط.
 Buy me a coffee ||| ادعمني بقهوة
 Runner: {0}. Check Update, Build, then Play. ||| المشغّل: {0}. ابحث عن تحديث، ثم ابنِ، ثم العب.
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| الإعداد مرة واحدة فقط: اختر مشغّلًا وإعداداته. بعد ذلك يكفي البحث عن تحديث ثم البناء ثم اللعب.
@@ -239,6 +267,10 @@ Game Folder ||| مجلد اللعبة
 Select Game Folder ||| اختيار مجلد اللعبة
 Game Executable ||| ملف تشغيل اللعبة
 Select Game Exe ||| اختيار ملف تشغيل اللعبة
+In Settings, select the folder containing your game files. ||| في الإعدادات، اختر المجلد الذي يحتوي على ملفات اللعبة.
+In Settings, select the game's .exe file inside the Game Folder. ||| في الإعدادات، اختر ملف اللعبة ‎.exe من داخل مجلد اللعبة.
+Use the folder containing this .exe as your new Game Folder? ||| هل تريد استخدام المجلد الذي يحتوي على ملف ‎.exe هذا كمجلد جديد للعبة؟
+Open Settings ||| فتح الإعدادات
 Custom Runners ||| المشغّلات المخصصة
 Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| ثلاث خانات لمشغّلاتك الخاصة. أدخل رابط مستودع GitHub بدون .git في آخره. مثال: https://‎github.com/Marvisak/VIctory‎
 Recommended Settings & Launch Options ||| الإعدادات الموصى بها وخيارات التشغيل
@@ -264,9 +296,11 @@ Copy these variables as NAME=value lines ||| نسخ هذه المتغيرات ك
 Remove all ||| إزالة الكل
 Remove every variable for this runner ||| إزالة كل المتغيرات لهذا المشغّل
 Storage & Cache ||| التخزين والكاش
-Installed runners, the pipeline / shader cache and custom folders. Cool Start resets everything. ||| المشغّلات المثبّتة وكاش البايبلاين / الشيدرات والمجلدات المخصصة. «البداية النظيفة» تعيد ضبط كل شيء.
+Cool Start removes default builds and caches. Saves, mods and custom folders are kept. ||| تزيل «البداية النظيفة» الإصدارات وملفات التخزين المؤقت في المواقع الافتراضية. تبقى ملفات الحفظ والتعديلات والمجلدات المخصصة.
+Remove the builds and caches listed below? ||| هل تريد إزالة الإصدارات وملفات التخزين المؤقت المدرجة أدناه؟
+This deletes files in these folders except data, saves and mods. Your local save exports, custom folders and game files are kept. ||| ستُحذف الملفات في هذه المجلدات باستثناء data وsaves وmods. ستبقى ملفات الحفظ المصدّرة محليًا والمجلدات المخصصة وملفات اللعبة.
 Cool Start (Reset) ||| البداية النظيفة (إعادة ضبط)
-Delete all runners, cache, and Americas Launcher local files to start fresh ||| حذف كل المشغّلات والكاش وملفات Americas Launcher المحلية للبدء من جديد
+Review default builds and caches before deleting them ||| مراجعة الإصدارات وملفات التخزين المؤقت الافتراضية قبل حذفها
 Refresh Sizes ||| تحديث الأحجام
 Custom Directories ||| مجلدات مخصصة
 Runners Folder ||| مجلد المشغّلات
@@ -283,7 +317,7 @@ Splits Install / Update into Update Source (downloads the runner with git, build
 Select Custom Runners Directory ||| اختر مجلد المشغّلات المخصص
 Select Custom Pipeline / Shader Cache Directory ||| اختر مجلد كاش البايبلاين / الشيدرات المخصص
 Select the game folder ||| اختر مجلد اللعبة
-Select the game exe (Game.exe) ||| اختر ملف تشغيل اللعبة (Game.exe)
+Select the game exe (game_scarlett_master.exe) ||| اختر ملف تشغيل اللعبة (game_scarlett_master.exe)
 Recommended settings are disabled for Darner (the runner manages its own settings). ||| الإعدادات الموصى بها معطّلة لـ Darner (المشغّل يدير إعداداته بنفسه).
 GPU is set to Off — recommended settings are disabled. ||| كرت الشاشة على وضع الإيقاف — الإعدادات الموصى بها معطّلة.
 This runner has no recommended settings. ||| لا توجد إعدادات موصى بها لهذا المشغّل.
@@ -972,7 +1006,7 @@ Pipeline / shared cache for Larpcity ||| كاش البايبلاين / الكا�
 Pipeline / shared cache for Larp-AMD ||| كاش البايبلاين / الكاش المشترك لـ Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| اعرض حالتك في Americas Launcher على Discord أثناء فتح اللانشر.
 Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| اعرض اسم البناء النشط على Discord أثناء تشغيل اللعبة. أوقف هذا الخيار لعرض GTA VI فقط.
-The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| ملف CNF الأصلي يُصنَّف كفيروس بسبب إنذار كاذب. هو آمن فعليًا، لكن عليك إزالة الحظر يدويًا من Windows Defender
+If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| إذا ظهر تحذير من أمن Windows بشأن Original CNF، فأبقِ الملف محظورًا. تحقق من مصدر التنزيل واطلب من القائمين على المشغّل مراجعة التحذير قبل تشغيله.
 Mods for CNF may not work yet. This has not been tested. ||| قد لا تعمل مودات CNF بعد. لم يتم اختبار ذلك.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| ‎%LOCALAPPDATA%\CNF-Larp\mods‎. ينشئه اللانشر إذا لم يكن موجودًا. لا يمكن تغيير المجلد من هنا.
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا: ‎%LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
@@ -983,7 +1017,9 @@ Play Series X ||| العب Series X
 The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| روابط GitHub للمشغّلات موجودة هنا. اضغط على أي مشغّل لفتح صفحته في المتصفح.
 Which runner's saves do you want to bring back? ||| ملفات حفظ أي مشغّل تريد استعادتها؟
 There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| لا توجد نسخة احتياطية saves.old لاستعادتها بعد. تُنشأ نسخة احتياطية في أول مرة تضغط فيها «تثبيت».
-Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| «إعادة الحفظ» تستعيد ملفات الحفظ التي كانت قبل التثبيت لـ: {0}. سيُحذف مجلد saves الحالي. هل تريد المتابعة؟
+Restore the original saves for {0}? ||| هل تريد استعادة ملفات الحفظ الأصلية لـ {0}؟
+The oldest backup is from {0}. ||| يعود تاريخ أقدم نسخة احتياطية إلى {0}.
+Your current saves will move to saves.replaced and replace any previous copy there. ||| ستُنقل ملفات الحفظ الحالية إلى saves.replaced وستحلّ محل أي نسخة سابقة هناك.
 Re-Saved: {0}. ||| تمت إعادة الحفظ: {0}.
 Installed {0} into {1}. ||| تم تثبيت {0} في {1}.
 Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| شغّل {0} مرة واحدة أولًا حتى يُنشأ مجلد الحفظ الخاص به (‎data\<TITLE_ID>\saves‎). لم يتم تثبيت أي شيء هناك.
@@ -994,6 +1030,8 @@ Wait until CNF has finished. ||| انتظر حتى ينتهي CNF.
 Set the Game Folder in Settings first. game-dir.txt is written with it. ||| حدد مجلد اللعبة في الإعدادات أولًا. تُكتب game-dir.txt به.
 Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| زر التثبيت ينزّل larp.zip ويفك ضغطه ويكتب game-dir.txt بمجلد اللعبة الخاص بك. زر اللعب يشغّل series-s.cmd أو series-x.cmd.
 Downloads the newest larp.zip. ||| ينزّل أحدث larp.zip.
+Different build ||| إصدار مختلف
+Installed build: {0}. Use Install to switch to {1}. ||| الإصدار المثبّت: {0}. اضغط «تثبيت» للتبديل إلى {1}.
 Install save ||| تثبيت الحفظ
 (applied) ||| (مطبّق)
 This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| سيؤدي هذا إلى حذف victory.exe والمجلد {0} بالكامل، بما فيه إعداداته والكاش وملفات الحفظ. هل تريد المتابعة؟
@@ -1097,6 +1135,21 @@ No World Smith Trainer VI release with a worldsmith.dll was found. ||| لم يُ
 •  Larp-AMD ||| •  Larp-AMD
 Original CNF save folder ||| مجلد حفظ CNF الأصلي
 Larpcity (Community) save folder ||| مجلد حفظ Larpcity (المجتمع)
+Phone photos ||| صور الهاتف
+Export PNG ||| تصدير PNG
+No phone photos found. Choose the game's storage folder. ||| لم يتم العثور على صور للهاتف. اختر مجلد storage للعبة.
+Cannot read this folder. Choose the game's storage folder. ||| تعذرت قراءة هذا المجلد. اختر مجلد storage للعبة.
+Cannot read this photo. Try another file or refresh. ||| تعذرت قراءة الصورة. جرّب ملفًا آخر أو حدّث القائمة.
+Could not export. Choose a new PNG file name. ||| تعذر التصدير. اختر اسمًا جديدًا لملف PNG.
+The game may ignore files in the second saves folder. Back up both folders before making changes. ||| قد تتجاهل اللعبة الملفات الموجودة في مجلد saves المتداخل. أنشئ نسخة احتياطية من المجلدين قبل إجراء أي تغييرات.
+Gimzzy save folder ||| مجلد حفظ Gimzzy
+Not found yet. Start Gimzzy once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| لم يُعثر عليه بعد. شغّل Gimzzy مرة واحدة حتى يُنشأ مجلد ‎data\TITLE_ID\saves‎ الخاص به، ثم اضغط «تحديث».
+Achievements ||| الإنجازات
+Only IDs and progress recorded on this PC are available. ||| لا تتوفر سوى المعرّفات ونسب التقدّم المسجّلة على هذا الكمبيوتر.
+Recorded {0} · Completed {1} ||| المسجّلة {0} · المكتملة {1}
+No local progress yet. LarpCity v1.3.1 and earlier do not record achievements. ||| لا يوجد تقدّم محلي بعد. لا يسجّل LarpCity الإصدار 1.3.1 والإصدارات الأقدم الإنجازات.
+Some records could not be read. Check the data folder and refresh. ||| تعذّرت قراءة بعض السجلات. تحقّق من مجلد البيانات وحدّث القائمة.
+Choose data folder ||| اختيار مجلد البيانات
 Larp-AMD save folder ||| مجلد حفظ Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp-Community: ‎data\<TITLE_ID>\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp-AMD: ‎data\<TITLE_ID>\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
@@ -1490,6 +1543,17 @@ Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| مثال: 
 Progress and logs for {0} are on its page. ||| التقدم والسجلات الخاصة بـ {0} موجودة في صفحته.
 Quit Americas Launcher? ||| إغلاق Americas Launcher؟
 Runners & Storage ||| المشغّلات والتخزين
+Check folders.txt and finish any pending folder move in Darner, then refresh. ||| تحقق من folders.txt وأكمل أي نقل معلّق للمجلد في Darner، ثم حدّث الصفحة.
+Check the Vodka data folder in Launch Options before managing saves. ||| تحقّق من مجلد بيانات Vodka في خيارات التشغيل قبل إدارة ملفات الحفظ.
+Limit startup update checks to once every 10 hours ||| حصر فحص التحديثات عند بدء التشغيل في مرة كل 10 ساعات
+Uninstall Darner… ||| إلغاء تثبيت Darner…
+Uninstall ReVIctory… ||| إلغاء تثبيت ReVIctory…
+Saves, data and mods are kept by default. ||| يُحتفظ بملفات الحفظ والبيانات والتعديلات افتراضيًا.
+Delete only {0}? Other files are kept. ||| هل تريد حذف {0} فقط؟ ستبقى الملفات الأخرى.
+Remove {0} and its local files? The game folder is kept. ||| هل تريد إزالة {0} وملفاته المحلية؟ سيبقى مجلد اللعبة.
+Clear this box to also delete saves, data and mods. ||| أزل علامة الاختيار لحذف ملفات الحفظ والبيانات والتعديلات أيضًا.
+Keep saves, data and mods ||| الاحتفاظ بملفات الحفظ والبيانات والتعديلات
+Remove only bin\larp.exe? Other files in this custom folder are kept. ||| هل تريد إزالة bin\larp.exe فقط؟ ستبقى الملفات الأخرى في هذا المجلد المخصص.
 Launcher updates ||| تحديثات اللانشر
 Yes ||| نعم
 No ||| لا
@@ -1507,7 +1571,6 @@ Open page ||| فتح الصفحة
 Installed ||| مثبّت
 Has its own page: Launch > {0} ||| له صفحة خاصة: التشغيل > {0}
 Settings on its own page ||| الإعدادات في صفحته الخاصة
-UI design by ||| تصميم الواجهة:
 Open its page: settings, updates and the log. ||| يفتح صفحته: الإعدادات والتحديثات والسجل.
 Game Settings ||| إعدادات اللعبة
 Vodka (Inside of Launch page) ||| Vodka (داخل صفحة التشغيل)
@@ -1519,7 +1582,6 @@ Larp-dilih and Gimzzy runners will be added. ||| ستُضاف مشغّلات Lar
 Error fix ||| إصلاح الأخطاء
 Open the LarpCity error guide ||| فتح دليل أخطاء LarpCity
 Română ||| Română
-codepanda347 ||| codepanda347
 Install Stable ||| تثبيت الإصدار المستقر
 Install Experimental ||| تثبيت الإصدار التجريبي
 The commit of the latest GitHub release (recommended). ||| الالتزام الخاص بأحدث إصدار على GitHub (موصى به).
@@ -1568,5 +1630,63 @@ The game folder does not exist: {0} ||| مجلد اللعبة غير موجود:
 The game exe does not exist: {0} ||| ملف تشغيل اللعبة غير موجود: {0}
 Local folder... ||| مجلد محلي...
 Use a local source folder instead of a GitHub URL: nothing is downloaded, updated or checked. ||| استخدم مجلد مصدر محليًا بدلًا من رابط GitHub: لا يُنزَّل أي شيء ولا يُحدَّث ولا يُفحص.
+# Portwatch Mods
+Browse Portwatch mods ||| تصفّح مودات Portwatch
+Portwatch Mods ||| مودات Portwatch
+Search mods or creators ||| ابحث عن مود أو مطوّر
+All categories ||| كل الفئات
+Most liked ||| الأكثر إعجابًا
+Newest ||| الأحدث
+Mod menus ||| قوائم المودات
+Script hooks ||| أدوات ربط السكربتات
+Graphics ||| الرسوميات
+Fun ||| ترفيه
+Multiplayer ||| لعب جماعي
+Launchers ||| برامج التشغيل
+Choose a runner ||| اختر مشغّلًا
+No eligible runners ||| لا يوجد مشغّل مناسب
+Only reported working ||| المودات التي أفاد المستخدمون بأنها تعمل فقط
+Creator’s page ↗ ||| صفحة المطوّر ↗
+Compatibility ||| التوافق
+Positive reports / total reports ||| التقارير الإيجابية / إجمالي التقارير
+No compatibility reports yet. ||| لا توجد تقارير توافق بعد.
+Reported working ||| أفاد المستخدمون بأنه يعمل
+No reports for this runner. Check compatibility with the creator. ||| لا توجد تقارير لهذا المشغّل. تحقّق من التوافق مع المطوّر.
+Compatibility is uncertain. Check the creator’s instructions. ||| التوافق غير مؤكّد. راجع تعليمات المطوّر.
+Choose a runner in the built-in installer. ||| اختر مشغّلًا في أداة التثبيت المدمجة.
+Follow the creator’s setup instructions for this project. ||| اتّبع تعليمات المطوّر لإعداد هذا المشروع.
+Install a supported runner, then refresh. ||| ثبّت مشغّلًا مدعومًا ثم أعد التحميل.
+Choose a runner to review the install. ||| اختر مشغّلًا لمراجعة التثبيت.
+Open installer ||| فتح أداة التثبيت
+Review install ||| مراجعة التثبيت
+View project ||| عرض المشروع
+Review installation ||| مراجعة التثبيت
+Only install mods from creators you trust. Mods can run code when you start the runner. ||| ثبّت المودات من مطوّرين تثق بهم فقط. يمكن للمودات تنفيذ تعليمات برمجية عند بدء المشغّل.
+Files to add ||| الملفات التي ستُضاف
+Existing files will not be replaced. ||| لن تُستبدل الملفات الموجودة.
+VIctory runners share their mods folder. ||| تستخدم مشغّلات VIctory مجلد مودات مشتركًا.
+No matching mods. Try a different search or filter. ||| لا توجد مودات مطابقة. غيّر البحث أو عامل التصفية.
+See the creator’s page for details. ||| راجع صفحة المطوّر للتفاصيل.
+Loading Portwatch mods… ||| جارٍ تحميل مودات Portwatch…
+Live reports are unavailable. Showing Portwatch’s published catalog. ||| التقارير المباشرة غير متاحة. يُعرض كتالوج Portwatch المنشور.
+Could not load the Portwatch catalog. ||| تعذّر تحميل كتالوج Portwatch.
+Checking the latest release… ||| جارٍ التحقّق من آخر إصدار…
+Choose the release file for your runner. ||| اختر ملف الإصدار المناسب لمشغّلك.
+Downloading and checking files… ||| جارٍ تنزيل الملفات والتحقّق منها…
+Installing… ||| جارٍ التثبيت…
+Cancelled. ||| أُلغي الطلب.
+The request timed out. Try again. ||| انتهت مهلة الطلب. حاول مجددًا.
+No published release was found. Open the creator’s page. ||| لم يُعثر على إصدار منشور. افتح صفحة المطوّر.
+No supported release file with a SHA-256 was found. Open the creator’s page. ||| لم يُعثر على ملف مدعوم بقيمة SHA-256. افتح صفحة المطوّر.
+This package needs a custom setup. Open the creator’s page for installation instructions. ||| تتطلّب هذه الحزمة إعدادًا خاصًا. راجع تعليمات التثبيت في صفحة المطوّر.
+The runner changed or is busy. Check the selection and try again. ||| تغيّر المشغّل أو أنه مشغول. تحقّق من اختيارك وحاول مجددًا.
+This file already exists. No existing files will be replaced. ||| هذا الملف موجود بالفعل. لن تُستبدل أي ملفات موجودة.
+Install VISE with the required plugins in this runner first. ||| ثبّت VISE والإضافات المطلوبة في هذا المشغّل أولًا.
+This package needs ViceHook in the runner’s mods folder. ||| تحتاج هذه الحزمة إلى ViceHook في مجلد مودات المشغّل.
+This ASI needs a single identifiable loader. Check the creator’s instructions for VISE or ViceHook. ||| يتطلّب ملف ASI هذا أداة تحميل واحدة معروفة. راجع تعليمات المطوّر حول VISE أو ViceHook.
+The download does not match GitHub’s SHA-256. No files were installed. ||| قيمة SHA-256 للملف لا تطابق القيمة على GitHub. لم تُثبّت أي ملفات.
+GitHub is limiting requests. Try again later or open the creator’s page. ||| يحدّ GitHub من عدد الطلبات. حاول لاحقًا أو افتح صفحة المطوّر.
+This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| لا يوجد مجلد مودات مخصّص لهذا المشغّل. راجع إعداداته أو تعليمات المطوّر.
+Wait for the current operation or game to finish. ||| انتظر انتهاء العملية الحالية أو إغلاق اللعبة.
 """;
 }

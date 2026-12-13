@@ -138,7 +138,7 @@ public sealed partial class AnsiLogBox : RichTextBox
             if (m.Index > at) inlines.Add(Tinted(rest[at..m.Index], tone));
             var url = m.Value.TrimEnd('.', ',', ')', ';');
             var link = new Hyperlink(new Run(url)) { Foreground = Res("Text.LinkSoft", Colors.SkyBlue), Cursor = Cursors.Hand };
-            link.Click += (_, _) => { try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true }); } catch { } };
+            link.Click += (_, _) => { try { AmericasLauncher.Services.ExternalLink.Open(url); } catch { } };
             inlines.Add(link);
             at = m.Index + url.Length;
         }

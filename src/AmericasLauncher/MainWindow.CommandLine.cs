@@ -101,8 +101,11 @@ public partial class MainWindow
             PageRunnerPrimary(profile);   // Darner, FoxHound and ReVIctory start from their own page
             return;
         }
-        RunnerBox.SelectedItem = _launchProfiles.FirstOrDefault(p => p.Id == profile.Id);
-        LaunchNavButton.IsChecked = true;
+        if (!ShowLaunchRunner(profile))
+        {
+            CommandLineProblem($"Could not select {profile.Name}. Open its card in the launcher and try again.");
+            return;
+        }
         _argGameStarted = true;
         Launch_Click(this, new RoutedEventArgs());
         if (_launchCts == null) _argGameStarted = false;   // Launch did not start (Cancel in Before you launch ...): stay open

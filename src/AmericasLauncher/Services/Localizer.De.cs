@@ -57,6 +57,8 @@ Install / Update ||| Installieren / Aktualisieren
 ⚙  Build ||| ⚙  Build
 Build the source that is already downloaded. The source is not updated. ||| Baut die bereits heruntergeladene Quelle. Die Quelle wird dabei nicht aktualisiert.
 ▶  Launch Game ||| ▶  Spiel starten
+Ultrawide (native) ||| Ultrawide (nativ)
+Start maximized ||| Maximiert starten
 Emulator version: - ||| Emulator-Version: -
 Emulator version: not installed ||| Emulator-Version: nicht installiert
 Emulator version: unknown ||| Emulator-Version: unbekannt
@@ -101,6 +103,33 @@ Planned / Future Updates ||| Geplante / Zukünftige Updates
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  Der Kelvaroq-Runner wird hinzugefügt. Er wird noch von seinem Entwickler gebaut und hier ergänzt, sobald er veröffentlicht ist.
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Runner-Updates werden unterstützt, und der Launcher wird entsprechend aktuell gehalten.
 Release Notes ||| Versionshinweise
+Record run ||| Aufzeichnen
+Frame count ||| Bildanzahl
+Slowest {0} · FPS ||| Langsamste {0} · FPS
+Measure performance ||| Leistung messen
+Use the same route and settings. FPS is based on PresentMon intervals. ||| Nutze dieselbe Route und dieselben Einstellungen. Die FPS basieren auf PresentMon-Intervallen.
+Import CSV ||| CSV importieren
+Copy report ||| Bericht kopieren
+Export JSON ||| JSON exportieren
+Clear results ||| Ergebnisse löschen
+Average FPS ||| Mittlere FPS
+Duration (s) ||| Dauer (s)
+Swap chains ||| Swapchains
+Start a game or import a PresentMon CSV. ||| Starte ein Spiel oder importiere eine PresentMon-CSV.
+Run this PresentMon console? Capture starts after 5 seconds. ||| Diese PresentMon-Konsole starten? Die Messung beginnt nach 5 Sekunden.
+Reports include measurements only. ||| Berichte enthalten nur Messwerte.
+Capture failed. Check the game and PresentMon. ||| Messung fehlgeschlagen. Prüfe das Spiel und PresentMon.
+Choose a CSV for one process with MsBetweenPresents. ||| Wähle eine CSV für einen Prozess mit MsBetweenPresents.
+Report copied. ||| Bericht kopiert.
+Copy or save log ||| Protokoll kopieren oder speichern
+Copy log ||| Protokoll kopieren
+Save log ||| Protokoll speichern
+Log copied. ||| Protokoll kopiert.
+Common paths are hidden. Remove any remaining personal details before sharing. ||| Gängige Pfade sind ausgeblendet. Entferne vor dem Teilen alle weiteren persönlichen Angaben.
+Apply ||| Übernehmen
+Vodka in Larp Based ||| Vodka unter Larp Based
+Gimzzy in Larp Based ||| Gimzzy unter Larp Based
+Not every runtime is required to run the game. You can download only the ones you need. ||| Das Spiel benötigt nicht alle Laufzeitkomponenten. Lade nur die herunter, die du brauchst.
 Buy me a coffee ||| Spendier mir einen Kaffee
 Runner: {0}. Check Update, Build, then Play. ||| Runner: {0}. Auf Updates prüfen, dann Build, dann Spielen.
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| Einmal einrichten: Runner und Einstellungen wählen. Danach genügt Auf Updates prüfen, Build und Spielen.
@@ -264,6 +293,10 @@ Game Folder ||| Spielordner
 Select Game Folder ||| Spielordner auswählen
 Game Executable ||| Spiel-EXE
 Select Game Exe ||| Spiel-EXE auswählen
+In Settings, select the folder containing your game files. ||| Wähle in den Einstellungen den Ordner mit deinen Spieldateien aus.
+In Settings, select the game's .exe file inside the Game Folder. ||| Wähle in den Einstellungen die .exe-Datei des Spiels im Spielordner aus.
+Use the folder containing this .exe as your new Game Folder? ||| Den Ordner mit dieser .exe-Datei als neuen Spielordner verwenden?
+Open Settings ||| Einstellungen öffnen
 Custom Runners ||| Eigene Runner
 Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Runner, die du aus der Start-Liste hinzugefügt hast. GitHub-Repository-URL ohne .git am Ende eingeben. Beispiel: https://github.com/Marvisak/VIctory
 Its name and URL are cleared. Installed files are kept. ||| Name und URL werden gelöscht. Installierte Dateien bleiben erhalten.
@@ -293,9 +326,11 @@ Copy these variables as NAME=value lines ||| Diese Variablen als NAME=Wert-Zeile
 Remove all ||| Alle entfernen
 Remove every variable for this runner ||| Alle Variablen für diesen Runner entfernen
 Storage & Cache ||| Speicher & Cache
-Installed runners, the pipeline / shader cache and custom folders. Cool Start resets everything. ||| Installierte Runner, der Pipeline-/Shader-Cache und eigene Ordner. Cool Start setzt alles zurück.
+Cool Start removes default builds and caches. Saves, mods and custom folders are kept. ||| Cool Start entfernt Builds und Caches an den Standardspeicherorten. Spielstände, Mods und eigene Ordner bleiben erhalten.
+Remove the builds and caches listed below? ||| Die folgenden Builds und Caches entfernen?
+This deletes files in these folders except data, saves and mods. Your local save exports, custom folders and game files are kept. ||| Alle Dateien in diesen Ordnern außer data, saves und mods werden gelöscht. Exportierte Spielstände, eigene Ordner und Spieldateien bleiben erhalten.
 Cool Start (Reset) ||| Cool Start (Zurücksetzen)
-Delete all runners, cache, and Americas Launcher local files to start fresh ||| Alle Runner, den Cache und die lokalen Dateien des Americas Launchers löschen, um neu zu starten
+Review default builds and caches before deleting them ||| Standard-Builds und Caches vor dem Löschen prüfen
 Refresh Sizes ||| Größen aktualisieren
 Custom Directories ||| Eigene Ordner
 Runners Folder ||| Runner-Ordner
@@ -312,7 +347,7 @@ Splits Install / Update into Update Source (downloads the runner with git, build
 Select Custom Runners Directory ||| Ordner für eigene Runner auswählen
 Select Custom Pipeline / Shader Cache Directory ||| Ordner für eigenen Pipeline-/Shader-Cache auswählen
 Select the game folder ||| Spielordner auswählen
-Select the game exe (Game.exe) ||| Spiel-EXE (Game.exe) auswählen
+Select the game exe (game_scarlett_master.exe) ||| Spiel-EXE (game_scarlett_master.exe) auswählen
 Recommended settings are disabled for Darner (the runner manages its own settings). ||| Empfohlene Einstellungen sind für Darner deaktiviert (der Runner verwaltet seine eigenen Einstellungen).
 GPU is set to Off — recommended settings are disabled. ||| GPU ist auf Aus gesetzt – empfohlene Einstellungen sind deaktiviert.
 This runner has no recommended settings. ||| Dieser Runner hat keine empfohlenen Einstellungen.
@@ -1017,6 +1052,17 @@ Quit ||| Beenden
 Quit Americas Launcher? ||| Americas Launcher beenden?
 Game ||| Spiel
 Runners & Storage ||| Runner & Speicher
+Check folders.txt and finish any pending folder move in Darner, then refresh. ||| Prüfe folders.txt und schließe ausstehende Ordnerverschiebungen in Darner ab. Aktualisiere dann die Ansicht.
+Check the Vodka data folder in Launch Options before managing saves. ||| Prüfe vor dem Verwalten der Spielstände den Datenordner von Vodka in den Startoptionen.
+Limit startup update checks to once every 10 hours ||| Beim Start höchstens alle 10 Stunden nach Updates suchen
+Uninstall Darner… ||| Darner deinstallieren…
+Uninstall ReVIctory… ||| ReVIctory deinstallieren…
+Saves, data and mods are kept by default. ||| Spielstände, Daten und Mods bleiben standardmäßig erhalten.
+Delete only {0}? Other files are kept. ||| Nur {0} löschen? Andere Dateien bleiben erhalten.
+Remove {0} and its local files? The game folder is kept. ||| {0} und die lokalen Dateien entfernen? Der Spielordner bleibt erhalten.
+Clear this box to also delete saves, data and mods. ||| Entferne das Häkchen, um auch Spielstände, Daten und Mods zu löschen.
+Keep saves, data and mods ||| Spielstände, Daten und Mods behalten
+Remove only bin\larp.exe? Other files in this custom folder are kept. ||| Nur bin\larp.exe entfernen? Die anderen Dateien in diesem benutzerdefinierten Ordner bleiben erhalten.
 Launcher updates ||| Launcher-Updates
 Yes ||| Ja
 No ||| Nein
@@ -1032,7 +1078,7 @@ Pipeline / shared cache for Larpcity ||| Pipeline-/Shared-Cache für Larpcity
 Pipeline / shared cache for Larp-AMD ||| Pipeline-/Shared-Cache für Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Deinen Americas-Launcher-Status auf Discord anzeigen, solange der Launcher geöffnet ist.
 Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Den Namen des aktiven Builds auf Discord anzeigen, während ein Spiel läuft. Ausschalten, um nur GTA VI anzuzeigen.
-The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| Die originale CNF-Datei wird aufgrund eines Fehlalarms als Virus gemeldet. Sie ist tatsächlich sicher, du musst die Sperre aber manuell in Windows Defender aufheben.
+If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| Wenn Windows-Sicherheit vor Original CNF warnt, lass die Datei blockiert. Prüfe die Downloadquelle und bitte das Runner-Team, die Warnung vor dem Start zu überprüfen.
 Mods for CNF may not work yet. This has not been tested. ||| Mods für CNF funktionieren möglicherweise noch nicht. Dies wurde nicht getestet.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Der Launcher erstellt ihn, falls er fehlt. Der Ordner kann hier nicht geändert werden.
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gefunden: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. Die Title-ID ist auf jedem Computer anders, daher sucht der Launcher sie für dich. Der Ordner kann hier nicht geändert werden.
@@ -1043,7 +1089,9 @@ Play Series X ||| Series X spielen
 The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| Hier stehen die GitHub-Adressen der Runner. Auf einen Runner klicken, um seine Seite im Browser zu öffnen.
 Which runner's saves do you want to bring back? ||| Für welchen Runner möchtest du die Speicherstände zurückholen?
 There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Es gibt noch keine saves.old-Sicherung zum Zurückholen. Eine Sicherung wird beim ersten Klick auf Installieren erstellt.
-Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Erneut speichern holt die Speicherstände von vor der Installation zurück für: {0}. Der aktuelle Speicherordner wird gelöscht. Fortfahren?
+Restore the original saves for {0}? ||| Ursprüngliche Spielstände für {0} wiederherstellen?
+The oldest backup is from {0}. ||| Die älteste Sicherung ist vom {0}.
+Your current saves will move to saves.replaced and replace any previous copy there. ||| Die aktuellen Spielstände werden nach saves.replaced verschoben und ersetzen dort eine eventuell vorhandene Kopie.
 Re-Saved: {0}. ||| Erneut gespeichert: {0}.
 Installed {0} into {1}. ||| {0} in {1} installiert.
 Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| Starte zuerst {0} einmal, damit sein Speicherordner (data\<TITLE_ID>\saves) erstellt wird. Dort wurde nichts installiert.
@@ -1054,6 +1102,8 @@ Wait until CNF has finished. ||| Warte, bis CNF fertig ist.
 Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Lege zuerst den Spielordner in den Einstellungen fest. Damit wird game-dir.txt geschrieben.
 Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Installieren lädt larp.zip herunter, entpackt sie und schreibt game-dir.txt mit deinem Spielordner. Spielen startet series-s.cmd oder series-x.cmd.
 Downloads the newest larp.zip. ||| Lädt die neueste larp.zip herunter.
+Different build ||| Anderer Build
+Installed build: {0}. Use Install to switch to {1}. ||| Installierter Build: {0}. Mit „Installieren“ zu {1} wechseln.
 Install save ||| Speicherstand installieren
 (applied) ||| (angewendet)
 This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| Dies löscht victory.exe und den gesamten Ordner {0} mit Einstellungen, Cache und Speicherständen. Fortfahren?
@@ -1158,6 +1208,21 @@ No World Smith Trainer VI release with a worldsmith.dll was found. ||| Keine Wor
 •  Larp-AMD ||| •  Larp-AMD
 Original CNF save folder ||| Speicherordner von Original CNF
 Larpcity (Community) save folder ||| Speicherordner von Larpcity (Community)
+Phone photos ||| Handyfotos
+Export PNG ||| PNG exportieren
+No phone photos found. Choose the game's storage folder. ||| Keine Handyfotos gefunden. Wähle den Ordner storage des Spiels.
+Cannot read this folder. Choose the game's storage folder. ||| Ordner nicht lesbar. Wähle den Ordner storage des Spiels.
+Cannot read this photo. Try another file or refresh. ||| Foto nicht lesbar. Wähle eine andere Datei oder aktualisiere die Liste.
+Could not export. Choose a new PNG file name. ||| Export fehlgeschlagen. Wähle einen neuen PNG-Dateinamen.
+The game may ignore files in the second saves folder. Back up both folders before making changes. ||| Das Spiel erkennt Dateien im zweiten Ordner „saves“ möglicherweise nicht. Sichere beide Ordner, bevor du etwas änderst.
+Gimzzy save folder ||| Speicherordner von Gimzzy
+Not found yet. Start Gimzzy once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Noch nicht gefunden. Starte Gimzzy einmal, damit sein Ordner data\TITLE_ID\saves erstellt wird, und drücke dann Aktualisieren.
+Achievements ||| Erfolge
+Only IDs and progress recorded on this PC are available. ||| Nur die auf diesem PC erfassten IDs und Fortschritte sind verfügbar.
+Recorded {0} · Completed {1} ||| Erfasst {0} · Abgeschlossen {1}
+No local progress yet. LarpCity v1.3.1 and earlier do not record achievements. ||| Noch kein lokaler Fortschritt. LarpCity bis einschließlich v1.3.1 erfasst keine Erfolge.
+Some records could not be read. Check the data folder and refresh. ||| Einige Einträge konnten nicht gelesen werden. Prüfe den Datenordner und aktualisiere die Liste.
+Choose data folder ||| Datenordner wählen
 Larp-AMD save folder ||| Speicherordner von Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gefunden im Ordner CNF-Larp-Community: data\<TITLE_ID>\saves. Die Title-ID ist auf jedem Computer anders, daher sucht der Launcher sie für dich. Der Ordner kann hier nicht geändert werden.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gefunden im Ordner CNF-Larp-AMD: data\<TITLE_ID>\saves. Die Title-ID ist auf jedem Computer anders, daher sucht der Launcher sie für dich. Der Ordner kann hier nicht geändert werden.
@@ -1198,7 +1263,6 @@ Open page ||| Seite öffnen
 Installed ||| Installiert
 Has its own page: Launch > {0} ||| Hat eine eigene Seite: Starten > {0}
 Settings on its own page ||| Einstellungen auf eigener Seite
-UI design by ||| UI-Design von
 Open its page: settings, updates and the log. ||| Öffnet die eigene Seite: Einstellungen, Updates und das Log.
 Game Settings ||| Spieleinstellungen
 # Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
@@ -1245,5 +1309,64 @@ The game folder does not exist: {0} ||| Der Spielordner existiert nicht: {0}
 The game exe does not exist: {0} ||| Die Spiel-Exe existiert nicht: {0}
 Local folder... ||| Lokaler Ordner...
 Use a local source folder instead of a GitHub URL: nothing is downloaded, updated or checked. ||| Einen lokalen Quellordner statt einer GitHub-Adresse verwenden: Nichts wird heruntergeladen, aktualisiert oder geprüft.
+# Portwatch Mods
+Browse Portwatch mods ||| Portwatch-Mods durchsuchen
+Portwatch Mods ||| Portwatch-Mods
+Search mods or creators ||| Mods oder Autoren suchen
+All categories ||| Alle Kategorien
+Most liked ||| Beliebteste
+Newest ||| Neueste
+Mod menus ||| Mod-Menüs
+Script hooks ||| Skript-Hooks
+Graphics ||| Grafik
+Fun ||| Spaß
+Multiplayer ||| Mehrspieler
+Launchers ||| Launcher
+Other ||| Sonstige
+Choose a runner ||| Runner wählen
+No eligible runners ||| Kein geeigneter Runner
+Only reported working ||| Nur als funktionsfähig gemeldete Mods
+Creator’s page ↗ ||| Zum Autor ↗
+Compatibility ||| Kompatibilität
+Positive reports / total reports ||| Positive Meldungen / alle Meldungen
+No compatibility reports yet. ||| Noch keine Berichte zur Kompatibilität.
+Reported working ||| Funktioniert laut Berichten
+No reports for this runner. Check compatibility with the creator. ||| Keine Berichte für diesen Runner. Frag den Autor nach der Kompatibilität.
+Compatibility is uncertain. Check the creator’s instructions. ||| Kompatibilität unklar. Beachte die Anleitung des Autors.
+Choose a runner in the built-in installer. ||| Wähle im integrierten Installer einen Runner.
+Follow the creator’s setup instructions for this project. ||| Folge der Anleitung des Autors für dieses Projekt.
+Install a supported runner, then refresh. ||| Installiere einen unterstützten Runner und aktualisiere die Liste.
+Choose a runner to review the install. ||| Wähle einen Runner, um die Installation zu prüfen.
+Open installer ||| Installer öffnen
+Review install ||| Installation prüfen
+View project ||| Projekt ansehen
+Review installation ||| Installation prüfen
+Only install mods from creators you trust. Mods can run code when you start the runner. ||| Installiere nur Mods von vertrauenswürdigen Autoren. Mods können beim Start des Runners Code ausführen.
+Files to add ||| Neue Dateien
+Existing files will not be replaced. ||| Vorhandene Dateien werden nicht ersetzt.
+VIctory runners share their mods folder. ||| VIctory-Runner nutzen einen gemeinsamen Mod-Ordner.
+No matching mods. Try a different search or filter. ||| Keine passenden Mods. Ändere die Suche oder den Filter.
+See the creator’s page for details. ||| Details findest du auf der Seite des Autors.
+Loading Portwatch mods… ||| Portwatch-Mods werden geladen…
+Live reports are unavailable. Showing Portwatch’s published catalog. ||| Live-Berichte sind nicht verfügbar. Der veröffentlichte Portwatch-Katalog wird angezeigt.
+Could not load the Portwatch catalog. ||| Der Portwatch-Katalog konnte nicht geladen werden.
+Checking the latest release… ||| Neueste Version wird geprüft…
+Choose the release file for your runner. ||| Wähle die passende Datei für deinen Runner.
+Downloading and checking files… ||| Dateien werden heruntergeladen und geprüft…
+Installing… ||| Installation läuft…
+Cancelled. ||| Abgebrochen.
+The request timed out. Try again. ||| Zeitüberschreitung. Versuche es erneut.
+No published release was found. Open the creator’s page. ||| Keine veröffentlichte Version gefunden. Öffne die Seite des Autors.
+No supported release file with a SHA-256 was found. Open the creator’s page. ||| Keine unterstützte Datei mit SHA-256 gefunden. Öffne die Seite des Autors.
+This package needs a custom setup. Open the creator’s page for installation instructions. ||| Dieses Paket erfordert eine besondere Einrichtung. Die Anleitung findest du auf der Seite des Autors.
+The runner changed or is busy. Check the selection and try again. ||| Der Runner hat sich geändert oder ist beschäftigt. Prüfe die Auswahl und versuche es erneut.
+This file already exists. No existing files will be replaced. ||| Diese Datei ist bereits vorhanden. Vorhandene Dateien werden nicht ersetzt.
+Install VISE with the required plugins in this runner first. ||| Installiere zuerst VISE mit den nötigen Plugins für diesen Runner.
+This package needs ViceHook in the runner’s mods folder. ||| Dieses Paket benötigt ViceHook im Mod-Ordner des Runners.
+This ASI needs a single identifiable loader. Check the creator’s instructions for VISE or ViceHook. ||| Diese ASI benötigt einen eindeutig erkannten Loader. Beachte die Anleitung des Autors für VISE oder ViceHook.
+The download does not match GitHub’s SHA-256. No files were installed. ||| Die SHA-256-Prüfsumme weicht von GitHub ab. Es wurden keine Dateien installiert.
+GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub begrenzt Anfragen. Versuche es später erneut oder öffne die Seite des Autors.
+This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| Dieser Runner hat keinen eigenen Mod-Ordner. Prüfe die Einstellungen oder lies die Anleitung des Autors.
+Wait for the current operation or game to finish. ||| Warte, bis der aktuelle Vorgang oder das Spiel beendet ist.
 """;
 }

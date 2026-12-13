@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.IO;
-using System.IO.Compression;
 using System.Text.Json;
 #if !AVALONIA
 using System.Windows;
@@ -18,14 +17,8 @@ namespace AmericasLauncher;
 /// </summary>
 public partial class MainWindow
 {
-#if AVALONIA
-    // Linux: Larpcity comes from the git.gtahub.st mirror. Install reads its releases through the Gitea API.
-    private const string CommunityApi = "https://git.gtahub.st/api/v1/repos/gamingwithhomie69/larpcity";
-    private const string CommunityPage = "https://git.gtahub.st/gamingwithhomie69/larpcity/";
-#else
     private const string CommunityApi = "https://api.github.com/repos/larpcity/larp";
     private const string CommunityPage = "https://github.com/larpcity/larp";
-#endif
     private const string AmdApi = "https://api.github.com/repos/iceboerg00/larp-amd";
     private const string AmdPage = "https://github.com/iceboerg00/larp-amd";
     private const string GimzzyApi = "https://git.gtahub.st/api/v1/repos/gimzzy/GimzzyLarp";
@@ -122,70 +115,18 @@ public partial class MainWindow
         return null;
     }
 
-    /// <summary>
-    /// True when the folder holds an install that the Windows NVIDIA UPDATE zip can go over: bin\larp.exe, the files
-    /// only the FULL zip carries (bin\dlss, bin\fsr and bin\D3D12), and a BUILD.txt that names a Windows NVIDIA build.
-    /// Install old can put an AMD or Linux build in this folder, also under a tag without a suffix (v1.2.1 has all
-    /// three), so the build is read from BUILD.txt, which every zip replaces, and not from the tag.
-    /// </summary>
-    private static bool CommunityCanUpdate(string folder, string platform = "Windows-Nvidia")
+    // Compare the installed platform as well as the version. In particular,
+    // an AMD and an NVIDIA release can have the very same tag.
+    private string? CommunityPlatformWarning()
     {
-        if (string.Equals(platform, "Windows-AMD", StringComparison.OrdinalIgnoreCase))
-        {
-            try
-            {
-                var first = File.ReadLines(Path.Combine(folder, "BUILD.txt")).FirstOrDefault() ?? "";
-                return first.Contains("AMD", StringComparison.OrdinalIgnoreCase) && File.Exists(Path.Combine(folder, "bin", "larp.exe"));
-            }
-            catch { return false; }
-        }
-        if (string.Equals(platform, "Windows-Arc", StringComparison.OrdinalIgnoreCase))
-        {
-            try
-            {
-                var first = File.ReadLines(Path.Combine(folder, "BUILD.txt")).FirstOrDefault() ?? "";
-                return first.Contains("Arc", StringComparison.OrdinalIgnoreCase) && File.Exists(Path.Combine(folder, "bin", "larp.exe"));
-            }
-            catch { return false; }
-        }
-        if (string.Equals(platform, "Linux", StringComparison.OrdinalIgnoreCase))
-        {
-            try
-            {
-                var first = File.ReadLines(Path.Combine(folder, "BUILD.txt")).FirstOrDefault() ?? "";
-                return first.Contains("Linux", StringComparison.OrdinalIgnoreCase);
-            }
-            catch { return false; }
-        }
-        if (!CommunityIsNvidiaBuild(folder)) return false;
-        var bin = Path.Combine(folder, "bin");
-        if (!File.Exists(Path.Combine(bin, "larp.exe"))) return false;
-        foreach (var name in new[] { "dlss", "fsr", "D3D12" })
-        {
-            var dir = Path.Combine(bin, name);
-            if (!Directory.Exists(dir) || !Directory.EnumerateFiles(dir, "*.dll").Any()) return false;
-        }
-        return true;
+        if (CnfActive != CnfRunner.Community || !CnfInstalled) return null;
+        var actual = LarpCityBuild.InstalledPlatform(CnfFolderPath);
+        if (actual == null || actual.Equals(SelectedCommunityPlatform, StringComparison.OrdinalIgnoreCase)) return null;
+        return $"Installed build: {actual}. Use Install to switch to {SelectedCommunityPlatform}.";
     }
 
-    /// <summary>
-    /// True when the first line of BUILD.txt names a Windows NVIDIA build, for example
-    /// "LARP v1.2.3 (FULL - Windows NVIDIA (main))". False for AMD and Linux builds and when there is no BUILD.txt.
-    /// </summary>
-    private static bool CommunityIsNvidiaBuild(string folder)
-    {
-        try
-        {
-            var first = File.ReadLines(Path.Combine(folder, "BUILD.txt")).FirstOrDefault() ?? "";
-            return first.Contains("NVIDIA", StringComparison.OrdinalIgnoreCase)
-                && !first.Contains("AMD", StringComparison.OrdinalIgnoreCase)
-                && !first.Contains("Linux", StringComparison.OrdinalIgnoreCase);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            return false;
-        }
-    }
+    private static bool CommunityCanUpdate(string folder, string platform = "Windows-Nvidia") =>
+        LarpCityBuild.CanUpdate(folder, platform);
 
     /// <summary>The download that Install uses for a release of the given community runner.</summary>
     private static string CommunityDownloadUrl(CnfRunner runner, JsonElement release, string platform = "Windows-Nvidia") =>
@@ -250,7 +191,7 @@ public partial class MainWindow
         else if (string.Equals(platform, "Linux", StringComparison.OrdinalIgnoreCase))
             Add("Linux", CommunityFullUrl(release, "Linux"));
         else
-            Add("Windows", CommunityFullUrl(release, "Windows-Nvidia"));
+            Add("Windows NVIDIA", CommunityFullUrl(release, "Windows-Nvidia"));
         return builds;
     }
 
@@ -308,80 +249,7 @@ public partial class MainWindow
         }
     }
 
-    /// <summary>The name of the file behind a download link, kept as it is for the downloaded copy.</summary>
+    /// <summary>Use the release file name to match each FULL asset to its UPDATE asset.</summary>
     private static string CommunityFileName(string url) =>
         Uri.UnescapeDataString(Path.GetFileName(new Uri(url).LocalPath));
-
-    private static string CnfEntryName(ZipArchiveEntry entry) => entry.FullName.Replace('\\', '/').TrimStart('/');
-
-    /// <summary>
-    /// The folder that holds bin\larp.exe inside an update zip, as a prefix such as "Larp/" (or "" when bin is at the root).
-    /// The zip may keep bin in a folder and have other files beside it; only the folder that holds bin is used.
-    /// </summary>
-    private static string CnfZipBase(ZipArchive zip)
-    {
-        string? best = null;
-        var bestDepth = int.MaxValue;
-        var ambiguous = false;
-        foreach (var entry in zip.Entries)
-        {
-            var name = CnfEntryName(entry);
-            if (!name.EndsWith("bin/larp.exe", StringComparison.OrdinalIgnoreCase)) continue;
-            var baseDir = name[..^"bin/larp.exe".Length];
-            if (baseDir.Length > 0 && !baseDir.EndsWith('/')) continue;
-            var depth = baseDir.Count(c => c == '/');
-            if (depth < bestDepth) { best = baseDir; bestDepth = depth; ambiguous = false; }
-            else if (depth == bestDepth && !string.Equals(best, baseDir, StringComparison.OrdinalIgnoreCase)) ambiguous = true;
-        }
-        if (best == null) throw new InvalidDataException("the update zip has no bin\\larp.exe.");
-        if (ambiguous) throw new InvalidDataException("the update zip has more than one bin\\larp.exe.");
-        return best;
-    }
-
-    /// <summary>
-    /// Extracts an update zip into the CNF folder. A wrapper folder is removed, so Larp\bin\larp.exe lands in bin\larp.exe.
-    /// The zip must contain bin\larp.exe; it is checked before anything is written and compared again after extraction.
-    /// </summary>
-    private static int CnfExtractUpdate(string zipPath, string folder)
-    {
-        using var zip = ZipFile.OpenRead(zipPath);
-        var prefix = CnfZipBase(zip);
-        var larp = zip.Entries.First(e => string.Equals(CnfEntryName(e), prefix + "bin/larp.exe", StringComparison.OrdinalIgnoreCase));
-
-        Directory.CreateDirectory(folder);
-        var root = Path.GetFullPath(folder) + Path.DirectorySeparatorChar;
-        var count = 0;
-        foreach (var entry in zip.Entries)
-        {
-            var name = CnfEntryName(entry);
-            if (prefix.Length > 0)
-            {
-                if (!name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) continue;
-                name = name[prefix.Length..];
-            }
-            if (name.Length == 0) continue;
-            var target = Path.GetFullPath(Path.Combine(folder, name.Replace('/', Path.DirectorySeparatorChar)));
-            if (!target.StartsWith(root, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException("unsafe path in the zip: " + entry.FullName);
-            if (name.EndsWith('/'))
-            {
-                Directory.CreateDirectory(target);
-                continue;
-            }
-            if (CnfIsKeptFile(name) && File.Exists(target)) continue;
-            Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-            entry.ExtractToFile(target, overwrite: true);
-            count++;
-        }
-
-        var placed = Path.Combine(folder, "bin", "larp.exe");
-        using (var es = larp.Open())
-        using (var ms = new MemoryStream())
-        {
-            es.CopyTo(ms);
-            if (!ms.ToArray().AsSpan().SequenceEqual(File.ReadAllBytes(placed)))
-                throw new IOException("bin\\larp.exe was not replaced.");
-        }
-        return count;
-    }
 }

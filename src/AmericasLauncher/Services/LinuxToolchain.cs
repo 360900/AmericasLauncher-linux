@@ -160,8 +160,15 @@ public static partial class Tools
         var arch = RuntimeInformation.OSArchitecture == Architecture.Arm64 ? "aarch64" : "x86_64";
         var init = Path.Combine(Path.GetTempPath(), "rustup-init");
         using (var http = Http())
-            await File.WriteAllBytesAsync(init, await http.GetByteArrayAsync(
-                $"https://static.rust-lang.org/rustup/dist/{arch}-unknown-linux-gnu/rustup-init", ct), ct);
+        {
+            var url = $"https://static.rust-lang.org/rustup/dist/{arch}-unknown-linux-gnu/rustup-init";
+            var bytes = await http.GetByteArrayAsync(url, ct);
+            // rust-lang.org publishes the file's SHA-256 beside it: nothing else is run.
+            var listed = (await http.GetStringAsync(url + ".sha256", ct)).Split(' ', '*', '\r', '\n')[0];
+            if (!listed.Equals(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)), StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("rustup-init does not match the SHA-256 rust-lang.org lists. It was not run.");
+            await File.WriteAllBytesAsync(init, bytes, ct);
+        }
         if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(init, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
         try { await ProcessRunner.RunAsync(init, "-y --no-modify-path --profile minimal --default-toolchain none", null, log, ct); }
         finally { File.Delete(init); }
@@ -174,7 +181,7 @@ public static partial class Tools
         using var http = Http();
         var url = await LatestAssetUrlAsync(http, "rust-cross/cargo-xwin", n => n.EndsWith($".{arch}-unknown-linux-musl.tar.gz", StringComparison.Ordinal), ct);
         Directory.CreateDirectory(Bin);
-        await using var gz = new GZipStream(await http.GetStreamAsync(url, ct), CompressionMode.Decompress);
+        await using var gz = new GZipStream(await DownloadCheck.DownloadAsync(http, url, ct), CompressionMode.Decompress);
         await using var tar = new TarReader(gz);
         while (await tar.GetNextEntryAsync(cancellationToken: ct) is { } entry)
         {
@@ -210,7 +217,7 @@ public static partial class Tools
                 n => n.StartsWith("linux_dxc_", StringComparison.Ordinal) && n.EndsWith(".tar.gz", StringComparison.Ordinal), ct);
             if (Directory.Exists(tmp)) Directory.Delete(tmp, true);
             Directory.CreateDirectory(tmp);
-            await using (var gz = new GZipStream(await http.GetStreamAsync(url, ct), CompressionMode.Decompress))
+            await using (var gz = new GZipStream(await DownloadCheck.DownloadAsync(http, url, ct), CompressionMode.Decompress))
                 await TarFile.ExtractToDirectoryAsync(gz, tmp, overwriteFiles: true, ct);
             if (Directory.Exists(DxcDir)) Directory.Delete(DxcDir, true);
             Directory.Move(tmp, DxcDir);

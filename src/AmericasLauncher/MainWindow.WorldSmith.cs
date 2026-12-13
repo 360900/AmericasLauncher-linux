@@ -13,8 +13,7 @@ namespace AmericasLauncher;
 /// <summary>
 /// Auto Mod Installer (Mods page): World Smith Trainer VI. Install downloads worldsmith.dll from the newest GitHub
 /// release, Install old lets the user pick an earlier release. Then the user chooses the runners (Darner, VIctory Based,
-/// Community CNF-Larp, Larp-AMD; Original CNF is not offered). Update first deletes the old worldsmith.dll of that
-/// runner, then places the new one.
+/// Vodka, Community CNF-Larp and Larp-AMD). Only a completed download replaces the installed file.
 /// </summary>
 public partial class MainWindow
 {
@@ -143,7 +142,7 @@ public partial class MainWindow
     }
 
     private void WorldSmithGitHub_Click(object sender, RoutedEventArgs e) =>
-        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(WorldSmithPage) { UseShellExecute = true });
+        AmericasLauncher.Services.ExternalLink.Open(WorldSmithPage);
 
     /// <summary>Deletes only worldsmith.dll from the runners it is installed for.</summary>
     private void WorldSmithDelete_Click(object sender, RoutedEventArgs e)
@@ -159,8 +158,7 @@ public partial class MainWindow
         {
             try
             {
-                var dll = Path.Combine(WorldSmithModsFolder(key), WorldSmithFile);
-                if (File.Exists(dll)) File.Delete(dll);
+                ModPackage.Delete(WorldSmithModsFolder(key), WorldSmithFile);
                 _config.WorldSmithInstalled.Remove(key);
             }
             catch (Exception ex) { errors.Add(WorldSmithRunnerName(key) + ": " + ex.Message); }
@@ -321,29 +319,19 @@ public partial class MainWindow
             NvReadSettings().GetValueOrDefault("DARNER_MODS") != "1" &&
             LocBox.Show("Enable mods for Darner? Darner will load every DLL in its mods folder the next time it starts.",
                 "World Smith Trainer VI", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
-        var tempPath = Path.Combine(Path.GetTempPath(), "AmericasLauncher-" + WorldSmithFile);
 
         _wsBusy = true;
         RefreshWorldSmithPanel();
         var errors = new List<string>();
         try
         {
-            using (var resp = await NvidiaHttp.GetAsync(url, System.Net.Http.HttpCompletionOption.ResponseHeadersRead))
-            {
-                resp.EnsureSuccessStatusCode();
-                await using var fs = File.Create(tempPath);
-                await resp.Content.CopyToAsync(fs);
-            }
-            foreach (var key in chosen)
+            var targets = chosen.ToDictionary(key => key, WorldSmithModsFolder);
+            using var dll = await ModPackage.DownloadAsync(NvidiaHttp, url);
+            foreach (var (key, folder) in targets)
             {
                 try
                 {
-                    // Update: the old worldsmith.dll goes first, then the new one is placed.
-                    var mods = WorldSmithModsFolder(key);
-                    Directory.CreateDirectory(mods);
-                    var target = Path.Combine(mods, WorldSmithFile);
-                    if (File.Exists(target)) File.Delete(target);
-                    File.Copy(tempPath, target, overwrite: true);
+                    ModPackage.Install(dll, folder, WorldSmithFile, WorldSmithModsFolder(key));
                     _config.WorldSmithInstalled[key] = tag;
                     if (key == WorldSmithKeyDarner && enableDarnerMods)
                         NvWriteSettings(new[] { ("DARNER_MODS", "1", "") });
@@ -356,11 +344,7 @@ public partial class MainWindow
         {
             errors.Add(ex.Message);
         }
-        finally
-        {
-            _wsBusy = false;
-            try { if (File.Exists(tempPath)) File.Delete(tempPath); } catch (IOException) { }
-        }
+        finally { _wsBusy = false; }
         RefreshWorldSmithPanel();
         RefreshModsPage();
         if (errors.Count > 0)

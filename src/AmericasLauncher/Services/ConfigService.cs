@@ -11,14 +11,22 @@ public static class Paths
     private static readonly string LocalAppData =
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create);
 
-    public static readonly string Root = Path.Combine(LocalAppData, "AmericasLauncher");
+    // Resolve once. Adding or removing the marker while the launcher is open must
+    // never split a session's settings or save exports across two locations.
+    public const string PortableMarker = "portable.txt";
+    public const string PortableFolder = "LauncherData";
+    public static readonly bool IsPortable = File.Exists(Path.Combine(LauncherUpdateService.PortableDir, PortableMarker));
+    public static readonly string DataHome = IsPortable
+        ? Path.Combine(LauncherUpdateService.PortableDir, PortableFolder)
+        : LocalAppData;
+    public static readonly string Root = Path.Combine(DataHome, "AmericasLauncher");
 
     /// <summary>The Wine (Proton) prefix the runners run in on Linux.</summary>
     public static string Prefix => Path.Combine(Root, "prefix");
 
     /// <summary>%LOCALAPPDATA% as the runners see it: inside the prefix on Linux.</summary>
     public static string GameLocalAppData => OperatingSystem.IsWindows()
-        ? LocalAppData
+        ? DataHome
         : Path.Combine(Prefix, "drive_c", "users", "steamuser", "AppData", "Local");
 
     public static string ConfigFile => Path.Combine(Root, "config.json");
@@ -71,17 +79,28 @@ public sealed class ConfigService
     /// </summary>
     public void Save(AppConfig config)
     {
+        try { SaveOrThrow(config); }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+        {
+            SaveFailed?.Invoke(ex);
+        }
+    }
+
+    // Installation must be able to undo its file replacement if settings cannot be committed.
+    internal void SaveOrThrow(AppConfig config)
+    {
+        Directory.CreateDirectory(Paths.Root);
+        var temp = Paths.ConfigFile + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
-            Directory.CreateDirectory(Paths.Root);
-            var temp = Paths.ConfigFile + ".tmp";
             File.WriteAllText(temp, JsonSerializer.Serialize(config, Options));
             if (File.Exists(Paths.ConfigFile)) File.Replace(temp, Paths.ConfigFile, BackupFile, ignoreMetadataErrors: true);
             else File.Move(temp, Paths.ConfigFile);
         }
-        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+        finally
         {
-            SaveFailed?.Invoke(ex);
+            try { File.Delete(temp); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         }
     }
 
@@ -90,35 +109,46 @@ public sealed class ConfigService
     /// broken, the copy built into the exe is used and written back, so the launcher still starts (and repairs itself).
     /// Hand edits are kept until a build ships a different list; they are then saved as runners.json.bak.
     /// </summary>
-    public static List<RunnerProfile> LoadProfiles()
+    public static List<RunnerProfile> LoadProfiles() =>
+        LoadRunnerList(Path.Combine(AppContext.BaseDirectory, "Data", "runners.json"), ReadEmbeddedRunners());
+
+    internal static List<RunnerProfile> LoadRunnerList(string path, string embedded)
     {
-        var dataDir = Path.Combine(AppContext.BaseDirectory, "Data");
-        var path = Path.Combine(dataDir, "runners.json");
         var shippedPath = path + ".shipped";   // the built-in list the file was last written from
-        // The copy built into this exe is the one that matches it: a Data\runners.json left from an older build
-        // (its notes, names and links) is replaced by it, so the list always shows this version's text.
-        var embedded = ReadEmbeddedRunners();
         var onDisk = TryReadText(path);
+        if (ParseRunners(embedded) is not { } bundled)
+            return onDisk == null ? new() : ParseRunners(onDisk) ?? new();
+        if (onDisk == null && File.Exists(path)) return bundled;  // locked, not missing
         var shipped = TryReadText(shippedPath);
 
-        // Unchanged since this build's list was written: any difference is the user's own edit.
-        if (onDisk != null && (onDisk == embedded || shipped == embedded) && ParseRunners(onDisk) is { Count: > 0 } kept)
+        // Older versions didn't write a marker. Without a readable baseline we
+        // cannot distinguish a hand edit from a previous version's defaults.
+        // Record this build as the baseline and leave a valid file byte for byte.
+        if (onDisk != null && (onDisk == embedded || shipped == embedded || shipped == null || ParseRunners(shipped) == null)
+            && ParseRunners(onDisk) is { } kept)
         {
-            if (shipped != embedded) TryWrite(shippedPath, embedded);
+            if (shipped != embedded) TryWrite(shippedPath, embedded, File.Exists(shippedPath));
             return kept;
         }
 
-        // Keep what is about to be replaced, unless it is just an older build's untouched list.
-        if (onDisk != null && onDisk != embedded && onDisk != shipped) TryWrite(path + ".bak", onDisk);
-        try { Directory.CreateDirectory(dataDir); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
-        if (TryWrite(path, embedded)) TryWrite(shippedPath, embedded);
-        return ParseRunners(embedded) ?? new();
+        // Replace and back up in one operation. A failed backup must leave the only copy of a hand edit intact.
+        string? backup = null;
+        if (onDisk != null && (onDisk != shipped || ParseRunners(onDisk) == null))
+            backup = File.Exists(path + ".bak") ? $"{path}.{Guid.NewGuid():N}.bak" : path + ".bak";
+        if (TryWrite(path, embedded, onDisk != null, backup))
+            TryWrite(shippedPath, embedded, File.Exists(shippedPath));
+        return bundled;
     }
 
-    private static List<RunnerProfile>? ParseRunners(string json)
+    internal static List<RunnerProfile>? ParseRunners(string json)
     {
-        try { return JsonSerializer.Deserialize<List<RunnerProfile>>(json)?.Where(r => r.RunsHere).ToList(); }
+        try
+        {
+            var list = JsonSerializer.Deserialize<List<RunnerProfile>>(json);
+            var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            return list is { Count: > 0 } && list.All(p => p != null && !string.IsNullOrWhiteSpace(p.Id) && ids.Add(p.Id))
+                ? list : null;
+        }
         catch (JsonException) { return null; }
     }
 
@@ -128,10 +158,23 @@ public sealed class ConfigService
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
     }
 
-    private static bool TryWrite(string path, string text)
+    private static bool TryWrite(string path, string text, bool replace, string? backup = null)
     {
-        try { File.WriteAllText(path, text); return true; }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
+        var temp = $"{path}.{Guid.NewGuid():N}.tmp";
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllText(temp, text);
+            if (replace) File.Replace(temp, path, backup);
+            else File.Move(temp, path);
+            return true;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            try { File.Delete(temp); }
+            catch (Exception cleanup) when (cleanup is IOException or UnauthorizedAccessException) { }
+            return false;
+        }
     }
 
     private static string ReadEmbeddedRunners()

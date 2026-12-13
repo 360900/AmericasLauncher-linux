@@ -37,6 +37,8 @@ Install / Update ||| Встановити / Оновити
 ⚙  Build ||| ⚙  Зібрати
 Build the source that is already downloaded. The source is not updated. ||| Зібрати вже завантажений вихідний код. Код не оновлюється.
 ▶  Launch Game ||| ▶  Запустити гру
+Ultrawide (native) ||| Надширокий (рідна роздільність)
+Start maximized ||| Розгортати вікно під час запуску
 Emulator version: - ||| Версія емулятора: -
 Emulator version: not installed ||| Версія емулятора: не встановлено
 Emulator version: unknown ||| Версія емулятора: невідома
@@ -81,6 +83,32 @@ Planned / Future Updates ||| Заплановані / майбутні онов�
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  Буде додано ранер Kelvaroq. Його ще створює власний розробник, і його буде додано сюди після публікації.
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Буде підтримуватися оновлення ранерів, і лаунчер оновлюватиметься разом із ними.
 Release Notes ||| Нотатки до випуску
+Record run ||| Почати вимір
+Frame count ||| Кількість кадрів
+Slowest {0} · FPS ||| Найповільніші {0} · FPS
+Measure performance ||| Виміряти продуктивність
+Use the same route and settings. FPS is based on PresentMon intervals. ||| Використовуйте однаковий маршрут і налаштування. FPS обчислюється за інтервалами PresentMon.
+Import CSV ||| Імпорт CSV
+Copy report ||| Копіювати звіт
+Export JSON ||| Експорт JSON
+Clear results ||| Очистити результати
+Average FPS ||| Середній FPS
+Duration (s) ||| Тривалість (с)
+Swap chains ||| Ланцюжки обміну
+Start a game or import a PresentMon CSV. ||| Запустіть гру або імпортуйте CSV з PresentMon.
+Run this PresentMon console? Capture starts after 5 seconds. ||| Запустити цю консоль PresentMon? Запис почнеться через 5 секунд.
+Reports include measurements only. ||| Звіти містять тільки результати вимірювань.
+Capture failed. Check the game and PresentMon. ||| Помилка запису. Перевірте гру й PresentMon.
+Choose a CSV for one process with MsBetweenPresents. ||| Виберіть CSV для одного процесу зі стовпцем MsBetweenPresents.
+Report copied. ||| Звіт скопійовано.
+Copy or save log ||| Скопіювати або зберегти журнал
+Copy log ||| Копіювати журнал
+Save log ||| Зберегти журнал
+Log copied. ||| Журнал скопійовано.
+Common paths are hidden. Remove any remaining personal details before sharing. ||| Стандартні шляхи приховано. Вилучіть решту особистих даних перед поширенням.
+Vodka in Larp Based ||| Vodka у розділі Larp Based
+Gimzzy in Larp Based ||| Gimzzy у розділі Larp Based
+Not every runtime is required to run the game. You can download only the ones you need. ||| Для запуску гри потрібні не всі компоненти середовища виконання. Завантажте лише потрібні.
 Buy me a coffee ||| Купіть мені каву
 Runner: {0}. Check Update, Build, then Play. ||| Ранер: {0}. «Перевірити оновлення», «Зібрати», потім «Грати».
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| Налаштуйте один раз: виберіть ранер і його налаштування. Після цього лише «Перевірити оновлення», «Зібрати» і «Грати».
@@ -239,6 +267,10 @@ Game Folder ||| Папка гри
 Select Game Folder ||| Вибрати папку гри
 Game Executable ||| Exe-файл гри
 Select Game Exe ||| Вибрати exe-файл гри
+In Settings, select the folder containing your game files. ||| У налаштуваннях виберіть папку з файлами гри.
+In Settings, select the game's .exe file inside the Game Folder. ||| У налаштуваннях виберіть файл .exe самої гри в папці гри.
+Use the folder containing this .exe as your new Game Folder? ||| Використовувати папку з цим файлом .exe як нову папку гри?
+Open Settings ||| Відкрити налаштування
 Custom Runners ||| Власні ранери
 Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Три слоти для ваших власних ранерів. Введіть URL репозиторію GitHub без .git у кінці. Приклад: https://github.com/Marvisak/VIctory
 Recommended Settings & Launch Options ||| Рекомендовані налаштування та параметри запуску
@@ -264,9 +296,11 @@ Copy these variables as NAME=value lines ||| Копіювати ці змінн�
 Remove all ||| Вилучити все
 Remove every variable for this runner ||| Вилучити всі змінні цього ранера
 Storage & Cache ||| Сховище та кеш
-Installed runners, the pipeline / shader cache and custom folders. Cool Start resets everything. ||| Встановлені ранери, кеш конвеєрів / шейдерів і власні папки. «Чистий старт» скидає все.
+Cool Start removes default builds and caches. Saves, mods and custom folders are kept. ||| Cool Start видаляє збірки й кеш зі стандартних папок. Збереження, моди й власні папки залишаються.
+Remove the builds and caches listed below? ||| Видалити наведені нижче збірки й кеш?
+This deletes files in these folders except data, saves and mods. Your local save exports, custom folders and game files are kept. ||| Файли в цих папках буде видалено, окрім data, saves і mods. Експортовані збереження, власні папки та файли гри залишаться.
 Cool Start (Reset) ||| Чистий старт (скидання)
-Delete all runners, cache, and Americas Launcher local files to start fresh ||| Видалити всі ранери, кеш і локальні файли Americas Launcher, щоб почати з нуля
+Review default builds and caches before deleting them ||| Перевірити збірки й кеш у стандартних папках перед видаленням
 Refresh Sizes ||| Оновити розміри
 Custom Directories ||| Власні папки
 Runners Folder ||| Папка ранерів
@@ -283,7 +317,7 @@ Splits Install / Update into Update Source (downloads the runner with git, build
 Select Custom Runners Directory ||| Виберіть папку для власних ранерів
 Select Custom Pipeline / Shader Cache Directory ||| Виберіть папку для кешу конвеєрів / шейдерів
 Select the game folder ||| Вкажіть папку гри
-Select the game exe (Game.exe) ||| Виберіть exe-файл гри (Game.exe)
+Select the game exe (game_scarlett_master.exe) ||| Виберіть exe-файл гри (game_scarlett_master.exe)
 Recommended settings are disabled for Darner (the runner manages its own settings). ||| Рекомендовані налаштування вимкнено для Darner (ранер сам керує своїми налаштуваннями).
 GPU is set to Off — recommended settings are disabled. ||| Відеокарту встановлено на «Вимк.» — рекомендовані налаштування вимкнено.
 This runner has no recommended settings. ||| Цей ранер не має рекомендованих налаштувань.
@@ -972,7 +1006,7 @@ Pipeline / shared cache for Larpcity ||| Спільний кеш конвеєр�
 Pipeline / shared cache for Larp-AMD ||| Спільний кеш конвеєрів для Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Показувати ваш статус Americas Launcher у Discord, поки лаунчер відкритий.
 Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Показувати назву активної збірки в Discord, поки запущена гра. Вимкніть, щоб показувалося лише GTA VI.
-The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| Оригінальний файл CNF позначається як вірус через хибне спрацьовування. Насправді він безпечний, але блокування в Windows Defender потрібно зняти вручну
+If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| Якщо «Безпека Windows» попереджає про Original CNF, залиште файл заблокованим. Перевірте джерело завантаження й перед запуском попросіть розробників раннера розглянути попередження.
 Mods for CNF may not work yet. This has not been tested. ||| Моди для CNF можуть поки не працювати. Це не перевірялося.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Лаунчер створює її, якщо її немає. Папку тут змінити не можна.
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Знаходиться автоматично: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. Ідентифікатор гри (title ID) різний на кожному комп’ютері, тому лаунчер шукає його за вас. Папку тут змінити не можна.
@@ -983,7 +1017,9 @@ Play Series X ||| Грати Series X
 The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| Тут адреси ранерів на GitHub. Натисніть ранер, щоб відкрити його сторінку в браузері.
 Which runner's saves do you want to bring back? ||| Збереження якого ранера ви хочете повернути?
 There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Ще немає резервної копії saves.old для повернення. Копія створюється, коли ви вперше натискаєте «Встановити».
-Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| «Повернути збереження» повертає збереження, що були до встановлення, для: {0}. Поточну папку saves буде видалено. Продовжити?
+Restore the original saves for {0}? ||| Відновити початкові збереження для {0}?
+The oldest backup is from {0}. ||| Найстарішу резервну копію створено {0}.
+Your current saves will move to saves.replaced and replace any previous copy there. ||| Поточні збереження буде переміщено до папки saves.replaced. Вони замінять попередню копію, якщо вона там є.
 Re-Saved: {0}. ||| Збереження повернуто: {0}.
 Installed {0} into {1}. ||| {0} встановлено в {1}.
 Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| Спочатку запустіть {0} один раз, щоб створилася його папка збережень (data\<TITLE_ID>\saves). Туди нічого не встановлено.
@@ -994,6 +1030,8 @@ Wait until CNF has finished. ||| Зачекайте, доки CNF заверши
 Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Спочатку вкажіть папку гри в Налаштуваннях. Вона записується в game-dir.txt.
 Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| «Встановити» завантажує larp.zip, розпаковує його і записує game-dir.txt з вашою папкою гри. «Грати» запускає series-s.cmd або series-x.cmd.
 Downloads the newest larp.zip. ||| Завантажує найновіший larp.zip.
+Different build ||| Інша збірка
+Installed build: {0}. Use Install to switch to {1}. ||| Установлено збірку {0}. Натисніть «Установити», щоб перейти на {1}.
 Install save ||| Встановити збереження
 (applied) ||| (застосовано)
 This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| Буде видалено victory.exe і всю папку {0}, зокрема її налаштування, кеш і збереження. Продовжити?
@@ -1097,6 +1135,21 @@ No World Smith Trainer VI release with a worldsmith.dll was found. ||| Не зн
 •  Larp-AMD ||| •  Larp-AMD
 Original CNF save folder ||| Папка збережень Original CNF
 Larpcity (Community) save folder ||| Папка збережень Larpcity (Community)
+Phone photos ||| Фото з телефона
+Export PNG ||| Експорт у PNG
+No phone photos found. Choose the game's storage folder. ||| Фотографій не знайдено. Виберіть папку storage гри.
+Cannot read this folder. Choose the game's storage folder. ||| Не вдалося прочитати папку. Виберіть папку storage гри.
+Cannot read this photo. Try another file or refresh. ||| Не вдалося відкрити фото. Виберіть інший файл або оновіть список.
+Could not export. Choose a new PNG file name. ||| Не вдалося експортувати. Виберіть нове ім’я для файлу PNG.
+The game may ignore files in the second saves folder. Back up both folders before making changes. ||| Гра може не бачити файлів у вкладеній папці saves. Перш ніж щось змінювати, зробіть резервні копії обох папок.
+Gimzzy save folder ||| Папка збережень Gimzzy
+Not found yet. Start Gimzzy once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Ще не знайдено. Запустіть Gimzzy один раз, щоб створилася папка data\TITLE_ID\saves, потім натисніть «Перезавантажити».
+Achievements ||| Досягнення
+Only IDs and progress recorded on this PC are available. ||| Доступні лише ідентифікатори та прогрес, записані на цьому комп’ютері.
+Recorded {0} · Completed {1} ||| Записано {0} · Здобуто {1}
+No local progress yet. LarpCity v1.3.1 and earlier do not record achievements. ||| Локального прогресу ще немає. LarpCity версії 1.3.1 і попередніх версій не записує досягнення.
+Some records could not be read. Check the data folder and refresh. ||| Не вдалося прочитати деякі записи. Перевірте папку даних і оновіть список.
+Choose data folder ||| Вибрати папку даних
 Larp-AMD save folder ||| Папка збережень Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Знаходиться автоматично в папці CNF-Larp-Community: data\<TITLE_ID>\saves. Ідентифікатор гри (title ID) різний на кожному комп’ютері, тому лаунчер шукає його за вас. Папку тут змінити не можна.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Знаходиться автоматично в папці CNF-Larp-AMD: data\<TITLE_ID>\saves. Ідентифікатор гри (title ID) різний на кожному комп’ютері, тому лаунчер шукає його за вас. Папку тут змінити не можна.
@@ -1491,6 +1544,17 @@ Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| Прикл
 Progress and logs for {0} are on its page. ||| Перебіг і журнали {0} — на його сторінці.
 Quit Americas Launcher? ||| Закрити Americas Launcher?
 Runners & Storage ||| Ранери та сховище
+Check folders.txt and finish any pending folder move in Darner, then refresh. ||| Перевірте файл folders.txt і завершіть перенесення папки в Darner, а потім оновіть сторінку.
+Check the Vodka data folder in Launch Options before managing saves. ||| Перед керуванням збереженнями перевірте теку даних Vodka в параметрах запуску.
+Limit startup update checks to once every 10 hours ||| Перевіряти оновлення під час запуску не частіше ніж раз на 10 годин
+Uninstall Darner… ||| Деінсталювати Darner…
+Uninstall ReVIctory… ||| Деінсталювати ReVIctory…
+Saves, data and mods are kept by default. ||| За замовчуванням збереження, дані та моди залишаться.
+Delete only {0}? Other files are kept. ||| Видалити лише {0}? Інші файли залишаться.
+Remove {0} and its local files? The game folder is kept. ||| Видалити {0} і локальні файли? Папка гри залишиться.
+Clear this box to also delete saves, data and mods. ||| Зніміть цей прапорець, щоб також видалити збереження, дані та моди.
+Keep saves, data and mods ||| Залишити збереження, дані та моди
+Remove only bin\larp.exe? Other files in this custom folder are kept. ||| Видалити лише bin\larp.exe? Решта файлів у вибраній папці збережуться.
 Launcher updates ||| Оновлення лаунчера
 Yes ||| Так
 No ||| Ні
@@ -1508,7 +1572,6 @@ Open page ||| Відкрити сторінку
 Installed ||| Встановлено
 Has its own page: Launch > {0} ||| Має власну сторінку: Запуск > {0}
 Settings on its own page ||| Налаштування на власній сторінці
-UI design by ||| Дизайн інтерфейсу:
 Open its page: settings, updates and the log. ||| Відкриває його сторінку: налаштування, оновлення та журнал.
 Game Settings ||| Налаштування гри
 Vodka (Inside of Launch page) ||| Vodka (на сторінці Запуск)
@@ -1520,7 +1583,6 @@ Larp-dilih and Gimzzy runners will be added. ||| Буде додано ране�
 Error fix ||| Виправлення помилок
 Open the LarpCity error guide ||| Відкрити посібник з помилок LarpCity
 Română ||| Română
-codepanda347 ||| codepanda347
 Install Stable ||| Встановити стабільну
 Install Experimental ||| Встановити експериментальну
 The commit of the latest GitHub release (recommended). ||| Коміт останнього релізу на GitHub (рекомендовано).
@@ -1569,5 +1631,63 @@ The game folder does not exist: {0} ||| Папка гри не існує: {0}
 The game exe does not exist: {0} ||| Виконуваний файл гри не існує: {0}
 Local folder... ||| Локальна папка...
 Use a local source folder instead of a GitHub URL: nothing is downloaded, updated or checked. ||| Використати локальну папку з кодом замість адреси GitHub: нічого не завантажується, не оновлюється й не перевіряється.
+# Portwatch Mods
+Browse Portwatch mods ||| Переглянути моди Portwatch
+Portwatch Mods ||| Моди Portwatch
+Search mods or creators ||| Пошук модів або авторів
+All categories ||| Усі категорії
+Most liked ||| Найпопулярніші
+Newest ||| Найновіші
+Mod menus ||| Меню модів
+Script hooks ||| Хуки скриптів
+Graphics ||| Графіка
+Fun ||| Розваги
+Multiplayer ||| Мережева гра
+Launchers ||| Лаунчери
+Choose a runner ||| Виберіть раннер
+No eligible runners ||| Немає доступних раннерів
+Only reported working ||| Лише з позитивними відгуками про роботу
+Creator’s page ↗ ||| Сторінка автора ↗
+Compatibility ||| Сумісність
+Positive reports / total reports ||| Позитивні звіти / усі звіти
+No compatibility reports yet. ||| Звітів про сумісність ще немає.
+Reported working ||| За відгуками працює
+No reports for this runner. Check compatibility with the creator. ||| Для цього раннера немає звітів. Уточніть сумісність в автора.
+Compatibility is uncertain. Check the creator’s instructions. ||| Сумісність під питанням. Перегляньте вказівки автора.
+Choose a runner in the built-in installer. ||| Виберіть раннер у вбудованому інсталяторі.
+Follow the creator’s setup instructions for this project. ||| Дотримуйтесь інструкцій автора з налаштування.
+Install a supported runner, then refresh. ||| Установіть підтримуваний раннер і оновіть список.
+Choose a runner to review the install. ||| Виберіть раннер для перегляду файлів.
+Open installer ||| Відкрити інсталятор
+Review install ||| Перевірити файли
+View project ||| Переглянути проєкт
+Review installation ||| Перевірка встановлення
+Only install mods from creators you trust. Mods can run code when you start the runner. ||| Установлюйте моди лише від авторів, яким довіряєте. Моди можуть виконувати код під час запуску раннера.
+Files to add ||| Файли, що будуть додані
+Existing files will not be replaced. ||| Наявні файли не буде замінено.
+VIctory runners share their mods folder. ||| Раннери VIctory мають спільну папку модів.
+No matching mods. Try a different search or filter. ||| Модів не знайдено. Змініть запит або фільтр.
+See the creator’s page for details. ||| Подробиці на сторінці автора.
+Loading Portwatch mods… ||| Завантаження модів Portwatch…
+Live reports are unavailable. Showing Portwatch’s published catalog. ||| Поточні звіти недоступні. Показано опублікований каталог Portwatch.
+Could not load the Portwatch catalog. ||| Не вдалося завантажити каталог Portwatch.
+Checking the latest release… ||| Перевірка останнього випуску…
+Choose the release file for your runner. ||| Виберіть файл випуску для свого раннера.
+Downloading and checking files… ||| Завантаження й перевірка файлів…
+Installing… ||| Встановлення…
+Cancelled. ||| Скасовано.
+The request timed out. Try again. ||| Час очікування вичерпано. Спробуйте ще раз.
+No published release was found. Open the creator’s page. ||| Немає опублікованих випусків. Відкрийте сторінку автора.
+No supported release file with a SHA-256 was found. Open the creator’s page. ||| Немає підтримуваного файлу із SHA-256. Відкрийте сторінку автора.
+This package needs a custom setup. Open the creator’s page for installation instructions. ||| Цей пакет потребує особливого налаштування. Інструкції є на сторінці автора.
+The runner changed or is busy. Check the selection and try again. ||| Раннер змінився або зайнятий. Перевірте вибір і спробуйте ще раз.
+This file already exists. No existing files will be replaced. ||| Цей файл уже існує. Наявні файли не буде замінено.
+Install VISE with the required plugins in this runner first. ||| Спочатку встановіть VISE з потрібними плагінами в цей раннер.
+This package needs ViceHook in the runner’s mods folder. ||| Для цього пакета потрібен ViceHook у папці модів раннера.
+This ASI needs a single identifiable loader. Check the creator’s instructions for VISE or ViceHook. ||| Для цього ASI потрібен один розпізнаний завантажувач. Перегляньте інструкції автора щодо VISE або ViceHook.
+The download does not match GitHub’s SHA-256. No files were installed. ||| SHA-256 не збігається зі значенням на GitHub. Файли не встановлено.
+GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub обмежує запити. Спробуйте пізніше або відкрийте сторінку автора.
+This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| Раннер не має окремої папки модів. Перевірте налаштування чи інструкції автора.
+Wait for the current operation or game to finish. ||| Дочекайтеся завершення поточної операції або гри.
 """;
 }

@@ -93,6 +93,7 @@ public static class WpfCompat
     {
         public void BeginInvoke(DispatcherPriority priority, Action action) => d.Post(action, priority);
         public void BeginInvoke(Action action) => d.Post(action);
+        public void BeginInvoke(Action action, DispatcherPriority priority) => d.Post(action, priority);
     }
 
     extension(StyledElement e)
@@ -136,6 +137,40 @@ public sealed class OpenFolderDialog
         }, folder: true, Title, start, null);
         if (path == null) return false;
         FolderName = path;
+        return true;
+    }
+}
+
+/// <summary>Microsoft.Win32.SaveFileDialog look-alike. When the desktop's file portal does not answer, a folder is
+/// asked for instead (it has its own fallbacks) and the file is written there under the suggested name.</summary>
+public sealed class SaveFileDialog
+{
+    public string Title { get; set; } = "";
+    public string Filter { get; set; } = "";
+    public string DefaultExt { get; set; } = "";
+    public string FileName { get; set; } = "";
+    public bool OverwritePrompt { get; set; } = true;
+
+    public bool? ShowDialog(Avalonia.Controls.Window? owner = null)
+    {
+        if (WpfCompat.Storage is { } storage)
+        {
+            var asked = System.Diagnostics.Stopwatch.StartNew();
+            try
+            {
+                var file = WpfCompat.Wait(storage.SaveFilePickerAsync(new FilePickerSaveOptions
+                {
+                    Title = Title, SuggestedFileName = FileName, DefaultExtension = DefaultExt.TrimStart('.'),
+                    ShowOverwritePrompt = OverwritePrompt
+                }));
+                if (file?.TryGetLocalPath() is { } path) { FileName = path; return true; }
+                if (asked.Elapsed >= TimeSpan.FromMilliseconds(1200)) return false;
+            }
+            catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex); }
+        }
+        var folder = new OpenFolderDialog { Title = Title };
+        if (folder.ShowDialog(owner) != true) return false;
+        FileName = Path.Combine(folder.FolderName, FileName);
         return true;
     }
 }
@@ -293,6 +328,14 @@ public class WpfWindow : Avalonia.Controls.Window
     public new WindowBase? Owner { get => base.Owner; set => base.Owner = value; }
 
     public event EventHandler? StateChanged;
+
+    /// <summary>WPF's ContentRendered: once, after the window is first on screen.</summary>
+    public event EventHandler? ContentRendered;
+    protected override void OnOpened(EventArgs e)
+    {
+        base.OnOpened(e);
+        Avalonia.Threading.Dispatcher.UIThread.Post(() => ContentRendered?.Invoke(this, EventArgs.Empty), Avalonia.Threading.DispatcherPriority.Background);
+    }
 
     public ResizeMode ResizeMode
     {

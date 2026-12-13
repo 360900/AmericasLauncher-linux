@@ -14,24 +14,46 @@ public static class FolderSwap
     /// </summary>
     public static void Replace(string ready, string target, string asideSuffix, bool keepAside)
     {
-        var aside = target + asideSuffix;
-        var hadOld = Directory.Exists(target);
-        if (hadOld)
-        {
-            if (Directory.Exists(aside)) RunnerService.DeleteDirectorySafe(aside);
-            Directory.Move(target, aside);
-        }
-        try
+        if (!Directory.Exists(ready)) throw new DirectoryNotFoundException("Missing replacement folder: " + ready);
+        if (!Directory.Exists(target))
         {
             Directory.Move(ready, target);
+            return;
         }
-        catch
+        // Don't discard the previous backup until both renames succeed. A locked file
+        // anywhere in the incoming tree can still make the second rename fail.
+        var temporary = target + asideSuffix + "." + Guid.NewGuid().ToString("N");
+        var aside = keepAside ? target + asideSuffix : temporary;
+        var hadBackup = keepAside && Directory.Exists(aside);
+        if (hadBackup)
         {
-            if (hadOld && !Directory.Exists(target)) Directory.Move(aside, target);
+            if ((File.GetAttributes(aside) & FileAttributes.ReparsePoint) != 0)
+                throw new IOException("Cannot replace a linked backup folder: " + aside);
+            Directory.Move(aside, temporary);
+        }
+        var moved = false;
+        try
+        {
+            Directory.Move(target, aside);
+            moved = true;
+            Directory.Move(ready, target);
+        }
+        catch (Exception error)
+        {
+            try
+            {
+                if (moved) Directory.Move(aside, target);
+                if (hadBackup) Directory.Move(temporary, aside);
+            }
+            catch (Exception restore) when (restore is IOException or UnauthorizedAccessException)
+            {
+                throw new IOException("Could not restore all folders. Keep the recovery files at " + aside +
+                    (hadBackup ? " and " + temporary : ""), new AggregateException(error, restore));
+            }
             throw;
         }
-        if (!hadOld || keepAside) return;
-        try { RunnerService.DeleteDirectorySafe(aside); }
+        if (keepAside && !hadBackup) return;
+        try { RunnerService.DeleteDirectorySafe(temporary); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { /* the new folder is in place; the old copy stays */ }
     }
 }

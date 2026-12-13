@@ -7,6 +7,24 @@ namespace AmericasLauncher;
 
 public partial class MainWindow
 {
+    private void LimitStartupChecks_Changed_CheckedChanged(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Avalonia.Controls.Primitives.ToggleButton b) return;
+        LimitStartupChecks_Changed(sender, e);
+    }
+
+    private void StartMaximized_Changed_CheckedChanged(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Avalonia.Controls.Primitives.ToggleButton b) return;
+        StartMaximized_Changed(sender, e);
+    }
+
+    private void SteamShowGameName_Changed_CheckedChanged(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Avalonia.Controls.Primitives.ToggleButton b) return;
+        SteamShowGameName_Changed(sender, e);
+    }
+
     private void AutoUpdate_Changed_CheckedChanged(object? sender, RoutedEventArgs e)
     {
         if (sender is not Avalonia.Controls.Primitives.ToggleButton b) return;
@@ -57,4 +75,5 @@ public partial class MainWindow
 
     private RotateTransform LaunchGroupChevron => (RotateTransform)LaunchGroupChevronOwner.RenderTransform!;
     private TranslateTransform CnfConsoleThumbOffset => (TranslateTransform)CnfConsoleThumb.RenderTransform!;
+    private TranslateTransform MiniXsConsoleThumbOffset => (TranslateTransform)MiniXsConsoleThumbOffsetOwner.RenderTransform!;
 }

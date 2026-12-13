@@ -36,6 +36,8 @@
     <!-- Type scale (8 steps). Use these instead of raw sizes:
          Caption 11 - Small 12 - Body 13 - BodyStrong 14 - Subtitle 16 - Title 20 - TitleLarge 24 - Display 32 -->
     <x:Double x:Key="Type.Caption">11</x:Double>
+    <!-- Every runner banner is this tall, so the cover art and the details keep one size from runner to runner -->
+    <x:Double x:Key="Banner.Height">400</x:Double>
     <x:Double x:Key="Type.Small">12</x:Double>
     <x:Double x:Key="Type.Body">13</x:Double>
     <x:Double x:Key="Type.BodyStrong">14</x:Double>
@@ -241,6 +243,16 @@
     <SolidColorBrush x:Key="Status.DangerSurfaceDeep" Color="{StaticResource Color.Danger}" Opacity="0.2"/>
     <SolidColorBrush x:Key="Status.DangerBorder" Color="{StaticResource Color.Danger}" Opacity="0.4"/>
     <SolidColorBrush x:Key="Status.InfoSoft" Color="{StaticResource Color.Info}"/>
+    <!-- Release note tags (MainWindow.ReleaseNotes.cs); the New surface is also behind the update banner's icon -->
+    <SolidColorBrush x:Key="Tag.New.Surface" Color="#12324A"/>
+    <SolidColorBrush x:Key="Tag.New.Text" Color="#7CD4FF"/>
+    <SolidColorBrush x:Key="Tag.Security.Text" Color="#F5CD5C"/>
+    <SolidColorBrush x:Key="Tag.Improved.Text" Color="#C3B1FF"/>
+    <SolidColorBrush x:Key="Tag.Updated.Text" Color="#6FE0D2"/>
+    <SolidColorBrush x:Key="Tag.Changed.Text" Color="#C9C9D1"/>
+    <SolidColorBrush x:Key="Tag.Refactored.Text" Color="#C9C9D1"/>
+    <SolidColorBrush x:Key="Tag.Fixed.Text" Color="#6FDC8C"/>
+    <SolidColorBrush x:Key="Tag.Removed.Text" Color="#FF9B9B"/>
     <!-- Badges (Port Status milestones) -->
     <SolidColorBrush x:Key="Badge.InfoSurface" Color="#12324A"/>
     <SolidColorBrush x:Key="Badge.InfoText" Color="#CDEEFF"/>
@@ -494,6 +506,11 @@
     <!-- =============================== ScrollBar ============================== -->
     <!-- Page-level scroller: the page area has no right margin, so the content keeps a 24px inset as padding
          and the scrollbar sits in that inset, on the window edge. Content never shifts when the bar appears. -->
+    <!-- The scrollbar lives in the page margin beside the content, so the content keeps one width whether it scrolls or not -->
+    <ControlTheme x:Key="OverlayScroller" TargetType="ScrollViewer" BasedOn="{StaticResource {x:Type ScrollViewer}}">
+        <Setter Property="Margin" Value="0,0,-14,0"/>
+        <Setter Property="Padding" Value="0,0,14,0"/>
+    </ControlTheme>
     <!-- =============================== ProgressBar ============================ -->
     <!-- ================================ Separator ============================= -->
     <!-- ================================ ToolTip =============================== -->
@@ -565,27 +582,33 @@
         <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Height" Value="34"/>
-        <Setter Property="Margin" Value="0,1"/>
+        <Setter Property="Height" Value="35"/>
+        <Setter Property="Margin" Value="0,1.5"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Template">
             <ControlTemplate>
                     <Border x:Name="Root" CornerRadius="8" BorderThickness="1" Padding="6,0">
                         <Grid>
-                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                            <ContentPresenter x:Name="NavContent" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
                             <!-- Active bar at the item's leading edge (mirrors for right-to-left) -->
                             <Border x:Name="Indicator" Width="3" Height="16" CornerRadius="1.5" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-6,0,0,0"/>
                         </Grid>
                     </Border>
             </ControlTemplate>
         </Setter>
+        <Style Selector="^ /template/ ContentPresenter#NavContent">
+            <Setter Property="HorizontalAlignment" Value="{TemplateBinding HorizontalContentAlignment}"/>
+        </Style>
         <Style Selector="^ /template/ Border#Indicator">
             <Setter Property="Background" Value="Transparent"/>
         </Style>
         <Style Selector="^ /template/ Border#Root">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+        <Style Selector="^[Tag=Rail] /template/ ContentPresenter#NavContent">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
         </Style>
         <Style Selector="^:pointerover /template/ Border#Root">
             <Setter Property="Background" Value="{DynamicResource Nav.Hover}"/>
@@ -944,6 +967,33 @@
         <Setter Property="TextElement.FontSize" Value="{StaticResource Type.Body}"/>
         <Setter Property="TextElement.Foreground" Value="{DynamicResource Text.Heading}"/>
     </ControlTheme>
+    <!-- The Home links use the same input, focus and automation paths as other launcher buttons. -->
+    <ControlTheme x:Key="HomeRunnerChipLink" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/>
+        <Setter Property="Background" Value="{DynamicResource Surface.Elevated}"/>
+        <Setter Property="FontSize" Value="{StaticResource Type.Body}"/>
+        <Setter Property="Padding" Value="12,7"/>
+        <Setter Property="Margin" Value="0,0,8,8"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource Badge.InfoSurface}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Badge.InfoText}"/>
+        </Style>
+        <Style Selector="^:focus-visible">
+            <Setter Property="Background" Value="{DynamicResource Badge.InfoSurface}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Badge.InfoText}"/>
+        </Style>
+        <Style Selector="^:pressed">
+            <Setter Property="Opacity" Value="0.8"/>
+        </Style>
+    </ControlTheme>
     <ControlTheme x:Key="GlassButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
         <Setter Property="Background" Value="{DynamicResource Surface.Glass}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource Border.Glass}"/>
@@ -1170,19 +1220,30 @@
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="Template">
             <ControlTemplate>
-                    <Border x:Name="CardBorder" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" Padding="10,8">
-                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
-                    </Border>
+                    <Grid>
+                        <Border x:Name="CardBorder" BorderThickness="1" CornerRadius="12" Padding="10,8">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                        </Border>
+                        <Border x:Name="Marker" Width="3" Height="28" CornerRadius="2" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{DynamicResource Accent.Light}" IsHitTestVisible="False"/>
+                    </Grid>
             </ControlTemplate>
         </Setter>
         <Style Selector="^ /template/ Border#CardBorder">
             <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+        <Style Selector="^ /template/ Border#Marker">
+            <Setter Property="IsVisible" Value="False"/>
         </Style>
         <Style Selector="^:pointerover /template/ Border#CardBorder">
             <Setter Property="Background" Value="{DynamicResource Surface.Hover}"/>
         </Style>
         <Style Selector="^[Tag=Selected] /template/ Border#CardBorder">
             <Setter Property="Background" Value="{DynamicResource Surface.Selected}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Border.InputHover}"/>
+        </Style>
+        <Style Selector="^[Tag=Selected] /template/ Border#Marker">
+            <Setter Property="IsVisible" Value="True"/>
         </Style>
         <Style Selector="^:disabled /template/ Border#CardBorder">
             <Setter Property="Opacity" Value="0.55"/>
@@ -1292,7 +1353,7 @@
         <Setter Property="Margin" Value="2,0,0,0"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}"/>
+        <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}, TargetNullValue=''}"/>
         <Setter Property="ToolTip.ShowOnDisabled" Value="True"/>
         <Setter Property="Template">
             <ControlTemplate>
@@ -1442,7 +1503,7 @@
                             </Border>
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,24,0">
                                 <ContentPresenter Content="{TemplateBinding Content}" TextElement.FontSize="{StaticResource Type.BodyStrong}" TextElement.FontWeight="SemiBold" TextElement.Foreground="{DynamicResource Text.Heading}"/>
-                                <TextBlock x:Name="Note" Theme="{StaticResource SettingsRowNote}" MaxWidth="820" HorizontalAlignment="Left" Text="{Binding ToolTip, RelativeSource={RelativeSource TemplatedParent}}" IsVisible="{Binding (ToolTip.Tip), RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+                                <TextBlock x:Name="Note" Theme="{StaticResource SettingsRowNote}" MaxWidth="820" HorizontalAlignment="Left" Text="{Binding (ToolTip.Tip), RelativeSource={RelativeSource TemplatedParent}}" IsVisible="{Binding (ToolTip.Tip), RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}"/>
                             </StackPanel>
                             <Border x:Name="Bd" Grid.Column="2" Width="40" Height="20" CornerRadius="10" VerticalAlignment="Center" BorderThickness="1">
                                 <Ellipse x:Name="Knob" Width="12" Height="12" Fill="White" Margin="4,0" VerticalAlignment="Center"/>
@@ -1451,6 +1512,10 @@
                     </Border>
             </ControlTemplate>
         </Setter>
+        <!-- The base switch narrows its padding when checked (that moves its knob): the row keeps its own -->
+        <Style Selector="^:checked">
+            <Setter Property="Padding" Value="20,14"/>
+        </Style>
         <Style Selector="^ /template/ Ellipse#Knob">
             <Setter Property="HorizontalAlignment" Value="Left"/>
         </Style>
@@ -1514,6 +1579,34 @@
             <Setter Property="Foreground" Value="{DynamicResource Accent.Light}"/>
         </Style>
     </ControlTheme>
+    <!-- Release Notes: the tag filters above a release (MainWindow.ReleaseNotes.cs) -->
+    <ControlTheme x:Key="ReleaseFilterChip" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource Text.Body}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,0,8,8"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="Chip" CornerRadius="14" Padding="12,5,12,6" BorderThickness="1">
+                    <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^ /template/ Border#Chip">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Border.Strong}"/>
+        </Style>
+        <Style Selector="^:pointerover /template/ Border#Chip">
+            <Setter Property="Background" Value="{DynamicResource Item.Hover}"/>
+        </Style>
+        <Style Selector="^:checked /template/ Border#Chip">
+            <Setter Property="Background" Value="{DynamicResource Item.Selected}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Accent.Light}"/>
+        </Style>
+        <Style Selector="^:checked">
+            <Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/>
+        </Style>
+    </ControlTheme>
     <ControlTheme x:Key="CompactSecondaryButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
         <Setter Property="Height" Value="36"/>
         <Setter Property="MinHeight" Value="0"/>
@@ -1541,7 +1634,8 @@
         </StackPanel>
     </DataTemplate>
     <!-- The save library: a plain list that scrolls, rows light up on hover and selection -->
-    <ControlTheme x:Key="SaveListStyle" TargetType="ListBox">
+    <!-- BasedOn: without it the theme has no template and the list draws nothing -->
+    <ControlTheme x:Key="SaveListStyle" TargetType="ListBox" BasedOn="{StaticResource {x:Type ListBox}}">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Padding" Value="0"/>

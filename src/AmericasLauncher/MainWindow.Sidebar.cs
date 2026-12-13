@@ -34,7 +34,8 @@ public partial class MainWindow
     // Folds the runner pages (CNF, Darner) under Launch; the chevron turns with it.
     private void ApplyLaunchGroupState(bool animate)
     {
-        bool folded = _config.LaunchMenuCollapsed;
+        // The rail has no fold button. Keep the runner icons reachable while remembering the full menu preference.
+        bool folded = !_config.SidebarCollapsed && _config.LaunchMenuCollapsed;
 #if AVALONIA
         LaunchSubItems.IsVisible = !folded;
 #else
@@ -85,7 +86,7 @@ public partial class MainWindow
         var height = new DoubleAnimation(from, to, duration) { EasingFunction = ease };
         height.Completed += (_, _) =>
         {
-            if (_config.LaunchMenuCollapsed != fold) return; // a newer toggle took over
+            if ((!_config.SidebarCollapsed && _config.LaunchMenuCollapsed) != fold) return; // a newer toggle took over
             LaunchSubItems.BeginAnimation(HeightProperty, null);
             LaunchSubItems.Height = double.NaN;
             if (fold) LaunchSubItems.Visibility = Visibility.Collapsed;
@@ -115,10 +116,10 @@ public partial class MainWindow
         _glowTimer.Tick += (_, _) => { foreach (var g in _glows) if (_glowRandom.NextDouble() < 0.6) Wander(g.Blob, g.LeftEdge); };
         _glowTimer.Start();
         foreach (var g in _glows) Wander(g.Blob, g.LeftEdge);
-        StateChanged += (_, _) =>
-        {
-            if (WindowState == WindowState.Minimized) _glowTimer.Stop(); else _glowTimer.Start();
-        };
+        // Drift only while the launcher is in front. A moving glow keeps the graphics card drawing, also behind a
+        // running game; the shapes finish their last move and then rest.
+        Deactivated += (_, _) => _glowTimer.Stop();
+        Activated += (_, _) => _glowTimer.Start();
     }
 
     private void AddGlow(byte r, byte g, byte b, double w, double h, bool leftEdge, double yFraction)
@@ -238,10 +239,12 @@ public partial class MainWindow
 
         LaunchSubLine.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
         LaunchGroupToggle.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
-        SidebarPanel.Padding = collapsed ? new Thickness(10, 16, 10, 16) : new Thickness(14, 16, 14, 16);
+        // Leave the scrollbar outside the tiles, even in a short window.
+        SidebarPanel.Padding = collapsed ? new Thickness(0, 16, 0, 16) : new Thickness(14, 16, 14, 16);
+        SidebarContent.MaxWidth = collapsed ? 48 : double.PositiveInfinity;
 
         // Category labels in the full menu; plain dividers between the same groups in the rail.
-        foreach (UIElement label in new UIElement[] { NavGeneralLabel, NavPlayLabel, NavLibraryLabel, NavMoreLabel })
+        foreach (UIElement label in new UIElement[] { NavPlayLabel, NavLibraryLabel, NavMoreLabel })
             label.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
         foreach (var divider in new[] { NavPlayDivider, NavLibraryDivider, NavMoreDivider })
             divider.Visibility = collapsed ? Visibility.Visible : Visibility.Collapsed;
@@ -274,7 +277,7 @@ public partial class MainWindow
     private IEnumerable<ContentControl> SidebarNavItems() => new ContentControl[]
     {
         HomeNavButton, ReleaseNotesNavButton, LaunchNavButton, CnfNavButton, NvidiaNavButton,
-        SaveNavButton, ModsNavButton, FoldersNavButton, RuntimeNavButton, DownloadGameNavButton, PortStatusNavButton,
+        SaveNavButton, SaveBackupNavButton, ModsNavButton, RuntimeNavButton, DownloadGameNavButton, PortStatusNavButton,
         SettingsNavButton
     };
 
@@ -289,21 +292,19 @@ public partial class MainWindow
     private void SetNavItemCollapsed(ContentControl item, bool collapsed)
     {
         TextBlock? label = null;
+        item.Tag = collapsed ? "Rail" : null;
         if (item.Content is Panel row and not Grid)
         {
-            row.Margin = collapsed ? new Thickness(8, 0, 0, 0) : new Thickness(0);
             // The first child is the icon and always stays; the rest is the label (and badge / update dot).
             for (int i = 1; i < row.Children.Count; i++)
             {
                 var child = row.Children[i];
                 if (child is TextBlock tb && label == null) label = tb;
-                if (ReferenceEquals(child, SettingsUpdateDot)) continue; // the update badge keeps its own state; the rail shows SettingsRailDot
                 child.Visibility = collapsed ? Visibility.Collapsed : Visibility.Visible;
             }
         }
         else if (item.Content is Grid sub)
         {
-            item.Tag = collapsed ? "Rail" : null;
             // The monogram shows in the rail and everything else in the full menu. The name is a TextBlock, or
             // (Larp Based) a row with the name and its "New" badge: that row has to go too, or it sits under the monogram.
             foreach (UIElement child in sub.Children)

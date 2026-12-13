@@ -156,7 +156,7 @@ public partial class MainWindow
             Margin = new Thickness(0, 0, 4, 0), Padding = new Thickness(6, 2, 6, 2)
         };
         buttons.Children.Add(revert);
-        var apply = new Button { Content = "Save", IsEnabled = false, Padding = new Thickness(6, 2, 6, 2) };
+        var apply = new Button { Content = "Apply", IsEnabled = false, Padding = new Thickness(6, 2, 6, 2) };
         buttons.Children.Add(apply);
         void UpdateButtons()
         {
@@ -172,7 +172,7 @@ public partial class MainWindow
         foreach (Button button in buttons.Children) NameCnfButton(button, caption);
         apply.Click += (_, _) => TryCnfSave(() =>
         {
-            var input = box.Text.Trim();
+            var input = (box.Text ?? "").Trim();
             LarpCityBindings.Validate(input);
             savedValue = save(input);
             box.Text = savedValue;

@@ -56,6 +56,8 @@ Install / Update ||| 安装 / 更新
 ⚙  Build ||| ⚙  构建
 Build the source that is already downloaded. The source is not updated. ||| 构建已下载的源码。不会更新源码。
 ▶  Launch Game ||| ▶  启动游戏
+Ultrawide (native) ||| 超宽屏（原生）
+Start maximized ||| 启动时最大化窗口
 Emulator version: - ||| 模拟器版本：-
 Emulator version: not installed ||| 模拟器版本：未安装
 Emulator version: unknown ||| 模拟器版本：未知
@@ -100,6 +102,33 @@ Planned / Future Updates ||| 计划 / 未来更新
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  将加入 Kelvaroq 运行器。它仍由其开发者制作中，发布后会加入这里。
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  将支持运行器更新，启动器也会随之保持最新。
 Release Notes ||| 更新日志
+Record run ||| 开始采集
+Frame count ||| 帧数
+Slowest {0} · FPS ||| 最慢 {0} · FPS
+Measure performance ||| 测量性能
+Use the same route and settings. FPS is based on PresentMon intervals. ||| 请使用相同的路线和设置。FPS 根据 PresentMon 时间间隔计算。
+Import CSV ||| 导入 CSV
+Copy report ||| 复制报告
+Export JSON ||| 导出 JSON
+Clear results ||| 清除结果
+Average FPS ||| 平均 FPS
+Duration (s) ||| 持续时间（秒）
+Swap chains ||| 交换链
+Start a game or import a PresentMon CSV. ||| 请启动游戏或导入 PresentMon 的 CSV 文件。
+Run this PresentMon console? Capture starts after 5 seconds. ||| 运行此 PresentMon 控制台程序？将在 5 秒后开始采集。
+Reports include measurements only. ||| 报告仅包含测量数据。
+Capture failed. Check the game and PresentMon. ||| 采集失败。请检查游戏和 PresentMon。
+Choose a CSV for one process with MsBetweenPresents. ||| 请选择包含 MsBetweenPresents 列的单进程 CSV 文件。
+Report copied. ||| 已复制报告。
+Copy or save log ||| 复制或保存日志
+Copy log ||| 复制日志
+Save log ||| 保存日志
+Log copied. ||| 已复制日志。
+Common paths are hidden. Remove any remaining personal details before sharing. ||| 已隐藏常见路径。分享前请删除其他个人信息。
+Apply ||| 应用
+Vodka in Larp Based ||| Larp Based 中的 Vodka
+Gimzzy in Larp Based ||| Larp Based 中的 Gimzzy
+Not every runtime is required to run the game. You can download only the ones you need. ||| 运行游戏不需要所有运行库。只需下载所需的运行库。
 Buy me a coffee ||| 请我喝杯咖啡
 Runner: {0}. Check Update, Build, then Play. ||| 运行器：{0}。请依次检查更新、构建，然后开始游戏。
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| 只需配置一次：选择运行器及其设置。之后只需检查更新、构建和开始游戏。
@@ -261,6 +290,10 @@ Game Folder ||| 游戏文件夹
 Select Game Folder ||| 选择游戏文件夹
 Game Executable ||| 游戏可执行文件
 Select Game Exe ||| 选择游戏可执行文件
+In Settings, select the folder containing your game files. ||| 请在设置中选择包含游戏文件的文件夹。
+In Settings, select the game's .exe file inside the Game Folder. ||| 请在设置中选择游戏文件夹内的游戏 .exe 文件。
+Use the folder containing this .exe as your new Game Folder? ||| 要将此 .exe 所在的文件夹用作新的游戏文件夹吗？
+Open Settings ||| 打开设置
 Custom Runners ||| 自定义运行器
 Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| 你从“启动”列表中添加的运行器。输入 GitHub 仓库网址，末尾不要带 .git。示例：https://github.com/Marvisak/VIctory
 Its name and URL are cleared. Installed files are kept. ||| 其名称和网址将被清除。已安装的文件会保留。
@@ -290,9 +323,11 @@ Copy these variables as NAME=value lines ||| 将这些变量复制为 NAME=value
 Remove all ||| 全部移除
 Remove every variable for this runner ||| 移除此运行器的所有变量
 Storage & Cache ||| 存储与缓存
-Installed runners, the pipeline / shader cache and custom folders. Cool Start resets everything. ||| 已安装的运行器、管线 / 着色器缓存和自定义文件夹。酷启会重置所有内容。
+Cool Start removes default builds and caches. Saves, mods and custom folders are kept. ||| 酷启会删除默认位置的构建和缓存。存档、模组和自定义文件夹将保留。
+Remove the builds and caches listed below? ||| 要删除下列构建和缓存吗？
+This deletes files in these folders except data, saves and mods. Your local save exports, custom folders and game files are kept. ||| 将删除这些文件夹中除 data、saves 和 mods 以外的文件。已导出的本地存档、自定义文件夹和游戏文件将保留。
 Cool Start (Reset) ||| 酷启（重置）
-Delete all runners, cache, and Americas Launcher local files to start fresh ||| 删除所有运行器、缓存和 Americas Launcher 本地文件，以全新状态开始
+Review default builds and caches before deleting them ||| 删除前检查默认位置的构建和缓存
 Refresh Sizes ||| 刷新大小
 Custom Directories ||| 自定义目录
 Runners Folder ||| 运行器文件夹
@@ -309,7 +344,7 @@ Splits Install / Update into Update Source (downloads the runner with git, build
 Select Custom Runners Directory ||| 选择自定义运行器目录
 Select Custom Pipeline / Shader Cache Directory ||| 选择自定义管线 / 着色器缓存目录
 Select the game folder ||| 选择游戏文件夹
-Select the game exe (Game.exe) ||| 选择游戏可执行文件（Game.exe）
+Select the game exe (game_scarlett_master.exe) ||| 选择游戏可执行文件（game_scarlett_master.exe）
 Recommended settings are disabled for Darner (the runner manages its own settings). ||| Darner 的推荐设置已禁用（运行器自行管理设置）。
 GPU is set to Off — recommended settings are disabled. ||| GPU 已设为关闭——推荐设置已禁用。
 This runner has no recommended settings. ||| 此运行器没有推荐设置。
@@ -1023,6 +1058,17 @@ Quit ||| 退出
 Quit Americas Launcher? ||| 退出 Americas Launcher？
 Game ||| 游戏
 Runners & Storage ||| 运行器与存储
+Check folders.txt and finish any pending folder move in Darner, then refresh. ||| 请检查 folders.txt，在 Darner 中完成尚未结束的文件夹移动操作，然后刷新。
+Check the Vodka data folder in Launch Options before managing saves. ||| 管理存档前，请在启动选项中检查 Vodka 数据文件夹。
+Limit startup update checks to once every 10 hours ||| 启动时每 10 小时最多检查一次更新
+Uninstall Darner… ||| 卸载 Darner…
+Uninstall ReVIctory… ||| 卸载 ReVIctory…
+Saves, data and mods are kept by default. ||| 默认保留存档、数据和模组。
+Delete only {0}? Other files are kept. ||| 仅删除 {0}？其他文件将保留。
+Remove {0} and its local files? The game folder is kept. ||| 移除 {0} 及其本地文件？游戏文件夹将保留。
+Clear this box to also delete saves, data and mods. ||| 取消勾选此项也会删除存档、数据和模组。
+Keep saves, data and mods ||| 保留存档、数据和模组
+Remove only bin\larp.exe? Other files in this custom folder are kept. ||| 仅删除 bin\larp.exe？将保留此自定义文件夹中的其他文件。
 Launcher updates ||| 启动器更新
 Yes ||| 是
 No ||| 否
@@ -1038,7 +1084,7 @@ Pipeline / shared cache for Larpcity ||| Larpcity 的管线/共享缓存
 Pipeline / shared cache for Larp-AMD ||| Larp-AMD 的管线/共享缓存
 Show your Americas Launcher status on Discord while the launcher is open. ||| 启动器打开时，在 Discord 上显示 Americas Launcher 状态。
 Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| 游戏运行时在 Discord 上显示当前版本名称。关闭后仅显示 GTA VI。
-The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| Original CNF 文件因误报被认为含有病毒，实际上是安全的。请通过 Defender 手动解除拦截。
+If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| 如果 Windows 安全中心对 Original CNF 发出警报，请保持文件处于阻止状态。请核实下载来源，并在运行前请运行器维护者检查警报。
 Mods for CNF may not work yet. This has not been tested. ||| CNF 的模组可能暂时无法使用，尚未测试。
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods。如果缺失，启动器会创建它。此处无法更改该文件夹。
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自动查找：%LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves。每台电脑的标题 ID 不同，因此启动器会自动为你查找。此处无法更改该文件夹。
@@ -1049,7 +1095,9 @@ Play Series X ||| 运行 Series X
 The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| 这里是各 runner 的 GitHub 地址。点击某个 runner 即可在浏览器中打开其页面。
 Which runner's saves do you want to bring back? ||| 要恢复哪个 runner 的存档？
 There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| 尚没有可恢复的 saves.old 备份。第一次点击 Install 时会创建备份。
-Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Re-Save 将为 {0} 恢复安装前的存档。当前存档文件夹将被删除。继续吗？
+Restore the original saves for {0}? ||| 要恢复 {0} 的原始存档吗？
+The oldest backup is from {0}. ||| 最早的备份创建于 {0}。
+Your current saves will move to saves.replaced and replace any previous copy there. ||| 当前存档将移至 saves.replaced 文件夹，并替换其中已有的副本。
 Re-Saved: {0}. ||| 已恢复：{0}
 Installed {0} into {1}. ||| 已将 {0} 安装到 {1}。
 Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| 请先启动一次 {0}，以创建其存档文件夹（data\<TITLE_ID>\saves）。未在那里安装任何内容。
@@ -1060,6 +1108,8 @@ Wait until CNF has finished. ||| 请等待 CNF 完成。
 Set the Game Folder in Settings first. game-dir.txt is written with it. ||| 请先在设置中设置 Game Folder，game-dir.txt 将据此写入。
 Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install 会下载 larp.zip 并解压，同时用你的 Game Folder 写入 game-dir.txt。Play 会运行 series-s.cmd 或 series-x.cmd。
 Downloads the newest larp.zip. ||| 下载最新的 larp.zip。
+Different build ||| 版本不同
+Installed build: {0}. Use Install to switch to {1}. ||| 已安装的版本：{0}。点击“安装”切换到 {1}。
 Install save ||| 安装存档
 (applied) ||| （已应用）
 This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| 这将删除 victory.exe 和整个文件夹 {0}，包括其设置、缓存和存档。继续吗？
@@ -1163,6 +1213,21 @@ No World Smith Trainer VI release with a worldsmith.dll was found. ||| 未找到
 •  Larp-AMD ||| •  Larp-AMD
 Original CNF save folder ||| 原版 CNF 存档文件夹
 Larpcity (Community) save folder ||| 社区 CNF-Larp 存档文件夹
+Phone photos ||| 手机照片
+Export PNG ||| 导出 PNG
+No phone photos found. Choose the game's storage folder. ||| 未找到手机照片。请选择游戏的 storage 文件夹。
+Cannot read this folder. Choose the game's storage folder. ||| 无法读取此文件夹。请选择游戏的 storage 文件夹。
+Cannot read this photo. Try another file or refresh. ||| 无法读取此照片。请尝试其他文件或刷新。
+Could not export. Choose a new PNG file name. ||| 无法导出。请为 PNG 文件选择新名称。
+The game may ignore files in the second saves folder. Back up both folders before making changes. ||| 游戏可能会忽略第二个 saves 文件夹中的文件。更改前请先备份这两个文件夹。
+Gimzzy save folder ||| Gimzzy 存档文件夹
+Not found yet. Start Gimzzy once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| 尚未找到。请先启动一次 Gimzzy 以创建 data\TITLE_ID\saves 文件夹，然后点击 Refresh。
+Achievements ||| 成就
+Only IDs and progress recorded on this PC are available. ||| 仅显示此电脑上记录的 ID 和进度。
+Recorded {0} · Completed {1} ||| 已记录 {0} 项 · 已完成 {1} 项
+No local progress yet. LarpCity v1.3.1 and earlier do not record achievements. ||| 暂无本地进度。LarpCity v1.3.1 及更早版本不记录成就。
+Some records could not be read. Check the data folder and refresh. ||| 无法读取部分记录。请检查数据文件夹并刷新。
+Choose data folder ||| 选择数据文件夹
 Larp-AMD save folder ||| Larp-AMD 存档文件夹
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自动位于 CNF-Larp-Community 文件夹中：data\<TITLE_ID>\saves。每台电脑的标题 ID 都不同，因此启动器会为您查找。此处无法更改该文件夹。
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| 自动位于 CNF-Larp-AMD 文件夹中：data\<TITLE_ID>\saves。每台电脑的标题 ID 都不同，因此启动器会为您查找。此处无法更改该文件夹。
@@ -1277,7 +1342,6 @@ Open page ||| 打开页面
 Installed ||| 已安装
 Has its own page: Launch > {0} ||| 有自己的页面：启动 > {0}
 Settings on its own page ||| 设置在其专属页面
-UI design by ||| 界面设计：
 Open its page: settings, updates and the log. ||| 打开它的页面：设置、更新和日志。
 Game Settings ||| 游戏设置
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| 您在此选择的主机版本会被保存，之后启动时将直接启动所选主机。您可以稍后在 Quick Play 右上角的设置中更改此选项。
@@ -1320,5 +1384,64 @@ There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-g
 # Discord button
 Discord ||| Discord
 Join our Discord for support ||| 加入我们的 Discord 获取支持
+# Portwatch Mods
+Browse Portwatch mods ||| 浏览 Portwatch 模组
+Portwatch Mods ||| Portwatch 模组
+Search mods or creators ||| 搜索模组或作者
+All categories ||| 所有分类
+Most liked ||| 最受欢迎
+Newest ||| 最新发布
+Mod menus ||| 模组菜单
+Script hooks ||| 脚本钩子
+Graphics ||| 画面
+Fun ||| 趣味
+Multiplayer ||| 多人游戏
+Launchers ||| 启动器
+Other ||| 其他
+Choose a runner ||| 选择运行器
+No eligible runners ||| 没有可用的运行器
+Only reported working ||| 仅显示用户反馈可用的模组
+Creator’s page ↗ ||| 作者主页 ↗
+Compatibility ||| 兼容性
+Positive reports / total reports ||| 可用报告数 / 报告总数
+No compatibility reports yet. ||| 暂无兼容性报告。
+Reported working ||| 用户反馈可用
+No reports for this runner. Check compatibility with the creator. ||| 暂无此运行器的报告，请向作者确认兼容性。
+Compatibility is uncertain. Check the creator’s instructions. ||| 兼容性尚不明确，请查看作者的说明。
+Choose a runner in the built-in installer. ||| 请在内置安装程序中选择运行器。
+Follow the creator’s setup instructions for this project. ||| 请按作者的说明设置此项目。
+Install a supported runner, then refresh. ||| 请先安装支持的运行器，然后刷新。
+Choose a runner to review the install. ||| 选择运行器以预览安装内容。
+Open installer ||| 打开安装程序
+Review install ||| 预览安装
+View project ||| 查看项目
+Review installation ||| 确认安装内容
+Only install mods from creators you trust. Mods can run code when you start the runner. ||| 请仅安装来自可信作者的模组。模组可在运行器启动时执行代码。
+Files to add ||| 将添加的文件
+Existing files will not be replaced. ||| 不会替换现有文件。
+VIctory runners share their mods folder. ||| VIctory 系列运行器共用一个模组文件夹。
+No matching mods. Try a different search or filter. ||| 没有匹配的模组，请更换关键词或筛选条件。
+See the creator’s page for details. ||| 详情请查看作者主页。
+Loading Portwatch mods… ||| 正在加载 Portwatch 模组…
+Live reports are unavailable. Showing Portwatch’s published catalog. ||| 无法获取实时报告，当前显示 Portwatch 已发布的目录。
+Could not load the Portwatch catalog. ||| 无法加载 Portwatch 目录。
+Checking the latest release… ||| 正在检查最新版本…
+Choose the release file for your runner. ||| 请选择适用于该运行器的发布文件。
+Downloading and checking files… ||| 正在下载并校验文件…
+Installing… ||| 正在安装…
+Cancelled. ||| 已取消。
+The request timed out. Try again. ||| 请求超时，请重试。
+No published release was found. Open the creator’s page. ||| 未找到已发布的版本，请打开作者主页。
+No supported release file with a SHA-256 was found. Open the creator’s page. ||| 未找到带 SHA-256 校验值的受支持文件，请打开作者主页。
+This package needs a custom setup. Open the creator’s page for installation instructions. ||| 此包需要特殊设置，请查看作者主页上的安装说明。
+The runner changed or is busy. Check the selection and try again. ||| 运行器已更改或正忙，请确认所选运行器后重试。
+This file already exists. No existing files will be replaced. ||| 文件已存在。不会替换任何现有文件。
+Install VISE with the required plugins in this runner first. ||| 请先为此运行器安装 VISE 和所需插件。
+This package needs ViceHook in the runner’s mods folder. ||| 此包需要在运行器的模组文件夹中安装 ViceHook。
+This ASI needs a single identifiable loader. Check the creator’s instructions for VISE or ViceHook. ||| 此 ASI 需要且只能识别出一个加载器。请查看作者关于 VISE 或 ViceHook 的说明。
+The download does not match GitHub’s SHA-256. No files were installed. ||| 下载文件的 SHA-256 与 GitHub 提供的值不符，未安装任何文件。
+GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub 正在限制请求，请稍后重试或打开作者主页。
+This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| 此运行器没有专用模组文件夹，请检查设置或查看作者的说明。
+Wait for the current operation or game to finish. ||| 请等待当前操作或游戏结束。
 """;
 }

@@ -25,7 +25,7 @@ public partial class MainWindow
     private string _foxProgress = "";   // what it is doing while busy ("Downloading FoxHound...")
     private string? _foxNote;   // the last result or problem, shown instead of the default status line
 
-    /// <summary>The folder the user picked for FoxHound (Folders page). Empty means the default folder.</summary>
+    /// <summary>The folder the user picked for FoxHound (location bar). Empty means the default folder.</summary>
     internal static string FoxHoundFolderOverride = "";
 
     private static string FoxHoundRoot => string.IsNullOrWhiteSpace(FoxHoundFolderOverride) ? Path.Combine(Paths.Root, "foxhound") : FoxHoundFolderOverride;
@@ -157,50 +157,22 @@ public partial class MainWindow
         _foxBusy = true;
         _foxNote = null;
         SetFoxHoundProgress("Downloading FoxHound...");
-        var part = Path.Combine(Path.GetTempPath(), "AmericasLauncher-foxhound.zip");
+        var target = FoxHoundRoot;
+        var part = Path.Combine(Path.GetTempPath(), $"AmericasLauncher-foxhound-{Guid.NewGuid():N}.zip");
         try
         {
             var (tag, url) = pickedTag == null || pickedUrl == null ? await GetLatestFoxHoundAsync() : (pickedTag, pickedUrl);
             if (url.Length == 0)
                 throw new InvalidOperationException($"the latest release has no {FoxHoundZipName}. Use the Releases page.");
 
-            using (var resp = await NvidiaHttp.GetAsync(url, System.Net.Http.HttpCompletionOption.ResponseHeadersRead))
-            {
-                resp.EnsureSuccessStatusCode();
-                await using var input = await resp.Content.ReadAsStreamAsync();
-                await using var output = new FileStream(part, FileMode.Create, FileAccess.Write, FileShare.None);
-                await input.CopyToAsync(output);
-            }
+            await ReleaseDownload.DownloadAsync(NvidiaHttp, url, part);
+            await DownloadCheck.EnsureFileAsync(NvidiaHttp, url, part);
 
-            // The old copy is replaced. Its settings are not in this folder (they are in %LOCALAPPDATA%\foxhound).
-            // The zip is unpacked beside it first: the old copy is only replaced by one that has Foxhound.exe.
             SetFoxHoundProgress("Unpacking...");
-            var staging = FoxHoundRoot + ".new";
-            await Task.Run(() =>
-            {
-                if (Directory.Exists(staging)) RunnerService.DeleteDirectorySafe(staging);
-                Directory.CreateDirectory(staging);
-                try
-                {
-                    ZipFile.ExtractToDirectory(part, staging, overwriteFiles: true);
-
-                    // A zip that wraps everything in one folder is unpacked one level down instead.
-                    if (!File.Exists(Path.Combine(staging, "Foxhound.exe")))
-                    {
-                        var inner = Directory.GetDirectories(staging).FirstOrDefault(d => File.Exists(Path.Combine(d, "Foxhound.exe")));
-                        if (inner == null) throw new InvalidOperationException("Foxhound.exe was not found in the zip.");
-                        foreach (var entry in Directory.GetFileSystemEntries(inner))
-                            Directory.Move(entry, Path.Combine(staging, Path.GetFileName(entry)));
-                        Directory.Delete(inner);
-                    }
-                    FolderSwap.Replace(staging, FoxHoundRoot, ".old", keepAside: false);
-                }
-                catch
-                {
-                    try { if (Directory.Exists(staging)) RunnerService.DeleteDirectorySafe(staging); } catch (IOException) { }
-                    throw;
-                }
-            });
+            if (target != FoxHoundRoot) throw new IOException("FoxHound's folder changed. Start the install again.");
+            var game = _config.GameFolder;
+            var gameExe = _config.GameExe;
+            await Task.Run(() => FoxHoundPackage.Install(part, target, game, gameExe, Paths.Root, AppContext.BaseDirectory));
 
             _config.FoxHoundTag = tag;
             _configService.Save(_config);
@@ -259,7 +231,7 @@ public partial class MainWindow
     }
 
     private void FoxHoundReleases_Click(object sender, RoutedEventArgs e) =>
-        Process.Start(new ProcessStartInfo(FoxHoundPage) { UseShellExecute = true });
+        AmericasLauncher.Services.ExternalLink.Open(FoxHoundPage);
 }
 
 // ---- FoxHound settings: %LOCALAPPDATA%\foxhound\launcher.ini (the file its own window writes) ----
@@ -355,8 +327,8 @@ public partial class MainWindow
         try
         {
             var lines = File.ReadAllLines(FoxIniPath).ToList();
-            FoxSet(lines, "game_exe", FoxGameExeBox.Text.Trim());
-            FoxSet(lines, "streamline_dir", FoxStreamlineBox.Text.Trim());
+            FoxSet(lines, "game_exe", (FoxGameExeBox.Text ?? "").Trim());
+            FoxSet(lines, "streamline_dir", (FoxStreamlineBox.Text ?? "").Trim());
             FoxSet(lines, "resolution", NvSelectedTag(FoxResBox));
             FoxSet(lines, "dlss", NvSelectedTag(FoxDlssBox));
             FoxSet(lines, "framegen", NvSelectedTag(FoxFramegenBox));
@@ -365,10 +337,10 @@ public partial class MainWindow
             FoxSet(lines, "textures", NvSelectedTag(FoxTexBox));
             FoxSet(lines, "priority", NvSelectedTag(FoxPriorityBox));
             FoxSet(lines, "profile", NvSelectedTag(FoxProfileBox));
-            FoxSet(lines, "vram", FoxVramBox.Text.Trim());
-            FoxSet(lines, "ambient", FoxAmbientBox.Text.Trim());
-            FoxSet(lines, "log", FoxLogBox.Text.Trim());
-            if (FoxWaterBox.Text.Trim().Length > 0) FoxSet(lines, "water", FoxWaterBox.Text.Trim());
+            FoxSet(lines, "vram", (FoxVramBox.Text ?? "").Trim());
+            FoxSet(lines, "ambient", (FoxAmbientBox.Text ?? "").Trim());
+            FoxSet(lines, "log", (FoxLogBox.Text ?? "").Trim());
+            if ((FoxWaterBox.Text ?? "").Trim().Length > 0) FoxSet(lines, "water", (FoxWaterBox.Text ?? "").Trim());
             File.WriteAllText(FoxIniPath, string.Join("\r\n", lines) + "\r\n", new System.Text.UTF8Encoding(false));
             FoxSettingsStatus.Text = "Saved. FoxHound uses them the next time it starts.";
         }

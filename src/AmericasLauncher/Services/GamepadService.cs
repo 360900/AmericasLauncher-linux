@@ -49,11 +49,22 @@ public sealed class GamepadService : IDisposable
     {
         _canListen = canListen;
         // Controller polling is optional background work. Keep it below real mouse/keyboard input in the dispatcher queue.
-        _timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(16) };
+        _timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = ActiveRate };
         _timer.Tick += OnTick;
     }
 
     public void Start() => _timer.Start();
+
+    // 60 polls a second only while a pad can steer the launcher. Without a pad, or with a game in front, it looks
+    // rarely: XInput is slow to answer for an empty slot, and the game needs the processor.
+    private static readonly TimeSpan ActiveRate = TimeSpan.FromMilliseconds(16);
+    private static readonly TimeSpan PausedRate = TimeSpan.FromMilliseconds(250);
+    private static readonly TimeSpan NoPadRate = TimeSpan.FromSeconds(2);
+
+    private void PollEvery(TimeSpan rate)
+    {
+        if (_timer.Interval != rate) _timer.Interval = rate;
+    }
 
     public void Dispose()
     {
@@ -69,6 +80,7 @@ public sealed class GamepadService : IDisposable
         {
             if (!TryReadPad(out var pad))
             {
+                PollEvery(NoPadRate);
                 ResetInput();
                 return;
             }
@@ -78,8 +90,10 @@ public sealed class GamepadService : IDisposable
                 // Keep the last state up to date, so a button held while paused does not fire on resume.
                 _lastButtons = pad.Buttons;
                 ResetInput();
+                PollEvery(PausedRate);
                 return;
             }
+            PollEvery(ActiveRate);
 
             var now = DateTime.UtcNow;
             var buttons = pad.Buttons;

@@ -1,6 +1,4 @@
 // SPDX-License-Identifier: GPL-2.0-only
-using System.IO;
-using System.IO.Compression;
 using System.Linq;
 #if !AVALONIA
 using System.Windows;
@@ -22,7 +20,6 @@ public partial class MainWindow
     private const string MfgApi = "https://api.github.com/repos/dashdogy/MFG-Unlocker/releases/latest";
     private const string MfgReleasesApi = "https://api.github.com/repos/dashdogy/MFG-Unlocker/releases?per_page=30";
     private const string MfgPage = "https://github.com/dashdogy/MFG-Unlocker";
-    private const string MfgDllInZip = "MFGUnlocker.dll";
     private const string MfgFileName = "MFGUnlocker.dll";
 
     private string? _mfgLatestTag;   // null until "Check for updates" (or Install) has read the release
@@ -122,7 +119,7 @@ public partial class MainWindow
     }
 
     private void MfgGitHub_Click(object sender, RoutedEventArgs e) =>
-        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(MfgPage) { UseShellExecute = true });
+        AmericasLauncher.Services.ExternalLink.Open(MfgPage);
 
     /// <summary>Deletes only the MFGUnlocker.dll this mod placed, from the runners it is installed for.</summary>
     private void MfgDelete_Click(object sender, RoutedEventArgs e)
@@ -139,8 +136,7 @@ public partial class MainWindow
         {
             try
             {
-                var dll = Path.Combine(WorldSmithModsFolder(key), MfgFileName);
-                if (File.Exists(dll)) File.Delete(dll);
+                ModPackage.Delete(WorldSmithModsFolder(key), MfgFileName);
                 _config.MfgUnlockerInstalled.Remove(key);
             }
             catch (Exception ex) { errors.Add(WorldSmithRunnerName(key) + ": " + ex.Message); }
@@ -286,48 +282,24 @@ public partial class MainWindow
         return (pickedTag, pickedUrl);
     }
 
-    /// <summary>Finds MFGUnlocker.dll in the zip (at any folder depth) and extracts it to dllPath.</summary>
-    private static void MfgExtractDll(string zipPath, string dllPath)
-    {
-        using var zip = ZipFile.OpenRead(zipPath);
-        var entry = zip.Entries.FirstOrDefault(en =>
-        {
-            var name = en.FullName.Replace('\\', '/');
-            return name.Equals(MfgDllInZip, StringComparison.OrdinalIgnoreCase)
-                || name.EndsWith("/" + MfgDllInZip, StringComparison.OrdinalIgnoreCase);
-        }) ?? throw new InvalidDataException(Localizer.T("The zip has no MFGUnlocker.dll."));
-        entry.ExtractToFile(dllPath, overwrite: true);
-    }
-
     /// <summary>Downloads one release's zip, copies its MFGUnlocker.dll under the same name, and copies it into each chosen runner.</summary>
     private async Task MfgInstallAsync(string tag, string url)
     {
         var chosen = MfgAskRunners(MfgInstalledRunners());
         if (chosen == null || chosen.Count == 0) return;
-        var zipPath = Path.Combine(Path.GetTempPath(), "AmericasLauncher-MFGUnlocker.zip");
-        var dllPath = Path.Combine(Path.GetTempPath(), "AmericasLauncher-MFGUnlocker.dll");
 
         _mfgBusy = true;
         RefreshMfgPanel();
         var errors = new List<string>();
         try
         {
-            using (var resp = await NvidiaHttp.GetAsync(url, System.Net.Http.HttpCompletionOption.ResponseHeadersRead))
-            {
-                resp.EnsureSuccessStatusCode();
-                await using var fs = File.Create(zipPath);
-                await resp.Content.CopyToAsync(fs);
-            }
-            MfgExtractDll(zipPath, dllPath);
-            foreach (var key in chosen)
+            var targets = chosen.ToDictionary(key => key, WorldSmithModsFolder);
+            using var dll = await ModPackage.DownloadAsync(NvidiaHttp, url, MfgFileName);
+            foreach (var (key, folder) in targets)
             {
                 try
                 {
-                    var mods = WorldSmithModsFolder(key);
-                    Directory.CreateDirectory(mods);
-                    var target = Path.Combine(mods, MfgFileName);
-                    if (File.Exists(target)) File.Delete(target);
-                    File.Copy(dllPath, target, overwrite: true);
+                    ModPackage.Install(dll, folder, MfgFileName, WorldSmithModsFolder(key));
                     _config.MfgUnlockerInstalled[key] = tag;
                 }
                 catch (Exception ex) { errors.Add(WorldSmithRunnerName(key) + ": " + ex.Message); }
@@ -338,12 +310,7 @@ public partial class MainWindow
         {
             errors.Add(ex.Message);
         }
-        finally
-        {
-            _mfgBusy = false;
-            try { if (File.Exists(zipPath)) File.Delete(zipPath); } catch (IOException) { }
-            try { if (File.Exists(dllPath)) File.Delete(dllPath); } catch (IOException) { }
-        }
+        finally { _mfgBusy = false; }
         RefreshMfgPanel();
         RefreshModsPage();
         if (errors.Count > 0)

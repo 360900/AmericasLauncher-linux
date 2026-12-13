@@ -11,6 +11,14 @@ internal static class VisualTreeHelper
     public static Visual? GetParent(AvaloniaObject o) => (o as Visual)?.GetVisualParent();
 }
 
+/// <summary>WPF's LogicalTreeHelper, over Avalonia's logical tree.</summary>
+internal static class LogicalTreeHelper
+{
+    public static IEnumerable<object> GetChildren(AvaloniaObject o) =>
+        o is Avalonia.LogicalTree.ILogical l ? l.LogicalChildren.Cast<object>() : Enumerable.Empty<object>();
+    public static AvaloniaObject? GetParent(AvaloniaObject o) => (o as StyledElement)?.Parent;
+}
+
 /// <summary>A message box in the launcher's theme (the Linux MessageBox already is one).</summary>
 internal static class ThemedMessageBox
 {

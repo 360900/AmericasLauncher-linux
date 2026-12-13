@@ -20,7 +20,8 @@ public static class VodkaSource
 
     private const string StateFile = ".launcher-source";
 
-    private static readonly HttpClient Http = CreateClient();
+    /// <summary>GitHub API answers (also used by <see cref="GitHubReleases"/>).</summary>
+    internal static readonly HttpClient Http = CreateClient();
 
     private static HttpClient CreateClient()
     {
@@ -43,6 +44,16 @@ public static class VodkaSource
     {
         var repo = RepoPath(gitUrl);
         if (repo == null) return null;
+        // Only the tag is needed, and the release page's own link gives it without spending one of the API's 60
+        // requests an hour. The API is asked when that link gives no clear answer, and reports what is wrong.
+        try
+        {
+            var (answered, latest) = await GitHubReleasePages.LatestTagAsync(Http.SendAsync, repo, ct);
+            if (answered) return latest;
+        }
+        catch (Exception ex) when (ex is HttpRequestException || (ex is OperationCanceledException && !ct.IsCancellationRequested))
+        {
+        }
         var json = await Http.GetStringAsync($"https://api.github.com/repos/{repo}/releases/latest", ct);
         using var doc = JsonDocument.Parse(json);
         return doc.RootElement.TryGetProperty("tag_name", out var tag) ? tag.GetString() : null;

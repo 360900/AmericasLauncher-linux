@@ -56,6 +56,8 @@ Install / Update ||| Kur / Güncelle
 ⚙  Build ||| ⚙  Derle
 Build the source that is already downloaded. The source is not updated. ||| Zaten indirilmiş kaynağı derleyin. Kaynak güncellenmez.
 ▶  Launch Game ||| ▶  Oyunu başlat
+Ultrawide (native) ||| Ultra geniş (yerel)
+Start maximized ||| Pencereyi büyütülmüş olarak başlat
 Emulator version: - ||| Emülatör sürümü: -
 Emulator version: not installed ||| Emülatör sürümü: kurulu değil
 Emulator version: unknown ||| Emülatör sürümü: bilinmiyor
@@ -100,6 +102,33 @@ Planned / Future Updates ||| Planlanan / gelecek güncellemeler
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  Kelvaroq runner'ı eklenecek. Hâlâ geliştiricisi tarafından yapılıyor ve yayınlandığında buraya eklenecek.
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Runner güncellemeleri desteklenecek ve launcher bunlarla güncel tutulacak.
 Release Notes ||| Sürüm notları
+Record run ||| Ölçümü kaydet
+Frame count ||| Kare sayısı
+Slowest {0} · FPS ||| En yavaş {0} · FPS
+Measure performance ||| Performansı ölç
+Use the same route and settings. FPS is based on PresentMon intervals. ||| Aynı rotayı ve ayarları kullanın. FPS, PresentMon aralıklarından hesaplanır.
+Import CSV ||| CSV içe aktar
+Copy report ||| Raporu kopyala
+Export JSON ||| JSON dışa aktar
+Clear results ||| Sonuçları temizle
+Average FPS ||| Ortalama FPS
+Duration (s) ||| Süre (sn)
+Swap chains ||| Takas zincirleri
+Start a game or import a PresentMon CSV. ||| Bir oyun başlatın veya PresentMon CSV dosyasını içe aktarın.
+Run this PresentMon console? Capture starts after 5 seconds. ||| Bu PresentMon konsolu çalıştırılsın mı? Kayıt 5 saniye sonra başlar.
+Reports include measurements only. ||| Raporlarda yalnızca ölçümler bulunur.
+Capture failed. Check the game and PresentMon. ||| Kayıt başarısız. Oyunu ve PresentMon’u kontrol edin.
+Choose a CSV for one process with MsBetweenPresents. ||| MsBetweenPresents içeren tek işlemli bir CSV seçin.
+Report copied. ||| Rapor kopyalandı.
+Copy or save log ||| Günlüğü kopyala veya kaydet
+Copy log ||| Günlüğü kopyala
+Save log ||| Günlüğü kaydet
+Log copied. ||| Günlük kopyalandı.
+Common paths are hidden. Remove any remaining personal details before sharing. ||| Yaygın dosya yolları gizlendi. Paylaşmadan önce diğer kişisel bilgileri kaldırın.
+Apply ||| Uygula
+Vodka in Larp Based ||| Vodka, Larp Based içinde
+Gimzzy in Larp Based ||| Gimzzy, Larp Based içinde
+Not every runtime is required to run the game. You can download only the ones you need. ||| Oyunu çalıştırmak için tüm bileşenler gerekli değildir. Yalnızca ihtiyacınız olanları indirin.
 Buy me a coffee ||| Bana bir kahve ısmarla
 Runner: {0}. Check Update, Build, then Play. ||| Runner: {0}. Güncellemeyi kontrol et, derle, sonra oyna.
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| Bir kez kurun: bir runner ve ayarlarını seçin. Bundan sonra yalnızca Güncellemeyi kontrol et, Derle ve Oyna.
@@ -263,6 +292,10 @@ Game Folder ||| Oyun klasörü
 Select Game Folder ||| Oyun klasörünü seç
 Game Executable ||| Oyun exe'si
 Select Game Exe ||| Oyun exe'sini seç
+In Settings, select the folder containing your game files. ||| Ayarlardan oyun dosyalarını içeren klasörü seçin.
+In Settings, select the game's .exe file inside the Game Folder. ||| Ayarlardan oyun klasöründeki oyuna ait .exe dosyasını seçin.
+Use the folder containing this .exe as your new Game Folder? ||| Bu .exe dosyasının bulunduğu klasör yeni oyun klasörü olarak kullanılsın mı?
+Open Settings ||| Ayarları aç
 Custom Runners ||| Özel runner'lar
 Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Başlat listesinden eklediğiniz runner'lar. GitHub deposunun adresini sonunda .git olmadan girin. Örnek: https://github.com/Marvisak/VIctory
 Its name and URL are cleared. Installed files are kept. ||| Adı ve adresi silinir. Kurulu dosyalar korunur.
@@ -292,9 +325,11 @@ Copy these variables as NAME=value lines ||| Bu değişkenleri NAME=value satır
 Remove all ||| Tümünü kaldır
 Remove every variable for this runner ||| Bu runner için tüm değişkenleri kaldır
 Storage & Cache ||| Depolama ve önbellek
-Installed runners, the pipeline / shader cache and custom folders. Cool Start resets everything. ||| Kurulu runner'lar, pipeline / shader önbelleği ve özel klasörler. Cool Start her şeyi sıfırlar.
+Cool Start removes default builds and caches. Saves, mods and custom folders are kept. ||| Cool Start varsayılan konumlardaki derlemeleri ve önbellekleri siler. Kayıtlar, modlar ve özel klasörler korunur.
+Remove the builds and caches listed below? ||| Aşağıdaki derlemeler ve önbellekler silinsin mi?
+This deletes files in these folders except data, saves and mods. Your local save exports, custom folders and game files are kept. ||| Bu klasörlerdeki data, saves ve mods dışındaki dosyalar silinir. Dışa aktarılan kayıtlar, özel klasörler ve oyun dosyaları korunur.
 Cool Start (Reset) ||| Cool Start (Sıfırla)
-Delete all runners, cache, and Americas Launcher local files to start fresh ||| Baştan başlamak için tüm runner'ları, önbelleği ve Americas Launcher yerel dosyalarını sil
+Review default builds and caches before deleting them ||| Varsayılan derlemeleri ve önbellekleri silmeden önce gözden geçir
 Refresh Sizes ||| Boyutları yenile
 Custom Directories ||| Özel dizinler
 Runners Folder ||| Runner klasörü
@@ -311,7 +346,7 @@ Splits Install / Update into Update Source (downloads the runner with git, build
 Select Custom Runners Directory ||| Özel runner'lar dizinini seç
 Select Custom Pipeline / Shader Cache Directory ||| Özel pipeline / shader önbellek dizinini seç
 Select the game folder ||| Oyun klasörünü seçin
-Select the game exe (Game.exe) ||| Oyun exe'sini seçin (Game.exe)
+Select the game exe (game_scarlett_master.exe) ||| Oyun exe'sini seçin (game_scarlett_master.exe)
 Recommended settings are disabled for Darner (the runner manages its own settings). ||| Darner için önerilen ayarlar devre dışı (runner kendi ayarlarını yönetir).
 GPU is set to Off — recommended settings are disabled. ||| GPU kapalı olarak ayarlandı — önerilen ayarlar devre dışı.
 This runner has no recommended settings. ||| Bu runner'ın önerilen ayarı yok.
@@ -1021,6 +1056,17 @@ Quit ||| Çıkış
 Quit Americas Launcher? ||| Americas Launcher kapatılsın mı?
 Game ||| Oyun
 Runners & Storage ||| Runner'lar ve Depolama
+Check folders.txt and finish any pending folder move in Darner, then refresh. ||| folders.txt dosyasını kontrol edin ve Darner’da bekleyen klasör taşıma işlemini tamamlayın. Ardından sayfayı yenileyin.
+Check the Vodka data folder in Launch Options before managing saves. ||| Kayıtları yönetmeden önce başlatma seçeneklerindeki Vodka veri klasörünü kontrol edin.
+Limit startup update checks to once every 10 hours ||| Başlangıçta güncellemeleri en fazla 10 saatte bir denetle
+Uninstall Darner… ||| Darner’ı kaldır…
+Uninstall ReVIctory… ||| ReVIctory’yi kaldır…
+Saves, data and mods are kept by default. ||| Kayıtlar, veriler ve modlar varsayılan olarak korunur.
+Delete only {0}? Other files are kept. ||| Yalnızca {0} silinsin mi? Diğer dosyalar korunur.
+Remove {0} and its local files? The game folder is kept. ||| {0} ve yerel dosyaları kaldırılsın mı? Oyun klasörü korunur.
+Clear this box to also delete saves, data and mods. ||| Kayıtları, verileri ve modları da silmek için bu kutunun işaretini kaldırın.
+Keep saves, data and mods ||| Kayıtları, verileri ve modları koru
+Remove only bin\larp.exe? Other files in this custom folder are kept. ||| Yalnızca bin\larp.exe kaldırılsın mı? Bu özel klasördeki diğer dosyalar korunur.
 Launcher updates ||| Başlatıcı güncellemeleri
 Yes ||| Evet
 No ||| Hayır
@@ -1036,7 +1082,7 @@ Pipeline / shared cache for Larpcity ||| Larpcity için pipeline / ortak önbell
 Pipeline / shared cache for Larp-AMD ||| Larp-AMD için pipeline / ortak önbellek
 Show your Americas Launcher status on Discord while the launcher is open. ||| Launcher açıkken Americas Launcher durumunu Discord'da göster.
 Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Oyun çalışırken etkin derleme adını Discord'da göster. Yalnızca GTA VI göstermek için kapatın.
-The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| Orijinal CNF dosyası, yanlış pozitif bir sonuç nedeniyle virüs olarak işaretlenmiştir. Aslında güvenli bir dosyadır, ancak Windows Defender’daki engellemeyi manuel olarak kaldırmanız gerekmektedir.
+If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| Windows Güvenliği, Original CNF için uyarı verirse dosyanın engelini kaldırmayın. İndirme kaynağını kontrol edin ve çalıştırmadan önce geliştiricilerden uyarıyı incelemelerini isteyin.
 Mods for CNF may not work yet. This has not been tested. ||| CNF modları henüz çalışmayabilir. Test edilmedi.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Eksikse launcher oluşturur. Klasör burada değiştirilemez.
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Otomatik bulunur: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Klasör burada değiştirilemez.
@@ -1047,7 +1093,9 @@ Play Series X ||| Series X ile oyna
 The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| Runner'ların GitHub adresleri burada. Sayfasını tarayıcıda açmak için bir runner'a tıklayın.
 Which runner's saves do you want to bring back? ||| Hangi runner'ın kayıtlarını geri getirmek istiyorsunuz?
 There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Henüz geri getirilecek bir saves.old yedeği yok. Yedek, ilk Install'a bastığınızda oluşturulur.
-Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Re-Save, {0} için Install öncesi kayıtları geri getirir. Mevcut kayıt klasörü silinir. Devam edilsin mi?
+Restore the original saves for {0}? ||| {0} için ilk kayıtlar geri yüklensin mi?
+The oldest backup is from {0}. ||| En eski yedek {0} tarihinde oluşturuldu.
+Your current saves will move to saves.replaced and replace any previous copy there. ||| Mevcut kayıtlar saves.replaced klasörüne taşınacak ve varsa oradaki önceki kopyanın yerini alacak.
 Re-Saved: {0}. ||| Geri getirildi: {0}.
 Installed {0} into {1}. ||| {0}, {1} içine kuruldu.
 Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| Önce {0} bir kez açın; kayıt klasörü (data\<TITLE_ID>\saves) oluşsun. Oraya hiçbir şey kurulmadı.
@@ -1058,6 +1106,8 @@ Wait until CNF has finished. ||| CNF bitene kadar bekleyin.
 Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Öncelikle Ayarlar'dan Oyun Klasörünü belirleyin. game-dir.txt dosyası bu bilgiyle birlikte yazılır.
 Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install, larp.zip'i indirir, açar ve game-dir.txt'yi Game Folder'ınızla yazar. Play, series-s.cmd veya series-x.cmd'yi çalıştırır.
 Downloads the newest larp.zip. ||| En yeni larp.zip'i indirir.
+Different build ||| Farklı derleme
+Installed build: {0}. Use Install to switch to {1}. ||| Yüklü derleme: {0}. {1} sürümüne geçmek için Yükle’ye tıklayın.
 Install save ||| Kayıt kurulumu
 (applied) ||| (uygulandı)
 This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| Bu işlem, victory.exe dosyasını ve {0} klasörünün tamamını (ayarları, önbelleği ve kaydedilmiş verileri dahil) silecektir. Devam etmek istiyor musunuz?
@@ -1162,6 +1212,21 @@ No World Smith Trainer VI release with a worldsmith.dll was found. ||| worldsmit
 •  Larp-AMD ||| •  Larp-AMD
 Original CNF save folder ||| Orijinal CNF kayıt klasörü
 Larpcity (Community) save folder ||| Topluluk CNF-Larp kayıt klasörü
+Phone photos ||| Telefon fotoğrafları
+Export PNG ||| PNG olarak aktar
+No phone photos found. Choose the game's storage folder. ||| Fotoğraf bulunamadı. Oyunun storage klasörünü seçin.
+Cannot read this folder. Choose the game's storage folder. ||| Klasör okunamıyor. Oyunun storage klasörünü seçin.
+Cannot read this photo. Try another file or refresh. ||| Fotoğraf okunamıyor. Başka bir dosya deneyin veya listeyi yenileyin.
+Could not export. Choose a new PNG file name. ||| Dışa aktarılamadı. Yeni bir PNG dosya adı seçin.
+The game may ignore files in the second saves folder. Back up both folders before making changes. ||| Oyun ikinci saves klasöründeki dosyaları görmeyebilir. Değişiklik yapmadan önce iki klasörü de yedekleyin.
+Gimzzy save folder ||| Gimzzy kayıt klasörü
+Not found yet. Start Gimzzy once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Henüz bulunamadı. data\TITLE_ID\saves klasörü oluşsun diye Gimzzy'i bir kez açın, sonra Refresh'e basın.
+Achievements ||| Başarımlar
+Only IDs and progress recorded on this PC are available. ||| Yalnızca bu bilgisayara kaydedilen kimlikler ve ilerleme bilgileri gösterilir.
+Recorded {0} · Completed {1} ||| Kaydedilen {0} · Tamamlanan {1}
+No local progress yet. LarpCity v1.3.1 and earlier do not record achievements. ||| Henüz yerel ilerleme yok. LarpCity v1.3.1 ve önceki sürümler başarımları kaydetmez.
+Some records could not be read. Check the data folder and refresh. ||| Bazı kayıtlar okunamadı. Veri klasörünü kontrol edin ve listeyi yenileyin.
+Choose data folder ||| Veri klasörünü seç
 Larp-AMD save folder ||| Larp-AMD kayıt klasörü
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp-Community klasöründe otomatik bulunur: data\<TITLE_ID>\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden başlatıcı onu sizin için bulur. Klasör buradan değiştirilemez.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp-AMD klasöründe otomatik bulunur: data\<TITLE_ID>\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden başlatıcı onu sizin için bulur. Klasör buradan değiştirilemez.
@@ -1276,7 +1341,6 @@ Open page ||| Sayfayı aç
 Installed ||| Kurulu
 Has its own page: Launch > {0} ||| Kendi sayfası var: Başlat > {0}
 Settings on its own page ||| Ayarlar kendi sayfasında
-UI design by ||| Arayüz tasarımı:
 Open its page: settings, updates and the log. ||| Kendi sayfasını açar: ayarlar, güncellemeler ve günlük.
 Game Settings ||| Oyun ayarları
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| Burada seçtiğiniz konsol sürümü kaydedilecek ve sonraki başlatmalar seçilen konsolu doğrudan açacak. Bu seçeneği daha sonra Quick Play'in sağ üstündeki ayarlardan değiştirebilirsiniz.
@@ -1319,5 +1383,64 @@ There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-g
 # Discord button
 Discord ||| Discord
 Join our Discord for support ||| Destek için Discord sunucumuza katılın
+# Portwatch Mods
+Browse Portwatch mods ||| Portwatch modlarına göz at
+Portwatch Mods ||| Portwatch modları
+Search mods or creators ||| Mod veya geliştirici ara
+All categories ||| Tüm kategoriler
+Most liked ||| En çok beğenilenler
+Newest ||| En yeniler
+Mod menus ||| Mod menüleri
+Script hooks ||| Betik kancaları
+Graphics ||| Grafikler
+Fun ||| Eğlence
+Multiplayer ||| Çok oyunculu
+Launchers ||| Başlatıcılar
+Other ||| Diğer
+Choose a runner ||| Bir çalıştırıcı seçin
+No eligible runners ||| Uygun çalıştırıcı yok
+Only reported working ||| Yalnızca çalıştığı bildirilenler
+Creator’s page ↗ ||| Geliştiricinin sayfası ↗
+Compatibility ||| Uyumluluk
+Positive reports / total reports ||| Olumlu bildirimler / tüm bildirimler
+No compatibility reports yet. ||| Henüz uyumluluk bildirimi yok.
+Reported working ||| Çalıştığı bildirildi
+No reports for this runner. Check compatibility with the creator. ||| Bu çalıştırıcı için bildirim yok. Uyumluluğu geliştiriciye sorun.
+Compatibility is uncertain. Check the creator’s instructions. ||| Uyumluluk belirsiz. Geliştiricinin yönergelerine bakın.
+Choose a runner in the built-in installer. ||| Dahili yükleyicide bir çalıştırıcı seçin.
+Follow the creator’s setup instructions for this project. ||| Bu proje için geliştiricinin kurulum yönergelerini izleyin.
+Install a supported runner, then refresh. ||| Desteklenen bir çalıştırıcı yükleyip listeyi yenileyin.
+Choose a runner to review the install. ||| Kurulumu gözden geçirmek için bir çalıştırıcı seçin.
+Open installer ||| Yükleyiciyi aç
+Review install ||| Kurulumu incele
+View project ||| Projeyi görüntüle
+Review installation ||| Kurulumu incele
+Only install mods from creators you trust. Mods can run code when you start the runner. ||| Yalnızca güvendiğiniz geliştiricilerin modlarını yükleyin. Modlar, çalıştırıcı başlatıldığında kod yürütebilir.
+Files to add ||| Eklenecek dosyalar
+Existing files will not be replaced. ||| Mevcut dosyaların üzerine yazılmaz.
+VIctory runners share their mods folder. ||| VIctory çalıştırıcıları aynı mod klasörünü kullanır.
+No matching mods. Try a different search or filter. ||| Eşleşen mod yok. Aramayı veya filtreyi değiştirin.
+See the creator’s page for details. ||| Ayrıntılar için geliştiricinin sayfasına bakın.
+Loading Portwatch mods… ||| Portwatch modları yükleniyor…
+Live reports are unavailable. Showing Portwatch’s published catalog. ||| Canlı bildirimler alınamadı. Portwatch’ın yayımladığı katalog gösteriliyor.
+Could not load the Portwatch catalog. ||| Portwatch kataloğu yüklenemedi.
+Checking the latest release… ||| En son sürüm denetleniyor…
+Choose the release file for your runner. ||| Çalıştırıcınıza uygun sürüm dosyasını seçin.
+Downloading and checking files… ||| Dosyalar indiriliyor ve denetleniyor…
+Installing… ||| Yükleniyor…
+Cancelled. ||| İptal edildi.
+The request timed out. Try again. ||| İstek zaman aşımına uğradı. Yeniden deneyin.
+No published release was found. Open the creator’s page. ||| Yayımlanmış sürüm bulunamadı. Geliştiricinin sayfasını açın.
+No supported release file with a SHA-256 was found. Open the creator’s page. ||| SHA-256 değeri olan desteklenen bir dosya bulunamadı. Geliştiricinin sayfasını açın.
+This package needs a custom setup. Open the creator’s page for installation instructions. ||| Bu paket özel kurulum gerektiriyor. Geliştiricinin sayfasındaki kurulum yönergelerine bakın.
+The runner changed or is busy. Check the selection and try again. ||| Çalıştırıcı değişti veya meşgul. Seçiminizi kontrol edip yeniden deneyin.
+This file already exists. No existing files will be replaced. ||| Bu dosya zaten var. Mevcut dosyaların üzerine yazılmaz.
+Install VISE with the required plugins in this runner first. ||| Önce bu çalıştırıcıya VISE ve gerekli eklentileri yükleyin.
+This package needs ViceHook in the runner’s mods folder. ||| Bu paket, çalıştırıcının mod klasöründe ViceHook gerektiriyor.
+This ASI needs a single identifiable loader. Check the creator’s instructions for VISE or ViceHook. ||| Bu ASI için tek bir yükleyici algılanmalı. Geliştiricinin VISE veya ViceHook yönergelerine bakın.
+The download does not match GitHub’s SHA-256. No files were installed. ||| SHA-256 değeri GitHub’dakiyle eşleşmiyor. Hiçbir dosya yüklenmedi.
+GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub istekleri sınırlıyor. Daha sonra yeniden deneyin veya geliştiricinin sayfasını açın.
+This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| Bu çalıştırıcının özel bir mod klasörü yok. Ayarlarını veya geliştiricinin yönergelerini kontrol edin.
+Wait for the current operation or game to finish. ||| Geçerli işlemin veya oyunun bitmesini bekleyin.
 """;
 }

@@ -3,7 +3,6 @@ using System.IO;
 using System.IO.Compression;
 using System.Net.Http;
 using System.Security.Cryptography;
-using System.Text;
 
 namespace AmericasLauncher.Services;
 
@@ -132,51 +131,155 @@ public static class AgilityService
         var exported = ExportedSdkVersion(exePath);
         if (exported is { } version && version != SdkVersion)
             return await EnsureRunnerRuntimeAsync(exePath, log, ct);
-        var target = Path.Combine(Path.GetDirectoryName(exePath)!, "D3D12");
-        if (RuntimeDlls.All(d => File.Exists(Path.Combine(target, d)))) return true;
+        return await EnsurePinnedRuntimeAsync(exePath, log, ct);
+    }
 
+    // Also used by standalone runners that require the pinned SDK on every supported Windows version.
+    internal static async Task<bool> EnsurePinnedRuntimeAsync(string exePath, Action<string> log, CancellationToken ct)
+    {
         try
         {
-            Directory.CreateDirectory(WorkDir);
-            var package = Path.Combine(WorkDir, $"microsoft.direct3d.d3d12.{PackageVersion}.nupkg");
-            if (!File.Exists(package) || !HashMatches(package))
+            ct.ThrowIfCancellationRequested();
+            var target = Path.Combine(Path.GetDirectoryName(exePath)!, "D3D12");
+            CheckDirectory(target);
+            var missing = RuntimeDlls.Where(d => !Present(Path.Combine(target, d))).ToArray();
+            if (missing.Length == 0) return true;
+
+            using var package = await OpenPackageAsync(log, ct);
+            using var zip = new ZipArchive(package, ZipArchiveMode.Read);
+            CheckDirectory(target);
+            Directory.CreateDirectory(target);
+            var staged = new List<(string Temp, string Final)>();
+            var added = new List<string>();
+            try
             {
-                log($"[..] Windows 10: downloading the D3D12 Agility SDK {PackageVersion} (nuget.org)");
-                var partial = package + ".part";
-                await using (var file = File.Create(partial))
-                await using (var body = await Http.GetStreamAsync(PackageUrl, ct))
+                foreach (var dll in missing)
                 {
-                    await body.CopyToAsync(file, ct);
+                    var entry = zip.GetEntry($"build/native/bin/x64/{dll}");
+                    if (entry == null || entry.Length == 0) throw new InvalidDataException($"{dll} is missing from the package");
+                    CheckDirectory(target);
+                    var temp = Path.Combine(target, $".{Guid.NewGuid():N}.part");
+                    await using var output = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, true);
+                    staged.Add((temp, Path.Combine(target, dll)));
+                    using var input = entry.Open();
+                    await input.CopyToAsync(output, ct);
+                    if (output.Length != entry.Length) throw new InvalidDataException($"Incomplete {dll}");
                 }
-                if (!HashMatches(partial))
+
+                // Do not overwrite a runner's own DLL or one that appeared during the download.
+                CheckDirectory(target);
+                foreach (var (temp, final) in staged)
                 {
-                    File.Delete(partial);
-                    log("[!!] The Agility SDK package is not the expected one (SHA-256 differs): not installed.");
-                    return false;
+                    ct.ThrowIfCancellationRequested();
+                    File.Move(temp, final);
+                    added.Add(final);
                 }
-                File.Move(partial, package, overwrite: true);
+                if (!RuntimeDlls.All(d => Present(Path.Combine(target, d))))
+                    throw new IOException("The D3D12 runtime changed. Try again.");
+            }
+            catch
+            {
+                foreach (var path in added) TryDelete(path);
+                throw;
+            }
+            finally
+            {
+                foreach (var (temp, _) in staged) TryDelete(temp);
             }
 
-            Directory.CreateDirectory(target);
-            using var zip = ZipFile.OpenRead(package);
-            foreach (var dll in RuntimeDlls)
-            {
-                var entry = zip.GetEntry($"build/native/bin/x64/{dll}")
-                    ?? throw new InvalidDataException($"{dll} is missing from the package");
-                entry.ExtractToFile(Path.Combine(target, dll), overwrite: true);
-            }
-            log($"[ok] Windows 10: D3D12 Agility SDK {PackageVersion} installed in {target}");
+            log($"[ok] D3D12 Agility SDK {PackageVersion} installed in {target}");
             return true;
         }
-        catch (OperationCanceledException)
-        {
-            throw;
-        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
         catch (Exception e)
         {
             log($"[!!] Could not install the D3D12 Agility SDK: {e.Message}");
             return false;
         }
+    }
+
+    private static void CheckDirectory(string path)
+    {
+        for (var dir = new DirectoryInfo(path); dir != null; dir = dir.Parent)
+            if (dir.LinkTarget != null || File.Exists(dir.FullName) ||
+                (dir.Exists && (dir.Attributes & FileAttributes.ReparsePoint) != 0))
+                throw new IOException("Cannot install through a file or linked folder: " + dir.FullName);
+    }
+
+    private static bool Present(string path)
+    {
+        var file = new FileInfo(path);
+        if (file.LinkTarget != null || Directory.Exists(path) ||
+            (file.Exists && (file.Attributes & FileAttributes.ReparsePoint) != 0))
+            throw new IOException("Cannot replace a linked file or folder: " + path);
+        if (file.Exists && file.Length == 0) throw new IOException("Empty runtime file: " + path);
+        return file.Exists;
+    }
+
+    private static void TryDelete(string path)
+    {
+        try { File.Delete(path); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
+
+    // Verify the same open stream that the ZIP reader will consume.
+    private static async Task<FileStream?> OpenVerifiedAsync(string path, CancellationToken ct)
+    {
+        var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 81920, true);
+        try
+        {
+            if (await HashMatchesAsync(file, ct))
+            {
+                file.Position = 0;
+                return file;
+            }
+        }
+        catch { file.Dispose(); throw; }
+        file.Dispose();
+        return null;
+    }
+
+    private static async Task<bool> HashMatchesAsync(Stream stream, CancellationToken ct) =>
+        string.Equals(Convert.ToHexString(await SHA256.HashDataAsync(stream, ct)), PackageSha256, StringComparison.OrdinalIgnoreCase);
+
+    private static async Task<FileStream> OpenPackageAsync(Action<string> log, CancellationToken ct)
+    {
+        CheckDirectory(WorkDir);
+        Directory.CreateDirectory(WorkDir);
+        var path = Path.Combine(WorkDir, $"microsoft.direct3d.d3d12.{PackageVersion}.nupkg");
+        if (new FileInfo(path).LinkTarget != null || Directory.Exists(path))
+            throw new IOException("Invalid package cache path: " + path);
+        if (File.Exists(path) && await OpenVerifiedAsync(path, ct) is { } cached) return cached;
+
+        log($"[..] Downloading the D3D12 Agility SDK {PackageVersion} (nuget.org)");
+        var temp = path + "." + Guid.NewGuid().ToString("N") + ".part";
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeout.CancelAfter(Http.Timeout);
+        var token = timeout.Token;
+        var owned = false;
+        try
+        {
+            await using var body = await Http.GetStreamAsync(PackageUrl, token);
+            CheckDirectory(WorkDir);
+            await using (var output = new FileStream(temp, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, 81920, true))
+            {
+                owned = true;
+                var buffer = new byte[81920];
+                int count;
+                while ((count = await body.ReadAsync(buffer, token)) > 0)
+                {
+                    if (output.Length + count > 64L * 1024 * 1024) throw new InvalidDataException("The Agility SDK download is too large.");
+                    await output.WriteAsync(buffer.AsMemory(0, count), token);
+                }
+                output.Position = 0;
+                if (!await HashMatchesAsync(output, token)) throw new InvalidDataException("The Agility SDK package SHA-256 differs.");
+            }
+            token.ThrowIfCancellationRequested();
+            File.Move(temp, path, overwrite: true);
+            owned = false;
+            return await OpenVerifiedAsync(path, ct) ?? throw new InvalidDataException("The cached Agility SDK package changed.");
+        }
+        finally { if (owned) TryDelete(temp); }
     }
 
     /// <summary>
@@ -197,13 +300,14 @@ public static class AgilityService
                 foreach (var sub in Directory.EnumerateDirectories(dir))
                 {
                     var name = Path.GetFileName(sub);
-                    if (!skip.Contains(name, StringComparer.OrdinalIgnoreCase)) pending.Push(sub);
+                    if (!skip.Contains(name, StringComparer.OrdinalIgnoreCase) &&
+                        (File.GetAttributes(sub) & FileAttributes.ReparsePoint) == 0) pending.Push(sub);
                 }
                 foreach (var file in Directory.EnumerateFiles(dir))
                 {
                     var ext = Path.GetExtension(file).ToLowerInvariant();
                     if (ext is not (".rs" or ".c" or ".cc" or ".cpp" or ".h" or ".def")) continue;
-                    if (new FileInfo(file).Length > 4 * 1024 * 1024) continue;
+                    if ((File.GetAttributes(file) & FileAttributes.ReparsePoint) != 0 || new FileInfo(file).Length > 4 * 1024 * 1024) continue;
                     if (File.ReadAllText(file).Contains("D3D12SDKVersion", StringComparison.Ordinal)) return true;
                 }
             }
@@ -219,17 +323,7 @@ public static class AgilityService
     /// The value of the exported <c>D3D12SDKVersion</c> of an executable (e.g. 614 or 620), or null when it
     /// does not export it or the file cannot be read.
     /// </summary>
-    public static int? ExportedSdkVersion(string exePath)
-    {
-        try
-        {
-            return ReadExportedUInt32(File.ReadAllBytes(exePath), "D3D12SDKVersion");
-        }
-        catch
-        {
-            return null;
-        }
-    }
+    public static int? ExportedSdkVersion(string exePath) => AgilityVersion.Read(exePath);
 
     /// <summary>
     /// Runs the runner's own <c>get-d3d12</c> command, which puts the runtime version that runner asks Windows
@@ -281,121 +375,9 @@ public static class AgilityService
         }
     }
 
-    private static bool HashMatches(string path)
-    {
-        using var file = File.OpenRead(path);
-        var hash = Convert.ToHexString(SHA256.HashData(file));
-        return string.Equals(hash, PackageSha256, StringComparison.OrdinalIgnoreCase);
-    }
-
     /// <summary>
     /// Whether the executable exports <c>D3D12SDKVersion</c> (it was built with the exports).
     /// Reads the PE export table; false for anything it cannot read.
     /// </summary>
-    public static bool HasExports(string exePath)
-    {
-        try
-        {
-            return ExportNames(File.ReadAllBytes(exePath)).Contains("D3D12SDKVersion");
-        }
-        catch
-        {
-            return false;
-        }
-    }
-
-    /// <summary>The 32-bit value stored at an exported data symbol of a PE32+ image, or null.</summary>
-    internal static int? ReadExportedUInt32(byte[] image, string symbol)
-    {
-        int I32(int at) => BitConverter.ToInt32(image, at);
-        int U16(int at) => BitConverter.ToUInt16(image, at);
-        if (image.Length < 0x40 || U16(0) != 0x5A4D) return null;
-        var pe = I32(0x3C);
-        if (pe <= 0 || pe + 24 > image.Length || I32(pe) != 0x4550) return null;
-        var sections = U16(pe + 6);
-        var optionalSize = U16(pe + 20);
-        var optional = pe + 24;
-        if (U16(optional) != 0x20B) return null;
-        var exportRva = I32(optional + 112);
-        if (exportRva == 0) return null;
-
-        var table = optional + optionalSize;
-        int Offset(int rva)
-        {
-            for (var i = 0; i < sections; i++)
-            {
-                var s = table + i * 40;
-                var size = Math.Max(I32(s + 8), I32(s + 16));
-                var start = I32(s + 12);
-                if (rva >= start && rva < start + size) return rva - start + I32(s + 20);
-            }
-            return -1;
-        }
-
-        var directory = Offset(exportRva);
-        if (directory < 0) return null;
-        var functionCount = I32(directory + 20);
-        var nameCount = I32(directory + 24);
-        var functions = Offset(I32(directory + 28));
-        var namesAt = Offset(I32(directory + 32));
-        var ordinals = Offset(I32(directory + 36));
-        if (functions < 0 || namesAt < 0 || ordinals < 0 || nameCount < 0 || nameCount > 65536) return null;
-        for (var i = 0; i < nameCount; i++)
-        {
-            var at = Offset(I32(namesAt + i * 4));
-            if (at < 0) continue;
-            var end = Array.IndexOf(image, (byte)0, at);
-            if (end <= at || Encoding.ASCII.GetString(image, at, end - at) != symbol) continue;
-            var index = U16(ordinals + i * 2);
-            if (index >= functionCount) return null;
-            var data = Offset(I32(functions + index * 4));
-            return data < 0 || data + 4 > image.Length ? null : I32(data);
-        }
-        return null;
-    }
-
-    /// <summary>The names a PE32+ image exports.</summary>
-    internal static HashSet<string> ExportNames(byte[] image)
-    {
-        var names = new HashSet<string>(StringComparer.Ordinal);
-        int I32(int at) => BitConverter.ToInt32(image, at);
-        int U16(int at) => BitConverter.ToUInt16(image, at);
-
-        if (image.Length < 0x40 || U16(0) != 0x5A4D) return names;            // "MZ"
-        var pe = I32(0x3C);
-        if (pe <= 0 || pe + 24 > image.Length || I32(pe) != 0x4550) return names;   // "PE\0\0"
-        var sections = U16(pe + 6);
-        var optionalSize = U16(pe + 20);
-        var optional = pe + 24;
-        if (U16(optional) != 0x20B) return names;                             // PE32+ only
-        var exportRva = I32(optional + 112);
-        if (exportRva == 0) return names;
-
-        var table = optional + optionalSize;
-        int Offset(int rva)
-        {
-            for (var i = 0; i < sections; i++)
-            {
-                var s = table + i * 40;
-                var size = Math.Max(I32(s + 8), I32(s + 16));
-                var start = I32(s + 12);
-                if (rva >= start && rva < start + size) return rva - start + I32(s + 20);
-            }
-            return -1;
-        }
-
-        var directory = Offset(exportRva);
-        if (directory < 0) return names;
-        var count = I32(directory + 24);
-        var namesAt = Offset(I32(directory + 32));
-        if (namesAt < 0 || count < 0 || count > 65536) return names;
-        for (var i = 0; i < count; i++)
-        {
-            var at = Offset(I32(namesAt + i * 4));
-            if (at < 0) continue;
-            var end = Array.IndexOf(image, (byte)0, at);
-            if (end > at) names.Add(Encoding.ASCII.GetString(image, at, end - at));
-        }
-        return names;
-    }
+    public static bool HasExports(string exePath) => ExportedSdkVersion(exePath).HasValue;
 }

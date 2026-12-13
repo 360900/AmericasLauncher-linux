@@ -9,7 +9,8 @@ public enum RunnerHealthState
     NotInstalled,
     UpToDate,
     UpdateAvailable,
-    Broken
+    Broken,
+    Installed    // present on disk, but no update result is available
 }
 
 public sealed class Dependency
@@ -67,6 +68,7 @@ public sealed class RunnerProfile : INotifyPropertyChanged
     [JsonIgnore]
     public string StatusColor => HealthState switch
     {
+        RunnerHealthState.Installed => "#94A3B8",
         RunnerHealthState.UpToDate => "#4ADE80",        // Green: Color.Success in the theme
         RunnerHealthState.Broken => "#F87171",          // Red: Color.Danger in the theme
         RunnerHealthState.UpdateAvailable => "#F0C850", // Yellow: Color.Warning in the theme
@@ -118,7 +120,8 @@ public sealed class RunnerProfile : INotifyPropertyChanged
     /// </summary>
     [JsonIgnore] public bool IsPageRunner => Id.Equals("nvidia", StringComparison.OrdinalIgnoreCase)
         || Id.Equals("foxhound", StringComparison.OrdinalIgnoreCase)
-        || Id.Equals("revictory", StringComparison.OrdinalIgnoreCase);
+        || Id.Equals("revictory", StringComparison.OrdinalIgnoreCase)
+        || Id.Equals("minixs", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>Who made it, shown after the name on the Launch page ("  by ..."). Empty for most runners.</summary>
     [JsonIgnore] public string Author { get; set; } = "";

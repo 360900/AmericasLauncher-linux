@@ -53,7 +53,7 @@ public partial class MainWindow
         var win = NewDialog(title, 420, 190);
         var ok = new Button { Content = "OK", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(22, 8, 22, 8), IsDefault = true, Margin = new Thickness(0, 0, 8, 0) };
         var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
-        ok.Click += (_, _) => { result = box.Text; win.Close(); };
+        ok.Click += (_, _) => { result = box.Text ?? ""; win.Close(); };
         cancel.Click += (_, _) => win.Close();
         win.Content = DialogLayout(new UIElement[] { Txt(label), box }, ok, cancel);
         win.Loaded += (_, _) => { box.Focus(); box.SelectAll(); };
@@ -82,12 +82,17 @@ public partial class MainWindow
 
     private static UIElement DialogLayout(IEnumerable<UIElement> body, params Button[] buttons)
     {
+        var stack = new StackPanel();
+        foreach (var e in body) stack.Children.Add(e);
+        return DialogLayout(stack, buttons);
+    }
+
+    private static UIElement DialogLayout(UIElement body, params Button[] buttons)
+    {
         var grid = new Grid { Margin = new Thickness(20) };
         grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        var stack = new StackPanel();
-        foreach (var e in body) stack.Children.Add(e);
-        grid.Children.Add(stack);
+        grid.Children.Add(body);
         var bar = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 14, 0, 0) };
         foreach (var b in buttons) bar.Children.Add(b);
         Grid.SetRow(bar, 1);
@@ -117,8 +122,8 @@ public partial class MainWindow
 
     private CnfRunner? OneClickCnf => QuickCnfRunner(_config.OneClickRunnerId);
 
-    /// <summary>The Game Folder and the Game Executable are both chosen in Settings.</summary>
-    private bool GameSetupDone => !string.IsNullOrWhiteSpace(_config.GameFolder) && !string.IsNullOrWhiteSpace(_config.GameExe);
+    /// <summary>The selected executable exists inside the selected game folder.</summary>
+    private bool GameSetupDone => GamePathProblem() == null;
 
     /// <summary>Settings: the label and the Game Folder card turn red while the Game Folder or the Game Executable is missing.</summary>
     private void UpdateGameSetupIndicators()
@@ -141,7 +146,6 @@ public partial class MainWindow
     private string? _bannerArtFile;
     private bool _bannerArtApplied;
 
-    /// <summary>Reads a picture from the Game Folder (the launcher ships no game art), or null when it is not there.</summary>
     /// <summary>A file in the Game Folder. The dump's names come in either case (XBS_Splash.png), which only matters on Linux.</summary>
     private string GameFile(string name)
     {
@@ -151,7 +155,9 @@ public partial class MainWindow
             return Directory.EnumerateFiles(_config.GameFolder)
                 .FirstOrDefault(f => Path.GetFileName(f).Equals(name, StringComparison.OrdinalIgnoreCase)) ?? path;
 #endif
-        return path;
+        // Some installations keep the picture under game instead.
+        var nested = Path.Combine(_config.GameFolder, "game", name);
+        return !File.Exists(path) && File.Exists(nested) ? nested : path;
     }
 
     private BitmapImage? LoadGameImage(string fileName)
@@ -284,7 +290,7 @@ public partial class MainWindow
     }
 #endif
 
-    /// <summary>The game picture (xbs_splash.png in the Game Folder): fills the Home banner once Quick Play is set up.</summary>
+    /// <summary>The Home banner: the game picture (xbs_splash.png in the Game Folder) once Quick Play is set up, else the launcher's own.</summary>
     private void UpdateQuickPlayImage()
     {
         UpdateBannerArt();
@@ -318,11 +324,32 @@ public partial class MainWindow
             }
             hint = "xbs_splash.png could not be read.";
         }
-        QuickPlayImage.Fill = null;
-        QuickPlayImage.Visibility = Visibility.Collapsed;
+#if AVALONIA
+        // No game picture yet: the launcher's own skyline, so Home is never an empty box.
+        QuickPlayImage.SizeChanged -= QuickPlayImage_SizeChanged;   // the splash's crop does not apply to it
+        QuickPlayImage.Fill = QuickPlayDefaultArt.Value;
+        QuickPlayImage.Visibility = Visibility.Visible;
+#else
+        else hint = found ? "xbs_splash.png could not be read." : "xbs_splash.png was not found in the Game Folder.";
+        // No game picture yet: the launcher's own skyline, so Home is never an empty box.
+        QuickPlayImage.SizeChanged -= QuickPlayImage_SizeChanged;   // the splash's crop does not apply to it
+        QuickPlayImage.Fill = QuickPlayDefaultArt.Value;
+        QuickPlayImage.Visibility = Visibility.Visible;
+#endif
         QuickPlayImageHint.Text = hint;
         QuickPlayImageHint.Visibility = Visibility.Visible;
     }
+
+#if AVALONIA
+    private static readonly Lazy<ImageBrush> QuickPlayDefaultArt = new(() =>
+        new ImageBrush(new Bitmap(Avalonia.Platform.AssetLoader.Open(new Uri("avares://AmericasLauncher/assets/background.jpg"))))
+        { Stretch = Stretch.UniformToFill });
+#else
+    private static readonly Lazy<System.Windows.Media.ImageBrush> QuickPlayDefaultArt = new(() =>
+        new System.Windows.Media.ImageBrush(new System.Windows.Media.Imaging.BitmapImage(
+            new Uri("pack://application:,,,/AmericasLauncher;component/assets/background.jpg")))
+        { Stretch = System.Windows.Media.Stretch.UniformToFill });
+#endif
 
     private bool _oneClickUpdateReady;   // the button says "Update" (a check found something)
 
@@ -448,16 +475,16 @@ public partial class MainWindow
     /// <summary>Installs the chosen CNF version (when it is not there yet); its configure then finishes the setup.</summary>
     private void StartCnfQuickSetup(CnfRunner r)
     {
-        if (!GameSetupDone)
+        if (GamePathProblem() is { } problem)
         {
-            LocBox.Show("Choose the Game Folder and the Game Executable in Settings first.", "Quick Play", MessageBoxButton.OK, MessageBoxImage.Information);
-            SettingsNavButton.IsChecked = true;
+            LocBox.Show(problem, "Quick Play", MessageBoxButton.OK, MessageBoxImage.Information);
+            ShowGameSettings();
             return;
         }
-        OpenCnfSection(r);
-        if (CnfFilesPresent)
+        if (!OpenCnfSection(r)) return;   // CNF is busy with another version: that one stays the shown one
+        if (CnfFilesPresent && !CnfConfigureIsPending(r))
         {
-            FinishQuickSetupCnf(r);   // already installed: nothing to download or configure
+            FinishQuickSetupCnf(r);   // already installed and configured: nothing to download or configure
             return;
         }
         if (_cnfBusy || _cnfRunning)
@@ -466,7 +493,39 @@ public partial class MainWindow
             return;
         }
         _quickSetupCnf = r;
-        CnfInstallLast_Click(this, new RoutedEventArgs());
+        if (CnfFilesPresent) ConfigureQuickSetupCnf();   // installed, but its configure was stopped or failed: only that is run again
+        else CnfInstallLast_Click(this, new RoutedEventArgs());
+    }
+
+    /// <summary>Runs configure for a CNF version whose files are already there, and ends the setup by its result.</summary>
+    private async void ConfigureQuickSetupCnf()
+    {
+        try
+        {
+            QuickSetupCnfConfiguring();
+            EndQuickSetupCnf(await CnfConfigureAsync());
+        }
+        catch (Exception ex)
+        {
+            _quickSetupCnf = null;
+            CnfLog("ERROR: " + ex.Message);
+        }
+    }
+
+    /// <summary>Ends a Quick Play setup that waited on configure: completed when configure finished, not completed otherwise.</summary>
+    private void EndQuickSetupCnf(bool configured)
+    {
+        if (_quickSetupCnf is not { } quick) return;
+        if (configured) FinishQuickSetupCnf(quick);
+        else FailQuickSetupCnf();
+    }
+
+    /// <summary>Configure was stopped or failed: the setup is not saved, and the user is told how to finish it.</summary>
+    private void FailQuickSetupCnf()
+    {
+        _quickSetupCnf = null;
+        LocBox.Show("The setup was not completed: configure did not finish. Check the log, then choose this CNF version in Quick Play again to run configure again.",
+            "Quick Play", MessageBoxButton.OK, MessageBoxImage.Warning);
     }
 
     /// <summary>Called when the CNF configure starts: Original CNF needs its answers from the log, so the user is pointed there.</summary>
@@ -562,7 +621,7 @@ public partial class MainWindow
             var remove = new Button { Content = "Remove", Style = (Style)FindResource("QuietDangerButton"), HorizontalAlignment = HorizontalAlignment.Left };
             remove.Click += (_, _) =>
             {
-                if (!ConfirmRemoveRunner(win)) return;
+                if (CustomRunnerInUse() || !ConfirmRemoveRunner(win)) return;
                 removeRequested = true;
                 win.Close();
             };
@@ -596,7 +655,8 @@ public partial class MainWindow
             _config.OneClickRunnerId = profile.Id;
             _configService.Save(_config);
             _oneClickUpdateReady = false;
-            if (!IsNvidiaProfile(profile)) RunnerBox.SelectedItem = _launchProfiles.FirstOrDefault(p => p.Id == profile.Id);
+            if (!IsNvidiaProfile(profile) && !IsVodka(profile))
+                RunnerBox.SelectedItem = _launchProfiles.FirstOrDefault(p => p.Id == profile.Id);
             UpdateOneClickState();
             OneClickStatusText.Text = "Setup saved. Press Check Update.";
         }
@@ -671,8 +731,7 @@ public partial class MainWindow
                 LocBox.Show("Enter the GitHub URL of this Custom Runner first.", "Custom Runner", MessageBoxButton.OK, MessageBoxImage.Information);
                 return false;
             }
-            SaveCustomUrl(profile.Id);
-            return true;
+            return SaveCustomUrl(profile.Id);
         }
         FlushLaunchOptionsSave();
         return true;
@@ -684,7 +743,7 @@ public partial class MainWindow
     {
         if (OneClickCnf is { } cr)
         {
-            OpenCnfSection(cr);   // the CNF page checks for the update and shows the result there
+            if (!OpenCnfSection(cr)) return;   // the CNF page checks for the update and shows the result there
             CnfCheck_Click(this, new RoutedEventArgs());
             return;
         }
@@ -702,9 +761,8 @@ public partial class MainWindow
             }
             else
             {
-                RunnerBox.SelectedItem = _launchProfiles.FirstOrDefault(x => x.Id == p.Id);
-                LaunchNavButton.IsChecked = true;   // the log is on the Launch page
-                if (_config.ReviewBeforeBuild) UpdateSource_Click(this, new RoutedEventArgs());
+                if (!ShowLaunchRunner(p)) return;
+                if (_config.ReviewBeforeBuild || RunnerService.IsChannelRunner(p)) UpdateSource_Click(this, new RoutedEventArgs());
                 else Install_Click(this, new RoutedEventArgs());
             }
             return;
@@ -720,6 +778,7 @@ public partial class MainWindow
                 else
                 {
                     var latest = (await GetLatestNvidiaAsync()).Tag;
+                    if (OneClickProfile != p) return;
                     if (latest.Length == 0) OneClickStatusText.Text = "Could not read the latest release.";
                     else if (!string.Equals(latest, _config.NvidiaTag, StringComparison.OrdinalIgnoreCase))
                     { _oneClickUpdateReady = true; OneClickStatusText.Text = $"A new release is available ({latest}). Press Update."; }
@@ -733,8 +792,10 @@ public partial class MainWindow
             else
             {
                 var st = await _runners.CheckForUpdateAsync(p);
+                if (OneClickProfile != p) return;
                 switch (st)
                 {
+                    case UpdateStatus.NotChecked: OneClickStatusText.Text = Localizer.T("Installed"); break;
                     case UpdateStatus.UpToDate: OneClickStatusText.Text = "Up to date."; break;
                     case UpdateStatus.UpdateAvailable: _oneClickUpdateReady = true; OneClickStatusText.Text = "A new release is available. Press Update."; break;
                     case UpdateStatus.NotInstalled: _oneClickUpdateReady = true; OneClickStatusText.Text = "Not installed yet. Press Update to download it, then Build."; break;
@@ -744,7 +805,7 @@ public partial class MainWindow
         }
         catch (Exception ex)
         {
-            OneClickStatusText.Text = "Could not check: " + ex.Message;
+            if (OneClickProfile == p) OneClickStatusText.Text = "Could not check: " + ex.Message;
         }
         finally
         {
@@ -761,16 +822,36 @@ public partial class MainWindow
     private bool OneClickBusy(RunnerProfile p)
     {
         var busy = IsNvidiaProfile(p) ? _nvidiaBusy || _nvidiaRunning : Progress.IsIndeterminate || _launchCts != null;
+        if (IsVodka(p)) busy |= _cnfBusy || _cnfRunning || _vodkaMoving;
         if (busy) OneClickStatusText.Text = "Something is still running for this runner. Wait until it has finished, or stop the game on its page.";
         return busy;
+    }
+
+    // Quick Play and --play must open the right page before using its buttons. Vodka is only in the
+    // runner list while its Larp Based card is shown. Never act on a fallback card.
+    private bool ShowLaunchRunner(RunnerProfile profile)
+    {
+        if (IsVodka(profile))
+        {
+            if (_cnfBusy || _cnfRunning || _vodkaMoving) return false;
+            CnfNavButton.IsChecked = true;
+            SetVodkaOnCnf(true);
+        }
+        else
+        {
+            LaunchNavButton.IsChecked = true;
+            var item = _launchProfiles.FirstOrDefault(x => SameId(x.Id, profile.Id));
+            if (item == null) return false;
+            RunnerBox.SelectedItem = item;
+        }
+        return SameId(Selected?.Id, profile.Id);
     }
 
     private void OneClickBuild_Click(object sender, RoutedEventArgs e)
     {
         if (OneClickProfile is not { } p || IsNvidiaProfile(p)) return;
         if (OneClickBusy(p)) return;
-        RunnerBox.SelectedItem = _launchProfiles.FirstOrDefault(x => x.Id == p.Id);
-        LaunchNavButton.IsChecked = true;
+        if (!ShowLaunchRunner(p)) return;
         Install_Click(this, new RoutedEventArgs());   // Build with Review Before Build on, else download and build
     }
 
@@ -791,8 +872,7 @@ public partial class MainWindow
             NvidiaFramegen_Click(this, new RoutedEventArgs());
             return;
         }
-        RunnerBox.SelectedItem = _launchProfiles.FirstOrDefault(x => x.Id == p.Id);
-        LaunchNavButton.IsChecked = true;
+        if (!ShowLaunchRunner(p)) return;
         Launch_Click(this, new RoutedEventArgs());
     }
 
@@ -821,7 +901,7 @@ public partial class MainWindow
     {
         OneClickPlayMenu.IsOpen = false;
         if (OneClickCnf is not { } r) return;
-        OpenCnfSection(r);
+        if (!OpenCnfSection(r)) return;
         if (seriesS) CnfPlayS_Click(this, new RoutedEventArgs());
         else CnfPlayX_Click(this, new RoutedEventArgs());
     }

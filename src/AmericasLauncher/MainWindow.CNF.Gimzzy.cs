@@ -26,7 +26,7 @@ public partial class MainWindow
 
     /// <summary>Gimzzy's saves, settings, logs and its last-choice.txt live in %LOCALAPPDATA%\gimzzylarp, not Roaming.</summary>
     internal static string GimzzyDataRoot =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "gimzzylarp");
+        Path.Combine(Paths.GameLocalAppData, "gimzzylarp");
 
     /// <summary>
     /// The Gimzzy scripts write their data to %APPDATA%\GimzzyLarp. After the package is extracted, point those

@@ -58,6 +58,8 @@ Install / Update ||| Установить / Обновить
 ⚙  Build ||| ⚙  Собрать
 Build the source that is already downloaded. The source is not updated. ||| Собрать уже скачанные исходники. Исходники не обновляются.
 ▶  Launch Game ||| ▶  Запустить игру
+Ultrawide (native) ||| Сверхширокий (родное разрешение)
+Start maximized ||| Разворачивать окно при запуске
 Emulator version: - ||| Версия эмулятора: -
 Emulator version: not installed ||| Версия эмулятора: не установлена
 Emulator version: unknown ||| Версия эмулятора: неизвестна
@@ -103,6 +105,33 @@ Planned / Future Updates ||| Планируемые обновления
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  Будет добавлен раннер Kelvaroq. Его ещё разрабатывает автор, и он появится здесь после публичного выпуска.
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Обновления раннеров будут поддерживаться, и лаунчер будет к ним обновляться.
 Release Notes ||| Примечания к выпуску
+Record run ||| Начать замер
+Frame count ||| Число кадров
+Slowest {0} · FPS ||| Медленные {0} · FPS
+Measure performance ||| Измерить производительность
+Use the same route and settings. FPS is based on PresentMon intervals. ||| Используйте одинаковый маршрут и настройки. FPS рассчитывается по интервалам PresentMon.
+Import CSV ||| Импорт CSV
+Copy report ||| Копировать отчёт
+Export JSON ||| Экспорт JSON
+Clear results ||| Очистить результаты
+Average FPS ||| Средний FPS
+Duration (s) ||| Длительность (с)
+Swap chains ||| Цепочки обмена
+Start a game or import a PresentMon CSV. ||| Запустите игру или импортируйте CSV из PresentMon.
+Run this PresentMon console? Capture starts after 5 seconds. ||| Запустить эту консоль PresentMon? Запись начнётся через 5 секунд.
+Reports include measurements only. ||| Отчёты содержат только результаты измерений.
+Capture failed. Check the game and PresentMon. ||| Ошибка записи. Проверьте игру и PresentMon.
+Choose a CSV for one process with MsBetweenPresents. ||| Выберите CSV для одного процесса со столбцом MsBetweenPresents.
+Report copied. ||| Отчёт скопирован.
+Copy or save log ||| Скопировать или сохранить журнал
+Copy log ||| Копировать журнал
+Save log ||| Сохранить журнал
+Log copied. ||| Журнал скопирован.
+Common paths are hidden. Remove any remaining personal details before sharing. ||| Стандартные пути скрыты. Перед отправкой удалите оставшиеся личные данные.
+Apply ||| Применить
+Vodka in Larp Based ||| Vodka в разделе Larp Based
+Gimzzy in Larp Based ||| Gimzzy в разделе Larp Based
+Not every runtime is required to run the game. You can download only the ones you need. ||| Для запуска игры нужны не все компоненты среды выполнения. Скачайте только те, которые вам нужны.
 Buy me a coffee ||| Угостите меня кофе
 Runner: {0}. Check Update, Build, then Play. ||| Раннер: {0}. Проверить обновления, Собрать, затем Играть.
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| Настройте один раз: выберите раннер и его настройки. Дальше остаётся: «Проверить обновления», «Собрать» и «Играть».
@@ -271,6 +300,10 @@ Game Folder ||| Папка игры
 Select Game Folder ||| Выбрать папку игры
 Game Executable ||| Исполняемый файл игры
 Select Game Exe ||| Выбрать exe игры
+In Settings, select the folder containing your game files. ||| В настройках выберите папку с файлами игры.
+In Settings, select the game's .exe file inside the Game Folder. ||| В настройках выберите файл .exe самой игры в папке игры.
+Use the folder containing this .exe as your new Game Folder? ||| Использовать папку с этим файлом .exe как новую папку игры?
+Open Settings ||| Открыть настройки
 Custom Runners ||| Свои раннеры
 Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Раннеры, которые вы добавили из списка запуска. Введите URL репозитория GitHub без «.git» в конце. Пример: https://github.com/Marvisak/VIctory
 Its name and URL are cleared. Installed files are kept. ||| Его имя и URL будут удалены. Установленные файлы сохранятся.
@@ -300,9 +333,11 @@ Copy these variables as NAME=value lines ||| Скопировать эти пе�
 Remove all ||| Удалить все
 Remove every variable for this runner ||| Удалить все переменные этого раннера
 Storage & Cache ||| Хранилище и кэш
-Installed runners, the pipeline / shader cache and custom folders. Cool Start resets everything. ||| Установленные раннеры, кэш конвейеров / шейдеров и пользовательские папки. Cool Start сбрасывает всё.
+Cool Start removes default builds and caches. Saves, mods and custom folders are kept. ||| Cool Start удаляет сборки и кэш из стандартных папок. Сохранения, моды и пользовательские папки остаются.
+Remove the builds and caches listed below? ||| Удалить перечисленные ниже сборки и кэш?
+This deletes files in these folders except data, saves and mods. Your local save exports, custom folders and game files are kept. ||| Файлы в этих папках будут удалены, кроме data, saves и mods. Экспортированные сохранения, пользовательские папки и файлы игры останутся.
 Cool Start (Reset) ||| Cool Start (сброс)
-Delete all runners, cache, and Americas Launcher local files to start fresh ||| Удалить все раннеры, кэш и локальные файлы Americas Launcher, чтобы начать с чистого листа
+Review default builds and caches before deleting them ||| Проверить сборки и кэш в стандартных папках перед удалением
 Refresh Sizes ||| Обновить размеры
 Custom Directories ||| Пользовательские папки
 Runners Folder ||| Папка раннеров
@@ -319,7 +354,7 @@ Splits Install / Update into Update Source (downloads the runner with git, build
 Select Custom Runners Directory ||| Выберите папку для своих раннеров
 Select Custom Pipeline / Shader Cache Directory ||| Выберите папку для кэша конвейеров / шейдеров
 Select the game folder ||| Выберите папку игры
-Select the game exe (Game.exe) ||| Выберите exe игры (Game.exe)
+Select the game exe (game_scarlett_master.exe) ||| Выберите exe игры (game_scarlett_master.exe)
 Recommended settings are disabled for Darner (the runner manages its own settings). ||| Для Darner рекомендуемые настройки отключены (раннер управляет настройками сам).
 GPU is set to Off — recommended settings are disabled. ||| GPU выключен — рекомендуемые настройки отключены.
 This runner has no recommended settings. ||| У этого раннера нет рекомендуемых настроек.
@@ -1031,6 +1066,17 @@ Quit ||| Выход
 Quit Americas Launcher? ||| Закрыть Americas Launcher?
 Game ||| Игра
 Runners & Storage ||| Раннеры и хранилище
+Check folders.txt and finish any pending folder move in Darner, then refresh. ||| Проверьте folders.txt и завершите перенос папки в Darner, затем обновите страницу.
+Check the Vodka data folder in Launch Options before managing saves. ||| Перед работой с сохранениями проверьте папку данных Vodka в параметрах запуска.
+Limit startup update checks to once every 10 hours ||| Проверять обновления при запуске не чаще раза в 10 часов
+Uninstall Darner… ||| Удалить Darner…
+Uninstall ReVIctory… ||| Удалить ReVIctory…
+Saves, data and mods are kept by default. ||| По умолчанию сохранения, данные и моды остаются.
+Delete only {0}? Other files are kept. ||| Удалить только {0}? Остальные файлы останутся.
+Remove {0} and its local files? The game folder is kept. ||| Удалить {0} и его локальные файлы? Папка игры останется.
+Clear this box to also delete saves, data and mods. ||| Снимите флажок, чтобы удалить также сохранения, данные и моды.
+Keep saves, data and mods ||| Оставить сохранения, данные и моды
+Remove only bin\larp.exe? Other files in this custom folder are kept. ||| Удалить только bin\larp.exe? Остальные файлы в выбранной папке сохранятся.
 Launcher updates ||| Обновления лаунчера
 Yes ||| Да
 No ||| Нет
@@ -1046,7 +1092,7 @@ Pipeline / shared cache for Larpcity ||| Pipeline / общий кэш для Lar
 Pipeline / shared cache for Larp-AMD ||| Pipeline / общий кэш для Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Показывать статус Americas Launcher в Discord, пока лаунчер открыт.
 Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Показывать название активной сборки в Discord во время игры. Выключите, чтобы отображать только GTA VI.
-The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| Файл Original CNF, по-видимому, содержит вирус из-за ложного срабатывания. На самом деле он безопасен. Снимите блокировку в Защитнике Windows (Defender) вручную.
+If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| Если «Безопасность Windows» выдаёт предупреждение об Original CNF, оставьте файл заблокированным. Проверьте источник загрузки и перед запуском попросите разработчиков раннера изучить предупреждение.
 Mods for CNF may not work yet. This has not been tested. ||| Моды для CNF могут пока не работать. Это не проверено.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Лаунчер создаст папку, если её нет. Папку здесь изменить нельзя.
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Находится автоматически: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. ID игры у каждого компьютера свой, поэтому лаунчер находит папку сам. Папку здесь изменить нельзя.
@@ -1057,7 +1103,9 @@ Play Series X ||| Играть Series X
 The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| Здесь адреса GitHub runner'ов. Нажмите на runner, чтобы открыть его страницу в браузере.
 Which runner's saves do you want to bring back? ||| Сохранения какого runner'а вернуть?
 There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Пока нет резервной копии saves.old для восстановления. Она создаётся при первом нажатии Install.
-Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Re-Save вернёт сохранения, которые были до Install, для: {0}. Текущая папка сохранений будет удалена. Продолжить?
+Restore the original saves for {0}? ||| Восстановить исходные сохранения для {0}?
+The oldest backup is from {0}. ||| Самая ранняя резервная копия создана {0}.
+Your current saves will move to saves.replaced and replace any previous copy there. ||| Текущие сохранения будут перемещены в папку saves.replaced и заменят предыдущую копию, если она там есть.
 Re-Saved: {0}. ||| Восстановлено: {0}.
 Installed {0} into {1}. ||| Установлено: {0} в {1}.
 Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| Сначала запустите {0} хотя бы раз, чтобы создалась папка сохранений (data\<TITLE_ID>\saves). Там ничего не установлено.
@@ -1068,6 +1116,8 @@ Wait until CNF has finished. ||| Дождитесь окончания CNF.
 Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Сначала задайте Game Folder в настройках. Через него будет записан game-dir.txt.
 Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install скачивает larp.zip, распаковывает его и записывает game-dir.txt с вашей Game Folder. Play запускает series-s.cmd или series-x.cmd.
 Downloads the newest larp.zip. ||| Скачивает новейший larp.zip.
+Different build ||| Другая сборка
+Installed build: {0}. Use Install to switch to {1}. ||| Установлена сборка {0}. Нажмите «Установить», чтобы перейти на {1}.
 Install save ||| Установка сохранения
 (applied) ||| (применено)
 This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| Будут удалены victory.exe и вся папка {0}, включая настройки, кэш и сохранения. Продолжить?
@@ -1172,6 +1222,21 @@ No World Smith Trainer VI release with a worldsmith.dll was found. ||| Не на
 •  Larp-AMD ||| •  Larp-AMD
 Original CNF save folder ||| Папка сохранений оригинального CNF
 Larpcity (Community) save folder ||| Папка сохранений CNF-Larp от сообщества
+Phone photos ||| Фото с телефона
+Export PNG ||| Экспорт в PNG
+No phone photos found. Choose the game's storage folder. ||| Фото не найдены. Выберите папку storage игры.
+Cannot read this folder. Choose the game's storage folder. ||| Не удалось прочитать папку. Выберите папку storage игры.
+Cannot read this photo. Try another file or refresh. ||| Не удалось открыть фото. Выберите другой файл или обновите список.
+Could not export. Choose a new PNG file name. ||| Ошибка экспорта. Выберите новое имя для файла PNG.
+The game may ignore files in the second saves folder. Back up both folders before making changes. ||| Игра может не видеть файлы во вложенной папке saves. Перед изменениями сделайте резервные копии обеих папок.
+Gimzzy save folder ||| Папка сохранений Gimzzy
+Not found yet. Start Gimzzy once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Пока не найдено. Запустите Gimzzy один раз, чтобы создалась папка data\TITLE_ID\saves, затем нажмите Refresh.
+Achievements ||| Достижения
+Only IDs and progress recorded on this PC are available. ||| Доступны только идентификаторы и прогресс, записанные на этом компьютере.
+Recorded {0} · Completed {1} ||| Записано {0} · Получено {1}
+No local progress yet. LarpCity v1.3.1 and earlier do not record achievements. ||| Локального прогресса пока нет. LarpCity версии 1.3.1 и более ранних версий не записывает достижения.
+Some records could not be read. Check the data folder and refresh. ||| Некоторые записи не удалось прочитать. Проверьте папку данных и обновите список.
+Choose data folder ||| Выбрать папку данных
 Larp-AMD save folder ||| Папка сохранений Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Находится автоматически в папке CNF-Larp-Community: data\<TITLE_ID>\saves. ID игры разный на каждом компьютере, поэтому лаунчер находит его сам. Папку здесь нельзя изменить.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Находится автоматически в папке CNF-Larp-AMD: data\<TITLE_ID>\saves. ID игры разный на каждом компьютере, поэтому лаунчер находит его сам. Папку здесь нельзя изменить.
@@ -1286,7 +1351,6 @@ Open page ||| Открыть страницу
 Installed ||| Установлен
 Has its own page: Launch > {0} ||| Есть своя страница: Запуск > {0}
 Settings on its own page ||| Настройки на своей странице
-UI design by ||| Дизайн интерфейса:
 Open its page: settings, updates and the log. ||| Открывает его страницу: настройки, обновления и журнал.
 Game Settings ||| Настройки игры
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| Выбранная здесь версия консоли будет сохранена, и последующие запуски будут сразу открывать выбранную консоль. Эту настройку можно изменить позже в параметрах в правом верхнем углу Quick Play.
@@ -1329,5 +1393,64 @@ There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-g
 # Discord button
 Discord ||| Discord
 Join our Discord for support ||| Присоединяйтесь к нашему Discord, чтобы получить помощь
+# Portwatch Mods
+Browse Portwatch mods ||| Посмотреть моды Portwatch
+Portwatch Mods ||| Моды Portwatch
+Search mods or creators ||| Поиск модов и авторов
+All categories ||| Все категории
+Most liked ||| Самые популярные
+Newest ||| Сначала новые
+Mod menus ||| Меню модов
+Script hooks ||| Хуки скриптов
+Graphics ||| Графика
+Fun ||| Развлечения
+Multiplayer ||| Сетевая игра
+Launchers ||| Лаунчеры
+Other ||| Прочее
+Choose a runner ||| Выберите раннер
+No eligible runners ||| Нет подходящих раннеров
+Only reported working ||| Только работающие по отзывам игроков
+Creator’s page ↗ ||| Страница автора ↗
+Compatibility ||| Совместимость
+Positive reports / total reports ||| Положительные отчёты / все отчёты
+No compatibility reports yet. ||| Отчётов о совместимости пока нет.
+Reported working ||| По отзывам работает
+No reports for this runner. Check compatibility with the creator. ||| Для этого раннера нет отчётов. Уточните совместимость у автора.
+Compatibility is uncertain. Check the creator’s instructions. ||| Совместимость под вопросом. Прочитайте инструкции автора.
+Choose a runner in the built-in installer. ||| Выберите раннер во встроенном установщике.
+Follow the creator’s setup instructions for this project. ||| Следуйте инструкциям автора по настройке проекта.
+Install a supported runner, then refresh. ||| Установите поддерживаемый раннер и обновите список.
+Choose a runner to review the install. ||| Выберите раннер для проверки установки.
+Open installer ||| Открыть установщик
+Review install ||| Проверить установку
+View project ||| Открыть проект
+Review installation ||| Проверка установки
+Only install mods from creators you trust. Mods can run code when you start the runner. ||| Устанавливайте моды только от авторов, которым доверяете. Моды могут выполнять код при запуске раннера.
+Files to add ||| Добавляемые файлы
+Existing files will not be replaced. ||| Существующие файлы не будут заменены.
+VIctory runners share their mods folder. ||| Раннеры VIctory используют общую папку модов.
+No matching mods. Try a different search or filter. ||| Моды не найдены. Измените запрос или фильтр.
+See the creator’s page for details. ||| Подробности на странице автора.
+Loading Portwatch mods… ||| Загрузка модов Portwatch…
+Live reports are unavailable. Showing Portwatch’s published catalog. ||| Свежие отчёты недоступны. Показан опубликованный каталог Portwatch.
+Could not load the Portwatch catalog. ||| Не удалось загрузить каталог Portwatch.
+Checking the latest release… ||| Проверка последнего выпуска…
+Choose the release file for your runner. ||| Выберите файл выпуска для своего раннера.
+Downloading and checking files… ||| Загрузка и проверка файлов…
+Installing… ||| Установка…
+Cancelled. ||| Отменено.
+The request timed out. Try again. ||| Время ожидания истекло. Повторите попытку.
+No published release was found. Open the creator’s page. ||| Нет опубликованных выпусков. Откройте страницу автора.
+No supported release file with a SHA-256 was found. Open the creator’s page. ||| Не найден поддерживаемый файл с SHA-256. Откройте страницу автора.
+This package needs a custom setup. Open the creator’s page for installation instructions. ||| Пакет требует особой настройки. Инструкции по установке есть на странице автора.
+The runner changed or is busy. Check the selection and try again. ||| Раннер изменился или занят. Проверьте выбор и повторите попытку.
+This file already exists. No existing files will be replaced. ||| Этот файл уже существует. Существующие файлы не будут заменены.
+Install VISE with the required plugins in this runner first. ||| Сначала установите VISE с нужными плагинами в этот раннер.
+This package needs ViceHook in the runner’s mods folder. ||| Для этого пакета нужен ViceHook в папке модов раннера.
+This ASI needs a single identifiable loader. Check the creator’s instructions for VISE or ViceHook. ||| Для этого ASI нужен один распознанный загрузчик. Прочитайте инструкции автора по VISE или ViceHook.
+The download does not match GitHub’s SHA-256. No files were installed. ||| SHA-256 не совпадает со значением на GitHub. Файлы не установлены.
+GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub ограничивает запросы. Повторите попытку позже или откройте страницу автора.
+This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| У раннера нет отдельной папки модов. Проверьте настройки или прочитайте инструкции автора.
+Wait for the current operation or game to finish. ||| Дождитесь завершения текущей операции или игры.
 """;
 }

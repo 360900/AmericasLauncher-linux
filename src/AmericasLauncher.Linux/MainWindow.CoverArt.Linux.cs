@@ -26,11 +26,12 @@ public partial class MainWindow
         LaunchRail.Background = Solid(0x14, 0x12, 0x1A);
         CnfRail.Background = Solid(0x14, 0x12, 0x1A);
 
-        AddPortrait(CnfCardVodkaIcon, "vodka");
-        AddPortrait(CnfCardCommunityIcon, "cnf-community");
-        AddPortrait(CnfCardAmdIcon, "cnf-amd");
-        AddPortrait(CnfCardGimzzyIcon, "cnf-gimzzy");
-        AddPortrait(CnfCardOriginalIcon, "cnf-original");
+        AddPortrait(CnfCardVodkaIcon, CnfCardVodkaTint, "vodka");
+        AddPortrait(CnfCardCommunityIcon, CnfCardCommunityTint, "cnf-community");
+        AddPortrait(CnfCardAmdIcon, CnfCardAmdTint, "cnf-amd");
+        AddPortrait(CnfCardGimzzyIcon, CnfCardGimzzyTint, "cnf-gimzzy");
+        AddPortrait(CnfCardOriginalIcon, CnfCardOriginalTint, "cnf-original");
+        UpdateCnfCards();   // the states were set before the portraits were there
     }
 
     private static SolidColorBrush Solid(byte r, byte g, byte b) => new(Color.FromRgb(r, g, b));
@@ -93,7 +94,7 @@ public partial class MainWindow
     }
 
     /// <summary>Turns a CNF version row's status tile into its portrait, with the state icon as a corner badge.</summary>
-    private static void AddPortrait(TextBlock icon, string key)
+    private static void AddPortrait(TextBlock icon, Border tint, string key)
     {
         if (icon.Parent is not Grid tile || CoverPortraits.Brush(key) is not { } portrait) return;
         tile.Width = tile.Height = 44;
@@ -102,13 +103,27 @@ public partial class MainWindow
         icon.FontSize = 9;
         icon.HorizontalAlignment = HorizontalAlignment.Center;
         icon.VerticalAlignment = VerticalAlignment.Center;
-        tile.Children.Add(new Border
+        // The same badge as a Launch runner card: a dark disc, the state's colour on it, the state's icon on top.
+        var badge = new Grid
         {
-            Width = 18, Height = 18, CornerRadius = new CornerRadius(9), Child = icon,
-            Background = Solid(0x14, 0x12, 0x1A),
+            Width = 18, Height = 18,
             HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom,
             Margin = new Thickness(0, 0, -4, -4),
-        });
+        };
+        tint.Margin = new Thickness(2);
+        tint.CornerRadius = new CornerRadius(7);
+        tint.Opacity = 0.55;
+        badge.Children.Add(new Border { CornerRadius = new CornerRadius(9), Background = Solid(0x14, 0x12, 0x1A) });
+        badge.Children.Add(tint);
+        badge.Children.Add(icon);
+        tile.Children.Add(badge);
+    }
+
+    /// <summary>A version that is not installed has a dimmed portrait, as on Launch.</summary>
+    private static void DimPortrait(Border tint, bool installed)
+    {
+        if (tint.Parent is Grid { Parent: Grid tile } && tile.Children[0] is Border portrait)
+            portrait.Opacity = installed ? 1 : 0.6;
     }
 }
 

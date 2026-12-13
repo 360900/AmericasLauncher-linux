@@ -1,0 +1,184 @@
+<UserControl x:Class="AmericasLauncher.Controls.PortwatchBrowser" x:ClassModifier="internal" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:app="using:AmericasLauncher" xmlns:local="using:AmericasLauncher.Services" xmlns:controls="using:AmericasLauncher.Controls"
+             FontFamily="{DynamicResource Font.Ui}" Foreground="{DynamicResource Text.Primary}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ControlTheme x:Key="Note" TargetType="TextBlock" BasedOn="{StaticResource PageNote}">
+                <Setter Property="FontSize" Value="{StaticResource Type.Body}"/>
+            </ControlTheme>
+            <ControlTheme x:Key="Filter" TargetType="ComboBox" BasedOn="{StaticResource ModernComboBox}">
+                <Setter Property="Height" Value="36"/>
+            </ControlTheme>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Margin="0,0,0,16" Height="38">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="Exit" Theme="{StaticResource FolderRowButton}" ToolTip.Tip="Mods" AutomationProperties.Name="Mods" Click="Exit_Click" Margin="0,0,10,0"/>
+                <TextBlock Text="Portwatch Mods" Theme="{StaticResource PageTitle}" VerticalAlignment="Center"/>
+                <Border Theme="{StaticResource CountPill}">
+                    <TextBlock x:Name="Count" FlowDirection="LeftToRight" FontSize="{StaticResource Type.Small}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Secondary}"/>
+                </Border>
+            </StackPanel>
+            <Border x:Name="Toolbar" Grid.Column="1" HorizontalAlignment="Right" Theme="{StaticResource CompactDockCard}">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="Site" Content="Portwatch" Tag="" Theme="{StaticResource CompactDockButton}" Click="Site_Click"/>
+                    <Button x:Name="Refresh" Content="Refresh" Tag="" Theme="{StaticResource CompactDockButton}" Click="Refresh_Click"/>
+                </StackPanel>
+            </Border>
+            <!-- Progress replaces the toolbar without moving the results or covering the selected mod. -->
+            <DockPanel x:Name="Busy" Grid.Column="1" IsVisible="False" Margin="18,0,0,0" MaxWidth="420" HorizontalAlignment="Right">
+                <Button DockPanel.Dock="Right" x:Name="Cancel" Content="Cancel" Theme="{StaticResource CompactSecondaryButton}" Click="Cancel_Click" Margin="12,0,0,0"/>
+                <StackPanel VerticalAlignment="Center" MinWidth="120">
+                    <TextBlock x:Name="BusyLabel" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite"/>
+                    <ProgressBar x:Name="Progress" Margin="0,6,0,0" Height="4" Minimum="0" Maximum="1"/>
+                </StackPanel>
+            </DockPanel>
+        </Grid>
+        <Grid x:Name="Catalog" Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.95*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="0.64*"/>
+                    <ColumnDefinition Width="0.64*"/>
+                </Grid.ColumnDefinitions>
+                <Grid>
+                    <TextBox x:Name="Search" Theme="{StaticResource ModernTextBox}" Height="36" MaxLength="150" AutomationProperties.Name="Search mods" Padding="32,0,8,0" VerticalContentAlignment="Center" TextChanged="Filters_Changed"/>
+                    <TextBlock Text="" FontFamily="{DynamicResource Font.Icon}" IsHitTestVisible="False" Margin="11,0,0,0" Foreground="{DynamicResource Text.Secondary}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="Hint" Text="Search mods or creators" VerticalAlignment="Center" Foreground="{DynamicResource Text.Tertiary}" Margin="35,0,6,0" IsHitTestVisible="False" TextTrimming="CharacterEllipsis"/>
+                </Grid>
+                <ComboBox x:Name="Category" Grid.Column="2" Margin="0,0,5,0" Theme="{StaticResource Filter}" DisplayMemberBinding="{Binding Label}" AutomationProperties.Name="Category" SelectionChanged="Filters_Changed"/>
+                <ComboBox x:Name="Sort" Grid.Column="3" Theme="{StaticResource Filter}" Margin="5,0,0,0" AutomationProperties.Name="Sort" SelectionChanged="Filters_Changed"/>
+            </Grid>
+            <DockPanel Grid.Row="1" Margin="0,10,0,14">
+                <TextBlock Text="Runner" Theme="{StaticResource Note}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox x:Name="Runner" IsEnabled="False" DisplayMemberBinding="{Binding Label}" Theme="{StaticResource Filter}" Width="230" AutomationProperties.Name="Runner" SelectionChanged="Runner_Changed"/>
+                <CheckBox x:Name="Compatible" IsEnabled="False" Content="Only reported working" Margin="16,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource Text.Body}" IsCheckedChanged="Filters_Changed"/>
+            </DockPanel>
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.95*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="1.28*"/>
+                </Grid.ColumnDefinitions>
+                <Border Theme="{StaticResource FolderListCard}" Padding="8">
+                    <Grid>
+                        <ListBox x:Name="Results" Theme="{StaticResource SaveListStyle}" ItemContainerTheme="{StaticResource SaveListItem}" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Mods" SelectionChanged="Results_Changed">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="2,3">
+                                        <StackPanel DockPanel.Dock="Right" Margin="8,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="" Foreground="{DynamicResource Text.Tertiary}" FontFamily="{DynamicResource Font.Icon}" VerticalAlignment="Center" FontSize="12"/>
+                                            <TextBlock Text="{Binding Item.Likes}" Foreground="{DynamicResource Text.Secondary}" Margin="5,0,0,0" FontSize="12"/>
+                                        </StackPanel>
+                                        <Border DockPanel.Dock="Left" Background="{DynamicResource Surface.Inset}" CornerRadius="9" VerticalAlignment="Center" Height="36" Width="36" Margin="0,0,11,0">
+                                            <TextBlock Text="{Binding Icon}" FontFamily="{DynamicResource Font.Icon}" FontSize="17" Foreground="{DynamicResource Accent.Light}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Item.Name}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Item.Name}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}"/>
+                                            <TextBlock Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" FontSize="12" Foreground="{DynamicResource Text.Secondary}" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock x:Name="Empty" Theme="{StaticResource Note}" TextAlignment="Center" Margin="18" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+                <Border Grid.Column="2" Theme="{StaticResource FolderListCard}" Padding="18,16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <ScrollViewer x:Name="Details" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel Margin="0,0,8,0">
+                                <Border Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="8,2" HorizontalAlignment="Left">
+                                    <TextBlock x:Name="Badge" FontSize="{StaticResource Type.Caption}" Foreground="{DynamicResource Badge.InfoText}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                </Border>
+                                <TextBlock x:Name="ModName" Theme="{StaticResource PanelTitle}" FlowDirection="LeftToRight" TextWrapping="Wrap" Margin="0,8,0,3"/>
+                                <TextBlock x:Name="Repo" Theme="{StaticResource Note}" FlowDirection="LeftToRight"/>
+                                <TextBlock x:Name="Summary" Theme="{StaticResource PanelNote}" HorizontalAlignment="Stretch" FlowDirection="LeftToRight" Margin="0,10,0,6"/>
+                                <WrapPanel>
+                                    <Button x:Name="Project" Content="Portwatch" Tag="" Theme="{StaticResource CompactDockButton}" Click="Project_Click"/>
+                                    <Button x:Name="Source" Content="Creator’s page ↗" Theme="{StaticResource CompactDockButton}" Click="Source_Click"/>
+                                </WrapPanel>
+                                <Border Background="{DynamicResource Border.Divider}" Height="1" Margin="0,10,0,12"/>
+                                <TextBlock Text="Compatibility" Theme="{StaticResource SubPageStepTitle}" TextWrapping="Wrap"/>
+                                <TextBlock Text="Positive reports / total reports" Theme="{StaticResource Note}" Margin="0,4,0,8"/>
+                                <ItemsControl x:Name="Reports">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{DynamicResource Surface.Inset}" CornerRadius="6" Padding="9,5" Margin="0,0,6,6">
+                                                <TextBlock Text="{Binding Label}" FlowDirection="LeftToRight" FontSize="12" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" MaxWidth="250"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock x:Name="ReportNote" Theme="{StaticResource Note}" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                        <StackPanel x:Name="Actions" Grid.Row="1" Margin="0,10,0,0">
+                            <ComboBox x:Name="Files" Theme="{StaticResource Filter}" IsVisible="False" DisplayMemberBinding="{Binding Label}" SelectionChanged="Files_Changed" AutomationProperties.Name="Release file" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="RunnerNote" Theme="{StaticResource Note}" Margin="0,0,0,9"/>
+                            <Button x:Name="Review" MinWidth="112" Theme="{StaticResource CompactPrimaryButton}" Click="Review_Click" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+        <Border x:Name="Preview" Grid.Row="1" Theme="{StaticResource SubPageCard}" IsVisible="False" Margin="0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right" Orientation="Horizontal" Margin="0,14,0,0">
+                    <Button x:Name="Back" Content="Cancel" Theme="{StaticResource CompactSecondaryButton}" Margin="0,0,10,0" Click="Back_Click"/>
+                    <Button x:Name="Install" Content="Install" Theme="{StaticResource CompactPrimaryButton}" Click="Install_Click"/>
+                </StackPanel>
+                <ScrollViewer x:Name="ReviewScroll" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="Review installation" Theme="{StaticResource PanelTitle}"/>
+                        <TextBlock x:Name="PreviewName" FlowDirection="LeftToRight" TextWrapping="Wrap" FontSize="18" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                        <TextBlock x:Name="PreviewSource" Theme="{StaticResource Note}" FlowDirection="LeftToRight"/>
+                        <Border Background="{DynamicResource Status.DangerSurface}" CornerRadius="10" Margin="0,12,0,10" Padding="14,12">
+                            <StackPanel>
+                                <TextBlock Text="Only install mods from creators you trust. Mods can run code when you start the runner." TextWrapping="Wrap" FontWeight="SemiBold" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Status.DangerText}"/>
+                                <TextBlock x:Name="PreviewCompatibility" Theme="{StaticResource Note}" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Text="Files to add" Theme="{StaticResource PanelTitle}"/>
+                        <ItemsControl x:Name="InstallPaths" FlowDirection="LeftToRight" Margin="0,6,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap" Foreground="{DynamicResource Text.Primary}" FontFamily="Consolas" Margin="0,0,0,7" FontSize="{StaticResource Type.Body}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="Existing files will not be replaced." Theme="{StaticResource Note}"/>
+                        <TextBlock x:Name="PreviewDigest" Theme="{StaticResource Note}" FlowDirection="LeftToRight" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+        <ScrollViewer Grid.Row="2" x:Name="Feedback" Margin="0,10,0,0" IsVisible="False" VerticalScrollBarVisibility="Auto" MaxHeight="54">
+            <TextBlock x:Name="Status" Theme="{StaticResource PanelStatus}" Margin="0" AutomationProperties.LiveSetting="Polite"/>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

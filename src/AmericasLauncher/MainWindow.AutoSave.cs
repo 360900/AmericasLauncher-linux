@@ -13,7 +13,7 @@ namespace AmericasLauncher;
 /// <summary>
 /// Auto Save: the save zips of the saves folder in the GitHub repository. Install puts a chosen save into the saves
 /// folder of Darner and/or the Victory based runners (data\TITLE_ID\saves). The first Install keeps the current saves
-/// folder as saves.old; Re-Save deletes the saves folder and renames saves.old back to saves.
+/// folder as saves.old. Re-Save moves the current saves to saves.replaced and restores saves.old.
 /// </summary>
 public partial class MainWindow
 {
@@ -28,24 +28,29 @@ public partial class MainWindow
     private const string AutoSaveVodka = "Vodka";
     private const string AutoSaveCommunity = "Community CNF-Larp";
     private const string AutoSaveAmd = "Larp-AMD";
-    private static readonly string[] AutoSaveAllLabels = { AutoSaveDarner, AutoSaveVictory, AutoSaveVodka, AutoSaveCnf, AutoSaveCommunity, AutoSaveAmd };
+    private const string AutoSaveGimzzy = "Gimzzy";
+    private static readonly string[] AutoSaveAllLabels = { AutoSaveDarner, AutoSaveVictory, AutoSaveVodka, AutoSaveCnf, AutoSaveCommunity, AutoSaveAmd, AutoSaveGimzzy };
     private const string AutoSaveBackupName = "saves.old";
     /// <summary>Install and Re-Save move the saves folder they replace to saves.replaced, so nothing is deleted at once.</summary>
     private const string AutoSaveReplacedSuffix = ".replaced";
 
     /// <summary>One row of the list: the save, and the runners it is installed in.</summary>
-    public sealed record AutoSaveItem(string Name, string Url, string InstalledOn);
+    public sealed record AutoSaveItem(string Name, string Url, string InstalledOn)
+    {
+        internal LocalSaveArchive? Archive { get; } = LocalSaveArchive.Inspect(LocalSavesRoot, Url);
+    }
 
     private bool _autoSaveBusy;
     private List<(string Name, string Url)> _autoSaveSaves = new();
 
     /// <summary>The saves folder of a runner (its newest data\TITLE_ID\saves), or null when the game has not made one yet.</summary>
-    private static string? AutoSaveSavesFolder(string label)
+    private string? AutoSaveSavesFolder(string label)
     {
         if (label == AutoSaveDarner) return FindSavesFolder();
         if (label == AutoSaveVodka) return FindSavesFolderIn(VodkaDataHome());
         if (label == AutoSaveCnf) return FindSavesFolderIn(Path.Combine(CnfOriginalFolder, "data"));
         if (label == AutoSaveCommunity) return FindSavesFolderIn(Path.Combine(CnfCommunityFolder, "data"));
+        if (label == AutoSaveGimzzy) return FindSavesFolderIn(Path.Combine(GimzzyDataRoot, "data"));
         if (label == AutoSaveAmd) return FindSavesFolderIn(Path.Combine(CnfAmdFolder, "data"));
         return FindSavesFolderIn(Path.Combine(VictoryBasedHome(), "data"));
     }
@@ -54,7 +59,7 @@ public partial class MainWindow
         Path.Combine(Path.GetDirectoryName(saves)!, AutoSaveBackupName);
 
     /// <summary>True when a runner's saves.old backup exists, so Re-Save has something to bring back.</summary>
-    private static bool AutoSaveHasBackup()
+    private bool AutoSaveHasBackup()
     {
         foreach (var label in AutoSaveAllLabels)
         {
@@ -90,41 +95,51 @@ public partial class MainWindow
         return pathPart[..(slashIndex + 1)] + Uri.EscapeDataString(fileName) + queryPart;
     }
 
-    /// <summary>Loads the save list from the repository's static index.</summary>
+    private int _saveListRequest;
+
+    /// <summary>Local exports are available even while GitHub is slow or unreachable.</summary>
     private async Task RefreshAutoSaveListAsync()
     {
-        if (AutoSaveListBox == null) return;
-        AutoSaveInfoText.Text = "Loading saves...";
+        if (AutoSaveListBox == null || _autoSaveBusy) return;
+        var request = ++_saveListRequest;
+        var loading = Localizer.T("Loading saves...");
+        AutoSaveInfoText.Text = loading;
+        RebuildAutoSaveList();
         try
         {
             using var resp = await ApiHttp.GetAsync(AutoSaveIndexUrl);
             resp.EnsureSuccessStatusCode();
             using var doc = System.Text.Json.JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
+            if (request != _saveListRequest) return;
             var list = new List<(string Name, string Url)>();
+            var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var entry in doc.RootElement.EnumerateArray())
             {
                 if (entry.ValueKind != System.Text.Json.JsonValueKind.String) continue;
                 var file = entry.GetString() ?? "";
-                // The index contains file names only; reject paths so it cannot point outside saves/.
-                if (file.Length == 0 || Path.GetFileName(file) != file || !file.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)) continue;
+                if (file.Length <= 4 || file.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0
+                    || !file.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) || !names.Add(file)) continue;
                 list.Add((Path.GetFileNameWithoutExtension(file), BuildAutoSaveDownloadUrl(file, AutoSaveRawBaseUrl)));
             }
             _autoSaveSaves = list.OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase).ToList();
-            AutoSaveInfoText.Text = _autoSaveSaves.Count == 0 ? "No saves in the list yet." : "";
+            // A transfer rebuilds the list itself. Don't overwrite its selection or result.
+            if (_autoSaveBusy) return;
+            RebuildAutoSaveList();
+            if (AutoSaveInfoText.Text == loading)
+                AutoSaveInfoText.Text = AutoSaveListBox.Items.Count == 0 ? "No saves in the list yet." : "";
         }
         catch (Exception ex)
         {
-            // Keep the saves that were already loaded: a failed request must not look like "no saves".
+            if (request != _saveListRequest || _autoSaveBusy || AutoSaveInfoText.Text != loading) return;
             AutoSaveInfoText.Text = "Could not load the saves list: " + ex.Message
                 + (_autoSaveSaves.Count > 0 ? " The last loaded list is still shown." : "");
         }
-        RebuildAutoSaveList();
     }
 
     private void RebuildAutoSaveList()
     {
         if (AutoSaveListBox == null) return;
-        UpdateAutoSaveButtons();
+        var selected = AutoSaveListBox.SelectedItem as AutoSaveItem;
         var installed = _config.AutoSaveInstalled;
         AutoSaveListBox.ItemsSource = _autoSaveSaves.Concat(LocalSaveItems()).OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase).Select(save =>
         {
@@ -134,9 +149,14 @@ public partial class MainWindow
             if (installed.TryGetValue(AutoSaveVodka, out var vk) && vk == save.Name) runners.Add(AutoSaveVodka);
             if (installed.TryGetValue(AutoSaveCnf, out var c) && c == save.Name) runners.Add(AutoSaveCnf);
             if (installed.TryGetValue(AutoSaveCommunity, out var cc) && cc == save.Name) runners.Add(AutoSaveCommunity);
+            if (installed.TryGetValue(AutoSaveGimzzy, out var g) && g == save.Name) runners.Add(AutoSaveGimzzy);
             if (installed.TryGetValue(AutoSaveAmd, out var ca) && ca == save.Name) runners.Add(AutoSaveAmd);
             return new AutoSaveItem(save.Name, save.Url, runners.Count == 0 ? "" : "   Installed: " + string.Join(", ", runners));
         }).ToList();
+        if (selected != null)
+            AutoSaveListBox.SelectedItem = AutoSaveListBox.Items.Cast<AutoSaveItem>()
+                .FirstOrDefault(item => item.Url == selected.Url);
+        UpdateAutoSaveButtons();
     }
 
     private async void AutoSaveInstall_Click(object sender, RoutedEventArgs e)
@@ -183,14 +203,15 @@ public partial class MainWindow
         var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(18, 8, 18, 8), IsCancel = true };
         var cnfBox = new CheckBox { Content = "CNF", IsChecked = false, Margin = new Thickness(0, 0, 0, 8), FontSize = 13, Foreground = ThemeBrushes.Get("Text.Primary") };
         var communityBox = new CheckBox { Content = "Community CNF-Larp", IsChecked = false, Margin = new Thickness(0, 0, 0, 8), FontSize = 13, Foreground = ThemeBrushes.Get("Text.Primary") };
+        var gimzzyBox = new CheckBox { Content = AutoSaveGimzzy, IsChecked = false, Margin = new Thickness(0, 0, 0, 8), FontSize = 13, Foreground = ThemeBrushes.Get("Text.Primary") };
         var amdBox = new CheckBox { Content = "Larp-AMD", IsChecked = false, Margin = new Thickness(0, 0, 0, 8), FontSize = 13, Foreground = ThemeBrushes.Get("Text.Primary") };
         var vodkaBox = new CheckBox { Content = "Vodka", IsChecked = false, Margin = new Thickness(0, 0, 0, 8), FontSize = 13, Foreground = ThemeBrushes.Get("Text.Primary") };
-        var win = NewDialog("Install save", 460, 430);
+        var win = NewDialog("Install save", 460, 470);
         var picked = false;
         ok.Click += (_, _) =>
         {
             if (darnerBox.IsChecked != true && victoryBox.IsChecked != true && cnfBox.IsChecked != true
-                && communityBox.IsChecked != true && amdBox.IsChecked != true && vodkaBox.IsChecked != true)
+                && communityBox.IsChecked != true && amdBox.IsChecked != true && vodkaBox.IsChecked != true && gimzzyBox.IsChecked != true)
             {
                 LocBox.Show(win, "Choose at least one runner.", "Auto Save", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
@@ -206,7 +227,8 @@ public partial class MainWindow
             cnfBox,
             vodkaBox,
             communityBox,
-            amdBox
+            amdBox,
+            gimzzyBox
         }, ok, cancel);
         win.ShowDialog();
         if (!picked) return;
@@ -218,6 +240,7 @@ public partial class MainWindow
         if (cnfBox.IsChecked == true) targets.Add(AutoSaveCnf);
         if (communityBox.IsChecked == true) targets.Add(AutoSaveCommunity);
         if (amdBox.IsChecked == true) targets.Add(AutoSaveAmd);
+        if (gimzzyBox.IsChecked == true) targets.Add(AutoSaveGimzzy);
         var missing = targets.Where(t => AutoSaveSavesFolder(t) == null).ToList();
         if (missing.Count > 0)
         {
@@ -230,14 +253,14 @@ public partial class MainWindow
         // 3) Download the zip and put its saves folder in place of the current one.
         _autoSaveBusy = true;
         UpdateAutoSaveButtons();
-        var zipPath = Path.Combine(Path.GetTempPath(), "AmericasLauncher-save.zip");
+        var zipPath = Path.Combine(Path.GetTempPath(), $"AmericasLauncher-save-{Guid.NewGuid():N}.zip");
         var done = new List<string>();
         try
         {
             AutoSaveInfoText.Text = "Installing " + save.Name + "...";
             if (save.Url.StartsWith(LocalSaveUrlPrefix, StringComparison.OrdinalIgnoreCase))
             {
-                File.Copy(LocalSavePath(save.Url), zipPath, true);
+                await LocalSaveArchive.CopyToAsync(LocalSavesRoot, save.Url, save.Archive, zipPath);
             }
             else
             {
@@ -274,6 +297,7 @@ public partial class MainWindow
     {
         List<string>? result = null;
         var win = NewDialog("Re-Save", 420, 340);
+        win.SizeToContent = SizeToContent.Height;
         var stack = new StackPanel();
         void Add(string text, List<string> chosen)
         {
@@ -323,9 +347,9 @@ public partial class MainWindow
         var names = string.Join(", ", backups.Select(b => b.Label));
         // The backup is made once, at the first Install: say how old it is, so newer saves are not replaced by surprise.
         var oldest = backups.Min(b => Directory.GetLastWriteTime(b.Backup));
-        if (LocBox.Show(Localizer.T("Re-Save brings back the saves from before Install for: " + names + ". The current saves folder is deleted. Continue?")
-                + "\n\n" + Localizer.T("The backup is from") + " " + oldest.ToString("g") + ". "
-                + Localizer.T("The current saves are kept as saves.replaced until the next Install or Re-Save."),
+        if (LocBox.Show(Localizer.T($"Restore the original saves for {names}?")
+                + "\n" + Localizer.T($"The oldest backup is from {oldest:g}.")
+                + "\n\n" + Localizer.T("Your current saves will move to saves.replaced and replace any previous copy there."),
                 "Re-Save", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
             return;
 
@@ -375,13 +399,13 @@ public partial class MainWindow
     /// </summary>
     private static void ReplaceSavesFolder(string zipPath, string saves)
     {
-        var staging = saves + ".new";
-        if (Directory.Exists(staging)) Directory.Delete(staging, true);
+        var staging = saves + "." + Guid.NewGuid().ToString("N") + ".new";
         Directory.CreateDirectory(staging);
         try
         {
             var root = Path.GetFullPath(staging) + Path.DirectorySeparatorChar;
             var files = 0;
+            var buffer = new byte[81920];
             using var zip = ZipFile.OpenRead(zipPath);
             foreach (var entry in zip.Entries)
             {
@@ -398,19 +422,18 @@ public partial class MainWindow
                     Directory.CreateDirectory(target);
                     continue;
                 }
-                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-                entry.ExtractToFile(target, overwrite: true);
+                VerifiedZip.Extract(entry, target, buffer);
                 files++;
             }
             // Never delete the current saves for an empty or wrongly packed zip.
             if (files == 0) throw new InvalidDataException("The save zip has no saves folder.");
+            // Keep the current save until the entire archive has passed verification.
+            FolderSwap.Replace(staging, saves, AutoSaveReplacedSuffix, keepAside: true);
         }
         catch
         {
             if (Directory.Exists(staging)) Directory.Delete(staging, true);
             throw;
         }
-        // The saves that were there are kept as saves.replaced until the next Install or Re-Save.
-        FolderSwap.Replace(staging, saves, AutoSaveReplacedSuffix, keepAside: true);
     }
 }

@@ -37,6 +37,8 @@ Install / Update ||| Instalează / Actualizează
 ⚙  Build ||| ⚙  Compilează
 Build the source that is already downloaded. The source is not updated. ||| Compilează sursa deja descărcată. Sursa nu este actualizată.
 ▶  Launch Game ||| ▶  Lansează jocul
+Ultrawide (native) ||| Ultralat (nativ)
+Start maximized ||| Pornește cu fereastra maximizată
 Emulator version: - ||| Versiunea emulatorului: -
 Emulator version: not installed ||| Versiunea emulatorului: neinstalat
 Emulator version: unknown ||| Versiunea emulatorului: necunoscută
@@ -81,6 +83,32 @@ Planned / Future Updates ||| Actualizări planificate / viitoare
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  Va fi adăugat runnerul Kelvaroq. Acesta este încă dezvoltat de propriul dezvoltator și va fi adăugat aici după publicare.
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Vor fi acceptate actualizările runnerelor, iar launcherul va fi menținut la zi cu acestea.
 Release Notes ||| Note de lansare
+Record run ||| Înregistrează
+Frame count ||| Număr de cadre
+Slowest {0} · FPS ||| Cele mai lente {0} · FPS
+Measure performance ||| Măsoară performanța
+Use the same route and settings. FPS is based on PresentMon intervals. ||| Folosește același traseu și aceleași setări. FPS se calculează pe baza intervalelor PresentMon.
+Import CSV ||| Importă CSV
+Copy report ||| Copiază raportul
+Export JSON ||| Exportă JSON
+Clear results ||| Șterge rezultatele
+Average FPS ||| FPS mediu
+Duration (s) ||| Durată (s)
+Swap chains ||| Lanțuri de schimb
+Start a game or import a PresentMon CSV. ||| Pornește un joc sau importă un CSV PresentMon.
+Run this PresentMon console? Capture starts after 5 seconds. ||| Rulezi această consolă PresentMon? Captura începe după 5 secunde.
+Reports include measurements only. ||| Rapoartele includ doar măsurătorile.
+Capture failed. Check the game and PresentMon. ||| Captura a eșuat. Verifică jocul și PresentMon.
+Choose a CSV for one process with MsBetweenPresents. ||| Alege un CSV pentru un singur proces cu MsBetweenPresents.
+Report copied. ||| Raport copiat.
+Copy or save log ||| Copiază sau salvează jurnalul
+Copy log ||| Copiază jurnalul
+Save log ||| Salvează jurnalul
+Log copied. ||| Jurnal copiat.
+Common paths are hidden. Remove any remaining personal details before sharing. ||| Căile uzuale sunt ascunse. Elimină orice alte date personale înainte de distribuire.
+Vodka in Larp Based ||| Vodka în Larp Based
+Gimzzy in Larp Based ||| Gimzzy în Larp Based
+Not every runtime is required to run the game. You can download only the ones you need. ||| Jocul nu necesită toate componentele de rulare. Descarcă doar ce îți trebuie.
 Buy me a coffee ||| Offer-mi o cafea
 Runner: {0}. Check Update, Build, then Play. ||| Runner: {0}. „Verifică actualizarea”, apoi „Compilează”, apoi „Joacă”.
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| Configurați o singură dată: alegeți un runner și setările lui. După aceea rămân doar „Verifică actualizarea”, „Compilează” și „Joacă”.
@@ -239,6 +267,10 @@ Game Folder ||| Folderul jocului
 Select Game Folder ||| Selectează folderul jocului
 Game Executable ||| Executabilul jocului
 Select Game Exe ||| Selectează exe-ul jocului
+In Settings, select the folder containing your game files. ||| În Setări, selectează folderul care conține fișierele jocului.
+In Settings, select the game's .exe file inside the Game Folder. ||| În Setări, selectează fișierul .exe al jocului din folderul jocului.
+Use the folder containing this .exe as your new Game Folder? ||| Folosești folderul care conține acest fișier .exe ca nou folder al jocului?
+Open Settings ||| Deschide setările
 Custom Runners ||| Runnere personalizate
 Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Trei sloturi pentru runnerele dumneavoastră. Introduceți URL-ul depozitului GitHub fără .git la final. Exemplu: https://github.com/Marvisak/VIctory
 Recommended Settings & Launch Options ||| Setări recomandate și opțiuni de lansare
@@ -264,9 +296,11 @@ Copy these variables as NAME=value lines ||| Copiază aceste variabile ca linii 
 Remove all ||| Elimină tot
 Remove every variable for this runner ||| Elimină toate variabilele acestui runner
 Storage & Cache ||| Stocare și cache
-Installed runners, the pipeline / shader cache and custom folders. Cool Start resets everything. ||| Runnerele instalate, cache-ul pipeline-urilor / shaderelor și folderele personalizate. „Pornire curată” resetează totul.
+Cool Start removes default builds and caches. Saves, mods and custom folders are kept. ||| Pornirea curată șterge versiunile și memoria cache din locațiile implicite. Salvările, modurile și folderele personalizate se păstrează.
+Remove the builds and caches listed below? ||| Ștergi versiunile și memoria cache de mai jos?
+This deletes files in these folders except data, saves and mods. Your local save exports, custom folders and game files are kept. ||| Vor fi șterse fișierele din aceste foldere, cu excepția data, saves și mods. Se păstrează salvările exportate, folderele personalizate și fișierele jocului.
 Cool Start (Reset) ||| Pornire curată (resetare)
-Delete all runners, cache, and Americas Launcher local files to start fresh ||| Șterge toate runnerele, cache-ul și fișierele locale ale Americas Launcher pentru a începe de la zero
+Review default builds and caches before deleting them ||| Verifică versiunile și memoria cache implicite înainte de ștergere
 Refresh Sizes ||| Reîmprospătează dimensiunile
 Custom Directories ||| Foldere personalizate
 Runners Folder ||| Folderul runnerelor
@@ -283,7 +317,7 @@ Splits Install / Update into Update Source (downloads the runner with git, build
 Select Custom Runners Directory ||| Selectează folderul runnerelor personalizate
 Select Custom Pipeline / Shader Cache Directory ||| Selectează folderul personalizat pentru cache-ul pipeline-urilor / shaderelor
 Select the game folder ||| Selectați folderul jocului
-Select the game exe (Game.exe) ||| Selectați exe-ul jocului (Game.exe)
+Select the game exe (game_scarlett_master.exe) ||| Selectați exe-ul jocului (game_scarlett_master.exe)
 Recommended settings are disabled for Darner (the runner manages its own settings). ||| Setările recomandate sunt dezactivate pentru Darner (runnerul își gestionează propriile setări).
 GPU is set to Off — recommended settings are disabled. ||| Placa video este setată pe Dezactivată — setările recomandate sunt dezactivate.
 This runner has no recommended settings. ||| Acest runner nu are setări recomandate.
@@ -972,7 +1006,7 @@ Pipeline / shared cache for Larpcity ||| Cache comun de pipeline pentru Larpcity
 Pipeline / shared cache for Larp-AMD ||| Cache comun de pipeline pentru Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Afișează starea dumneavoastră Americas Launcher pe Discord cât timp launcherul este deschis.
 Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Afișează numele versiunii active pe Discord cât timp rulează un joc. Dezactivați pentru a afișa doar GTA VI.
-The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| Fișierul CNF original este semnalat ca virus dintr-o alarmă falsă. În realitate este sigur, dar trebuie să eliminați manual blocarea din Windows Defender
+If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| Dacă Securitate Windows afișează o alertă pentru Original CNF, lasă fișierul blocat. Verifică sursa descărcării și cere echipei runnerului să analizeze alerta înainte de a-l rula.
 Mods for CNF may not work yet. This has not been tested. ||| Modurile pentru CNF pot să nu funcționeze încă. Nu a fost testat.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Launcherul îl creează dacă lipsește. Folderul nu poate fi modificat aici.
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Găsit automat: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. ID-ul titlului este diferit pe fiecare computer, așa că launcherul îl caută pentru dumneavoastră. Folderul nu poate fi modificat aici.
@@ -983,7 +1017,9 @@ Play Series X ||| Joacă pe Series X
 The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| Aici sunt adresele GitHub ale runnerelor. Faceți clic pe un runner pentru a-i deschide pagina în browser.
 Which runner's saves do you want to bring back? ||| Salvările cărui runner doriți să le readuceți?
 There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Încă nu există o copie de rezervă saves.old de readus. Copia se face prima dată când apăsați „Instalează”.
-Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| „Resalvează” readuce salvările de dinainte de instalare pentru: {0}. Folderul saves curent va fi șters. Continuați?
+Restore the original saves for {0}? ||| Restaurezi salvările inițiale pentru {0}?
+The oldest backup is from {0}. ||| Cea mai veche copie de rezervă este din {0}.
+Your current saves will move to saves.replaced and replace any previous copy there. ||| Salvările actuale vor fi mutate în saves.replaced și vor înlocui orice copie anterioară din acel folder.
 Re-Saved: {0}. ||| Resalvat: {0}.
 Installed {0} into {1}. ||| {0} instalat în {1}.
 Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| Porniți mai întâi {0} o dată, ca să se creeze folderul său de salvări (data\<TITLE_ID>\saves). Nu s-a instalat nimic acolo.
@@ -994,6 +1030,8 @@ Wait until CNF has finished. ||| Așteptați până când CNF termină.
 Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Setați mai întâi Folderul jocului în Setări. Cu el se scrie game-dir.txt.
 Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| „Instalează” descarcă larp.zip, îl dezarhivează și scrie game-dir.txt cu Folderul jocului. „Joacă” rulează series-s.cmd sau series-x.cmd.
 Downloads the newest larp.zip. ||| Descarcă cel mai nou larp.zip.
+Different build ||| Altă versiune
+Installed build: {0}. Use Install to switch to {1}. ||| Versiune instalată: {0}. Apasă Instalează pentru a trece la {1}.
 Install save ||| Instalează salvarea
 (applied) ||| (aplicat)
 This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| Se va șterge victory.exe și întregul folder {0}, inclusiv setările, cache-ul și salvările sale. Continuați?
@@ -1097,6 +1135,21 @@ No World Smith Trainer VI release with a worldsmith.dll was found. ||| Nu s-a g�
 •  Larp-AMD ||| •  Larp-AMD
 Original CNF save folder ||| Folderul de salvări Original CNF
 Larpcity (Community) save folder ||| Folderul de salvări Larpcity (Community)
+Phone photos ||| Poze din telefon
+Export PNG ||| Exportă PNG
+No phone photos found. Choose the game's storage folder. ||| Nu s-au găsit poze. Alege dosarul storage al jocului.
+Cannot read this folder. Choose the game's storage folder. ||| Dosarul nu poate fi citit. Alege dosarul storage al jocului.
+Cannot read this photo. Try another file or refresh. ||| Poza nu poate fi citită. Încearcă alt fișier sau reîmprospătează lista.
+Could not export. Choose a new PNG file name. ||| Exportul a eșuat. Alege un nume nou pentru fișierul PNG.
+The game may ignore files in the second saves folder. Back up both folders before making changes. ||| Jocul poate ignora fișierele din al doilea folder saves. Fă o copie de siguranță a ambelor foldere înainte de a face modificări.
+Gimzzy save folder ||| Folderul de salvări Gimzzy
+Not found yet. Start Gimzzy once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Nu a fost găsit încă. Porniți Gimzzy o dată, ca să se creeze folderul data\TITLE_ID\saves, apoi apăsați „Reîmprospătează”.
+Achievements ||| Realizări
+Only IDs and progress recorded on this PC are available. ||| Sunt disponibile doar ID-urile și progresul înregistrate pe acest PC.
+Recorded {0} · Completed {1} ||| Înregistrate {0} · Finalizate {1}
+No local progress yet. LarpCity v1.3.1 and earlier do not record achievements. ||| Nu există încă progres local. LarpCity v1.3.1 și versiunile anterioare nu înregistrează realizări.
+Some records could not be read. Check the data folder and refresh. ||| Unele înregistrări nu au putut fi citite. Verifică folderul de date și reîmprospătează lista.
+Choose data folder ||| Alege folderul de date
 Larp-AMD save folder ||| Folderul de salvări Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Găsit automat în folderul CNF-Larp-Community: data\<TITLE_ID>\saves. ID-ul titlului este diferit pe fiecare computer, așa că launcherul îl caută pentru dumneavoastră. Folderul nu poate fi modificat aici.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Găsit automat în folderul CNF-Larp-AMD: data\<TITLE_ID>\saves. ID-ul titlului este diferit pe fiecare computer, așa că launcherul îl caută pentru dumneavoastră. Folderul nu poate fi modificat aici.
@@ -1491,6 +1544,17 @@ Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| Exemplu: h
 Progress and logs for {0} are on its page. ||| Progresul și jurnalele pentru {0} sunt pe pagina sa.
 Quit Americas Launcher? ||| Închizi Americas Launcher?
 Runners & Storage ||| Runnere și stocare
+Check folders.txt and finish any pending folder move in Darner, then refresh. ||| Verifică folders.txt și finalizează orice mutare de dosar în așteptare în Darner, apoi reîmprospătează pagina.
+Check the Vodka data folder in Launch Options before managing saves. ||| Verifică folderul de date Vodka în opțiunile de pornire înainte de a gestiona salvările.
+Limit startup update checks to once every 10 hours ||| Verifică actualizările la pornire cel mult o dată la 10 ore
+Uninstall Darner… ||| Dezinstalează Darner…
+Uninstall ReVIctory… ||| Dezinstalează ReVIctory…
+Saves, data and mods are kept by default. ||| Salvările, datele și modurile se păstrează implicit.
+Delete only {0}? Other files are kept. ||| Ștergi doar {0}? Celelalte fișiere se păstrează.
+Remove {0} and its local files? The game folder is kept. ||| Elimini {0} și fișierele locale? Folderul jocului se păstrează.
+Clear this box to also delete saves, data and mods. ||| Debifează această casetă pentru a șterge și salvările, datele și modurile.
+Keep saves, data and mods ||| Păstrează salvările, datele și modurile
+Remove only bin\larp.exe? Other files in this custom folder are kept. ||| Elimini doar bin\larp.exe? Celelalte fișiere din acest dosar personalizat vor fi păstrate.
 Launcher updates ||| Actualizări ale launcherului
 Yes ||| Da
 No ||| Nu
@@ -1508,7 +1572,6 @@ Open page ||| Deschide pagina
 Installed ||| Instalat
 Has its own page: Launch > {0} ||| Are propria pagină: Lansare > {0}
 Settings on its own page ||| Setările sunt pe propria pagină
-UI design by ||| Design UI de
 Open its page: settings, updates and the log. ||| Deschide pagina sa: setări, actualizări și jurnal.
 Game Settings ||| Setările jocului
 Vodka (Inside of Launch page) ||| Vodka (în pagina Lansare)
@@ -1520,7 +1583,6 @@ Larp-dilih and Gimzzy runners will be added. ||| Vor fi adăugate runnerele Larp
 Error fix ||| Remediere erori
 Open the LarpCity error guide ||| Deschide ghidul de erori LarpCity
 Română ||| Română
-codepanda347 ||| codepanda347
 Install Stable ||| Instalează Stable
 Install Experimental ||| Instalează Experimental
 The commit of the latest GitHub release (recommended). ||| Commit-ul ultimei versiuni de pe GitHub (recomandat).
@@ -1569,5 +1631,63 @@ The game folder does not exist: {0} ||| Folderul jocului nu există: {0}
 The game exe does not exist: {0} ||| Fișierul exe al jocului nu există: {0}
 Local folder... ||| Folder local...
 Use a local source folder instead of a GitHub URL: nothing is downloaded, updated or checked. ||| Folosește un folder local cu sursa în locul unei adrese GitHub: nimic nu este descărcat, actualizat sau verificat.
+# Portwatch Mods
+Browse Portwatch mods ||| Răsfoiește modurile Portwatch
+Portwatch Mods ||| Moduri Portwatch
+Search mods or creators ||| Caută moduri sau creatori
+All categories ||| Toate categoriile
+Most liked ||| Cele mai apreciate
+Newest ||| Cele mai noi
+Mod menus ||| Meniuri de moduri
+Script hooks ||| Hook-uri pentru scripturi
+Graphics ||| Grafică
+Fun ||| Distracție
+Multiplayer ||| Multiplayer
+Launchers ||| Lansatoare
+Choose a runner ||| Alege un runner
+No eligible runners ||| Niciun runner potrivit
+Only reported working ||| Doar cele raportate ca funcționale
+Creator’s page ↗ ||| Pagina creatorului ↗
+Compatibility ||| Compatibilitate
+Positive reports / total reports ||| Rapoarte pozitive / total rapoarte
+No compatibility reports yet. ||| Încă nu există rapoarte de compatibilitate.
+Reported working ||| Funcționează conform rapoartelor
+No reports for this runner. Check compatibility with the creator. ||| Nu există rapoarte pentru acest runner. Întreabă creatorul despre compatibilitate.
+Compatibility is uncertain. Check the creator’s instructions. ||| Compatibilitate incertă. Consultă instrucțiunile creatorului.
+Choose a runner in the built-in installer. ||| Alege un runner în programul de instalare integrat.
+Follow the creator’s setup instructions for this project. ||| Urmează instrucțiunile creatorului pentru acest proiect.
+Install a supported runner, then refresh. ||| Instalează un runner acceptat și actualizează lista.
+Choose a runner to review the install. ||| Alege un runner pentru a verifica instalarea.
+Open installer ||| Deschide instalatorul
+Review install ||| Verifică instalarea
+View project ||| Vezi proiectul
+Review installation ||| Verifică instalarea
+Only install mods from creators you trust. Mods can run code when you start the runner. ||| Instalează doar moduri de la creatori de încredere. Modurile pot executa cod la pornirea runnerului.
+Files to add ||| Fișiere de adăugat
+Existing files will not be replaced. ||| Fișierele existente nu vor fi înlocuite.
+VIctory runners share their mods folder. ||| Runnerele VIctory folosesc același folder de moduri.
+No matching mods. Try a different search or filter. ||| Niciun mod găsit. Schimbă căutarea sau filtrul.
+See the creator’s page for details. ||| Vezi detaliile pe pagina creatorului.
+Loading Portwatch mods… ||| Se încarcă modurile Portwatch…
+Live reports are unavailable. Showing Portwatch’s published catalog. ||| Rapoartele în timp real nu sunt disponibile. Se afișează catalogul publicat de Portwatch.
+Could not load the Portwatch catalog. ||| Catalogul Portwatch nu a putut fi încărcat.
+Checking the latest release… ||| Se verifică ultima versiune…
+Choose the release file for your runner. ||| Alege fișierul versiunii pentru runnerul tău.
+Downloading and checking files… ||| Se descarcă și se verifică fișierele…
+Installing… ||| Se instalează…
+Cancelled. ||| Anulat.
+The request timed out. Try again. ||| Timpul de așteptare a expirat. Încearcă din nou.
+No published release was found. Open the creator’s page. ||| Nu s-a găsit nicio versiune publicată. Deschide pagina creatorului.
+No supported release file with a SHA-256 was found. Open the creator’s page. ||| Nu s-a găsit un fișier acceptat cu SHA-256. Deschide pagina creatorului.
+This package needs a custom setup. Open the creator’s page for installation instructions. ||| Acest pachet necesită configurare specială. Consultă instrucțiunile de instalare ale creatorului.
+The runner changed or is busy. Check the selection and try again. ||| Runnerul s-a schimbat sau este ocupat. Verifică selecția și încearcă din nou.
+This file already exists. No existing files will be replaced. ||| Fișierul există deja. Niciun fișier existent nu va fi înlocuit.
+Install VISE with the required plugins in this runner first. ||| Instalează mai întâi VISE cu extensiile necesare în acest runner.
+This package needs ViceHook in the runner’s mods folder. ||| Pachetul necesită ViceHook în folderul de moduri al runnerului.
+This ASI needs a single identifiable loader. Check the creator’s instructions for VISE or ViceHook. ||| Acest ASI necesită un singur încărcător identificabil. Consultă instrucțiunile creatorului pentru VISE sau ViceHook.
+The download does not match GitHub’s SHA-256. No files were installed. ||| SHA-256 diferă de valoarea de pe GitHub. Nu s-a instalat niciun fișier.
+GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub limitează solicitările. Încearcă mai târziu sau deschide pagina creatorului.
+This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| Acest runner nu are un folder dedicat modurilor. Verifică setările sau instrucțiunile creatorului.
+Wait for the current operation or game to finish. ||| Așteaptă încheierea operației curente sau a jocului.
 """;
 }

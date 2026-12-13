@@ -57,6 +57,8 @@ Install / Update ||| Installeren / Bijwerken
 ⚙  Build ||| ⚙  Bouwen
 Build the source that is already downloaded. The source is not updated. ||| Bouwt de al gedownloade broncode. De broncode wordt niet bijgewerkt.
 ▶  Launch Game ||| ▶  Spel starten
+Ultrawide (native) ||| Ultrabreed (standaardresolutie)
+Start maximized ||| Gemaximaliseerd starten
 Emulator version: - ||| Emulatorversie: -
 Emulator version: not installed ||| Emulatorversie: niet geïnstalleerd
 Emulator version: unknown ||| Emulatorversie: onbekend
@@ -101,6 +103,33 @@ Planned / Future Updates ||| Geplande / toekomstige updates
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  De Kelvaroq-runner wordt toegevoegd. Die wordt nog gebouwd door de eigen ontwikkelaar en wordt hier toegevoegd zodra hij is gepubliceerd.
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Runner-updates worden ondersteund, en de launcher wordt daarmee up-to-date gehouden.
 Release Notes ||| Releaseopmerkingen
+Record run ||| Meting starten
+Frame count ||| Aantal frames
+Slowest {0} · FPS ||| Traagste {0} · FPS
+Measure performance ||| Prestaties meten
+Use the same route and settings. FPS is based on PresentMon intervals. ||| Gebruik dezelfde route en instellingen. FPS is gebaseerd op de intervallen van PresentMon.
+Import CSV ||| CSV importeren
+Copy report ||| Rapport kopiëren
+Export JSON ||| JSON exporteren
+Clear results ||| Resultaten wissen
+Average FPS ||| Gemiddelde FPS
+Duration (s) ||| Duur (s)
+Swap chains ||| Wisselketens
+Start a game or import a PresentMon CSV. ||| Start een spel of importeer een CSV van PresentMon.
+Run this PresentMon console? Capture starts after 5 seconds. ||| Deze PresentMon-console uitvoeren? De opname start na 5 seconden.
+Reports include measurements only. ||| Rapporten bevatten alleen meetwaarden.
+Capture failed. Check the game and PresentMon. ||| Opname mislukt. Controleer het spel en PresentMon.
+Choose a CSV for one process with MsBetweenPresents. ||| Kies een CSV voor één proces met MsBetweenPresents.
+Report copied. ||| Rapport gekopieerd.
+Copy or save log ||| Logboek kopiëren of opslaan
+Copy log ||| Logboek kopiëren
+Save log ||| Logboek opslaan
+Log copied. ||| Logboek gekopieerd.
+Common paths are hidden. Remove any remaining personal details before sharing. ||| Veelgebruikte paden zijn verborgen. Verwijder andere persoonlijke informatie voordat je het logboek deelt.
+Apply ||| Toepassen
+Vodka in Larp Based ||| Vodka onder Larp Based
+Gimzzy in Larp Based ||| Gimzzy onder Larp Based
+Not every runtime is required to run the game. You can download only the ones you need. ||| Voor het spel zijn niet alle runtimecomponenten vereist. Download alleen wat je nodig hebt.
 Buy me a coffee ||| Trakteer me op een koffie
 Runner: {0}. Check Update, Build, then Play. ||| Runner: {0}. Controleer op update, bouw en speel dan.
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| Eenmalig instellen: kies een runner en de instellingen. Daarna is het alleen nog Controleren op update, Bouwen en Spelen.
@@ -264,6 +293,10 @@ Game Folder ||| Spelmap
 Select Game Folder ||| Spelmap selecteren
 Game Executable ||| Spel-exe
 Select Game Exe ||| Spel-exe selecteren
+In Settings, select the folder containing your game files. ||| Kies in Instellingen de map met de spelbestanden.
+In Settings, select the game's .exe file inside the Game Folder. ||| Kies in Instellingen het .exe-bestand van het spel in de spelmap.
+Use the folder containing this .exe as your new Game Folder? ||| De map met dit .exe-bestand als nieuwe spelmap gebruiken?
+Open Settings ||| Instellingen openen
 Custom Runners ||| Aangepaste runners
 Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Runners die je hebt toegevoegd vanuit de Start-lijst. Voer de GitHub-repository-URL in zonder .git aan het eind. Voorbeeld: https://github.com/Marvisak/VIctory
 Its name and URL are cleared. Installed files are kept. ||| De naam en URL worden gewist. Geïnstalleerde bestanden blijven bewaard.
@@ -293,9 +326,11 @@ Copy these variables as NAME=value lines ||| Kopieer deze variabelen als NAAM=wa
 Remove all ||| Alles verwijderen
 Remove every variable for this runner ||| Alle variabelen voor deze runner verwijderen
 Storage & Cache ||| Opslag & cache
-Installed runners, the pipeline / shader cache and custom folders. Cool Start resets everything. ||| Geïnstalleerde runners, de pipeline- / shadercache en aangepaste mappen. Cool Start zet alles terug.
+Cool Start removes default builds and caches. Saves, mods and custom folders are kept. ||| Cool Start verwijdert standaardbuilds en caches. Opgeslagen spellen, mods en aangepaste mappen blijven behouden.
+Remove the builds and caches listed below? ||| De onderstaande builds en caches verwijderen?
+This deletes files in these folders except data, saves and mods. Your local save exports, custom folders and game files are kept. ||| Alle bestanden in deze mappen behalve data, saves en mods worden verwijderd. Geëxporteerde spellen, aangepaste mappen en spelbestanden blijven behouden.
 Cool Start (Reset) ||| Cool Start (reset)
-Delete all runners, cache, and Americas Launcher local files to start fresh ||| Verwijder alle runners, de cache en de lokale bestanden van Americas Launcher om opnieuw te beginnen
+Review default builds and caches before deleting them ||| Controleer de standaardbuilds en caches voordat je ze verwijdert
 Refresh Sizes ||| Groottes vernieuwen
 Custom Directories ||| Aangepaste mappen
 Runners Folder ||| Runnermap
@@ -312,7 +347,7 @@ Splits Install / Update into Update Source (downloads the runner with git, build
 Select Custom Runners Directory ||| Map voor aangepaste runners selecteren
 Select Custom Pipeline / Shader Cache Directory ||| Map voor aangepaste pipeline- / shadercache selecteren
 Select the game folder ||| Selecteer de spelmap
-Select the game exe (Game.exe) ||| Selecteer de spel-exe (Game.exe)
+Select the game exe (game_scarlett_master.exe) ||| Selecteer de spel-exe (game_scarlett_master.exe)
 Recommended settings are disabled for Darner (the runner manages its own settings). ||| Aanbevolen instellingen zijn uitgeschakeld voor Darner (de runner beheert zijn eigen instellingen).
 GPU is set to Off — recommended settings are disabled. ||| GPU staat op Uit — aanbevolen instellingen zijn uitgeschakeld.
 This runner has no recommended settings. ||| Deze runner heeft geen aanbevolen instellingen.
@@ -1017,6 +1052,17 @@ Quit ||| Afsluiten
 Quit Americas Launcher? ||| Americas Launcher afsluiten?
 Game ||| Game
 Runners & Storage ||| Runners & opslag
+Check folders.txt and finish any pending folder move in Darner, then refresh. ||| Controleer folders.txt en voltooi eventuele openstaande mapverplaatsingen in Darner. Vernieuw daarna de pagina.
+Check the Vodka data folder in Launch Options before managing saves. ||| Controleer de gegevensmap van Vodka in de startopties voordat je opgeslagen spellen beheert.
+Limit startup update checks to once every 10 hours ||| Bij het starten hoogstens eens per 10 uur op updates controleren
+Uninstall Darner… ||| Darner verwijderen…
+Uninstall ReVIctory… ||| ReVIctory verwijderen…
+Saves, data and mods are kept by default. ||| Opgeslagen spellen, gegevens en mods blijven standaard behouden.
+Delete only {0}? Other files are kept. ||| Alleen {0} verwijderen? Andere bestanden blijven behouden.
+Remove {0} and its local files? The game folder is kept. ||| {0} en de lokale bestanden verwijderen? De spelmap blijft behouden.
+Clear this box to also delete saves, data and mods. ||| Vink dit vakje uit om ook opgeslagen spellen, gegevens en mods te verwijderen.
+Keep saves, data and mods ||| Opgeslagen spellen, gegevens en mods behouden
+Remove only bin\larp.exe? Other files in this custom folder are kept. ||| Alleen bin\larp.exe verwijderen? De overige bestanden in deze aangepaste map blijven behouden.
 Launcher updates ||| Launcher-updates
 Yes ||| Ja
 No ||| Nee
@@ -1032,7 +1078,7 @@ Pipeline / shared cache for Larpcity ||| Pipeline- / gedeelde cache voor Larpcit
 Pipeline / shared cache for Larp-AMD ||| Pipeline- / gedeelde cache voor Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Toon je Americas Launcher-status op Discord terwijl de launcher open is.
 Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Toon de naam van de actieve build op Discord terwijl een spel draait. Zet dit uit om alleen GTA VI te tonen.
-The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| Het originele CNF-bestand wordt als virus gemarkeerd door een false positive. Het is eigenlijk veilig, maar je moet de blokkering handmatig verwijderen in Windows Defender
+If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| Als Windows-beveiliging een waarschuwing geeft voor Original CNF, laat het bestand dan geblokkeerd. Controleer de downloadbron en vraag de beheerders van de runner om de melding te beoordelen voordat je het uitvoert.
 Mods for CNF may not work yet. This has not been tested. ||| Mods voor CNF werken misschien nog niet. Dit is niet getest.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. De launcher maakt hem aan als hij ontbreekt. De map kan hier niet worden gewijzigd.
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. De titel-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
@@ -1043,7 +1089,9 @@ Play Series X ||| Speel Series X
 The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| De GitHub-adressen van de runners staan hier. Klik op een runner om de pagina in je browser te openen.
 Which runner's saves do you want to bring back? ||| Van welke runner wil je de opslag terugzetten?
 There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Er is nog geen saves.old-back-up om terug te zetten. Een back-up wordt de eerste keer gemaakt als je op Installeren drukt.
-Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Opnieuw opslaan zet de opslag van vóór Installeren terug voor: {0}. De huidige opslagmap wordt verwijderd. Doorgaan?
+Restore the original saves for {0}? ||| Oorspronkelijke opgeslagen spellen voor {0} herstellen?
+The oldest backup is from {0}. ||| De oudste back-up is van {0}.
+Your current saves will move to saves.replaced and replace any previous copy there. ||| Je huidige opgeslagen spellen worden verplaatst naar saves.replaced en vervangen daar een eventuele eerdere kopie.
 Re-Saved: {0}. ||| Opnieuw opgeslagen: {0}.
 Installed {0} into {1}. ||| {0} geïnstalleerd in {1}.
 Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| Start {0} eerst één keer, zodat de opslagmap (data\<TITLE_ID>\saves) wordt aangemaakt. Er is hier niets geïnstalleerd.
@@ -1054,6 +1102,8 @@ Wait until CNF has finished. ||| Wacht tot CNF klaar is.
 Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Stel eerst de spelmap in bij Instellingen. game-dir.txt wordt daarmee geschreven.
 Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Installeren downloadt larp.zip, pakt die uit en schrijft game-dir.txt met je spelmap. Spelen start series-s.cmd of series-x.cmd.
 Downloads the newest larp.zip. ||| Downloadt de nieuwste larp.zip.
+Different build ||| Andere build
+Installed build: {0}. Use Install to switch to {1}. ||| Geïnstalleerde build: {0}. Klik op Installeren om naar {1} te wisselen.
 Install save ||| Opslag installeren
 (applied) ||| (toegepast)
 This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| Dit verwijdert victory.exe en de hele map {0}, inclusief de instellingen, cache en opslag. Doorgaan?
@@ -1158,6 +1208,21 @@ No World Smith Trainer VI release with a worldsmith.dll was found. ||| Geen Worl
 •  Larp-AMD ||| •  Larp-AMD
 Original CNF save folder ||| Opslagmap Originele CNF
 Larpcity (Community) save folder ||| Opslagmap Larpcity (Community)
+Phone photos ||| Telefoonfoto’s
+Export PNG ||| PNG exporteren
+No phone photos found. Choose the game's storage folder. ||| Geen foto’s gevonden. Kies de map storage van het spel.
+Cannot read this folder. Choose the game's storage folder. ||| Kan deze map niet lezen. Kies de map storage van het spel.
+Cannot read this photo. Try another file or refresh. ||| Kan de foto niet lezen. Probeer een ander bestand of vernieuw de lijst.
+Could not export. Choose a new PNG file name. ||| Exporteren mislukt. Kies een nieuwe PNG-bestandsnaam.
+The game may ignore files in the second saves folder. Back up both folders before making changes. ||| Het spel negeert mogelijk bestanden in de tweede map saves. Maak een reservekopie van beide mappen voordat je iets wijzigt.
+Gimzzy save folder ||| Opslagmap Gimzzy
+Not found yet. Start Gimzzy once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Nog niet gevonden. Start Gimzzy één keer zodat de map data\TITLE_ID\saves wordt aangemaakt, en druk daarna op Vernieuwen.
+Achievements ||| Prestaties
+Only IDs and progress recorded on this PC are available. ||| Alleen de ID’s en voortgang die op deze pc zijn vastgelegd, zijn beschikbaar.
+Recorded {0} · Completed {1} ||| Vastgelegd {0} · Voltooid {1}
+No local progress yet. LarpCity v1.3.1 and earlier do not record achievements. ||| Nog geen lokale voortgang. LarpCity v1.3.1 en eerdere versies houden geen prestaties bij.
+Some records could not be read. Check the data folder and refresh. ||| Sommige gegevens konden niet worden gelezen. Controleer de gegevensmap en vernieuw de lijst.
+Choose data folder ||| Gegevensmap kiezen
 Larp-AMD save folder ||| Opslagmap Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden in de CNF-Larp-Community-map: data\<TITLE_ID>\saves. De titel-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden in de CNF-Larp-AMD-map: data\<TITLE_ID>\saves. De titel-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
@@ -1198,7 +1263,6 @@ Open page ||| Pagina openen
 Installed ||| Geïnstalleerd
 Has its own page: Launch > {0} ||| Heeft een eigen pagina: Starten > {0}
 Settings on its own page ||| Instellingen op eigen pagina
-UI design by ||| UI-ontwerp door
 Open its page: settings, updates and the log. ||| Opent de eigen pagina: instellingen, updates en het logboek.
 Game Settings ||| Spelinstellingen
 # Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
@@ -1245,5 +1309,64 @@ The game folder does not exist: {0} ||| De gamemap bestaat niet: {0}
 The game exe does not exist: {0} ||| Het game-exe-bestand bestaat niet: {0}
 Local folder... ||| Lokale map...
 Use a local source folder instead of a GitHub URL: nothing is downloaded, updated or checked. ||| Gebruik een lokale bronmap in plaats van een GitHub-adres: er wordt niets gedownload, bijgewerkt of gecontroleerd.
+# Portwatch Mods
+Browse Portwatch mods ||| Portwatch-mods bekijken
+Portwatch Mods ||| Portwatch-mods
+Search mods or creators ||| Zoek mods of makers
+All categories ||| Alle categorieën
+Most liked ||| Meeste likes
+Newest ||| Nieuwste
+Mod menus ||| Modmenu’s
+Script hooks ||| Scripthooks
+Graphics ||| Beeld
+Fun ||| Plezier
+Multiplayer ||| Multiplayer
+Launchers ||| Launchers
+Other ||| Overig
+Choose a runner ||| Kies een runner
+No eligible runners ||| Geen geschikte runners
+Only reported working ||| Alleen mods die volgens gebruikers werken
+Creator’s page ↗ ||| Pagina van de maker ↗
+Compatibility ||| Compatibiliteit
+Positive reports / total reports ||| Positieve meldingen / alle meldingen
+No compatibility reports yet. ||| Nog geen meldingen over compatibiliteit.
+Reported working ||| Werkt volgens gebruikers
+No reports for this runner. Check compatibility with the creator. ||| Geen meldingen voor deze runner. Vraag de maker naar de compatibiliteit.
+Compatibility is uncertain. Check the creator’s instructions. ||| Compatibiliteit onzeker. Lees de instructies van de maker.
+Choose a runner in the built-in installer. ||| Kies een runner in het ingebouwde installatieprogramma.
+Follow the creator’s setup instructions for this project. ||| Volg de installatie-instructies van de maker.
+Install a supported runner, then refresh. ||| Installeer een ondersteunde runner en vernieuw de lijst.
+Choose a runner to review the install. ||| Kies een runner om de installatie te controleren.
+Open installer ||| Installatieprogramma openen
+Review install ||| Installatie controleren
+View project ||| Project bekijken
+Review installation ||| Installatie controleren
+Only install mods from creators you trust. Mods can run code when you start the runner. ||| Installeer alleen mods van makers die je vertrouwt. Mods kunnen code uitvoeren wanneer de runner start.
+Files to add ||| Toe te voegen bestanden
+Existing files will not be replaced. ||| Bestaande bestanden worden niet vervangen.
+VIctory runners share their mods folder. ||| VIctory-runners delen hun modmap.
+No matching mods. Try a different search or filter. ||| Geen mods gevonden. Wijzig je zoekopdracht of filter.
+See the creator’s page for details. ||| Bekijk de pagina van de maker voor meer informatie.
+Loading Portwatch mods… ||| Portwatch-mods laden…
+Live reports are unavailable. Showing Portwatch’s published catalog. ||| Live meldingen zijn niet beschikbaar. Je ziet de gepubliceerde catalogus van Portwatch.
+Could not load the Portwatch catalog. ||| Kan de Portwatch-catalogus niet laden.
+Checking the latest release… ||| Nieuwste versie controleren…
+Choose the release file for your runner. ||| Kies het bestand voor je runner.
+Downloading and checking files… ||| Bestanden downloaden en controleren…
+Installing… ||| Installeren…
+Cancelled. ||| Geannuleerd.
+The request timed out. Try again. ||| De aanvraag duurde te lang. Probeer het opnieuw.
+No published release was found. Open the creator’s page. ||| Geen gepubliceerde versie gevonden. Open de pagina van de maker.
+No supported release file with a SHA-256 was found. Open the creator’s page. ||| Geen ondersteund bestand met SHA-256 gevonden. Open de pagina van de maker.
+This package needs a custom setup. Open the creator’s page for installation instructions. ||| Dit pakket vereist een speciale installatie. Lees de instructies op de pagina van de maker.
+The runner changed or is busy. Check the selection and try again. ||| De runner is gewijzigd of bezet. Controleer je keuze en probeer het opnieuw.
+This file already exists. No existing files will be replaced. ||| Dit bestand bestaat al. Bestaande bestanden worden niet vervangen.
+Install VISE with the required plugins in this runner first. ||| Installeer eerst VISE met de vereiste plug-ins in deze runner.
+This package needs ViceHook in the runner’s mods folder. ||| Dit pakket vereist ViceHook in de modmap van de runner.
+This ASI needs a single identifiable loader. Check the creator’s instructions for VISE or ViceHook. ||| Voor deze ASI moet precies één loader herkend worden. Lees de instructies van de maker voor VISE of ViceHook.
+The download does not match GitHub’s SHA-256. No files were installed. ||| De SHA-256 komt niet overeen met die van GitHub. Er zijn geen bestanden geïnstalleerd.
+GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub beperkt het aantal aanvragen. Probeer het later of open de pagina van de maker.
+This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| Deze runner heeft geen eigen modmap. Controleer de instellingen of lees de instructies van de maker.
+Wait for the current operation or game to finish. ||| Wacht tot de bewerking of het spel is afgelopen.
 """;
 }

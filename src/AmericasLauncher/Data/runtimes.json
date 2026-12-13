@@ -1,0 +1,382 @@
+[
+  {
+    "runner": "larpcity",
+    "files": [
+      {
+        "component": "FSR",
+        "path": "amd_fidelityfx_dx12.dll",
+        "sha256": "E2191D3C0828BE45EB8AFFD4E3EC0378F2293ADC345B772A7170EDCF3B021ECB"
+      },
+      {
+        "component": "FSR",
+        "path": "amd_fidelityfx_framegeneration_dx12.dll",
+        "sha256": "E6843252F58B0341A0D80F6A20BC0D840643EE95BC48C22CAC08745344577BB6"
+      },
+      {
+        "component": "FSR",
+        "path": "amd_fidelityfx_framegeneration_vk.dll",
+        "sha256": "D002DABFF8C5E71EAA715FC99438CD4DC81230262A7897B16BC402EFEC3498B4"
+      },
+      {
+        "component": "FSR",
+        "path": "amd_fidelityfx_upscaler_dx12.dll",
+        "sha256": "AAD4FCCCCB29084A655F9A4F9F613BD22C8C03FB4A0F8840148CC6543B4CCACE"
+      },
+      {
+        "component": "FSR",
+        "path": "amd_fidelityfx_upscaler_vk.dll",
+        "sha256": "4A7E895AF6E0B615D40A84D59EB8C2B1054AD91CDD0C739567940270D51BDAB7"
+      },
+      {
+        "component": "FSR",
+        "path": "amd_fidelityfx_vk.dll",
+        "sha256": "38A56A01FB3565C0757D9F5C1E4E69DE4B65E5F2E5769B323B200DC1F142BAB9"
+      },
+      {
+        "component": "XeSS",
+        "path": "libxell.dll",
+        "sha256": "D2030DCD694FDA8F2EC7E044B13E6DB8F0B56D4BA9113A5EFAD334E3F3DED8C7"
+      },
+      {
+        "component": "XeSS",
+        "path": "libxess.dll",
+        "sha256": "251659DD84A3E84DE67C886A4186E01F3ECA49B00641906FE38BB6B807E5D5B7"
+      },
+      {
+        "component": "XeSS",
+        "path": "libxess_dx11.dll",
+        "sha256": "C7CFE86F0C9D94E4FB3696D3CD5035E2BBB6A8B1B0572F8B7395A4CDFD0C625E"
+      },
+      {
+        "component": "XeSS",
+        "path": "libxess_fg.dll",
+        "sha256": "EC5E0C65E075570C6EDE72618BB666D0BE0C2E10B2EA9762C0FE8CB8E375AB27"
+      },
+      {
+        "component": "D3D12",
+        "path": "D3D12\\D3D12Core.dll",
+        "sha256": "70A6D47D335B4A15180544C01A35B84474522A369DC582D85FE057313A3AEAA0"
+      },
+      {
+        "component": "D3D12",
+        "path": "D3D12\\d3d12SDKLayers.dll",
+        "sha256": "3140822F550003D322B0A0681E0C40AF7364C561296A1D7EEB96B3258C9CD32D"
+      },
+      {
+        "component": "DLSS",
+        "path": "dlss\\NvLowLatencyVk.dll",
+        "sha256": "2A77DC3E1C724B7EEA5755BE0AE7423752E79A2459FAE72181A9F00E3507E5D6"
+      },
+      {
+        "component": "DLSS",
+        "path": "dlss\\nvngx_deepdvc.dll",
+        "sha256": "306556A9E64B90E9F94A6645C9425980A74A6EE47AE895BC10E3937EDFA77419"
+      },
+      {
+        "component": "DLSS",
+        "path": "dlss\\nvngx_dlss.dll",
+        "sha256": "D00B5B0AB29C3CA101B70C3A5ECB3A01B7EF33766A3383A28A18623083E6123E"
+      },
+      {
+        "component": "DLSSRR",
+        "path": "dlss\\nvngx_dlssd.dll",
+        "sha256": "B49435AE346F227FEAFE7BBE937D88277EA0EE7323975EC06488F377FDB46CEE"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\nvngx_dlssg.dll",
+        "sha256": "8D59D49B36410DD6B62FEF2503A5871D347415BD85D943FA0848563A95DD50C7"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\sl.common.dll",
+        "sha256": "38EEA3B4209AFC455636EA372B5933D65FCC13BECEC6C84D101DCFC4D8648F75"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\sl.deepdvc.dll",
+        "sha256": "2D493DCCFEFDC0580DEB85AFC65E70AE36ADF77C6DD3C745C60623D9B8AC54F9"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\sl.directsr.dll",
+        "sha256": "E3BBAF3E5EB906A63B3F00413C2D1C4C585AB3A2EE1946FCFA9EE2D804001C8E"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\sl.dlss.dll",
+        "sha256": "18871EEA87C90345DA97D8109FAA81EA7D5840E8D99B51B55B0E46CFA177F84E"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\sl.dlss_d.dll",
+        "sha256": "8DFF36FD063094EB1F659E8D4DCD52C7423859A9C4A3DF3796084C48412D60AC"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\sl.dlss_g.dll",
+        "sha256": "3ED9538DF724993BEA8A050195A6A78B9C8C8A566D5B05ADE477AAB3C390E90F"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\sl.interposer.dll",
+        "sha256": "B1D7395AEBD7B9722841D64DCF7433680020B6A8E421F851C16D5BA0C2182EDF"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\sl.nis.dll",
+        "sha256": "F9F3873C00E2737B22DF1BF7605D4FDC7978DBF2955DF4E152C5B52AADA13B79"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\sl.nvperf.dll",
+        "sha256": "DC5A820B97943C4D697A9DDEC59B0DCDE86ECADC093B401CF55980F7F89BE43B"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\sl.pcl.dll",
+        "sha256": "5698C38E722318681F215C9FE68E45B9BEDD51378ACC699D8EEE26E961E57770"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\sl.reflex.dll",
+        "sha256": "443577E869352436FF7EC8F4D9C90418D3E95368436CE219261E0F4F07A38122"
+      },
+      {
+        "component": "DLSS",
+        "path": "dlss\\development\\NvLowLatencyVk.dll",
+        "sha256": "2A77DC3E1C724B7EEA5755BE0AE7423752E79A2459FAE72181A9F00E3507E5D6"
+      },
+      {
+        "component": "DLSS",
+        "path": "dlss\\development\\nvngx_deepdvc.dll",
+        "sha256": "7A251B7B0A8477297D0145E7690EE513F616CDF0AD0B44A89A9E9D0E1CF2999C"
+      },
+      {
+        "component": "DLSS",
+        "path": "dlss\\development\\nvngx_dlss.dll",
+        "sha256": "90F2F70D4D48978E0314900E85EF2E74DC79113C0A4E6B9841A1E50A1BF2B940"
+      },
+      {
+        "component": "DLSSRR",
+        "path": "dlss\\development\\nvngx_dlssd.dll",
+        "sha256": "C81BBF920C5CC710CA07B304BA1994AB5F8B003892C8F1D07E411850480F2120"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\development\\nvngx_dlssg.dll",
+        "sha256": "B49508DE88B4C590A84F56128871D784CB87AAA2D32A0258F7786FFFAF837FDC"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\development\\sl.common.dll",
+        "sha256": "0EBD09BD8FE3ED12B08A40D38554EA7A63AE51D5FDECC4A60B9DAF785D9BBA4F"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\development\\sl.deepdvc.dll",
+        "sha256": "AED0DD0FD0BC316C958C954A446722015A9671D18449BD525638077B536FAC7E"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\development\\sl.directsr.dll",
+        "sha256": "863B11B61F94AD0385E329EB9F57CC852335B9F26BDC900445D0AF13563BF7DA"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\development\\sl.dlss.dll",
+        "sha256": "5217B86377B60A805C7ECC6E7FA31870C4458FDB5B499AA36EB93C0AAA75A4C6"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\development\\sl.dlss_d.dll",
+        "sha256": "4097D001B6E4CC653D7AD95D82A62700B0CCD82E9FF7C0F4E55EE299A8FC2283"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\development\\sl.dlss_g.dll",
+        "sha256": "281D7611A2F319A7F3590CD3E37937231E10A18FBE22B8712477C68D60FCCA49"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\development\\sl.imgui.dll",
+        "sha256": "A6881008A8F6DEEB23CD2BBD8B848A2A6BEDF6D9F633B43BD210C8047F338691"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\development\\sl.interposer.dll",
+        "sha256": "809FD5A595B52DAA57288F7AC94843B28F06A7E8E99F3F5DEA20CFD5FCEC94D5"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\development\\sl.nis.dll",
+        "sha256": "E0C03F661564122F37E96BE00939F561EF444542B1B5607F7944C580FC2CDB34"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\development\\sl.nvperf.dll",
+        "sha256": "35FF1CF6FC0E712F4A2778C8EB9A514D5AC739CF989C2CA967BD24CD0FDC3E3A"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\development\\sl.pcl.dll",
+        "sha256": "CE7F155B2D9406524D81E6B57DF3672F2101CABA22C5763C6F20448D62DDB873"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\development\\sl.reflex.dll",
+        "sha256": "1F80E052CADA9B2608FDD706AD0B2550B516AE3ADE8FCB48569A86810C17EA3D"
+      },
+      {
+        "component": "Streamline",
+        "path": "dlss\\development\\WinPixEventRuntime.dll",
+        "sha256": "0B71E83DBE737C51AB7345541A4914790962E9A9466B74C4C076FC4920A66A65"
+      },
+      {
+        "component": "FSR",
+        "path": "fsr\\amd_fidelityfx_framegeneration_dx12.dll",
+        "sha256": "E6843252F58B0341A0D80F6A20BC0D840643EE95BC48C22CAC08745344577BB6"
+      },
+      {
+        "component": "FSR",
+        "path": "fsr\\amd_fidelityfx_loader_dx12.dll",
+        "sha256": "E2191D3C0828BE45EB8AFFD4E3EC0378F2293ADC345B772A7170EDCF3B021ECB"
+      },
+      {
+        "component": "FSR",
+        "path": "fsr\\amd_fidelityfx_upscaler_dx12.dll",
+        "sha256": "AAD4FCCCCB29084A655F9A4F9F613BD22C8C03FB4A0F8840148CC6543B4CCACE"
+      }
+    ]
+  },
+  {
+    "runner": "vodka",
+    "files": [
+      {
+        "component": "SDL3",
+        "path": "SDL3.dll",
+        "sha256": "66844F10251CC1C10619ED5D8E4E3224F564900EE6D69BA87D63DE782ADDAE40"
+      },
+      {
+        "component": "D3D12",
+        "path": "D3D12\\D3D12Core.dll",
+        "sha256": "70A6D47D335B4A15180544C01A35B84474522A369DC582D85FE057313A3AEAA0"
+      },
+      {
+        "component": "DLSS",
+        "path": "dlss\\nvngx_dlss.dll",
+        "sha256": "D00B5B0AB29C3CA101B70C3A5ECB3A01B7EF33766A3383A28A18623083E6123E"
+      },
+      {
+        "component": "DLSSRR",
+        "path": "dlss\\nvngx_dlssd.dll",
+        "sha256": "B49435AE346F227FEAFE7BBE937D88277EA0EE7323975EC06488F377FDB46CEE"
+      },
+      {
+        "component": "DLSSINT8",
+        "path": "dlss-int8\\dlssg_sm86.dll",
+        "sha256": "898190FE1521027CD6B3A2A881A2558A993BE7DBF9C94EC90C6128E36F634A56"
+      },
+      {
+        "component": "DLSSINT8",
+        "path": "dlss-int8\\dlssg_sm86\\backend\\sm86_backend.dll",
+        "sha256": "2E73FF16DB16CF75BD9AECFDBE918520C112DB4595572602BAB0BE311E472FDB"
+      },
+      {
+        "component": "DLSSINT8",
+        "path": "dlss-int8\\dlssg_sm86\\kernels\\fg_kernels.dll",
+        "sha256": "1B98A185873EDEFBFAC0FBC2874B1DA85289B84C963D340F87C7CC5E7EAFF7B3"
+      },
+      {
+        "component": "DLSSINT8",
+        "path": "dlss-int8\\dlssg_sm86\\rr\\nvngx_dlssd.dll",
+        "sha256": "8BE37E0DA7A04852A84E45315F7D231CA59A3C3C71F6B4EA9680E883966B3CBF"
+      },
+      {
+        "component": "DLSSINT8",
+        "path": "dlss-int8\\dlssg_sm86\\rr\\rr_kernels.dll",
+        "sha256": "66450C1E516C8341323ADB95EB4B872B8165EE6BEC0EDC0C7919368C94D4CC7A"
+      },
+      {
+        "component": "DLSSINT8",
+        "path": "dlss-int8\\dlssg_sm86\\runtime\\nvngx_dlssg.dll",
+        "sha256": "CADEE1AA6DB3907BABDC3285DA2AEBC4553D92B89C38BA3EAE8ABD8BBA1BEA72"
+      },
+      {
+        "component": "DLSSINT8",
+        "path": "dlss-int8\\dlssg_sm86\\sr\\nvngx_dlss.dll",
+        "sha256": "858CCFF96360C3098DB9264CD6F13D04A027E09B6CE7AD5BBC297570E824B4F2"
+      },
+      {
+        "component": "DLSSINT8",
+        "path": "dlss-int8\\dlssg_sm86\\sr\\sr_kernels.dll",
+        "sha256": "DA77FB2EE39137145545511B68A179C85942B32615DDC615DCC4807A9C48801C"
+      },
+      {
+        "component": "FSR",
+        "path": "fsr\\amd_fidelityfx_framegeneration_dx12.dll",
+        "sha256": "E6843252F58B0341A0D80F6A20BC0D840643EE95BC48C22CAC08745344577BB6"
+      },
+      {
+        "component": "FSR",
+        "path": "fsr\\amd_fidelityfx_loader_dx12.dll",
+        "sha256": "E2191D3C0828BE45EB8AFFD4E3EC0378F2293ADC345B772A7170EDCF3B021ECB"
+      },
+      {
+        "component": "FSR",
+        "path": "fsr\\amd_fidelityfx_upscaler_dx12.dll",
+        "sha256": "AAD4FCCCCB29084A655F9A4F9F613BD22C8C03FB4A0F8840148CC6543B4CCACE"
+      },
+      {
+        "component": "MFG",
+        "path": "mfg\\MFGUnlocker.dll",
+        "sha256": "AE31D1D40AD47C017E7A61C94B40EE828475EBC544BF4A84711C70B7FA46DB7C"
+      },
+      {
+        "component": "Streamline",
+        "path": "streamline\\nvngx_dlssg.dll",
+        "sha256": "8D59D49B36410DD6B62FEF2503A5871D347415BD85D943FA0848563A95DD50C7"
+      },
+      {
+        "component": "Streamline",
+        "path": "streamline\\sl.common.dll",
+        "sha256": "38EEA3B4209AFC455636EA372B5933D65FCC13BECEC6C84D101DCFC4D8648F75"
+      },
+      {
+        "component": "Streamline",
+        "path": "streamline\\sl.dlss_g.dll",
+        "sha256": "3ED9538DF724993BEA8A050195A6A78B9C8C8A566D5B05ADE477AAB3C390E90F"
+      },
+      {
+        "component": "Streamline",
+        "path": "streamline\\sl.interposer.dll",
+        "sha256": "B1D7395AEBD7B9722841D64DCF7433680020B6A8E421F851C16D5BA0C2182EDF"
+      },
+      {
+        "component": "Streamline",
+        "path": "streamline\\sl.pcl.dll",
+        "sha256": "5698C38E722318681F215C9FE68E45B9BEDD51378ACC699D8EEE26E961E57770"
+      },
+      {
+        "component": "Streamline",
+        "path": "streamline\\sl.reflex.dll",
+        "sha256": "443577E869352436FF7EC8F4D9C90418D3E95368436CE219261E0F4F07A38122"
+      },
+      {
+        "component": "XeSS",
+        "path": "xess\\libxell.dll",
+        "sha256": "D2030DCD694FDA8F2EC7E044B13E6DB8F0B56D4BA9113A5EFAD334E3F3DED8C7"
+      },
+      {
+        "component": "XeSS",
+        "path": "xess\\libxess.dll",
+        "sha256": "251659DD84A3E84DE67C886A4186E01F3ECA49B00641906FE38BB6B807E5D5B7"
+      },
+      {
+        "component": "XeSS",
+        "path": "xess\\libxess_fg.dll",
+        "sha256": "EC5E0C65E075570C6EDE72618BB666D0BE0C2E10B2EA9762C0FE8CB8E375AB27"
+      }
+    ]
+  }
+]

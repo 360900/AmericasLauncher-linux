@@ -20,5 +20,6 @@ global using ImageSource = Avalonia.Media.IImage;
 global using DependencyObject = Avalonia.AvaloniaObject;
 global using DependencyProperty = Avalonia.AvaloniaProperty;
 global using Ellipse = Avalonia.Controls.Shapes.Ellipse;
+global using ButtonBase = Avalonia.Controls.Button;
 global using Avalonia.Data.Converters;
 global using Avalonia.Automation;

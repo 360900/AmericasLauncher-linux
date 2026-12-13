@@ -1,12 +1,17 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.Globalization;
 using System.IO;
+using System.Text.RegularExpressions;
 using AmericasLauncher.Services;
 
 namespace AmericasLauncher.Models;
 
 // The controls.ini identifiers name Xbox buttons. The labels describe the actions in the game's default pad layout.
-internal sealed record LarpCityBinding(string Key, string Label, string Modern, string Classic, params string[] Aliases);
+internal sealed record LarpCityBinding(string Key, string Label, string Modern, string Classic, params string[] Aliases)
+{
+    public string LegacyClassic { get; init; } = Classic;
+    public string ClassicFor(bool updatedFlightBindings) => updatedFlightBindings ? Classic : LegacyClassic;
+}
 
 internal sealed class LarpCityBindings
 {
@@ -42,14 +47,14 @@ internal sealed class LarpCityBindings
         new("headlights", "Headlights (in vehicle)", "none", "H"),
         new("left_stick_drag", "Puzzle drag: left stick (hold)", "none", "MOUSE4"),
         new("right_stick_drag", "Puzzle drag: right stick (R icon)", "none", "R, MOUSE5"),
-        new("flight_throttle_up", "Aircraft: throttle up / climb", "none", "NUMADD", "flightthrottleup"),
-        new("flight_throttle_down", "Aircraft: throttle down / descend", "none", "NUMSUBTRACT", "flightthrottledown"),
-        new("flight_yaw_left", "Aircraft: yaw left (X)", "none", "Q, NUM7", "flightyawleft"),
-        new("flight_yaw_right", "Aircraft: yaw right (B)", "none", "E, NUM9", "flightyawright"),
-        new("flight_pitch_down", "Aircraft: pitch forward (nose down)", "none", "W, NUM8", "flightpitchdown"),
-        new("flight_pitch_up", "Aircraft: pitch back (nose up)", "none", "S, NUM5", "flightpitchup"),
-        new("flight_roll_left", "Aircraft: roll left", "none", "A, NUM4", "flightrollleft"),
-        new("flight_roll_right", "Aircraft: roll right", "none", "D, NUM6", "flightrollright"),
+        new("flight_throttle_up", "Aircraft: throttle up / climb", "none", "W, NUMADD", "flightthrottleup") { LegacyClassic = "NUMADD" },
+        new("flight_throttle_down", "Aircraft: throttle down / descend", "none", "S, NUMSUBTRACT", "flightthrottledown") { LegacyClassic = "NUMSUBTRACT" },
+        new("flight_yaw_left", "Aircraft: yaw left (X)", "none", "A, NUM7", "flightyawleft") { LegacyClassic = "Q, NUM7" },
+        new("flight_yaw_right", "Aircraft: yaw right (B)", "none", "D, NUM9", "flightyawright") { LegacyClassic = "E, NUM9" },
+        new("flight_pitch_down", "Aircraft: pitch forward (nose down)", "none", "NUM8, I", "flightpitchdown") { LegacyClassic = "W, NUM8" },
+        new("flight_pitch_up", "Aircraft: pitch back (nose up)", "none", "NUM5, K", "flightpitchup") { LegacyClassic = "S, NUM5" },
+        new("flight_roll_left", "Aircraft: roll left", "none", "NUM4, J", "flightrollleft") { LegacyClassic = "A, NUM4" },
+        new("flight_roll_right", "Aircraft: roll right", "none", "NUM6, L", "flightrollright") { LegacyClassic = "D, NUM6" },
         new("flight_fire", "Aircraft: fire (RB)", "none", "SPACE, NUM0", "flightfire"),
         new("flight_gear", "Aircraft: landing gear (L3)", "none", "G", "flightgear"),
         new("melee", "Additional melee key (X)", "none", "none"),
@@ -60,11 +65,27 @@ internal sealed class LarpCityBindings
     ];
 
     private readonly Dictionary<string, string> entries = new(StringComparer.OrdinalIgnoreCase);
+    private readonly bool updatedFlightBindings;
     public string Profile { get; }
     public string? KeyboardDriving => entries.GetValueOrDefault("keyboard_driving");
 
-    public LarpCityBindings(IEnumerable<CnfIni.Row> rows)
+    public static bool HasUpdatedFlightBindings(string folder)
     {
+        try
+        {
+            var header = File.ReadLines(Path.Combine(folder, "BUILD.txt")).FirstOrDefault() ?? "";
+            var match = Regex.Match(header, @"^\s*(?:LarpCity|LARP)\s+v(\d+\.\d+\.\d+)(?=[\s(-]|$)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            return Version.TryParse(match.Groups[1].Value, out var version) && version >= new Version(1, 3, 0);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+    }
+
+    public LarpCityBindings(IEnumerable<CnfIni.Row> rows, bool updatedFlightBindings)
+    {
+        this.updatedFlightBindings = updatedFlightBindings;
         foreach (var row in rows.Where(r => r.Value.Length > 0)) entries[row.Key] = row.Value;
         var declared = entries.GetValueOrDefault("profile")?.ToLowerInvariant() switch
         {
@@ -76,7 +97,8 @@ internal sealed class LarpCityBindings
         var hasBindings = Actions.Any(action => Stored(action) != null);
         Profile = declared switch
         {
-            null or "classic" when !hasBindings || MatchesClassic() => "classic",
+            null or "classic" when !hasBindings || MatchesClassic(updatedFlightBindings)
+                || (updatedFlightBindings && MatchesClassic(false)) => "classic",
             null or "modern" when Actions.All(a => Equivalent(Stored(a) ?? a.Modern, a.Modern)) => "modern",
             _ => "custom"
         };
@@ -92,11 +114,11 @@ internal sealed class LarpCityBindings
         return entries.GetValueOrDefault(action.Key);
     }
 
-    private bool MatchesClassic()
+    private bool MatchesClassic(bool updatedFlight)
     {
         bool Matches(string cover, string jump, string melee, string drag) => Actions.All(a =>
         {
-            var expected = a.Key switch { "cover" => cover, "jump" => jump, "melee" => melee, "right_stick_drag" => drag, _ => a.Classic };
+            var expected = a.Key switch { "cover" => cover, "jump" => jump, "melee" => melee, "right_stick_drag" => drag, _ => a.ClassicFor(updatedFlight) };
             var added = a.Key.StartsWith("flight_", StringComparison.Ordinal) || a.Key is "left_stick_drag" or "right_stick_drag";
             return Equivalent(Stored(a) ?? (added ? expected : a.Modern), expected);
         });
@@ -104,7 +126,7 @@ internal sealed class LarpCityBindings
             || Matches("Q", "Mouse3, B", "none", "Mouse5") || Matches("Q", "none", "Mouse3, B", "Mouse5");
     }
 
-    public string Value(LarpCityBinding action) => Profile == "classic" ? action.Classic : Stored(action) ?? action.Modern;
+    public string Value(LarpCityBinding action) => Profile == "classic" ? action.ClassicFor(updatedFlightBindings) : Stored(action) ?? action.Modern;
 
     // Compare the binding map on disk before replacing a preset. Rebuild only its keys, preserving unrelated options and comments.
     public void Save(string file, string profile, LarpCityBinding? edit = null, string? value = null, Action? beforeReplace = null)
@@ -118,7 +140,7 @@ internal sealed class LarpCityBindings
         }
         CnfIni.Update(file, text =>
         {
-            var actual = new LarpCityBindings(CnfIni.Rows(text));
+            var actual = new LarpCityBindings(CnfIni.Rows(text), updatedFlightBindings);
             if (actual.Profile != Profile || Actions.Any(a => !Equivalent(actual.Value(a), Value(a))))
                 throw new IOException("Bindings changed on disk. Reopen the settings and try again.");
             if (edit != null && Equivalent(actual.Value(edit), value!)) return text;
@@ -135,7 +157,7 @@ internal sealed class LarpCityBindings
                 changes[action.Key] = action == edit ? value : profile switch
                 {
                     "modern" => null,
-                    "classic" => action.Classic == "none" && action.Modern == "none" ? null : action.Classic,
+                    "classic" => action.Classic == "none" && action.Modern == "none" ? null : action.ClassicFor(updatedFlightBindings),
                     _ => Value(action)
                 };
             }
@@ -251,7 +273,7 @@ internal sealed class LarpCityBindings
             if (Code(token) < 0 || token.Contains(';')) throw new ArgumentException("Enter a recognized key, record a key or mouse button, or enter none.");
     }
 
-    private static bool Equivalent(string left, string right)
+    internal static bool Equivalent(string left, string right)
     {
         static string Normalize(string token)
         {

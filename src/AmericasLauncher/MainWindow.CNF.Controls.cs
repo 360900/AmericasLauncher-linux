@@ -30,14 +30,21 @@ public partial class MainWindow
         }
         var active = ReadCnfRows(file);
         var samples = ReadCnfRows(example);
-        var bindings = new LarpCityBindings(active);
+        var updatedFlight = LarpCityBindings.HasUpdatedFlightBindings(folder);
+        void CheckBindingSave()
+        {
+            RequireGameClosed();
+            if (LarpCityBindings.HasUpdatedFlightBindings(folder) != updatedFlight)
+                throw new IOException("The installed LarpCity version changed. Reopen settings before saving bindings.");
+        }
+        var bindings = new LarpCityBindings(active, updatedFlight);
         var profile = LarpCitySettings.Choice("profile", "Controls profile",
             "Classic PC and Modern PC apply presets. Saving a changed binding switches to Custom and keeps the other bindings.",
             "classic", "modern", "custom");
         Action<string?>? refreshKeyboardDriving = null;
         AddChoice(tabs.For("profile"), profile, bindings.Profile, choice =>
         {
-            bindings.Save(file, choice, beforeReplace: RequireGameClosed);
+            bindings.Save(file, choice, beforeReplace: CheckBindingSave);
             LoadCnfSettings();
         }, out var showProfile);
 
@@ -48,8 +55,8 @@ public partial class MainWindow
             seen.UnionWith(action.Aliases);
             AddBinding(tabs.For(action.Key, "bindings"), action.Label, action.Key, bindings.Value(action), value =>
             {
-                bindings.Save(file, "custom", action, value, RequireGameClosed);
-                bindings = new LarpCityBindings(ReadCnfRows(file));
+                bindings.Save(file, "custom", action, value, CheckBindingSave);
+                bindings = new LarpCityBindings(ReadCnfRows(file), updatedFlight);
                 showProfile(bindings.Profile);
                 refreshKeyboardDriving?.Invoke(bindings.KeyboardDriving);
                 return bindings.Value(action);
@@ -85,7 +92,7 @@ public partial class MainWindow
                 expected = value.Length > 0 ? value : null;
             }
             var hint = key == "enabled" ? "Used when Input mode is Auto." : $"controls.ini ({key})";
-            var target = tabs.For(key, "bindings");
+            var target = tabs.For(key);
             if (LarpCitySettings.IsControlSwitch(key))
             {
                 (string, string)[] states = key == "vehicle_auto_center"
@@ -143,28 +150,33 @@ public partial class MainWindow
         buttons.Children.Add(BindingRecorder(multiple ? "Replace" : "Record", "Record a new binding.", token => box.Text = token));
         if (multiple)
             buttons.Children.Add(BindingRecorder("Add key", "Keep the current bindings and record another.", token => box.Text = LarpCityBindings.AddAlternative(box.Text, token)));
-        var reset = new Button
+        var revert = new Button
         {
-            Content = "Reset", ToolTip = "Discard edits and restore this binding’s last saved keys.", IsEnabled = false,
+            Content = "Revert edit", ToolTip = "Restore this binding’s last saved keys.", IsEnabled = false,
             Margin = new Thickness(0, 0, 4, 0), Padding = new Thickness(6, 2, 6, 2)
         };
-        buttons.Children.Add(reset);
-        box.TextChanged += (_, _) => reset.IsEnabled = box.Text != savedValue;
-        reset.Click += (_, _) =>
+        buttons.Children.Add(revert);
+        var apply = new Button { Content = "Apply", IsEnabled = false, Padding = new Thickness(6, 2, 6, 2) };
+        buttons.Children.Add(apply);
+        void UpdateButtons()
+        {
+            revert.IsEnabled = box.Text != savedValue;
+            apply.IsEnabled = revert.IsEnabled && !LarpCityBindings.Equivalent(box.Text, savedValue);
+        }
+        box.TextChanged += (_, _) => UpdateButtons();
+        revert.Click += (_, _) =>
         {
             box.Text = savedValue;
             CnfSettingsStatusText.Text = "Unsaved binding discarded.";
         };
-        var apply = new Button { Content = "Save", Padding = new Thickness(6, 2, 6, 2) };
-        buttons.Children.Add(apply);
         foreach (Button button in buttons.Children) NameCnfButton(button, caption);
         apply.Click += (_, _) => TryCnfSave(() =>
         {
-            var input = box.Text.Trim();
+            var input = (box.Text ?? "").Trim();
             LarpCityBindings.Validate(input);
             savedValue = save(input);
             box.Text = savedValue;
-            reset.IsEnabled = false;
+            UpdateButtons();
         });
     }
 

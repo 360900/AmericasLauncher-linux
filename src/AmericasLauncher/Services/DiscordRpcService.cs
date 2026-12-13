@@ -15,6 +15,7 @@ public static class DiscordRpcService
     private static Timestamps _timestamps = Timestamps.Now;
 
     public static bool IsEnabled { get; private set; }
+    public static bool ShowBuild { get; private set; } = true;
 
     public static void SetEnabled(bool enabled)
     {
@@ -30,6 +31,18 @@ public static class DiscordRpcService
             {
                 StopLocked();
             }
+        }
+    }
+
+    /// <summary>Controls whether the active build name ("Build: ...") is included in Discord Rich Presence.</summary>
+    public static void SetShowBuild(bool showBuild)
+    {
+        lock (_gate)
+        {
+            ShowBuild = showBuild;
+            if (!IsEnabled) return;
+            StartLocked();
+            ApplyPresenceLocked();
         }
     }
 
@@ -104,7 +117,8 @@ public static class DiscordRpcService
         if (!string.IsNullOrWhiteSpace(_currentBuild))
         {
             presence.Details = "GTA VI";
-            presence.State = "Build: " + _currentBuild;
+            if (ShowBuild)
+                presence.State = "Build: " + _currentBuild;
         }
         else
         {

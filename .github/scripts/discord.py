@@ -2,7 +2,7 @@
 """Posts to Discord from the GitHub workflows.
 
   discord.py push      one embed per commit of a push (author, title, description, link)
-  discord.py release   the release notes of the tag, as one embed, pinging the release notes role
+  discord.py release   the release notes of the tag (changes, then contributions), pinging the release notes role
 
 The webhook URL is read from DISCORD_WEBHOOK. Without it nothing is posted. With --dry-run the
 payloads are printed instead of sent. Standard library only.
@@ -22,11 +22,18 @@ ORANGE = 0xFF7A18
 
 RELEASE_NOTES_ROLE = "1581028102279139388"   # the Discord role pinged on each release
 
+PLATFORM = "Linux"
+DOWNLOAD_FILE = "AmericasLauncher-{tag}-linux-x64"   # plus .AppImage and .tar.gz, the assets release.yml uploads
+
 EMBED_TITLE_MAX = 256
 EMBED_DESCRIPTION_MAX = 4096
 COMMIT_DESCRIPTION_MAX = 1500
 RELEASE_NOTES_MAX = 3600   # leaves room for the download line in the 4096 of the description
+MESSAGE_EMBEDS_MAX = 6000   # Discord's limit on the text of all embeds of one message together
 EMBEDS_PER_MESSAGE = 10
+# The credits section of a release note ("Pull requests" and "Contributors" in older ones).
+CREDITS_HEADING = re.compile(r"^[#* ]*(contributions|pull requests|contributors?)[:* ]*$", re.IGNORECASE)
+MARKDOWN_LINK = re.compile(r"\[([^\]]+)\]\(https?://[^)\s]+\)")
 TRAILER = re.compile(r"^(co-authored-by|signed-off-by):", re.IGNORECASE)
 
 
@@ -66,7 +73,7 @@ def push_embeds(event, repository):
         embeds.append({
             "color": PINK,
             "author": {
-                "name": f"{author['name']} pushed to Linux",
+                "name": f"{author['name']} pushed to {PLATFORM}",
                 **({"url": f"https://github.com/{user}", "icon_url": f"https://github.com/{user}.png"} if user else {}),
             },
             "title": cut(title, EMBED_TITLE_MAX),
@@ -94,30 +101,86 @@ def table_to_code_block(notes):
     return "\n".join(out)
 
 
-def release_embed(tag, repository, notes_dir):
+TAGGED_LINE = re.compile(r"^- (?:(?P<area>[^:\[\]()`*]{1,34}): )?"
+                         r"(?P<kind>New|Security|Improved|Updated|Changed|Refactored|Fixed|Removed): (?P<text>.+)$")
+
+
+def tag_lines(notes):
+    """"- Area: Fixed: text" reads better as a label, the area in bold, then the sentence."""
+    out = []
+    for line in notes.splitlines():
+        match = TAGGED_LINE.match(line)
+        if match:
+            area = f"**{match['area']}:** " if match["area"] else ""
+            line = f"- `{match['kind']}` {area}{match['text'][0].upper()}{match['text'][1:]}"
+        out.append(line)
+    return "\n".join(out)
+
+
+def split_credits(notes):
+    """The changes, and the lines of the credits section. A list of names after the contributions is left out."""
+    changes, sections, current = [], {}, None
+    for line in notes.splitlines():
+        heading = CREDITS_HEADING.match(line.strip())
+        if heading:
+            current = sections.setdefault(heading.group(1).lower(), [])
+        elif line.startswith("#"):
+            current = None
+            changes.append(line)
+        elif current is None:
+            changes.append(line)
+        elif line.strip():
+            current.append(line)
+    credit = next((sections[name] for name in ("contributions", "pull requests", "contributors", "contributor")
+                   if sections.get(name)), [])
+    return "\n".join(changes).strip(), credit
+
+
+def cut_lines(text, limit, more):
+    """As many whole lines as fit, then where to read the rest."""
+    if len(text) <= limit:
+        return text
+    note = f"\n\n…and more: [full changelog]({more})"
+    text = text[:max(limit - len(note) - 4, 0)].rsplit("\n", 1)[0]   # the end of a line, never inside a link
+    if text.count("```") % 2:   # the cut fell inside a table: close its code block
+        text += "\n```"
+    return text + note
+
+
+def release_embeds(tag, repository, notes_dir):
     page = f"https://github.com/{repository}/releases/tag/{tag}"
-    download = f"https://github.com/{repository}/releases/download/{tag}/AmericasLauncher-{tag}-linux-x64"
+    download = f"https://github.com/{repository}/releases/download/{tag}/{DOWNLOAD_FILE.format(tag=tag)}"
     path = os.path.join(notes_dir, f"{tag}.md")
+    credit = []
     if os.path.isfile(path):
-        notes = table_to_code_block(open(path, encoding="utf-8").read().strip())
-        if len(notes) > RELEASE_NOTES_MAX:   # cut at the end of a line, never inside a link
-            notes = notes[:RELEASE_NOTES_MAX].rsplit("\n", 1)[0]
-            if notes.count("```") % 2:   # the cut fell inside a table: close its code block
-                notes += "\n```"
-            notes += f"\n\n…and more: [full changelog]({page})"
+        notes, credit = split_credits(open(path, encoding="utf-8").read().strip())
+        notes = table_to_code_block(tag_lines(notes))
     else:
         notes = f"No release notes for this version. See the [release page]({page})."
-    description = (
-        f"**Respect +** a new Linux build is ready.\n\n"
+    header = (
+        f"**Respect +** a new {PLATFORM} build is ready.\n\n"
         f"**Download:** [AppImage]({download}.AppImage) · [tar.gz]({download}.tar.gz)\n\n"
-        f"**What's new**\n{notes}")
-    return {
-        "color": ORANGE,
-        "title": f"🌴 MISSION PASSED · Americas Launcher {tag}",
-        "url": page,
-        "description": cut(description, EMBED_DESCRIPTION_MAX),
-        "footer": {"text": f"{repository} · Linux"},
-    }
+        f"**What's new**\n")
+    title = f"🌴 MISSION PASSED · Americas Launcher {tag}"
+    footer = f"{repository} · {PLATFORM}"
+
+    # The credits are always posted, in their own block, so only the change list is shortened. Their links are
+    # reduced to their text: names and PR numbers stay, and far more of the notes fits beside them.
+    second = None
+    if credit:
+        lines = "\n".join(MARKDOWN_LINK.sub(r"\1", line) for line in credit)
+        second = {"color": ORANGE, "title": "Contributions",
+                  "description": cut_lines(lines, EMBED_DESCRIPTION_MAX, page), "footer": {"text": footer}}
+
+    used = len(title) + len(header) + len(footer)
+    if second:
+        used += len(second["title"]) + len(second["description"]) + len(footer)
+    room = min(RELEASE_NOTES_MAX, EMBED_DESCRIPTION_MAX - len(header), MESSAGE_EMBEDS_MAX - used)
+    first = {"color": ORANGE, "title": title, "url": page, "description": header + cut_lines(notes, room, page)}
+    if second:
+        return [first, second]   # one footer, under the last block
+    first["footer"] = {"text": footer}
+    return [first]
 
 
 def main():
@@ -140,12 +203,12 @@ def main():
             return
         post(webhook, {"content": f"…and {hidden} more commits." if hidden else "", "embeds": embeds}, args.dry_run)
     else:
-        embed = release_embed(os.environ["GITHUB_REF_NAME"], repository, "release-notes")
+        embeds = release_embeds(os.environ["GITHUB_REF_NAME"], repository, "release-notes")
         # Only this one role can be pinged: a mention in the notes themselves still pings nobody.
         post(webhook, {
             "content": f"<@&{RELEASE_NOTES_ROLE}>",
             "allowed_mentions": {"roles": [RELEASE_NOTES_ROLE]},
-            "embeds": [embed],
+            "embeds": embeds,
         }, args.dry_run)
 
 

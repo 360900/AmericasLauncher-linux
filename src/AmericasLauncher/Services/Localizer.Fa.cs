@@ -21,6 +21,25 @@ Settings ||| تنظیمات
 Language ||| زبان
 A new launcher update is available ||| به‌روزرسانی جدیدی برای لانچر در دسترس است
 Questions & Requests? ||| پرسش یا درخواستی دارید؟
+Collapse menu ||| جمع کردن منو
+Expand menu ||| باز کردن منو
+General ||| عمومی
+Library ||| کتابخانه
+More ||| بیشتر
+Show runner pages ||| نمایش صفحه‌های رانرها
+Hide runner pages ||| پنهان کردن صفحه‌های رانرها
+Latest ||| جدیدترین
+Contributors ||| مشارکت‌کنندگان
+release ||| نسخه
+releases ||| نسخه
+Newer ||| جدیدتر
+Older ||| قدیمی‌تر
+change ||| تغییر
+changes ||| تغییر
+areas ||| بخش
+fix ||| رفع اشکال
+fixes ||| رفع اشکال
+Fix ||| رفع اشکال
 Click here ||| اینجا کلیک کنید
 Rename this runner ||| تغییر نام این اجراکننده
 Launch options for this runner ||| گزینه‌های اجرای این اجراکننده
@@ -38,6 +57,8 @@ Install / Update ||| نصب / به‌روزرسانی
 ⚙  Build ||| ⚙  ساخت
 Build the source that is already downloaded. The source is not updated. ||| کد منبع دریافت‌شده را می‌سازد. کد منبع به‌روزرسانی نمی‌شود.
 ▶  Launch Game ||| ▶  اجرای بازی
+Ultrawide (native) ||| فوق عریض (وضوح اصلی)
+Start maximized ||| شروع با پنجرهٔ بزرگ‌شده
 Emulator version: - ||| نسخهٔ شبیه‌ساز: -
 Emulator version: not installed ||| نسخهٔ شبیه‌ساز: نصب نشده
 Emulator version: unknown ||| نسخهٔ شبیه‌ساز: نامشخص
@@ -82,6 +103,33 @@ Planned / Future Updates ||| برنامه‌ها / به‌روزرسانی‌ه�
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  اجراکنندهٔ Kelvaroq اضافه خواهد شد. توسعه‌دهندهٔ آن هنوز مشغول ساختش است و پس از انتشار به اینجا اضافه می‌شود.
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  از به‌روزرسانی اجراکننده‌ها پشتیبانی خواهد شد و لانچر نیز با آن‌ها به‌روز نگه داشته می‌شود.
 Release Notes ||| یادداشت‌های انتشار
+Record run ||| ثبت اجرا
+Frame count ||| تعداد فریم‌ها
+Slowest {0} · FPS ||| کندترین {0} · FPS
+Measure performance ||| سنجش عملکرد
+Use the same route and settings. FPS is based on PresentMon intervals. ||| از مسیر و تنظیمات یکسان استفاده کنید. نرخ فریم از فاصله‌های PresentMon به دست می‌آید.
+Import CSV ||| ورود CSV
+Copy report ||| کپی گزارش
+Export JSON ||| خروجی JSON
+Clear results ||| پاک کردن نتایج
+Average FPS ||| میانگین نرخ فریم
+Duration (s) ||| مدت (ثانیه)
+Swap chains ||| زنجیره‌های نمایش
+Start a game or import a PresentMon CSV. ||| بازی را شروع کنید یا فایل CSV از PresentMon وارد کنید.
+Run this PresentMon console? Capture starts after 5 seconds. ||| این کنسول PresentMon اجرا شود؟ ثبت پس از ۵ ثانیه آغاز می‌شود.
+Reports include measurements only. ||| گزارش‌ها فقط شامل اندازه‌گیری‌ها هستند.
+Capture failed. Check the game and PresentMon. ||| ثبت ناموفق بود. بازی و PresentMon را بررسی کنید.
+Choose a CSV for one process with MsBetweenPresents. ||| یک CSV برای یک فرایند با ستون MsBetweenPresents انتخاب کنید.
+Report copied. ||| گزارش کپی شد.
+Copy or save log ||| کپی یا ذخیرهٔ گزارش
+Copy log ||| کپی گزارش
+Save log ||| ذخیرهٔ گزارش
+Log copied. ||| گزارش کپی شد.
+Common paths are hidden. Remove any remaining personal details before sharing. ||| مسیرهای رایج پنهان شده‌اند. پیش از اشتراک‌گذاری، سایر اطلاعات شخصی را حذف کنید.
+Apply ||| اعمال
+Vodka in Larp Based ||| Vodka در Larp Based
+Gimzzy in Larp Based ||| Gimzzy در Larp Based
+Not every runtime is required to run the game. You can download only the ones you need. ||| برای اجرای بازی به همهٔ مؤلفه‌ها نیاز ندارید. فقط موارد موردنیاز را دانلود کنید.
 Buy me a coffee ||| مهمانم کنید به یک قهوه
 Runner: {0}. Check Update, Build, then Play. ||| اجراکننده: {0}. ابتدا به‌روزرسانی را بررسی کنید، سپس بسازید و بازی کنید.
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| یک بار اجراکننده و تنظیماتش را انتخاب کنید؛ پس از آن کافی است به‌روزرسانی را بررسی کنید، بسازید و بازی کنید.
@@ -108,6 +156,9 @@ Darner: DLSS settings ||| Darner: تنظیمات DLSS
 {0}: Recommended settings & Launch options ||| {0}: تنظیمات پیشنهادی و گزینه‌های اجرا
 Save and finish setup ||| ذخیره و پایان راه‌اندازی
 Save and close ||| ذخیره و بستن
+New Custom Runner ||| اجراکنندهٔ دلخواه جدید
+{0}: settings ||| {0}: تنظیمات
+Add runner ||| افزودن اجراکننده
 Enter the GitHub URL of this Custom Runner first. ||| ابتدا نشانی GitHub این اجراکنندهٔ دلخواه را وارد کنید.
 Delete the Quick Play setup? Installed runners and their settings are kept. ||| تنظیمات اجرای سریع حذف شود؟ اجراکننده‌های نصب‌شده و تنظیمات آن‌ها باقی می‌مانند.
 Start a new setup? It replaces the current one. ||| راه‌اندازی جدید شروع شود؟ تنظیمات فعلی جایگزین می‌شوند.
@@ -231,6 +282,8 @@ Auto Update: OFF ||| به‌روزرسانی خودکار: خاموش
 Auto Update: ON ||| به‌روزرسانی خودکار: روشن
 Discord RPC: OFF ||| Discord RPC: خاموش
 Discord RPC: ON ||| Discord RPC: روشن
+Show Build: OFF ||| نمایش نام نسخه: خاموش
+Show Build: ON ||| نمایش نام نسخه: روشن
 Current version ||| نسخهٔ فعلی
 Current version: v{0} ||| نسخهٔ فعلی: v{0}
 Update Now ||| همین حالا به‌روزرسانی کن
@@ -238,8 +291,16 @@ Game Folder ||| پوشهٔ بازی
 Select Game Folder ||| انتخاب پوشهٔ بازی
 Game Executable ||| فایل اجرایی بازی
 Select Game Exe ||| انتخاب فایل اجرایی بازی
+In Settings, select the folder containing your game files. ||| در تنظیمات، پوشهٔ حاوی فایل‌های بازی را انتخاب کنید.
+In Settings, select the game's .exe file inside the Game Folder. ||| در تنظیمات، فایل ‎.exe بازی را از داخل پوشهٔ بازی انتخاب کنید.
+Use the folder containing this .exe as your new Game Folder? ||| پوشهٔ حاوی این فایل ‎.exe به‌عنوان پوشهٔ جدید بازی انتخاب شود؟
+Open Settings ||| باز کردن تنظیمات
 Custom Runners ||| اجراکننده‌های دلخواه
-Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| سه جایگاه برای اجراکننده‌های دلخواه شما. نشانی مخزن GitHub را بدون .git در انتها وارد کنید. نمونه: https://github.com/Marvisak/VIctory
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| اجراکننده‌هایی که از فهرست اجرا اضافه کرده‌اید. نشانی مخزن GitHub را بدون .git در انتها وارد کنید. نمونه: https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| نام و نشانی آن پاک می‌شود. فایل‌های نصب‌شده باقی می‌مانند.
+GitHub repository URL ||| نشانی مخزن GitHub
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| نمونه: https://github.com/Marvisak/VIctory (بدون .git در انتها)
+Progress and logs for {0} are on its page. ||| پیشرفت و گزارش‌های {0} در صفحه خودش است.
 Recommended Settings & Launch Options ||| تنظیمات پیشنهادی و گزینه‌های اجرا
 What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones. ||| پیشنهادهای پروژهٔ هر اجراکننده (کارت گرافیک را در صفحهٔ اجرا انتخاب کنید) و آرگومان‌ها و متغیرهای اضافی شما. تنظیمات شما بر مقادیر پیشنهادی اولویت دارند.
 Recommended settings ||| تنظیمات پیشنهادی
@@ -263,9 +324,11 @@ Copy these variables as NAME=value lines ||| کپی این متغیرها به�
 Remove all ||| حذف همه
 Remove every variable for this runner ||| حذف همهٔ متغیرهای این اجراکننده
 Storage & Cache ||| فضای ذخیره‌سازی و کش
-Installed runners, the pipeline / shader cache and custom folders. Cool Start resets everything. ||| اجراکننده‌های نصب‌شده، کش پایپ‌لاین و شیدر و پوشه‌های دلخواه. Cool Start همه‌چیز را بازنشانی می‌کند.
+Cool Start removes default builds and caches. Saves, mods and custom folders are kept. ||| شروع پاک، بیلدها و حافظه‌های نهان پیش‌فرض را حذف می‌کند. ذخیره‌های بازی، مادها و پوشه‌های سفارشی باقی می‌مانند.
+Remove the builds and caches listed below? ||| بیلدها و حافظه‌های نهان فهرست زیر حذف شوند؟
+This deletes files in these folders except data, saves and mods. Your local save exports, custom folders and game files are kept. ||| فایل‌های این پوشه‌ها به‌جز data و saves و mods حذف می‌شوند. خروجی ذخیره‌های محلی، پوشه‌های سفارشی و فایل‌های بازی باقی می‌مانند.
 Cool Start (Reset) ||| Cool Start (بازنشانی)
-Delete all runners, cache, and Americas Launcher local files to start fresh ||| حذف همهٔ اجراکننده‌ها، کش و فایل‌های محلی Americas Launcher برای شروع دوباره
+Review default builds and caches before deleting them ||| بیلدها و حافظه‌های نهان پیش‌فرض را پیش از حذف بررسی کنید
 Refresh Sizes ||| به‌روزرسانی اندازه‌ها
 Custom Directories ||| پوشه‌های دلخواه
 Runners Folder ||| پوشهٔ اجراکننده‌ها
@@ -282,7 +345,7 @@ Splits Install / Update into Update Source (downloads the runner with git, build
 Select Custom Runners Directory ||| پوشهٔ دلخواه اجراکننده‌ها را انتخاب کنید
 Select Custom Pipeline / Shader Cache Directory ||| پوشهٔ دلخواه کش پایپ‌لاین / شیدر را انتخاب کنید
 Select the game folder ||| پوشهٔ بازی را انتخاب کنید
-Select the game exe (Game.exe) ||| فایل اجرایی بازی (Game.exe) را انتخاب کنید
+Select the game exe (game_scarlett_master.exe) ||| فایل اجرایی بازی (game_scarlett_master.exe) را انتخاب کنید
 Recommended settings are disabled for Darner (the runner manages its own settings). ||| تنظیمات پیشنهادی برای Darner غیرفعال است؛ این اجراکننده تنظیمات خود را مدیریت می‌کند.
 GPU is set to Off — recommended settings are disabled. ||| کارت گرافیک روی «خاموش» است؛ تنظیمات پیشنهادی غیرفعال‌اند.
 This runner has no recommended settings. ||| این اجراکننده تنظیمات پیشنهادی ندارد.
@@ -461,7 +524,7 @@ PROFILE ||| پروفایل
 Quality ||| کیفیت
 RESOLUTION ||| وضوح تصویر
 Releases page ||| صفحهٔ نسخه‌ها
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| مستقل اجرا می‌شود. نصب، فایل zip مربوط به FoxHound را دریافت و استخراج می‌کند؛ «بازکردن FoxHound» فایل Foxhound.exe را اجرا می‌کند که پنجرهٔ تنظیمات خود را دارد (برای تنظیمات آن در بازی F1 را فشار دهید).
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| مستقل اجرا می‌شود. نصب، فایل zip مربوط به FoxHound را دریافت و استخراج می‌کند؛ «اجرای بازی» فایل Foxhound.exe را اجرا می‌کند که پنجرهٔ تنظیمات خود را دارد (برای تنظیمات آن در بازی F1 را فشار دهید).
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| پوشهٔ STREAMLINE (برای DLSS؛ پوشهٔ bin\x64 در Streamline SDK انویدیا)
 Series S (faster) ||| Series S (سریع‌تر)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| فایل Foxhound.exe را اجرا می‌کند. تنظیمات آن (وضوح تصویر، DLSS، پوشه‌ها و...) در پنجرهٔ خودش قرار دارند.
@@ -664,7 +727,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| اجرای ReVIctory
 Running... ||| در حال اجرا...
 Choose a ReVIctory release to download: ||| نسخه‌ای از ReVIctory را برای دریافت انتخاب کنید:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| نصب، فایل victory.exe را در پوشهٔ بازی دریافت می‌کند (در تنظیمات تعیین می‌شود). «اجرای ReVIctory» آن را شروع و «توقف» آن را متوقف می‌کند.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| نصب، فایل victory.exe را در پوشهٔ بازی دریافت می‌کند (در تنظیمات تعیین می‌شود). «اجرای بازی» آن را شروع و «توقف بازی» آن را متوقف می‌کند.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| ابتدا پوشهٔ بازی را در تنظیمات تعیین کنید. فایل victory.exe در آن دریافت می‌شود.
 Delete victory.exe in folder ||| حذف victory.exe در پوشه
 Delete everything about ReVIctory ||| حذف همهٔ داده‌های ReVIctory
@@ -682,6 +745,8 @@ Closest effort to playable ||| نزدیک‌ترین تلاش به نسخهٔ ق
 Deletes the victory.exe in the game folder. ||| فایل victory.exe را در پوشهٔ بازی حذف می‌کند.
 Deletes victory.exe and the revictory folder in %LOCALAPPDATA% (settings, cache, saves). ||| فایل victory.exe و پوشهٔ revictory را در %LOCALAPPDATA% حذف می‌کند (تنظیمات، کش و ذخیره‌های بازی).
 Downloads the newest larp.zip. ||| جدیدترین larp.zip را دریافت می‌کند.
+Different build ||| بیلد متفاوت
+Installed build: {0}. Use Install to switch to {1}. ||| بیلد نصب‌شده: {0}. برای تغییر به {1}، «نصب» را بزنید.
 Downloads the newest leila.exe into the folder you choose. ||| جدیدترین leila.exe را در پوشهٔ انتخابی شما دریافت می‌کند.
 Downloads the newest victory.exe. ||| جدیدترین victory.exe را دریافت می‌کند.
 F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 پنل عملکرد را نشان می‌دهد (نرخ و زمان فریم و حافظه)؛ F10 منوی تنظیمات را باز می‌کند: افزایش وضوح (DLSS یا FSR) با حالت و وضوح‌بخشی آن، تولید فریم (با DLSS یا FSR) و Reflex. تنظیمات برای اجرای بعدی حفظ می‌شوند.
@@ -723,7 +788,9 @@ Install "{0}" into: ||| نصب «{0}» در:
 VIctory Based Runners ||| اجراکننده‌های مبتنی بر VIctory
 Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| ابتدا {0} را یک بار اجرا کنید تا پوشهٔ ذخیرهٔ آن (data\<TITLE_ID>\saves) ساخته شود. چیزی در آنجا نصب نشده است.
 There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| هنوز نسخهٔ پشتیبان saves.old برای بازگردانی وجود ندارد. نخستین بار که «نصب» را بزنید نسخهٔ پشتیبان ساخته می‌شود.
-Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| «بازگردانی ذخیره» ذخیره‌های پیش از نصب را برای {0} بازمی‌گرداند. پوشهٔ ذخیرهٔ فعلی حذف می‌شود. ادامه می‌دهید؟
+Restore the original saves for {0}? ||| ذخیره‌های اصلی {0} بازیابی شوند؟
+The oldest backup is from {0}. ||| قدیمی‌ترین نسخهٔ پشتیبان مربوط به {0} است.
+Your current saves will move to saves.replaced and replace any previous copy there. ||| ذخیره‌های فعلی به saves.replaced منتقل می‌شوند و جای نسخهٔ قبلی موجود در آن پوشه را می‌گیرند.
 Re-Save failed: {0} ||| بازگردانی ذخیره ناموفق بود: {0}
 No releases with a leila.exe were found. ||| نسخه‌ای حاوی leila.exe پیدا نشد.
 Choose the folder for leila.exe (Leila sets up its game folder on first start) ||| پوشهٔ leila.exe را انتخاب کنید (Leila در اولین اجرا پوشهٔ بازی خود را تنظیم می‌کند)
@@ -1067,16 +1134,51 @@ Could not read the MFG Unlocker releases: {0} ||| خواندن انتشارها�
 No MFG Unlocker release with a zip was found. ||| هیچ انتشار MFG Unlocker با فایل zip پیدا نشد.
 Choose an MFG Unlocker version to download: ||| یک نسخهٔ MFG Unlocker برای دانلود انتخاب کنید:
 Install an older MFG Unlocker ||| نصب نسخهٔ قدیمی‌تر MFG Unlocker
-Delete winmm.dll from: {0}? Other mods are not touched. ||| winmm.dll از {0} حذف شود؟ سایر مودها تغییر نمی‌کنند.
+Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| MFGUnlocker.dll از {0} حذف شود؟ سایر مودها تغییر نمی‌کنند.
 Could not install MFG Unlocker: {0} ||| نصب MFG Unlocker ممکن نشد: {0}
 The zip has no MFGUnlocker.dll. ||| فایل zip شامل MFGUnlocker.dll نیست.
 (newest) ||| (جدیدترین)
+Select Version (+ Pre-Release) ||| انتخاب نسخه (همه)
+Stable Last ||| آخرین نسخهٔ پایدار
+Controller Navigation: ON ||| ناوبری با کنترلر: روشن
+Controller Navigation: OFF ||| ناوبری با کنترلر: خاموش
+Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| با کنترلر Xbox (XInput) در لانچر حرکت کنید: دکمه‌های جهت‌نما یا آنالوگ چپ برای حرکت، A برای انتخاب، B برای بازگشت، LB/RB برای تغییر صفحه. هنگام اجرای بازی متوقف می‌شود. کنترلرهای PlayStation از طریق Steam Input یا DS4Windows کار می‌کنند.
+Delete the selected local save. GitHub saves cannot be deleted. ||| ذخیره محلی انتخاب‌شده را حذف می‌کند. ذخیره‌های GitHub قابل حذف نیستند.
+Only local saves can be deleted. Saves from GitHub are not affected. ||| فقط ذخیره‌های محلی قابل حذف‌اند. ذخیره‌های GitHub تغییر نمی‌کنند.
+Delete this local save? This cannot be undone. ||| این ذخیره محلی حذف شود؟ این کار قابل بازگشت نیست.
+Could not delete the save: {0} ||| حذف ذخیره انجام نشد: {0}
+Deleted {0}. ||| {0} حذف شد.
+Quit ||| خروج
+Quit Americas Launcher? ||| از Americas Launcher خارج می‌شوید؟
+Game ||| بازی
+Runners & Storage ||| رانرها و فضای ذخیره‌سازی
+Check folders.txt and finish any pending folder move in Darner, then refresh. ||| فایل folders.txt را بررسی کنید و جابه‌جایی ناتمام پوشه را در Darner به پایان برسانید. سپس صفحه را تازه کنید.
+Check the Vodka data folder in Launch Options before managing saves. ||| پیش از مدیریت ذخیره‌ها، پوشهٔ داده‌های Vodka را در گزینه‌های اجرا بررسی کنید.
+Limit startup update checks to once every 10 hours ||| بررسی به‌روزرسانی هنگام شروع حداکثر هر ۱۰ ساعت یک‌بار
+Uninstall Darner… ||| حذف نصب Darner…
+Uninstall ReVIctory… ||| حذف نصب ReVIctory…
+Saves, data and mods are kept by default. ||| ذخیره‌ها، داده‌ها و مادها به‌طور پیش‌فرض حفظ می‌شوند.
+Delete only {0}? Other files are kept. ||| فقط {0} حذف شود؟ سایر فایل‌ها حفظ می‌شوند.
+Remove {0} and its local files? The game folder is kept. ||| {0} و فایل‌های محلی آن حذف شوند؟ پوشهٔ بازی حفظ می‌شود.
+Clear this box to also delete saves, data and mods. ||| برای حذف ذخیره‌ها، داده‌ها و مادها نیز علامت این گزینه را بردارید.
+Keep saves, data and mods ||| نگه‌داشتن ذخیره‌ها، داده‌ها و مادها
+Remove only bin\larp.exe? Other files in this custom folder are kept. ||| فقط bin\larp.exe حذف شود؟ سایر فایل‌های این پوشهٔ سفارشی حفظ می‌شوند.
+Launcher updates ||| به‌روزرسانی‌های لانچر
+Yes ||| بله
+No ||| خیر
+Folders ||| پوشه‌ها
+soon ||| به‌زودی
+Update Available ||| به‌روزرسانی موجود است
+Launcher Language ||| زبان لانچر
+Show Runners Name: ON ||| نمایش نام runner: روشن
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| هنگام اجرای بازی، نام runner را در Discord نشان می‌دهد. برای نمایش فقط GTA VI خاموش کنید.
 Pipeline / shared cache for CNF ||| Pipeline / کش مشترک CNF
 Pipeline / shared cache for Original CNF ||| Pipeline / کش مشترک Original CNF
 Pipeline / shared cache for Larpcity ||| Pipeline / کش مشترک Larpcity
 Pipeline / shared cache for Larp-AMD ||| Pipeline / کش مشترک Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| وقتی لانچر باز است، وضعیت Americas Launcher را در Discord نشان بده.
-The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| فایل Original CNF به‌اشتباه (false positive) ویروس تشخیص داده شده است. در واقع این فایل امن است. مسدودسازی آن را از طریق Defender به‌صورت دستی برطرف کنید.
+Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| هنگام اجرای بازی، نام نسخه فعال را در Discord نشان بده. برای نمایش فقط GTA VI این گزینه را خاموش کنید.
+If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| اگر امنیت Windows دربارهٔ Original CNF هشدار داد، فایل را مسدود نگه دارید. منبع دانلود را بررسی کنید و پیش از اجرا از نگه‌دارندگان اجراکننده بخواهید هشدار را بررسی کنند.
 Which runner's saves do you want to bring back? ||| ذخیره‌های کدام runner را می‌خواهید برگردانید؟
 Wait until CNF has finished. ||| صبر کنید تا CNF تمام شود.
 %LocalAppData%\CNF-Larp\cache ||| %LocalAppData%\CNF-Larp\cache
@@ -1104,7 +1206,7 @@ Larpcity (Community) Mods Folder ||| پوشهٔ مادهای Larpcity (Community
 The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| پوشهٔ مادها داخل پوشهٔ Community CNF-Larp. اگر نباشد، لانچر آن را می‌سازد. این پوشه اینجا قابل تغییر نیست.
 Larp-AMD Mods Folder ||| پوشهٔ مادهای Larp-AMD
 The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| پوشهٔ مادها داخل پوشهٔ Larp-AMD. اگر نباشد، لانچر آن را می‌سازد. این پوشه اینجا قابل تغییر نیست.
-Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| worldsmith.dll را در runnerهای انتخابی نصب می‌کند: Darner، VIctory Based Runners، Community CNF-Larp و Larp-AMD. Original CNF شامل نمی‌شود.
+Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Vodka, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| worldsmith.dll را در runnerهای انتخابی نصب می‌کند: Darner، VIctory Based Runners، Vodka، Community CNF-Larp و Larp-AMD. Original CNF شامل نمی‌شود.
 Choose a World Smith Trainer VI version to download: ||| یک نسخهٔ World Smith Trainer VI برای دانلود انتخاب کنید:
 Install an older World Smith Trainer VI ||| نصب نسخهٔ قدیمی‌تر World Smith Trainer VI
 Could not read the World Smith Trainer VI releases: {0} ||| خواندن نسخه‌های World Smith Trainer VI ممکن نشد: {0}
@@ -1114,6 +1216,21 @@ No World Smith Trainer VI release with a worldsmith.dll was found. ||| نسخه�
 •  Larp-AMD ||| •  Larp-AMD
 Original CNF save folder ||| پوشهٔ ذخیرهٔ CNF اصلی
 Larpcity (Community) save folder ||| پوشهٔ ذخیرهٔ CNF-Larp جامعه
+Phone photos ||| عکس‌های گوشی
+Export PNG ||| خروجی PNG
+No phone photos found. Choose the game's storage folder. ||| عکسی یافت نشد. پوشهٔ storage بازی را انتخاب کنید.
+Cannot read this folder. Choose the game's storage folder. ||| خواندن پوشه ممکن نیست. پوشهٔ storage بازی را انتخاب کنید.
+Cannot read this photo. Try another file or refresh. ||| عکس خوانده نشد. فایل دیگری را امتحان یا فهرست را تازه کنید.
+Could not export. Choose a new PNG file name. ||| خروجی ذخیره نشد. نام جدیدی برای فایل PNG انتخاب کنید.
+The game may ignore files in the second saves folder. Back up both folders before making changes. ||| ممکن است بازی فایل‌های پوشهٔ دوم saves را نادیده بگیرد. پیش از هر تغییری از هر دو پوشه نسخهٔ پشتیبان بگیرید.
+Gimzzy save folder ||| پوشهٔ ذخیرهٔ Gimzzy
+Not found yet. Start Gimzzy once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| هنوز پیدا نشده است. Gimzzy را یک بار اجرا کنید تا پوشهٔ data\TITLE_ID\saves ساخته شود، سپس «تازه‌سازی» را بزنید.
+Achievements ||| دستاوردها
+Only IDs and progress recorded on this PC are available. ||| فقط شناسه‌ها و میزان پیشرفت ثبت‌شده در این رایانه در دسترس است.
+Recorded {0} · Completed {1} ||| ثبت‌شده {0} · تکمیل‌شده {1}
+No local progress yet. LarpCity v1.3.1 and earlier do not record achievements. ||| هنوز پیشرفتی در این رایانه ثبت نشده است. نسخهٔ 1.3.1 و نسخه‌های قدیمی‌تر LarpCity دستاوردها را ثبت نمی‌کنند.
+Some records could not be read. Check the data folder and refresh. ||| خواندن برخی رکوردها ممکن نبود. پوشهٔ داده‌ها را بررسی و فهرست را تازه کنید.
+Choose data folder ||| انتخاب پوشهٔ داده‌ها
 Larp-AMD save folder ||| پوشهٔ ذخیرهٔ Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌طور خودکار در پوشهٔ CNF-Larp-Community پیدا می‌شود: data\<TITLE_ID>\saves. شناسهٔ بازی روی هر رایانه متفاوت است، بنابراین لانچر آن را برای شما پیدا می‌کند. پوشه را اینجا نمی‌توان تغییر داد.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌طور خودکار در پوشهٔ CNF-Larp-AMD پیدا می‌شود: data\<TITLE_ID>\saves. شناسهٔ بازی روی هر رایانه متفاوت است، بنابراین لانچر آن را برای شما پیدا می‌کند. پوشه را اینجا نمی‌توان تغییر داد.
@@ -1123,7 +1240,7 @@ original CNF build ||| نسخهٔ اصلی CNF
 Community CNF-Larp ||| CNF-Larp جامعه
 Larp-AMD ||| Larp-AMD
 Community Larp for AMD Gpu ||| Larp جامعه برای GPU مربوط به AMD
-Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install نسخهٔ nvidia-FULL یا amd-FULL را از github.com/gamingwithhomie/larp دانلود می‌کند، سپس configure.cmd را در لاگ زیر اجرا می‌کند. Play فایل series-s.cmd یا series-x.cmd را اجرا می‌کند.
+Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install نسخهٔ nvidia-FULL یا amd-FULL را از github.com/larpcity/larp دانلود می‌کند، سپس configure.cmd را در لاگ زیر اجرا می‌کند. Play فایل series-s.cmd یا series-x.cmd را اجرا می‌کند.
 Broken for now. It will be fixed later. ||| فعلاً خراب است. بعداً رفع خواهد شد.
 Please continue from the log below. ||| لطفاً از گزارش زیر ادامه دهید.
 Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| نصب، فایل larp.zip را دریافت و استخراج می‌کند و سپس configure.cmd را در گزارش زیر اجرا می‌کند. Play فایل series-s.cmd یا series-x.cmd را اجرا می‌کند.
@@ -1148,8 +1265,198 @@ Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID 
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| پوشهٔ مادها داخل پوشهٔ CNF-Larp. اگر نباشد لانچر آن را می‌سازد. پوشه را اینجا نمی‌توان تغییر داد.
 Export/Import ▾ ||| برون‌بری / درون‌ریزی ▾
 Export a save from this PC into a local zip, or import one back. ||| یک ذخیرهٔ بازی را از این رایانه به یک فایل ZIP محلی صادر کنید یا دوباره از یک فایل ZIP وارد کنید.
+%LocalAppData%\darner\cache ||| %LocalAppData%\darner\cache
+Add local folder ||| افزودن پوشه محلی
+CNF-Larp was copied to  ||| CNF-Larp در این مسیر کپی شد: 
+Change Console ||| تغییر کنسول
+Choose the Game Folder and the Game Executable in Settings first. ||| ابتدا پوشه بازی و فایل اجرایی بازی را در تنظیمات انتخاب کنید.
+Cool Start failed:  ||| Cool Start ناموفق بود: 
+Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh? ||| Cool Start همه ران‌نرهای نصب‌شده (Victory / XCL)، کش pipeline/shader را حذف کرده و فایل‌های محلی Americas Launcher را بازنشانی می‌کند.\n\nآیا مطمئن هستید که می‌خواهید از نو شروع کنید؟
+Could not check the release page:  ||| بررسی صفحه نسخه‌ها ممکن نشد: 
+Could not delete darner.exe:  ||| حذف darner.exe ممکن نشد: 
+Could not delete everything about ReVIctory:  ||| حذف کامل ReVIctory ممکن نشد: 
+Could not delete everything about darner:  ||| حذف کامل darner ممکن نشد: 
+Could not delete everything:  ||| حذف همه‌چیز ممکن نشد: 
+Could not delete victory.exe:  ||| حذف victory.exe ممکن نشد: 
+Could not install World Smith Trainer VI:  ||| نصب World Smith Trainer VI ممکن نشد: 
+Could not load the other releases from the release page:  ||| بارگذاری سایر نسخه‌ها از صفحه نسخه‌ها ممکن نشد: 
+Could not make the saves.old backup:  ||| ایجاد نسخه پشتیبان saves.old ممکن نشد: 
+Could not move CNF-Larp:  ||| انتقال CNF-Larp ممکن نشد: 
+Could not move everything:  ||| انتقال همه‌چیز ممکن نشد: 
+Could not move the file:  ||| انتقال فایل ممکن نشد: 
+Could not open browser:  ||| باز کردن مرورگر ممکن نشد: 
+Could not open the file:  ||| باز کردن فایل ممکن نشد: 
+Could not open the folder:  ||| باز کردن پوشه ممکن نشد: 
+Could not read the World Smith Trainer VI release page:  ||| خواندن صفحه نسخه‌های World Smith Trainer VI ممکن نشد: 
+Could not read the World Smith Trainer VI releases:  ||| خواندن نسخه‌های World Smith Trainer VI ممکن نشد: 
+Could not rename the folder to CNF-Larp:  ||| تغییر نام پوشه به CNF-Larp ممکن نشد: 
+Could not start darner.exe:  ||| اجرای darner.exe ممکن نشد: 
+Delete everything in the mods folder of  ||| حذف همه موارد پوشه mods این مسیر: 
+Delete worldsmith.dll from:  ||| حذف worldsmith.dll از: 
+Failed to delete Darner cache:  ||| حذف کش Darner ممکن نشد: 
+Failed to delete pipeline cache:  ||| حذف کش pipeline ممکن نشد: 
+Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌صورت خودکار در پوشه CNF-Larp پیدا شد: data\&lt;TITLE_ID&gt;\saves. شناسه عنوان در هر رایانه متفاوت است، بنابراین لانچر آن را برای شما پیدا می‌کند. این پوشه را اینجا نمی‌توان تغییر داد.
+Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌صورت خودکار در پوشه CNF-Larp-AMD پیدا شد: data\&lt;TITLE_ID&gt;\saves. شناسه عنوان در هر رایانه متفاوت است، بنابراین لانچر آن را برای شما پیدا می‌کند. این پوشه را اینجا نمی‌توان تغییر داد.
+Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌صورت خودکار در پوشه CNF-Larp-Community پیدا شد: data\&lt;TITLE_ID&gt;\saves. شناسه عنوان در هر رایانه متفاوت است، بنابراین لانچر آن را برای شما پیدا می‌کند. این پوشه را اینجا نمی‌توان تغییر داد.
+Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌صورت خودکار پیدا شد: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. شناسه عنوان در هر رایانه متفاوت است، بنابراین لانچر آن را برای شما پیدا می‌کند. این پوشه را اینجا نمی‌توان تغییر داد.
+Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌صورت خودکار پیدا شد: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. شناسه عنوان در هر رایانه متفاوت است، بنابراین لانچر آن را برای شما پیدا می‌کند. این پوشه را اینجا نمی‌توان تغییر داد.
+Install failed:  ||| نصب ناموفق بود: 
+Launch Options ||| گزینه‌های اجرا
+Move folder ||| انتقال پوشه
+New ||| جدید
+Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| هنوز پیدا نشد. یک بار CNF را اجرا کنید تا پوشه data\\TITLE_ID\\saves ساخته شود، سپس روی تازه‌سازی بزنید.
+Open this runner's GitHub page in your browser. ||| صفحه GitHub این ران‌نر را در مرورگر باز کنید.
+Please select the required information from the log. ||| لطفاً اطلاعات لازم را از گزارش انتخاب کنید.
+Re-Save brings back the saves from before Install for:  ||| Re-Save ذخیره‌های قبل از نصب را برای این موارد بازمی‌گرداند: 
+Re-Save failed:  ||| Re-Save ناموفق بود: 
+Setup completed. ||| نصب کامل شد.
+Some files could not be deleted:\n ||| برخی فایل‌ها حذف نشدند:\n
+Start  ||| شروع 
+Streamline folder (bin\\x64) ||| پوشه Streamline (bin\\x64)
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play. ||| نسخه کنسولی که اینجا انتخاب می‌کنید ذخیره می‌شود و اجراهای بعدی مستقیماً همان کنسول را راه‌اندازی می‌کنند. بعداً می‌توانید این گزینه را از تنظیمات بالا سمت راست Quick Play تغییر دهید.
+The folder must be named \ ||| نام پوشه باید \ باشد
+This deletes darner.exe and the whole folder  ||| این کار darner.exe و کل پوشه را حذف می‌کند: 
+This deletes victory.exe and the whole folder  ||| این کار victory.exe و کل پوشه را حذف می‌کند: 
+This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd. ||| این پوشه شبیه CNF-Larp نیست. پوشه‌ای را انتخاب کنید که bin\\larp.exe، series-s.cmd یا series-x.cmd در آن است.
+Wait until the CNF runner has finished, then delete it. ||| صبر کنید تا ران‌نر CNF کارش تمام شود، سپس آن را حذف کنید.
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| ذخیره فعلی شما در پوشه پشتیبانی به نام saves.old، کنار پوشه saves نگه داشته شد، برای: 
+Your own extra arguments and environment variables for each runner. ||| آرگومان‌ها و متغیرهای محیطی اضافی خودتان برای هر ران‌نر.
+darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe باید در پوشه‌ای دانلود شود که فایل‌های بازی و فایل exe بازی در آن قرار دارند 
+Adding OptiScaler will be available from the mod list. ||| افزودن OptiScaler از فهرست mods در دسترس خواهد بود.
+Easier setup: a getting-started guide will be added so new users can get going faster. ||| راه‌اندازی ساده‌تر: یک راهنمای شروع اضافه می‌شود تا کاربران جدید سریع‌تر شروع کنند.
+•  Larp-AMD in CNF ||| •  Larp-AMD در CNF
+•  Larpcity in CNF ||| •  Larpcity در CNF
+•  Original CNF in CNF ||| •  CNF اصلی در CNF
+Quick Play will be more useful and better looking. ||| Quick Play کاربردی‌تر و زیباتر خواهد شد.
+The Mods section will be improved and its mod list expanded. ||| بخش Mods بهبود می‌یابد و فهرست mods آن گسترش می‌یابد.
+Vodka, Larp-dilih and Gimzzy runners will be added. ||| ران‌نرهای Vodka، Larp-dilih و Gimzzy اضافه خواهند شد.
+Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| زبان جدیدی برای لانچر می‌خواهید؟ درخواست زبان خود را از طریق پیوند پرسش‌ها و درخواست‌ها در پایین سمت چپ بفرستید.
+Add Custom Runner ||| افزودن اجراکنندهٔ دلخواه
+Add to favourites ||| افزودن به علاقه‌مندی‌ها
+Remove from favourites ||| حذف از علاقه‌مندی‌ها
+Remove this custom runner? ||| این اجراکنندهٔ دلخواه حذف شود؟
+Open page ||| باز کردن صفحه
+Installed ||| نصب شده
+Has its own page: Launch > {0} ||| صفحهٔ جداگانهٔ خود را دارد: اجرا > {0}
+Settings on its own page ||| تنظیمات در صفحهٔ خودش
+Open its page: settings, updates and the log. ||| صفحهٔ آن را باز می‌کند: تنظیمات، به‌روزرسانی‌ها و گزارش.
+Game Settings ||| تنظیمات بازی
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| نسخه کنسولی که اینجا انتخاب می‌کنید ذخیره می‌شود و اجراهای بعدی مستقیماً همان کنسول را راه‌اندازی می‌کنند. بعداً می‌توانید این گزینه را از تنظیمات بالا سمت راست Quick Play تغییر دهید.
+# Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
+Open Vodka's GitHub page in your browser. ||| صفحهٔ GitHub مربوط به Vodka را در مرورگر باز می‌کند.
+Select Version ||| انتخاب نسخه
+Pick any GitHub release, pre-releases included. Its commit is downloaded and built. ||| هر نسخه‌ای از GitHub، از جمله پیش‌نسخه‌ها، را انتخاب کنید. کامیت آن دریافت و ساخته می‌شود.
+Checks whether a newer release or commit is available. ||| بررسی می‌کند که نسخه یا کامیت جدیدتری هست یا نه.
+New source is downloaded. Build it to get vodka.exe. ||| کد جدید دریافت شد. آن را بسازید تا vodka.exe به دست آید.
+First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| فقط در اجرای اول: Vodka شیدرها را کامپایل می‌کند — این کار ممکن است ده‌ها دقیقه طول بکشد (حدود ۳۰ تا ۴۰ دقیقه روی کارت ۱۶ گیگابایتی)؛ بارگذاری کند است، آن را نبندید. اگر بعد از کامپایل صفحه خاکستری یا بی‌حرکت ماند، یک بار در پنجرهٔ بازی Enter را بزنید.
+Larpcity in Larp Based ||| Larpcity در Larp Based
+Original CNF in Larp Based ||| CNF اصلی در Larp Based
+Larp-AMD in Larp Based ||| Larp-AMD در Larp Based
+Built from source (Stable or Select Version) ||| ساخته‌شده از کد (پایدار یا نسخهٔ انتخابی)
+Gimzzy - Based Larp-CNF Runner ||| Gimzzy - رانر Larp-CNF مبتنی بر Larp
+Vodka Mods Folder ||| پوشهٔ مادهای Vodka
+The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here. ||| پوشهٔ مادها داخل پوشهٔ Vodka (به‌طور پیش‌فرض ‎%LOCALAPPDATA%\larp\mods‎). Vodka در اجرای بعدی همهٔ فایل‌های ‎.dll و ‎.asi داخل آن را بارگذاری می‌کند. مادهای پوشهٔ mods کنار vodka.exe را هم بارگذاری می‌کند که اینجا نشان داده نمی‌شود. پوشه را اینجا نمی‌توان تغییر داد.
+Gimzzy Mods Folder ||| پوشهٔ مادهای Gimzzy
+The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here. ||| پوشهٔ مادها داخل پوشهٔ Gimzzy. لانچر آن را نمی‌سازد. پوشه را اینجا نمی‌توان تغییر داد.
+Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy هنوز مادها را بارگذاری نمی‌کند. فایل‌های این پوشه اثری ندارند.
+Pipeline / shared cache for Vodka ||| کش پایپ‌لاین / مشترک Vodka
+Interface size ||| اندازهٔ رابط کاربری
+# Catch-up for missing text
+Default (the game's saved setting) ||| پیش‌فرض (تنظیم ذخیره‌شدهٔ بازی)
+Game settings: to change the game's settings, press F10 in the game. ||| تنظیمات بازی: برای تغییر تنظیمات بازی، داخل بازی F10 را بزنید.
+Loads all DLLs in Darner's mods folder the next time the game starts. Only keep mods you trust in that folder. ||| در اجرای بعدی بازی همهٔ DLLهای پوشهٔ مادهای Darner را بارگذاری می‌کند. فقط مادهایی را که به آن‌ها اعتماد دارید در آن پوشه نگه دارید.
+Before you start the game, press Runtime and download the required files. ||| پیش از اجرای بازی، Runtime را بزنید و فایل‌های لازم را دریافت کنید.
+Coming soon ||| به‌زودی
+Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe. ||| فایل‌های Runtime (DLSS، Streamline، FSR، ...) را کنار vodka.exe دریافت می‌کند.
+Error fix ||| رفع خطا
+For Darner, enable mods when asked during install. You can also change Load mods under Game Settings → Other settings → Tools. Restart the game, then press F8. ||| برای Darner، هنگام نصب وقتی پرسیده شد مادها را فعال کنید. می‌توانید «بارگذاری مادها» را در تنظیمات بازی ← تنظیمات دیگر ← ابزارها هم تغییر دهید. بازی را دوباره اجرا کنید و سپس F8 را بزنید.
+Found automatically: %LOCALAPPDATA%\larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| به‌طور خودکار پیدا می‌شود: ‎%LOCALAPPDATA%\larp\data\<TITLE_ID>\saves‎. شناسهٔ عنوان در هر رایانه فرق دارد، پس لانچر آن را برایتان پیدا می‌کند. پوشه را اینجا نمی‌توان تغییر داد.
+Install Stable ||| نصب نسخهٔ پایدار
+Larp-dilih and Gimzzy runners will be added. ||| رانرهای Larp-dilih و Gimzzy اضافه خواهند شد.
+Load mods ||| بارگذاری مادها
+Open the LarpCity error guide ||| باز کردن راهنمای خطاهای LarpCity
+Runtime ||| Runtime
+The commit of the latest GitHub release (recommended). ||| کامیت آخرین نسخهٔ GitHub (پیشنهادی).
+Vodka (Inside of Launch page) ||| Vodka (داخل صفحهٔ اجرا)
+Vodka Save folder ||| پوشهٔ ذخیرهٔ Vodka
+# Play time
+Play time ||| زمان بازی
+No play time yet. It is counted from Play until the game closes. ||| هنوز زمان بازی ثبت نشده است. از زدن اجرا تا بسته شدن بازی شمرده می‌شود.
+{n0} h {n1} min ||| {n0} ساعت {n1} دقیقه
+{n0} h ||| {n0} ساعت
+{n0} min ||| {n0} دقیقه
+less than a minute ||| کمتر از یک دقیقه
+Played: {0} ||| بازی شده: {0}
+In all: {0} ||| در مجموع: {0}
+Running now ||| در حال اجرا
+Last played {0} ||| آخرین بازی {0}
+Played {0} this time, {1} in all. ||| این بار {0} بازی کردید، در مجموع {1}.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| اجرای سریع هنوز تنظیم نشده است. اول آن را در خانه تنظیم کنید.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} نصب نیست. اول آن را در صفحهٔ Larp Based نصب کنید.
+{0} is not installed. Install it in the launcher first. ||| {0} نصب نیست. اول آن را در لانچر نصب کنید.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| رانری به نام '{0}' وجود ندارد. از cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay یا شناسهٔ یک رانر (vodka، sandbar، ...) استفاده کنید.
 # Discord button
 Discord ||| Discord
 Join our Discord for support ||| برای دریافت پشتیبانی به Discord ما بپیوندید
+# Portwatch Mods
+Browse Portwatch mods ||| مرور مادهای Portwatch
+Portwatch Mods ||| مادهای Portwatch
+Search mods or creators ||| جستجوی ماد یا سازنده
+All categories ||| همهٔ دسته‌ها
+Most liked ||| محبوب‌ترین
+Newest ||| جدیدترین
+Mod menus ||| منوهای ماد
+Script hooks ||| هوک‌های اسکریپت
+Graphics ||| گرافیک
+Fun ||| سرگرمی
+Multiplayer ||| چندنفره
+Launchers ||| لانچرها
+Other ||| سایر
+Choose a runner ||| رانر را انتخاب کنید
+No eligible runners ||| رانر مناسبی پیدا نشد
+Only reported working ||| فقط مادهایی که کاربران تأیید کرده‌اند
+Creator’s page ↗ ||| صفحهٔ سازنده ↗
+Compatibility ||| سازگاری
+Positive reports / total reports ||| گزارش‌های مثبت / کل گزارش‌ها
+No compatibility reports yet. ||| هنوز گزارشی دربارهٔ سازگاری نیست.
+Reported working ||| طبق گزارش‌ها کار می‌کند
+No reports for this runner. Check compatibility with the creator. ||| برای این رانر گزارشی نیست. سازگاری را از سازنده بپرسید.
+Compatibility is uncertain. Check the creator’s instructions. ||| سازگاری قطعی نیست. راهنمای سازنده را بخوانید.
+Choose a runner in the built-in installer. ||| در نصب‌کنندهٔ داخلی یک رانر انتخاب کنید.
+Follow the creator’s setup instructions for this project. ||| راهنمای راه‌اندازی سازنده را دنبال کنید.
+Install a supported runner, then refresh. ||| یک رانر پشتیبانی‌شده نصب و فهرست را تازه‌سازی کنید.
+Choose a runner to review the install. ||| برای بررسی نصب یک رانر انتخاب کنید.
+Open installer ||| باز کردن نصب‌کننده
+Review install ||| بررسی نصب
+View project ||| مشاهدهٔ پروژه
+Review installation ||| بررسی نصب
+Only install mods from creators you trust. Mods can run code when you start the runner. ||| فقط مادهای سازندگان مورد اعتماد را نصب کنید. مادها ممکن است هنگام شروع رانر کد اجرا کنند.
+Files to add ||| فایل‌هایی که اضافه می‌شوند
+Existing files will not be replaced. ||| فایل‌های موجود جایگزین نمی‌شوند.
+VIctory runners share their mods folder. ||| رانرهای VIctory از یک پوشهٔ ماد مشترک استفاده می‌کنند.
+No matching mods. Try a different search or filter. ||| مادی پیدا نشد. جستجو یا فیلتر را تغییر دهید.
+See the creator’s page for details. ||| برای جزئیات به صفحهٔ سازنده بروید.
+Loading Portwatch mods… ||| در حال بارگیری مادهای Portwatch…
+Live reports are unavailable. Showing Portwatch’s published catalog. ||| گزارش‌های زنده در دسترس نیستند. فهرست منتشرشدهٔ Portwatch نمایش داده می‌شود.
+Could not load the Portwatch catalog. ||| بارگیری فهرست Portwatch ممکن نبود.
+Checking the latest release… ||| در حال بررسی آخرین نسخه…
+Choose the release file for your runner. ||| فایل نسخهٔ مناسب رانر خود را انتخاب کنید.
+Downloading and checking files… ||| در حال دانلود و بررسی فایل‌ها…
+Installing… ||| در حال نصب…
+Cancelled. ||| لغو شد.
+The request timed out. Try again. ||| مهلت درخواست تمام شد. دوباره تلاش کنید.
+No published release was found. Open the creator’s page. ||| نسخهٔ منتشرشده‌ای پیدا نشد. صفحهٔ سازنده را باز کنید.
+No supported release file with a SHA-256 was found. Open the creator’s page. ||| فایل پشتیبانی‌شده‌ای با SHA-256 پیدا نشد. صفحهٔ سازنده را باز کنید.
+This package needs a custom setup. Open the creator’s page for installation instructions. ||| این بسته به تنظیمات ویژه نیاز دارد. راهنمای نصب را در صفحهٔ سازنده ببینید.
+The runner changed or is busy. Check the selection and try again. ||| رانر تغییر کرده یا مشغول است. انتخاب را بررسی و دوباره تلاش کنید.
+This file already exists. No existing files will be replaced. ||| این فایل از قبل وجود دارد. فایل‌های موجود جایگزین نمی‌شوند.
+Install VISE with the required plugins in this runner first. ||| ابتدا VISE و افزونه‌های لازم را در این رانر نصب کنید.
+This package needs ViceHook in the runner’s mods folder. ||| این بسته در پوشهٔ مادهای رانر به ViceHook نیاز دارد.
+This ASI needs a single identifiable loader. Check the creator’s instructions for VISE or ViceHook. ||| این فایل ASI به یک بارگذار مشخص نیاز دارد. راهنمای سازنده دربارهٔ VISE یا ViceHook را بخوانید.
+The download does not match GitHub’s SHA-256. No files were installed. ||| مقدار SHA-256 با GitHub مطابقت ندارد. فایلی نصب نشد.
+GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub تعداد درخواست‌ها را محدود کرده است. بعداً تلاش کنید یا به صفحهٔ سازنده بروید.
+This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| این رانر پوشهٔ اختصاصی ماد ندارد. تنظیمات رانر یا راهنمای سازنده را بررسی کنید.
+Wait for the current operation or game to finish. ||| تا پایان عملیات فعلی یا خروج از بازی صبر کنید.
 """;
 }

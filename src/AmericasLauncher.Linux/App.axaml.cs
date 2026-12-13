@@ -23,8 +23,36 @@ public partial class App : Application
         };
         AppDomain.CurrentDomain.UnhandledException += (_, e) => ReportCrash(e.ExceptionObject as Exception);
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
-            desktop.MainWindow = new MainWindow();
+        {
+            if (PortableProblem() is { } problem)
+            {
+                var box = new Window { Title = "Americas Launcher", Width = 480, SizeToContent = Avalonia.Controls.SizeToContent.Height,
+                    Content = new Avalonia.Controls.TextBlock { Text = problem, Margin = new Avalonia.Thickness(24), TextWrapping = Avalonia.Media.TextWrapping.Wrap } };
+                box.Closed += (_, _) => desktop.Shutdown(1);
+                desktop.MainWindow = box;
+            }
+            else desktop.MainWindow = new MainWindow();
+        }
         base.OnFrameworkInitializationCompleted();
+    }
+
+    /// <summary>Portable mode needs a folder that takes files, and symbolic links for the Wine prefix (no FAT or exFAT).</summary>
+    private static string? PortableProblem()
+    {
+        if (!Services.Paths.IsPortable) return null;
+        try
+        {
+            Directory.CreateDirectory(Services.Paths.Root);
+            var link = Path.Combine(Services.Paths.Root, Path.GetRandomFileName());
+            File.CreateSymbolicLink(link, ".");
+            File.Delete(link);
+            return null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return Services.Localizer.T("Portable mode needs a writable folder on a Linux file system (not FAT or exFAT). Move the launcher there.")
+                + "\n\n" + Services.Paths.Root + "\n" + ex.Message;
+        }
     }
 
     private static void ReportCrash(Exception? ex)

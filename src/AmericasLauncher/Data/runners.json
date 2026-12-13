@@ -27,8 +27,7 @@
     ],
     "exe": "target\\release\\victory.exe",
     "launchArgs": "run \"{gameExe}\" --execute",
-    "notes": "Custom GitHub Repository",
-    "recommended": {}
+    "notes": "Custom GitHub Repository"
   },
   {
     "id": "custom2",
@@ -58,8 +57,7 @@
     ],
     "exe": "target\\release\\victory.exe",
     "launchArgs": "run \"{gameExe}\" --execute",
-    "notes": "Custom GitHub Repository",
-    "recommended": {}
+    "notes": "Custom GitHub Repository"
   },
   {
     "id": "custom3",
@@ -89,8 +87,7 @@
     ],
     "exe": "target\\release\\victory.exe",
     "launchArgs": "run \"{gameExe}\" --execute",
-    "notes": "Custom GitHub Repository",
-    "recommended": {}
+    "notes": "Custom GitHub Repository"
   },
   {
     "id": "xcl",
@@ -142,8 +139,7 @@
     "buildCommands": [],
     "exe": "",
     "launchArgs": "",
-    "notes": "Has its own page: Launch > Darner",
-    "recommended": {}
+    "notes": "Settings on its own page"
   },
   {
     "id": "cgbj",
@@ -349,33 +345,6 @@
     "recommended": {}
   },
   {
-    "id": "leila",
-    "name": "Leila",
-    "gitUrl": "https://github.com/tshadofr/Leila.git",
-    "dependencies": [
-      {
-        "name": "Git",
-        "wingetId": "Git.Git",
-        "check": "command:git"
-      },
-      {
-        "name": "Visual Studio Build Tools (C++)",
-        "wingetId": "Microsoft.VisualStudio.2022.BuildTools",
-        "check": "vsbuildtools",
-        "wingetOverride": "--wait --passive --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
-      },
-      {
-        "name": "Rust (rustup)",
-        "wingetId": "Rustlang.Rustup",
-        "check": "command:rustup"
-      }
-    ],
-    "buildCommands": [],
-    "exe": "leila.exe",
-    "launchArgs": "run \"{gameExe}\" --execute",
-    "notes": "Prebuilt: Install last or Install old downloads leila.exe. Nothing is built."
-  },
-  {
     "id": "sandbar",
     "name": "VIctory - SandBar",
     "gitUrl": "https://github.com/SandBar-developer/VIctory-SandBar.git",
@@ -397,9 +366,116 @@
         "check": "command:rustup"
       }
     ],
-    "buildCommands": [ "cargo build --release --locked -p victory" ],
+    "buildCommands": [
+      "cargo build --release --locked -p victory"
+    ],
     "exe": "target\\release\\victory.exe",
     "launchArgs": "play \"{gameExe}\"",
     "notes": "Built from source. Launch runs victory.exe play with your game exe. Console and GPU options are not used."
+  },
+  {
+    "id": "victory-bogdy",
+    "name": "VIctory-bogdy",
+    "gitUrl": "https://github.com/ByBogdy/victory-bogdy.git",
+    "branch": "engine/v1",
+    "dependencies": [
+      {
+        "name": "Git",
+        "wingetId": "Git.Git",
+        "check": "command:git"
+      },
+      {
+        "name": "Visual Studio Build Tools (C++)",
+        "wingetId": "Microsoft.VisualStudio.2022.BuildTools",
+        "check": "vsbuildtools",
+        "wingetOverride": "--wait --passive --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+      },
+      {
+        "name": "Rust (rustup)",
+        "wingetId": "Rustlang.Rustup",
+        "check": "command:cargo"
+      },
+      {
+        "name": "PowerShell 7",
+        "wingetId": "Microsoft.PowerShell",
+        "check": "command:pwsh"
+      }
+    ],
+    "buildCommands": [
+      "pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/BUILD_AMD.ps1 -CpuTarget generic"
+    ],
+    "exe": "target\\release\\victory.exe",
+    "launchArgs": "run \"{gameExe}\" --execute",
+    "notes": "Best with AMD (engine/v1)"
+  },
+  {
+    "id": "vodka",
+    "name": "Vodka",
+    "gitUrl": "https://github.com/skuza-oss/vodka",
+    "dependencies": [
+      {
+        "name": "Git",
+        "wingetId": "Git.Git",
+        "check": "command:git"
+      },
+      {
+        "name": "Visual Studio Build Tools (C++)",
+        "wingetId": "Microsoft.VisualStudio.2022.BuildTools",
+        "check": "vsbuildtools",
+        "wingetOverride": "--wait --passive --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+      },
+      {
+        "name": "Rust (rustup)",
+        "wingetId": "Rustlang.Rustup",
+        "check": "command:rustup"
+      }
+    ],
+    "buildCommands": [
+      "set \"RUSTFLAGS=-C target-cpu=x86-64-v3\"",
+      "cargo build --release --locked -p larp",
+      "if not exist \"target\\release\\shader-replace\" mkdir \"target\\release\\shader-replace\"",
+      "xcopy \"target\\shader-replace\" \"target\\release\\shader-replace\" /E /I /Y >NUL"
+    ],
+    "exe": "target\\release\\vodka.exe",
+    "launchArgs": "run \"{gameExe}\" --execute",
+    "notes": "Download the source and press Build, then you can play the game. First-time downloaders need to download the required files through Runtime after building.",
+    "recommended": {
+      "both": {
+        "summary": "Start environment for Vodka",
+        "env": [
+          {
+            "name": "LARP_NO_MODS",
+            "value": "0",
+            "desc": "Load the .dll and .asi mods (LARP_NO_MODS=1 turns them off)."
+          },
+          {
+            "name": "LARP_MFG_UNLOCKER",
+            "value": "{sourceDir}\\target\\release\\mfg\\MFGUnlocker.dll",
+            "desc": "Built-in MFG-Unlocker for DLSS Frame Generation (RTX 20/30/40)."
+          },
+          {
+            "name": "LARP_DLSS_PATH",
+            "value": "{sourceDir}\\target\\release\\dlss",
+            "desc": "NVIDIA DLSS files from the Runtime download."
+          },
+          {
+            "name": "LARP_STREAMLINE_DIR",
+            "value": "{sourceDir}\\target\\release\\streamline",
+            "desc": "NVIDIA Streamline files from the Runtime download."
+          },
+          {
+            "name": "LARP_FSR_PATH",
+            "value": "{sourceDir}\\target\\release\\fsr",
+            "desc": "AMD FidelityFX files from the Runtime download."
+          },
+          {
+            "name": "LARP_XESS_PATH",
+            "value": "{sourceDir}\\target\\release\\xess",
+            "desc": "Intel XeSS files from the Runtime download."
+          }
+        ]
+      }
+    },
+    "isNew": true
   }
 ]

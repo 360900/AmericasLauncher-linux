@@ -16,33 +16,89 @@ using Microsoft.Win32;
 
 namespace AmericasLauncher;
 
-// Export and Import of saves on this PC. A local save is a zip in %LOCALAPPDATA%\AmericasLauncher\saves named
+// Export and Import of saves on this PC. A local save is a zip in the launcher's saves folder named
 // saves.<name>.zip. It shows in the Auto Save list next to the GitHub saves, and Install takes it from there.
 public partial class MainWindow
 {
     private const string LocalSavePrefix = "saves.";
     private const string LocalSaveUrlPrefix = "file:";
 
-    private static string LocalSavesRoot => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AmericasLauncher", "saves");
+    private static string LocalSavesRoot => Path.Combine(Paths.Root, "saves");
 
     /// <summary>The local saves as Auto Save list items. The name is the zip name without "saves." and ".zip".</summary>
-    private static List<(string Name, string Url)> LocalSaveItems()
+    private List<(string Name, string Url)> LocalSaveItems()
     {
         var list = new List<(string Name, string Url)>();
-        if (!Directory.Exists(LocalSavesRoot)) return list;
-        foreach (var file in Directory.EnumerateFiles(LocalSavesRoot, LocalSavePrefix + "*.zip"))
+        try
         {
-            var stem = Path.GetFileNameWithoutExtension(file);
-            if (stem.Length <= LocalSavePrefix.Length) continue;
-            list.Add((stem[LocalSavePrefix.Length..], new Uri(file).AbsoluteUri));
+            LocalSaveArchive.CheckLibrary(LocalSavesRoot);
+            if (!Directory.Exists(LocalSavesRoot)) return list;
+            foreach (var file in new DirectoryInfo(LocalSavesRoot).EnumerateFiles(LocalSavePrefix + "*.zip"))
+            {
+                if ((file.Attributes & FileAttributes.ReparsePoint) != 0) continue;
+                var stem = Path.GetFileNameWithoutExtension(file.Name);
+                if (stem.Length <= LocalSavePrefix.Length) continue;
+                list.Add((stem[LocalSavePrefix.Length..], new Uri(file.FullName).AbsoluteUri));
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AutoSaveInfoText.Text = "Could not read local saves: " + ex.Message;
         }
         return list;
     }
 
-    private static string LocalSavePath(string url) => new Uri(url).LocalPath;
+    private static string LocalSavePath(AutoSaveItem save) =>
+        LocalSaveArchive.CheckedPath(LocalSavesRoot, save.Url, save.Archive);
 
     private void AutoSaveExportImport_Click(object sender, RoutedEventArgs e) => AutoSaveExportImportMenu.IsOpen = true;
+
+    /// <summary>Only saves made on this PC (Export or Import) can be deleted. Saves from GitHub are never touched.</summary>
+    private static bool IsLocalSave(AutoSaveItem save) => save.Url.StartsWith(LocalSaveUrlPrefix, StringComparison.OrdinalIgnoreCase);
+
+    private bool ConfirmLocalSaveRemoval(string path)
+    {
+        var win = NewDialog("Auto Save", 520, 230);
+        win.SizeToContent = SizeToContent.Height;
+        var delete = new Button { Content = "Delete", Style = (Style)FindResource("QuietDangerButton"),
+            Padding = new Thickness(18, 8, 18, 8), Margin = new Thickness(0, 0, 8, 0) };
+        var cancel = new Button { Content = "Cancel", Style = (Style)FindResource("SecondaryButton"),
+            Padding = new Thickness(18, 8, 18, 8), IsDefault = true, IsCancel = true };
+        delete.Click += (_, _) => win.DialogResult = true;
+        var location = Txt(path, 12, "Text.Secondary");
+        location.FlowDirection = FlowDirection.LeftToRight;
+        win.Content = DialogLayout(new UIElement[] { Txt("Delete this local save? This cannot be undone."),
+            new ScrollViewer { Content = location, MaxHeight = 140, VerticalScrollBarVisibility = ScrollBarVisibility.Auto } },
+            delete, cancel);
+        win.Loaded += (_, _) => cancel.Focus();
+        return win.ShowDialog() == true;
+    }
+
+    private void AutoSaveDelete_Click(object sender, RoutedEventArgs e)
+    {
+        if (_autoSaveBusy) return;
+        if (AutoSaveListBox.SelectedItem is not AutoSaveItem save || !IsLocalSave(save))
+        {
+            LocBox.Show("Only local saves can be deleted. Saves from GitHub are not affected.", "Auto Save", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        try
+        {
+            var path = LocalSavePath(save);
+            if (!ConfirmLocalSaveRemoval(path) || _autoSaveBusy) return;
+            LocalSaveArchive.Delete(LocalSavesRoot, save.Url, save.Archive);
+        }
+        catch (Exception ex)
+        {
+            RebuildAutoSaveList();
+            AutoSaveInfoText.Text = string.Format(Localizer.T("Could not delete the save: {0}"), ex.Message);
+            return;
+        }
+
+        AutoSaveInfoText.Text = string.Format(Localizer.T("Deleted {0}."), save.Name);
+        RebuildAutoSaveList();
+    }
 
     /// <summary>Export: pick a runner that is installed and has a saves folder, then zip that folder into the local saves.</summary>
     private async void AutoSaveExport_Click(object sender, RoutedEventArgs e)
@@ -94,6 +150,7 @@ public partial class MainWindow
         {
             await Task.Run(() =>
             {
+                LocalSaveArchive.CheckLibrary(LocalSavesRoot);
                 Directory.CreateDirectory(LocalSavesRoot);
                 WriteSaveZip(saves, zipPath);
             });
@@ -125,7 +182,7 @@ public partial class MainWindow
         cancel.Click += (_, _) => win.Close();
         win.Content = DialogLayout(new UIElement[]
         {
-            Txt("Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself.", 13, "#FACC15")
+            Txt("Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself.", 13, "Status.Attention")
         }, choose, cancel);
         win.ShowDialog();
         if (!proceed) return;
@@ -159,6 +216,7 @@ public partial class MainWindow
         {
             await Task.Run(() =>
             {
+                LocalSaveArchive.CheckLibrary(LocalSavesRoot);
                 Directory.CreateDirectory(LocalSavesRoot);
                 WriteSaveZip(folder, zipPath);
             });
@@ -181,16 +239,20 @@ public partial class MainWindow
     {
         var files = Directory.EnumerateFiles(saves, "*", SearchOption.AllDirectories).ToList();
         if (files.Count == 0) throw new InvalidDataException("The saves folder is empty.");
-        var temp = zipPath + ".tmp";
-        if (File.Exists(temp)) File.Delete(temp);
-        using (var zip = ZipFile.Open(temp, ZipArchiveMode.Create))
+        var temp = zipPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
         {
-            foreach (var file in files)
+            using (var zip = ZipFile.Open(temp, ZipArchiveMode.Create))
             {
-                var relative = Path.GetRelativePath(saves, file).Replace(Path.DirectorySeparatorChar, '/');
-                zip.CreateEntryFromFile(file, "saves/" + relative, CompressionLevel.Optimal);
+                foreach (var file in files)
+                {
+                    var relative = Path.GetRelativePath(saves, file).Replace(Path.DirectorySeparatorChar, '/');
+                    zip.CreateEntryFromFile(file, "saves/" + relative, CompressionLevel.Optimal);
+                }
             }
+            LocalSaveArchive.CheckLibrary(LocalSavesRoot);
+            File.Move(temp, zipPath);
         }
-        File.Move(temp, zipPath, true);
+        finally { if (File.Exists(temp)) File.Delete(temp); }
     }
 }

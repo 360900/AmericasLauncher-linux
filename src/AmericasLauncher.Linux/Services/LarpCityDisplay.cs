@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
+using AmericasLauncher.Models;
+
 namespace AmericasLauncher.Services;
 
 /// <summary>
@@ -10,8 +12,18 @@ internal sealed record LarpCityDisplay(string Id, string Device, string Name, bo
 {
     public static List<LarpCityDisplay> Connected() => [];
 
-    public static LarpCityDisplay? Select(List<LarpCityDisplay> displays, string? id) =>
-        displays.Find(d => string.Equals(d.Id, id, StringComparison.OrdinalIgnoreCase)) ?? displays.Find(d => d.DefaultOutput);
+    public static LarpCityMonitorSelection Select(List<LarpCityDisplay> displays, LarpCityHdr? hdr)
+    {
+        var runner = displays.Find(d => d.DefaultOutput);
+        var target = displays.Find(d => string.Equals(d.Id, hdr?.MonitorId, StringComparison.OrdinalIgnoreCase));
+        return new(target, runner, null);
+    }
 
     public bool PlaceWindow(IntPtr handle) => false;
+}
+
+internal sealed record LarpCityMonitorSelection(LarpCityDisplay? Target, LarpCityDisplay? RunnerDefault, string? FallbackNotice)
+{
+    public LarpCityDisplay? Effective => Target ?? RunnerDefault;
+    public string? HdrNotice => null;
 }

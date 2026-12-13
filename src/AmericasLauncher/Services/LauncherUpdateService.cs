@@ -28,6 +28,7 @@ public sealed record LauncherUpdateResult(
 /// version is then started with "--wait-pid &lt;pid&gt;"; once this process has exited it deletes the *.update-old files.
 /// The player's settings live in %LocalAppData%\AmericasLauncher, so the install folder only holds release files.
 /// Linux: the linux-x64 tar.gz is swapped in the same way; an AppImage is replaced by the new AppImage.
+/// Portable installs also keep their settings next to the launcher. Updates leave that folder and its marker alone.
 /// </summary>
 public sealed class LauncherUpdateService
 {
@@ -61,10 +62,20 @@ public sealed class LauncherUpdateService
     private static string? AppImage =>
         OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("APPIMAGE") is { Length: > 0 } a && File.Exists(a) ? a : null;
 
+    /// <summary>Where portable.txt and LauncherData go: next to the AppImage file (its contents are read-only), else next to the launcher.</summary>
+    public static string PortableDir => AppImage is { } image ? Path.GetDirectoryName(image)! : InstallDir;
+
     /// <summary>The end of this platform's release file name, as release.yml uploads it.</summary>
     private static string AssetSuffix => OperatingSystem.IsWindows() ? "-win-x64.zip"
         : AppImage != null ? "-linux-x64.AppImage" : "-linux-x64.tar.gz";
     private const string OldSuffix = ".update-old";
+    private const string StageSuffix = ".new";
+
+    private static void TryDelete(string path)
+    {
+        try { if (File.Exists(path)) File.Delete(path); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+    }
 
     /// <summary>"--wait-pid &lt;pid&gt;": the updated launcher waits for the old one to exit, then cleans up.</summary>
     public const string WaitPidArg = "--wait-pid";
@@ -79,6 +90,7 @@ public sealed class LauncherUpdateService
         return client;
     }
 
+    private static string DataDir => Paths.Root;
 
     /// <summary>The *.update-old files the last update left behind, deleted on the next start.</summary>
     private static string CleanupListPath => Path.Combine(Paths.Root, "update-cleanup.txt");
@@ -296,7 +308,12 @@ public sealed class LauncherUpdateService
     /// Downloads the release zip, checks it (size, SHA-256), swaps the files in place and starts the new version.
     /// The caller shuts the launcher down when this returns. On any failure the old version stays as it was.
     /// </summary>
-    public async Task DownloadAndApplyUpdateAsync(LauncherUpdateResult release, Action<string> onStatus, CancellationToken ct = default)
+    /// <param name="beforeInstall">
+    /// Awaited once the download is checked and unpacked, before any file of the install is touched. The caller waits
+    /// in it until the launcher can be closed, because the launcher restarts right after the files are swapped.
+    /// </param>
+    public async Task DownloadAndApplyUpdateAsync(LauncherUpdateResult release, Action<string> onStatus,
+        CancellationToken ct = default, Func<Task>? beforeInstall = null)
     {
         if (string.IsNullOrWhiteSpace(release.DownloadUrl))
             throw new InvalidOperationException("This release has no download yet.");
@@ -367,9 +384,12 @@ public sealed class LauncherUpdateService
             var newRoot = FindAppRoot(staging) ?? throw new InvalidDataException(
                 $"{ExeName} was not found in the download. The wrong platform file may have been downloaded. Please update manually.");
 
+            if (beforeInstall != null) await beforeInstall();
+
             onStatus("Installing update...");
-            await Task.Run(() => Apply(newRoot, InstallDir), ct);
-            restart = Path.Combine(InstallDir, ExeName);
+            var installDir = InstallDir;
+            await Task.Run(() => Apply(newRoot, installDir), ct);
+            restart = Path.Combine(installDir, ExeName);
         }
 
         onStatus("Restarting launcher...");
@@ -397,14 +417,53 @@ public sealed class LauncherUpdateService
     /// </summary>
     private static void Apply(string newRoot, string installDir)
     {
-        // (target, its *.update-old backup or null when the file is new) to roll back if a copy fails half way
-        var done = new List<(string Target, string? Old)>();
+        var sources = Directory.EnumerateFiles(newRoot, "*", SearchOption.AllDirectories).Where(source =>
+        {
+            var relative = Path.GetRelativePath(newRoot, source);
+            return !relative.Equals(Paths.PortableMarker, StringComparison.OrdinalIgnoreCase)
+                && !relative.StartsWith(Paths.PortableFolder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+        }).ToList();
+
+        var incomingList = Path.Combine(newRoot, "Data", "runners.json");
+        if (File.Exists(incomingList))
+        {
+            if (ConfigService.ParseRunners(File.ReadAllText(incomingList)) == null)
+                throw new InvalidDataException("The update contains an invalid runner list.");
+            // The new exe compares its own embedded copy with .shipped at startup and backs up edits only
+            // if the list changed. Swapping this file now would discard edits even on an unrelated update.
+            if (File.Exists(Path.Combine(installDir, "Data", "runners.json")))
+                sources.RemoveAll(p => p.Equals(incomingList, StringComparison.OrdinalIgnoreCase));
+        }
+
+        // Phase 1: copy every new file to "<target>.new" next to its target. The installed files are not touched here,
+        // so a crash in this phase leaves a working install (only stray .new files, removed below on the next run).
+        var staged = new List<string>();
         try
         {
-            foreach (var source in Directory.EnumerateFiles(newRoot, "*", SearchOption.AllDirectories))
+            foreach (var source in sources)
             {
                 var target = Path.Combine(installDir, Path.GetRelativePath(newRoot, source));
                 Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                var stage = target + StageSuffix;
+                File.Copy(source, stage, overwrite: true);
+                staged.Add(stage);
+                if (new FileInfo(source).Length != new FileInfo(stage).Length)
+                    throw new IOException($"The copy of {Path.GetFileName(source)} is incomplete.");
+            }
+        }
+        catch
+        {
+            foreach (var stage in staged) TryDelete(stage);
+            throw;
+        }
+
+        // Phase 2: swap them in. Each old file becomes *.update-old, so it can be put back if something fails.
+        var done = new List<(string Target, string? Old)>();
+        try
+        {
+            foreach (var source in sources)
+            {
+                var target = Path.Combine(installDir, Path.GetRelativePath(newRoot, source));
                 string? old = null;
                 if (File.Exists(target))
                 {
@@ -413,11 +472,13 @@ public sealed class LauncherUpdateService
                     File.Move(target, old);   // works for the running exe too
                 }
                 done.Add((target, old));
-                File.Copy(source, target);
+                File.Move(target + StageSuffix, target);
             }
+
         }
         catch
         {
+            foreach (var stage in staged) TryDelete(stage);
             for (var i = done.Count - 1; i >= 0; i--)
             {
                 var (target, old) = done[i];
@@ -467,6 +528,9 @@ public sealed class LauncherUpdateService
                 var left = new List<string>();
                 foreach (var file in File.ReadAllLines(CleanupListPath).Where(l => l.EndsWith(OldSuffix, StringComparison.OrdinalIgnoreCase)).Distinct())
                 {
+                    // A portable launcher may now be on a different drive or next to a different installation.
+                    if (!Path.IsPathFullyQualified(file) || !Path.GetFullPath(file).StartsWith(
+                            Path.TrimEndingDirectorySeparator(InstallDir) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) continue;
                     try { if (File.Exists(file)) File.Delete(file); }
                     catch (Exception e) when (e is IOException or UnauthorizedAccessException) { left.Add(file); }
                 }

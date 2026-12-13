@@ -17,9 +17,6 @@
 
     <Window.Resources>
         <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceInclude Source="avares://AmericasLauncher/Theme.axaml"/>
-            </ResourceDictionary.MergedDictionaries>
             <!-- Flat button in the launcher's colours -->
             <ControlTheme x:Key="PopupButton" TargetType="Button">
                 <Setter Property="Foreground" Value="{DynamicResource Text.OnAccent}"/>

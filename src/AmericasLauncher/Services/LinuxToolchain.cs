@@ -160,8 +160,15 @@ public static partial class Tools
         var arch = RuntimeInformation.OSArchitecture == Architecture.Arm64 ? "aarch64" : "x86_64";
         var init = Path.Combine(Path.GetTempPath(), "rustup-init");
         using (var http = Http())
-            await File.WriteAllBytesAsync(init, await http.GetByteArrayAsync(
-                $"https://static.rust-lang.org/rustup/dist/{arch}-unknown-linux-gnu/rustup-init", ct), ct);
+        {
+            var url = $"https://static.rust-lang.org/rustup/dist/{arch}-unknown-linux-gnu/rustup-init";
+            var bytes = await http.GetByteArrayAsync(url, ct);
+            // rust-lang.org publishes the file's SHA-256 beside it: nothing else is run.
+            var listed = (await http.GetStringAsync(url + ".sha256", ct)).Split(' ', '*', '\r', '\n')[0];
+            if (!listed.Equals(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)), StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("rustup-init does not match the SHA-256 rust-lang.org lists. It was not run.");
+            await File.WriteAllBytesAsync(init, bytes, ct);
+        }
         if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(init, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
         try { await ProcessRunner.RunAsync(init, "-y --no-modify-path --profile minimal --default-toolchain none", null, log, ct); }
         finally { File.Delete(init); }
@@ -174,7 +181,7 @@ public static partial class Tools
         using var http = Http();
         var url = await LatestAssetUrlAsync(http, "rust-cross/cargo-xwin", n => n.EndsWith($".{arch}-unknown-linux-musl.tar.gz", StringComparison.Ordinal), ct);
         Directory.CreateDirectory(Bin);
-        await using var gz = new GZipStream(await http.GetStreamAsync(url, ct), CompressionMode.Decompress);
+        await using var gz = new GZipStream(await DownloadCheck.DownloadAsync(http, url, ct), CompressionMode.Decompress);
         await using var tar = new TarReader(gz);
         while (await tar.GetNextEntryAsync(cancellationToken: ct) is { } entry)
         {
@@ -210,7 +217,7 @@ public static partial class Tools
                 n => n.StartsWith("linux_dxc_", StringComparison.Ordinal) && n.EndsWith(".tar.gz", StringComparison.Ordinal), ct);
             if (Directory.Exists(tmp)) Directory.Delete(tmp, true);
             Directory.CreateDirectory(tmp);
-            await using (var gz = new GZipStream(await http.GetStreamAsync(url, ct), CompressionMode.Decompress))
+            await using (var gz = new GZipStream(await DownloadCheck.DownloadAsync(http, url, ct), CompressionMode.Decompress))
                 await TarFile.ExtractToDirectoryAsync(gz, tmp, overwriteFiles: true, ct);
             if (Directory.Exists(DxcDir)) Directory.Delete(DxcDir, true);
             Directory.Move(tmp, DxcDir);
@@ -248,6 +255,14 @@ public static partial class Tools
     /// </summary>
     public static string BuildCommand(string command)
     {
+        // The two cmd lines runners.json uses to copy a folder next to the exe.
+        if (IfNotExistMkdirRegex().Match(command) is { Success: true } mkdir)
+            return $"mkdir -p \"{ExePath(mkdir.Groups[1].Value)}\"";
+        if (XcopyRegex().Match(command) is { Success: true } copy)
+        {
+            var to = ExePath(copy.Groups[2].Value);
+            return $"mkdir -p \"{to}\" && cp -r \"{ExePath(copy.Groups[1].Value)}/.\" \"{to}/\"";
+        }
         var rustup = RustupInstallRegex().Match(command);
         if (rustup.Success)
             return $"rustup toolchain install {rustup.Groups[1].Value}{rustup.Groups[2].Value} && rustup target add {Target} --toolchain {rustup.Groups[1].Value}";
@@ -279,4 +294,17 @@ public static partial class Tools
 
     [GeneratedRegex(@"^\s*cargo\s+(?:\+([\w.\-]+?)(?:-x86_64-pc-windows-msvc)?\s+)?build\b(.*)$")]
     private static partial Regex CargoBuildRegex();
+
+    /// <summary>The variable a cmd <c>set "NAME=value"</c> line sets, or null for any other command.</summary>
+    public static (string Name, string Value)? SetVariable(string command) =>
+        SetRegex().Match(command) is { Success: true } set ? (set.Groups[1].Value, set.Groups[2].Value) : null;
+
+    [GeneratedRegex(@"^\s*set\s+""(\w+)=(.*)""\s*$")]
+    private static partial Regex SetRegex();
+
+    [GeneratedRegex(@"^\s*if\s+not\s+exist\s+""[^""]+""\s+mkdir\s+""([^""]+)""\s*$")]
+    private static partial Regex IfNotExistMkdirRegex();
+
+    [GeneratedRegex(@"^\s*xcopy\s+""([^""]+)""\s+""([^""]+)""[^""]*$")]
+    private static partial Regex XcopyRegex();
 }

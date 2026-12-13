@@ -1,0 +1,1372 @@
+// SPDX-License-Identifier: GPL-2.0-only
+namespace AmericasLauncher.Services;
+
+// English text ||| Dutch text. {0}, {1}: any text; {n0}: a number. Lines starting with # are comments.
+public static partial class Localizer
+{
+    private const string NlData = """
+- New Update available ||| - Nieuwe update beschikbaar
+Minimize ||| Minimaliseren
+Maximize / Restore ||| Maximaliseren / Herstellen
+Close ||| Sluiten
+Github Page ||| GitHub-pagina
+Home ||| Start
+Launch ||| Starten
+Save ||| Opslaan
+Mods ||| Mods
+Port Status ||| Poortstatus
+Runners ||| Runners
+Settings ||| Instellingen
+Language ||| Taal
+A new launcher update is available ||| Er is een nieuwe launcher-update beschikbaar
+Questions & Requests? ||| Vragen & verzoeken?
+Collapse menu ||| Menu inklappen
+Expand menu ||| Menu uitklappen
+General ||| Algemeen
+Library ||| Bibliotheek
+More ||| Meer
+Show runner pages ||| Runnerpagina’s tonen
+Hide runner pages ||| Runnerpagina’s verbergen
+Latest ||| Nieuwste
+Contributors ||| Bijdragers
+release ||| versie
+releases ||| versies
+Newer ||| Nieuwer
+Older ||| Ouder
+change ||| wijziging
+changes ||| wijzigingen
+areas ||| onderdelen
+fix ||| oplossing
+fixes ||| oplossingen
+Fix ||| Oplossing
+New ||| Nieuw
+Click here ||| Klik hier
+Rename this runner ||| Deze runner hernoemen
+Launch options for this runner ||| Startopties voor deze runner
+Runner Status ||| Runnerstatus
+Please select a runner ||| Selecteer een runner
+Runner Settings ||| Runner-instellingen
+GPU: Off ||| GPU: Uit
+Console: OFF ||| Console: UIT
+Console: N/A ||| Console: n.v.t.
+Choose your graphics card (AMD, Nvidia, or Off). When Off, recommended settings are disabled. ||| Kies je grafische kaart (AMD, Nvidia of Uit). Bij Uit zijn de aanbevolen instellingen uitgeschakeld.
+Click to cycle between Xbox Series X, Xbox Series S, and OFF for this runner. ||| Klik om voor deze runner te wisselen tussen Xbox Series X, Xbox Series S en UIT.
+↻  Update Source ||| ↻  Bron bijwerken
+Download or update the runner's source with git. Nothing is built or run. ||| Downloadt of werkt de broncode van de runner bij met git. Er wordt niets gebouwd of gestart.
+Install / Update ||| Installeren / Bijwerken
+⚙  Build ||| ⚙  Bouwen
+Build the source that is already downloaded. The source is not updated. ||| Bouwt de al gedownloade broncode. De broncode wordt niet bijgewerkt.
+▶  Launch Game ||| ▶  Spel starten
+Ultrawide (native) ||| Ultrabreed (standaardresolutie)
+Start maximized ||| Gemaximaliseerd starten
+Emulator version: - ||| Emulatorversie: -
+Emulator version: not installed ||| Emulatorversie: niet geïnstalleerd
+Emulator version: unknown ||| Emulatorversie: onbekend
+Emulator version: {0} ||| Emulatorversie: {0}
+Source: {0} · not built yet ||| Bron: {0} · nog niet gebouwd
+Source: {0} · built: {1} ||| Bron: {0} · gebouwd: {1}
+Game Folder and Game Exe are not selected. Please select them in Settings. ||| Spelmap en spel-exe zijn niet geselecteerd. Selecteer ze in Instellingen.
+Send ||| Verzenden
+Git is unavailable ||| Git is niet beschikbaar
+Downloaded, not built ||| Gedownload, niet gebouwd
+Not installed ||| Niet geïnstalleerd
+Checking for updates... ||| Controleren op updates...
+Source newer than build ||| Bron nieuwer dan build
+Up to date ||| Up-to-date
+New update available ||| Nieuwe update beschikbaar
+Could not check for updates ||| Kon niet controleren op updates
+Best with Both ||| Best met beide
+Best with AMD ||| Best met AMD
+Best with Nvidia ||| Best met Nvidia
+Best with Unknown ||| Best met Onbekend
+Custom GitHub Repository ||| Aangepaste GitHub-repository
+Green: Runner is installed and up to date. ||| Groen: runner is geïnstalleerd en up-to-date.
+Red: Runner repository was deleted or is no longer working. ||| Rood: runner-repository is verwijderd of werkt niet meer.
+Yellow: New source upstream (Update Source), or downloaded but not built yet (Build). ||| Geel: nieuwe bron upstream (Bron bijwerken), of gedownload maar nog niet gebouwd (Bouwen).
+Yellow: Runner is installed, but an update is available. ||| Geel: runner is geïnstalleerd, maar er is een update beschikbaar.
+Black: Runner is not built yet. ||| Zwart: runner is nog niet gebouwd.
+Black: Runner is not installed yet. ||| Zwart: runner is nog niet geïnstalleerd.
+Welcome to Americas Launcher ||| Welkom bij Americas Launcher
+Install a runner, choose your settings and launch your own copy of the game. The Launcher is free and will always remain free. ||| Installeer een runner, kies je instellingen en start je eigen kopie van het spel. De Launcher is gratis en blijft altijd gratis.
+Quick Play ||| Quick Play
+Start setup ||| Installatie starten
+Check Update ||| Controleren op update
+Build ||| Bouwen
+Play ||| Spelen
+Update ||| Bijwerken
+Quick Play settings ||| Quick Play-instellingen
+Change Settings ||| Instellingen wijzigen
+New Setup ||| Nieuwe installatie
+Delete Setup ||| Installatie verwijderen
+Planned / Future Updates ||| Geplande / toekomstige updates
+•  More launcher languages will be added over time (English, Russian, Spanish, French, Turkish, Polish, Portuguese and Simplified Chinese are already available). ||| •  Er worden na verloop van tijd meer launchertalen toegevoegd (Engels, Russisch, Spaans, Frans, Turks, Pools, Portugees en Vereenvoudigd Chinees zijn al beschikbaar).
+•  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  De Kelvaroq-runner wordt toegevoegd. Die wordt nog gebouwd door de eigen ontwikkelaar en wordt hier toegevoegd zodra hij is gepubliceerd.
+•  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Runner-updates worden ondersteund, en de launcher wordt daarmee up-to-date gehouden.
+Release Notes ||| Releaseopmerkingen
+Record run ||| Meting starten
+Frame count ||| Aantal frames
+Slowest {0} · FPS ||| Traagste {0} · FPS
+Measure performance ||| Prestaties meten
+Use the same route and settings. FPS is based on PresentMon intervals. ||| Gebruik dezelfde route en instellingen. FPS is gebaseerd op de intervallen van PresentMon.
+Import CSV ||| CSV importeren
+Copy report ||| Rapport kopiëren
+Export JSON ||| JSON exporteren
+Clear results ||| Resultaten wissen
+Average FPS ||| Gemiddelde FPS
+Duration (s) ||| Duur (s)
+Swap chains ||| Wisselketens
+Start a game or import a PresentMon CSV. ||| Start een spel of importeer een CSV van PresentMon.
+Run this PresentMon console? Capture starts after 5 seconds. ||| Deze PresentMon-console uitvoeren? De opname start na 5 seconden.
+Reports include measurements only. ||| Rapporten bevatten alleen meetwaarden.
+Capture failed. Check the game and PresentMon. ||| Opname mislukt. Controleer het spel en PresentMon.
+Choose a CSV for one process with MsBetweenPresents. ||| Kies een CSV voor één proces met MsBetweenPresents.
+Report copied. ||| Rapport gekopieerd.
+Copy or save log ||| Logboek kopiëren of opslaan
+Copy log ||| Logboek kopiëren
+Save log ||| Logboek opslaan
+Log copied. ||| Logboek gekopieerd.
+Common paths are hidden. Remove any remaining personal details before sharing. ||| Veelgebruikte paden zijn verborgen. Verwijder andere persoonlijke informatie voordat je het logboek deelt.
+Apply ||| Toepassen
+Vodka in Larp Based ||| Vodka onder Larp Based
+Gimzzy in Larp Based ||| Gimzzy onder Larp Based
+Not every runtime is required to run the game. You can download only the ones you need. ||| Voor het spel zijn niet alle runtimecomponenten vereist. Download alleen wat je nodig hebt.
+Buy me a coffee ||| Trakteer me op een koffie
+Runner: {0}. Check Update, Build, then Play. ||| Runner: {0}. Controleer op update, bouw en speel dan.
+Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| Eenmalig instellen: kies een runner en de instellingen. Daarna is het alleen nog Controleren op update, Bouwen en Spelen.
+Darner has nothing to build: Update downloads darner.exe. ||| Darner heeft niets om te bouwen: Bijwerken downloadt darner.exe.
+Setup saved. Press Check Update. ||| Installatie opgeslagen. Druk op Controleren op update.
+Checking... ||| Controleren...
+darner.exe is not downloaded yet. Press Update. ||| darner.exe is nog niet gedownload. Druk op Bijwerken.
+A new release is available ({0}). Press Update. ||| Er is een nieuwe release beschikbaar ({0}). Druk op Bijwerken.
+A new release is available. Press Update. ||| Er is een nieuwe release beschikbaar. Druk op Bijwerken.
+Up to date. ||| Up-to-date.
+Not installed yet. Press Update to download it, then Build. ||| Nog niet geïnstalleerd. Druk op Bijwerken om het te downloaden en daarna op Bouwen.
+This Custom Runner has no GitHub URL yet. Use the gear > Change Settings. ||| Deze aangepaste runner heeft nog geen GitHub-URL. Gebruik het tandwiel > Instellingen wijzigen.
+Could not read the latest release. ||| Kon de nieuwste release niet lezen.
+Could not check (offline or git missing). ||| Kon niet controleren (offline of git ontbreekt).
+Could not check: {0} ||| Kon niet controleren: {0}
+Rename runner ||| Runner hernoemen
+Name for this Custom Runner: ||| Naam voor deze aangepaste runner:
+OK ||| OK
+Cancel ||| Annuleren
+Next ||| Volgende
+1. Choose the runner for Quick Play: ||| 1. Kies de runner voor Quick Play:
+Darner: DLSS settings ||| Darner: DLSS-instellingen
+{0}: Custom Runner settings ||| {0}: instellingen aangepaste runner
+{0}: Recommended settings & Launch options ||| {0}: aanbevolen instellingen & startopties
+Save and finish setup ||| Opslaan en installatie afronden
+Save and close ||| Opslaan en sluiten
+New Custom Runner ||| Nieuwe aangepaste runner
+{0}: settings ||| {0}: instellingen
+Add runner ||| Runner toevoegen
+Enter the GitHub URL of this Custom Runner first. ||| Voer eerst de GitHub-URL van deze aangepaste runner in.
+Delete the Quick Play setup? Installed runners and their settings are kept. ||| Quick Play-installatie verwijderen? Geïnstalleerde runners en hun instellingen blijven behouden.
+Start a new setup? It replaces the current one. ||| Een nieuwe installatie starten? Die vervangt de huidige.
+  by TrustNo1-Coder |||   door TrustNo1-Coder
+Formerly Nvidia - VIctory: renamed to Darner, but it still runs the same. Best with Nvidia. Install downloads the newest darner.exe from the Darner releases on git.gtahub.st; Play with Framegen starts it and shows its log below. ||| Voorheen Nvidia - VIctory: hernoemd naar Darner, maar het draait nog hetzelfde. Best met Nvidia. Installeren downloadt de nieuwste darner.exe uit de Darner-releases op git.gtahub.st; Spelen met Framegen start hem en toont hieronder zijn log.
+1. Get the runner ||| 1. Haal de runner op
+Install ▾ ||| Installeren ▾
+Install last ||| Nieuwste installeren
+Install old ||| Oudere installeren
+Downloads the newest darner.exe. ||| Downloadt de nieuwste darner.exe.
+Install last downloads the newest darner.exe. Install old lets you pick an earlier release. Both ask where to save it. ||| Nieuwste installeren downloadt de nieuwste darner.exe. Oudere installeren laat je een eerdere release kiezen. Beide vragen waar het bestand moet worden opgeslagen.
+Pick an earlier release of darner.exe, for when the newest one is broken. ||| Kies een eerdere release van darner.exe, voor als de nieuwste kapot is.
+Install an older version ||| Een oudere versie installeren
+Choose a release of darner.exe to download: ||| Kies een release van darner.exe om te downloaden:
+Loading releases... ||| Releases laden...
+Could not load the releases: {0} ||| Kon de releases niet laden: {0}
+No releases with a darner.exe were found. ||| Er zijn geen releases met een darner.exe gevonden.
+{0}  (installed) ||| {0}  (geïnstalleerd)
+Install old ||| Oudere installeren
+Check for updates ||| Controleren op updates
+Checks whether the runner has a newer release. ||| Controleert of de runner een nieuwere release heeft.
+2. Play ||| 2. Spelen
+Play with Framegen ||| Spelen met Framegen
+Starts the downloaded darner.exe. ||| Start de gedownloade darner.exe.
+Stop ||| Stoppen
+3. DLSS settings ||| 3. DLSS-instellingen
+The same settings as the game's F1 menu, saved to darner-settings.txt (only these are changed; the rest of the file stays as it is). Applies at the next start. ||| Dezelfde instellingen als het F1-menu van het spel, opgeslagen in darner-settings.txt (alleen deze worden gewijzigd; de rest van het bestand blijft zoals het is). Wordt toegepast bij de volgende start.
+To change these settings, install the Darner runner and run the game once. The settings file is created automatically when it runs. ||| Om deze instellingen te wijzigen, installeer je de Darner-runner en start je het spel één keer. Het instellingenbestand wordt automatisch aangemaakt wanneer het draait.
+FRAME GENERATION ||| FRAME GENERATION
+FRAME GEN TYPE ||| FRAME GEN TYPE
+FRAME RATE CAP ||| FRAME RATE CAP
+CONSOLE ||| CONSOLE
+SERIES X PICTURE ||| SERIES X PICTURE
+SERIES S PICTURE (sets the DLSS mode) ||| SERIES S PICTURE (stelt de DLSS-modus in)
+DLSS MODEL ||| DLSS MODEL
+MFG Unlocker (mod, RTX 20/30) ||| MFG Unlocker (mod, RTX 20/30)
+A mod, not from this project: DLSS frame generation on RTX 20 and 30 cards. ||| Een mod, niet van dit project: DLSS-framegeneratie op RTX 20- en 30-kaarten.
+FPS at the top ||| FPS bovenaan
+Shows the frame rate at the top of the picture. ||| Toont de framerate bovenaan het beeld.
+Stats panel (F3) ||| Statistiekenpaneel (F3)
+The stats panel in the game. ||| Het statistiekenpaneel in het spel.
+Fullscreen (no border) ||| Volledig scherm (zonder rand)
+Mouse capture ||| Muisvastlegging
+Mouse and keyboard ||| Muis en toetsenbord
+Plays with mouse and keyboard (F1 > KEY BINDINGS in the game changes the keys). ||| Speelt met muis en toetsenbord (F1 > KEY BINDINGS in het spel wijzigt de toetsen).
+Keybinds ||| Toetsbindingen
+Preload shaders (next start only) ||| Shaders vooraf laden (alleen bij volgende start)
+Makes every shader before the game starts: takes a while, maybe a long time. Done once, at the next Play with Framegen. ||| Maakt alle shaders voordat het spel start: duurt even, mogelijk lang. Gebeurt één keer, bij het volgende Spelen met Framegen.
+Other settings ||| Overige instellingen
+The rest of the game's F1 menu: picture tweaks, controls and performance switches. Saved with the same Save button. ||| De rest van het F1-menu van het spel: beeldinstellingen, besturing en prestatieschakelaars. Wordt opgeslagen met dezelfde knop Opslaan.
+Save settings ||| Instellingen opslaan
+Tip: once you are inside the game, press F1 to open the game's own settings menu (DLSS, frame generation, frame rate cap and more). ||| Tip: zodra je in het spel bent, druk op F1 om het eigen instellingenmenu van het spel te openen (DLSS, framegeneratie, framerate-limiet en meer).
+Log ||| Log
+Installed: {0} (release {1}) ||| Geïnstalleerd: {0} (release {1})
+Installed: {0} ||| Geïnstalleerd: {0}
+Not installed yet. Click Install. ||| Nog niet geïnstalleerd. Klik op Installeren.
+Downloading darner.exe... ||| darner.exe downloaden...
+Downloading darner.exe... {n0}% ||| darner.exe downloaden... {n0}%
+Downloading darner.exe... {n0} MB ||| darner.exe downloaden... {n0} MB
+Install failed: {0} ||| Installeren mislukt: {0}
+Latest release: {0}. The installed version is unknown: click Install to update. ||| Nieuwste release: {0}. De geïnstalleerde versie is onbekend: klik op Installeren om bij te werken.
+Up to date (release {0}). ||| Up-to-date (release {0}).
+An update is available ({0} -> {1}). Click Install to update. ||| Er is een update beschikbaar ({0} -> {1}). Klik op Installeren om bij te werken.
+Could not check (offline?). ||| Kon niet controleren (offline?).
+Loaded from {0} ||| Geladen van {0}
+Saved. Applies at the next start of darner.exe. ||| Opgeslagen. Wordt toegepast bij de volgende start van darner.exe.
+Could not save: {0} ||| Kon niet opslaan: {0}
+Choose the folder with your game files and exe ||| Kies de map met je spelbestanden en exe
+darner.exe must be downloaded into the folder where your game files and the game's exe are (the folder that contains game_scarlett_master.exe). ||| darner.exe moet worden gedownload naar de map waar je spelbestanden en de exe van het spel staan (de map die game_scarlett_master.exe bevat).
+Next, choose that folder. ||| Kies vervolgens die map.
+Mouse and keyboard defaults (Darner) ||| Standaardwaarden muis en toetsenbord (Darner)
+Turn on "Mouse and keyboard" and save. In the game, press F1 > Key bindings (mouse and keyboard) to change the keys. They are saved in bindings.ini in {0}. ||| Zet "Muis en toetsenbord" aan en sla op. Druk in het spel op F1 > Key bindings (muis en toetsenbord) om de toetsen te wijzigen. Ze worden opgeslagen in bindings.ini in {0}.
+Sensitivity ||| Gevoeligheid
+Move up ||| Omhoog bewegen
+Move down ||| Omlaag bewegen
+Move left ||| Links bewegen
+Move right ||| Rechts bewegen
+Right trigger (RT) ||| Rechter trigger (RT)
+Left trigger (LT) ||| Linker trigger (LT)
+Left bumper (LB) ||| Linker bumper (LB)
+Right bumper (RB) ||| Rechter bumper (RB)
+Left stick click (LS) ||| Linker stick-klik (LS)
+Right stick click (RS) ||| Rechter stick-klik (RS)
+Menu ||| Menu
+View ||| View
+D-pad up ||| D-pad omhoog
+D-pad down ||| D-pad omlaag
+D-pad left ||| D-pad links
+D-pad right ||| D-pad rechts
+Data is fetched live from  ||| Gegevens worden live opgehaald van 
+Loading... ||| Laden...
+Refresh ||| Vernieuwen
+Overall progress · closest effort to playable ||| Totale voortgang · dichtst bij speelbaar
+Top 3 avg: --% ||| Gemiddelde top 3: --%
+Top 3 avg: {0}% · Reached: {1} ||| Gemiddelde top 3: {0}% · Bereikt: {1}
+Story progress ||| Verhaalvoortgang
+Rendering ||| Rendering
+Performance ||| Prestaties
+Stability ||| Stabiliteit
+What changed ||| Wat er is veranderd
+Click any runner to open its GitHub repository in your browser. ||| Klik op een runner om de GitHub-repository in je browser te openen.
+Open GitHub ↗ ||| GitHub openen ↗
+Standalone program. Opens its GitHub repository. ||| Zelfstandig programma. Opent de GitHub-repository.
+Report a test ||| Een test melden
+Failed to load: {0} ||| Laden mislukt: {0}
+All Victory-based runners support this page. ||| Alle op Victory gebaseerde runners ondersteunen deze pagina.
+Save folder ||| Opslagmap
+Found automatically: %LOCALAPPDATA%\darner\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden: %LOCALAPPDATA%\darner\data\<TITLE_ID>\saves. De titel-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
+Open save folder ||| Opslagmap openen
+No save folder yet. Install the Darner runner and run the game once; the folder is created automatically. ||| Nog geen opslagmap. Installeer de Darner-runner en start het spel één keer; de map wordt automatisch aangemaakt.
+Only works with the Darner based runner. ||| Werkt alleen met de op Darner gebaseerde runner.
+Mods folder ||| Modsmap
+%LOCALAPPDATA%\darner\mods. The launcher creates it if it is missing. The runner loads every .dll in it at the next start. The folder cannot be changed here. ||| %LOCALAPPDATA%\darner\mods. De launcher maakt hem aan als hij ontbreekt. De runner laadt bij de volgende start elke .dll erin. De map kan hier niet worden gewijzigd.
+Open mods folder ||| Modsmap openen
+No mods are installed. ||| Er zijn geen mods geïnstalleerd.
+Installed in the mods folder: {0} ||| Geïnstalleerd in de modsmap: {0}
+The mods folder could not be created: {0} ||| De modsmap kon niet worden aangemaakt: {0}
+Open folder ||| Map openen
+Could not open the folder: {0} ||| Kon de map niet openen: {0}
+Configure your game directory, executable path, storage, and launcher updates. ||| Configureer je spelmap, het pad naar het uitvoerbare bestand, opslag en launcher-updates.
+Check for Updates ||| Controleren op updates
+Auto Update: OFF ||| Automatisch bijwerken: UIT
+Auto Update: ON ||| Automatisch bijwerken: AAN
+Discord RPC: OFF ||| Discord RPC: UIT
+Discord RPC: ON ||| Discord RPC: AAN
+Show Build: OFF ||| Build tonen: UIT
+Show Build: ON ||| Build tonen: AAN
+Current version ||| Huidige versie
+Current version: v{0} ||| Huidige versie: v{0}
+Update Now ||| Nu bijwerken
+Game Folder ||| Spelmap
+Select Game Folder ||| Spelmap selecteren
+Game Executable ||| Spel-exe
+Select Game Exe ||| Spel-exe selecteren
+In Settings, select the folder containing your game files. ||| Kies in Instellingen de map met de spelbestanden.
+In Settings, select the game's .exe file inside the Game Folder. ||| Kies in Instellingen het .exe-bestand van het spel in de spelmap.
+Use the folder containing this .exe as your new Game Folder? ||| De map met dit .exe-bestand als nieuwe spelmap gebruiken?
+Open Settings ||| Instellingen openen
+Custom Runners ||| Aangepaste runners
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Runners die je hebt toegevoegd vanuit de Start-lijst. Voer de GitHub-repository-URL in zonder .git aan het eind. Voorbeeld: https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| De naam en URL worden gewist. Geïnstalleerde bestanden blijven bewaard.
+GitHub repository URL ||| GitHub-repository-URL
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| Voorbeeld: https://github.com/Marvisak/VIctory (zonder .git aan het eind)
+Progress and logs for {0} are on its page. ||| Voortgang en logs van {0} staan op de bijbehorende pagina.
+Recommended Settings & Launch Options ||| Aanbevolen instellingen & startopties
+What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones. ||| Wat het project van elke runner aanbeveelt (kies je GPU op het startscherm), plus je eigen extra argumenten en variabelen daarvoor. Die van jou gaan voor op de aanbevolen.
+Recommended settings ||| Aanbevolen instellingen
+Recommended settings: ON ||| Aanbevolen instellingen: AAN
+Recommended settings: OFF ||| Aanbevolen instellingen: UIT
+Launch options ||| Startopties
+RUNNER ||| RUNNER
+EXTRA ARGUMENTS ||| EXTRA ARGUMENTEN
+Added after the runner's own arguments, e.g. --console series-s ||| Wordt toegevoegd na de eigen argumenten van de runner, bijv. --console series-s
+ENVIRONMENT VARIABLES ||| OMGEVINGSVARIABELEN
+Name ||| Naam
+Value ||| Waarde
+Remove ||| Verwijderen
+None yet. Add one, or paste a list of NAME=value lines. ||| Nog geen. Voeg er een toe, of plak een lijst met NAAM=waarde-regels.
++ Add ||| + Toevoegen
+Add a variable ||| Een variabele toevoegen
+Paste list ||| Lijst plakken
+Add NAME=value lines from the clipboard ||| NAAM=waarde-regels uit het klembord toevoegen
+Copy list ||| Lijst kopiëren
+Copy these variables as NAME=value lines ||| Kopieer deze variabelen als NAAM=waarde-regels
+Remove all ||| Alles verwijderen
+Remove every variable for this runner ||| Alle variabelen voor deze runner verwijderen
+Storage & Cache ||| Opslag & cache
+Cool Start removes default builds and caches. Saves, mods and custom folders are kept. ||| Cool Start verwijdert standaardbuilds en caches. Opgeslagen spellen, mods en aangepaste mappen blijven behouden.
+Remove the builds and caches listed below? ||| De onderstaande builds en caches verwijderen?
+This deletes files in these folders except data, saves and mods. Your local save exports, custom folders and game files are kept. ||| Alle bestanden in deze mappen behalve data, saves en mods worden verwijderd. Geëxporteerde spellen, aangepaste mappen en spelbestanden blijven behouden.
+Cool Start (Reset) ||| Cool Start (reset)
+Review default builds and caches before deleting them ||| Controleer de standaardbuilds en caches voordat je ze verwijdert
+Refresh Sizes ||| Groottes vernieuwen
+Custom Directories ||| Aangepaste mappen
+Runners Folder ||| Runnermap
+Browse... ||| Bladeren...
+Reset ||| Resetten
+Pipeline Cache ||| Pipelinecache
+Pipeline / Shader Cache ||| Pipeline- / shadercache
+Delete Cache ||| Cache verwijderen
+Installed Runners ||| Geïnstalleerde runners
+Delete ||| Verwijderen
+Review Before Build: OFF ||| Controleren voor bouwen: UIT
+Review Before Build: ON ||| Controleren voor bouwen: AAN
+Splits Install / Update into Update Source (downloads the runner with git, builds and runs nothing) and Build (builds the downloaded source without updating it), so a runner's new code can be checked before it is built. ||| Splitst Installeren / Bijwerken in Bron bijwerken (downloadt de runner met git, bouwt en start niets) en Bouwen (bouwt de gedownloade broncode zonder die bij te werken), zodat de nieuwe code van een runner kan worden gecontroleerd voordat die wordt gebouwd.
+Select Custom Runners Directory ||| Map voor aangepaste runners selecteren
+Select Custom Pipeline / Shader Cache Directory ||| Map voor aangepaste pipeline- / shadercache selecteren
+Select the game folder ||| Selecteer de spelmap
+Select the game exe (game_scarlett_master.exe) ||| Selecteer de spel-exe (game_scarlett_master.exe)
+Recommended settings are disabled for Darner (the runner manages its own settings). ||| Aanbevolen instellingen zijn uitgeschakeld voor Darner (de runner beheert zijn eigen instellingen).
+GPU is set to Off — recommended settings are disabled. ||| GPU staat op Uit — aanbevolen instellingen zijn uitgeschakeld.
+This runner has no recommended settings. ||| Deze runner heeft geen aanbevolen instellingen.
+Arguments: {0} ||| Argumenten: {0}
+Environment variables: none. ||| Omgevingsvariabelen: geen.
+Environment variables: ||| Omgevingsvariabelen:
+No runners are installed yet. Install one on the Launch page first. ||| Er zijn nog geen runners geïnstalleerd. Installeer er eerst een op de pagina Starten.
+Nothing to paste: copy lines like NAME=value first. ||| Niets om te plakken: kopieer eerst regels zoals NAAM=waarde.
+Nothing to copy yet. ||| Nog niets om te kopiëren.
+Copied {n0} variable(s) to the clipboard. ||| {n0} variabele(n) naar het klembord gekopieerd.
+Could not copy: {0} ||| Kon niet kopiëren: {0}
+Not saved: {0} ||| Niet opgeslagen: {0}
+Saved. No launch options. It starts normally. ||| Opgeslagen. Geen startopties. Het start normaal.
+No launch options. It starts normally. ||| Geen startopties. Het start normaal.
+Saved. {n0} variable(s), arguments: {1}. ||| Opgeslagen. {n0} variabele(n), argumenten: {1}.
+Saved. {n0} variable(s). ||| Opgeslagen. {n0} variabele(n).
+{n0} variable(s), arguments: {1}. ||| {n0} variabele(n), argumenten: {1}.
+{n0} variable(s). ||| {n0} variabele(n).
+Add a name. ||| Voeg een naam toe.
+A name cannot contain =. ||| Een naam mag geen = bevatten.
+This name is already in a row above. ||| Deze naam staat al in een rij hierboven.
+Checking for updates... ||| Controleren op updates...
+No releases published yet (current: v{0}). ||| Nog geen releases gepubliceerd (huidig: v{0}).
+Update available: {0} (current: v{1}). ||| Update beschikbaar: {0} (huidig: v{1}).
+You are up to date (v{0}). ||| Je bent up-to-date (v{0}).
+Latest release: {0} (current: v{1}). ||| Nieuwste release: {0} (huidig: v{1}).
+Could not check for updates: {0} ||| Kon niet controleren op updates: {0}
+Update failed: {0} ||| Update mislukt: {0}
+Update {0} found, but its download is not ready yet. ||| Update {0} gevonden, maar de download is nog niet klaar.
+Updating to {0}... the launcher restarts by itself. ||| Bijwerken naar {0}... de launcher start zichzelf opnieuw.
+Updating to {0}: {1} ||| Bijwerken naar {0}: {1}
+Auto Update failed: {0} ||| Automatisch bijwerken mislukt: {0}
+Downloading update... ||| Update downloaden...
+Extracting update... ||| Update uitpakken...
+Restarting launcher... ||| Launcher opnieuw starten...
+Downloading update... {0}% ||| Update downloaden... {0}%
+Checking the download... ||| De download controleren...
+Installing update... ||| Update installeren...
+Error ||| Fout
+Cool Start (Clean Reset) ||| Cool Start (schone reset)
+Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files. ||| Cool Start verwijdert alle geïnstalleerde runners (Victory / XCL), de pipeline-/shadercache en zet de lokale bestanden van Americas Launcher terug.
+Are you sure you want to start fresh? ||| Weet je zeker dat je opnieuw wilt beginnen?
+Cool Start complete. All runners and local files have been reset. ||| Cool Start voltooid. Alle runners en lokale bestanden zijn gereset.
+Cool Start failed: {0} ||| Cool Start mislukt: {0}
+Remove all {n0} environment variable(s) for {1}? ||| Alle {n0} omgevingsvariabele(n) voor {1} verwijderen?
+Remove all variables ||| Alle variabelen verwijderen
+Failed to delete pipeline cache: {0} ||| Pipelinecache verwijderen mislukt: {0}
+Failed to delete {0}: {1} ||| Verwijderen van {0} mislukt: {1}
+No GitHub URL is set for this runner yet. ||| Er is nog geen GitHub-URL ingesteld voor deze runner.
+Could not open browser: {0} ||| Kon browser niet openen: {0}
+Before you launch ||| Voordat je start
+Show Pre-launch Tips: ON ||| Tips vóór het starten tonen: AAN
+Show Pre-launch Tips: OFF ||| Tips vóór het starten tonen: UIT
+Shows the tips before a game starts. Turn this off to skip that dialog; it can be turned back on here at any time. ||| Toont de tips voordat een spel start. Zet dit uit om dat venster over te slaan; je kunt het hier altijd weer aanzetten.
+Don't show this again ||| Niet meer tonen
+Before the game starts: ||| Voordat het spel start:
+• The Pipeline option no longer exists. The game already collects its cache while you play. By the second or third time you play, the pipelines are built. ||| • De optie Pipeline bestaat niet meer. Het spel verzamelt zijn cache al terwijl je speelt. Bij de tweede of derde keer dat je speelt, zijn de pipelines gebouwd.
+• The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, try the other Xbox Series version. ||| • De optie Xbox Series S / X werkt niet bij sommige runners. Krijg je een zwart scherm of een crash, probeer dan de andere Xbox Series-versie.
+• Using each runner's recommended settings is advised. You can see the recommended settings and what they do in Settings. ||| • Het wordt aanbevolen de aanbevolen instellingen van elke runner te gebruiken. Je ziet de aanbevolen instellingen en wat ze doen in Instellingen.
+What limits FPS (F2) ||| Wat beperkt de FPS (F2)
+A line at the top says what holds the frame rate back (the card, the CPU, shaders still being made) and what may help. F2 turns it on or off while you play. ||| Een regel bovenaan toont wat de framerate tegenhoudt (de kaart, de CPU, shaders die nog worden gemaakt) en wat kan helpen. F2 zet dit aan of uit tijdens het spelen.
+Controls ||| Besturing
+Auto: Controller prompts, keyboard ones when mouse and keyboard is on. Gamepad, DualSense: Controllers only. Keyboard: The game always sees the keyboard and mouse. ||| Automatisch: controllerprompts, toetsenbordprompts als muis en toetsenbord aan staan. Gamepad, DualSense: alleen controllers. Toetsenbord: het spel ziet altijd het toetsenbord en de muis.
+Vehicle auto-center ||| Voertuig automatisch centreren
+On: The game swings the camera back behind a vehicle you drive. Off: The camera stays where you turned it. ||| Aan: het spel zwenkt de camera terug achter een voertuig dat je bestuurt. Uit: de camera blijft waar je hem hebt gedraaid.
+English keyboard ||| Engels toetsenbord
+On: An english keyboard layout is used in the game window, so another language input does not take the keys. ||| Aan: in het spelvenster wordt een Engelse toetsenbordindeling gebruikt, zodat een andere invoertaal de toetsen niet overneemt.
+GPU (part of its name) ||| GPU (deel van de naam)
+Which graphics card runs the game, on a pc with more than one. Auto lets windows and the game pick. ||| Welke grafische kaart het spel draait, op een pc met meer dan één. Automatisch laat Windows en het spel kiezen.
+Frame gen paused in movies ||| Framegen gepauzeerd in films
+On: Frame generation pauses while the game plays a movie. In the world the game works on a movie nearly every frame, so on may leave frame generation off the whole time. ||| Aan: framegeneratie pauzeert terwijl het spel een film afspeelt. In de wereld werkt het spel bij een film bijna elk frame, dus Aan kan ertoe leiden dat framegeneratie de hele tijd uit blijft.
+Force 3x on RTX 40 (mod) ||| 3x forceren op RTX 40 (mod)
+RTX 40: 3x DLSS frame gen through MFG unlocker (a mod). No flip metering on RTX 40: Pacing is less even than 2x. If the card gives fewer, 2x stays. Applies at next start. ||| RTX 40: 3x DLSS-framegeneratie via MFG Unlocker (een mod). Geen flip-metering op RTX 40: de timing is minder gelijkmatig dan bij 2x. Als de kaart er minder geeft, blijft 2x. Wordt toegepast bij de volgende start.
+Light estimate ||| Lichtschatting
+Light for places the game lights with its ray tracing, made without it. Higher is brighter in shade. Off: None, so rooms and shadows are darker. ||| Licht voor plekken die het spel met zijn ray tracing verlicht, gemaakt zonder die. Hoger is helderder in de schaduw. Uit: geen, dus kamers en schaduwen zijn donkerder.
+Gray shadow lift ||| Grijze schaduwverheldering
+Brightens dark scene pixels before the interface. 0% is off, 100% is the maximum gray lift. Applies live and saves without restarting. ||| Verheldert donkere pixels van de scène vóór de interface. 0% is uit, 100% is de maximale grijze verheldering. Wordt direct toegepast en opgeslagen zonder opnieuw te starten.
+Neutral probe light ||| Neutraal sondelicht
+On: Plain gray light where the light estimate has none, in place of a coloured cast. No effect with ray tracing on or light estimate off. ||| Aan: effen grijs licht waar de lichtschatting geen licht heeft, in plaats van een gekleurde zweem. Geen effect met ray tracing aan of lichtschatting uit.
+Reflection estimate ||| Reflectieschatting
+On: Reflections get a stand-in for what they would show, in place of the sky. It can take odd colours: Off if reflections look wrong. ||| Aan: reflecties krijgen een vervanging voor wat ze zouden tonen, in plaats van de lucht. Het kan vreemde kleuren geven: uit als de reflecties er verkeerd uitzien.
+Fog cap ||| Mistlimiet
+The most light the fog and haze may have. Lower keeps fog from glowing too bright. None: As the game makes it. ||| Het meeste licht dat mist en nevel mogen hebben. Lager voorkomt dat mist te fel gloeit. Geen: zoals het spel die maakt.
+Ray tracing ||| Ray tracing
+The ray tracing of the game: Light, shadows, reflections. Looks best, but slower, and it needs more card memory. Off: Light estimate stands in. ||| De ray tracing van het spel: licht, schaduwen, reflecties. Ziet er het best uit, maar is trager en heeft meer geheugen van de kaart nodig. Uit: lichtschatting neemt de plaats in.
+Water light ||| Waterlicht
+On: The water gets the light of its own depth. Off: The water is darker and bluer, a little faster. ||| Aan: het water krijgt het licht van zijn eigen diepte. Uit: het water is donkerder en blauwer, iets sneller.
+Face relocation and heat haze ||| Gezichtsverplaatsing en hitte-vervorming
+Left out: Two steps of the game are skipped, the face relocation and the heat haze. Faster, and they broke the picture on some cards. Run: The game does both. ||| Weglaten: twee stappen van het spel worden overgeslagen, de gezichtsverplaatsing en de hitte-vervorming. Sneller, en ze braken het beeld op sommige kaarten. Uitvoeren: het spel doet beide.
+Repainted textures ||| Opnieuw geschilderde texturen
+Textures the game paints again without saying so are looked at this often. Oftener shows changes sooner, but costs time. Off: The usual checks. ||| Texturen die het spel stilzwijgend opnieuw schildert, worden zo vaak gecontroleerd. Vaker tonen toont wijzigingen eerder, maar kost tijd. Uit: de gebruikelijke controles.
+Early depth test ||| Vroege dieptetest
+On: Pixels hidden behind others are dropped before they are coloured, as on the console. Faster. Off is for tests. ||| Aan: pixels die achter andere verborgen zijn, worden weggelaten voordat ze gekleurd worden, zoals op de console. Sneller. Uit is voor tests.
+Skip big copy-backs ||| Grote terugkopieën overslaan
+On: What shaders write into big buffers stays on the card, not copied back to the pc each frame. Faster. Off only to test a missing part of the picture. ||| Aan: wat shaders naar grote buffers schrijven, blijft op de kaart en wordt niet elk frame naar de pc teruggekopieerd. Sneller. Uit alleen om een ontbrekend deel van het beeld te testen.
+Soft views (no cut freezes) ||| Zachte weergaven (geen vastlopers bij knippen)
+On: Memory the game maps twice is kept as copies, not as windows views, which froze the game at cuts. ||| Aan: geheugen dat het spel dubbel in kaart brengt, wordt als kopieën bewaard, niet als Windows-weergaven, die het spel bij knippen lieten vastlopen.
+Texture no wait ||| Texturen niet laten wachten
+On: A texture still loading is shown with what is there, not waited for. Fewer stalls, a blurry texture for a moment. ||| Aan: een textuur die nog laadt, wordt getoond met wat er al is, en er wordt niet op gewacht. Minder hapering, een korte tijd een wazige textuur.
+Relay (speed, triangles) ||| Doorgeven (snelheid, driehoeken)
+Sends the drawing of the game to the card from a thread of ours. Higher stages are faster, and may show broken triangles on some pcs: Lower it if they do. ||| Stuurt het tekenwerk van het spel naar de kaart vanuit een van onze threads. Hogere niveaus zijn sneller en kunnen op sommige pc's kapotte driehoeken tonen: verlaag het als dat gebeurt.
+Card steps ||| Kaartstappen
+Steps that waited for the card on the CPU are done on the card in order. Higher stages are faster: Lower it if the picture breaks. ||| Stappen die op de CPU op de kaart wachtten, worden in volgorde op de kaart uitgevoerd. Hogere niveaus zijn sneller: verlaag het als het beeld breekt.
+Constants after placed copies ||| Constanten na geplaatste kopieën
+On: A fill that reads what a copy just wrote takes it from the card, not after a wait. Faster on some pcs. ||| Aan: een vulling die leest wat een kopie net heeft geschreven, haalt dat van de kaart, niet na een wachttijd. Sneller op sommige pc's.
+Narrow GPU barriers ||| Smalle GPU-barrières
+On: The waits between GPU work cover only what is used, not everything. Can be faster. A test: Off if the picture breaks. ||| Aan: de wachttijden tussen GPU-werk gelden alleen voor wat wordt gebruikt, niet voor alles. Kan sneller zijn. Een test: uit als het beeld breekt.
+Indirect batch ||| Indirecte batch
+Draws the game has the card work out are sent in batches. Higher stages batch more: Faster. Lower it if parts of the picture go missing. ||| Tekenopdrachten die het spel de kaart laat uitrekenen, worden in batches verstuurd. Hogere niveaus maken meer batches: sneller. Verlaag het als delen van het beeld ontbreken.
+Card compares from (KB) ||| Kaart vergelijkt vanaf (KB)
+The smallest game buffer checked for changes on the card in place of the CPU. 64 checks more of them there: Less CPU time, more card memory. ||| De kleinste spelbuffer die op de kaart in plaats van de CPU op wijzigingen wordt gecontroleerd. 64 controleert er meer: minder CPU-tijd, meer geheugen op de kaart.
+Constants heap in place ||| Constantenheap op zijn plek
+On: The small graphics heap of the game lives in card memory in place, not as copies. A test: Off if the picture breaks. ||| Aan: de kleine grafische heap van het spel staat op zijn plek in het geheugen van de kaart, niet als kopieën. Een test: uit als het beeld breekt.
+Thin lists ||| Dunne lijsten
+Video memory limit ||| Limiet videogeheugen
+Caps the video memory the game uses, leaving room for other programs. A number in MB, at least 2048. Empty: Windows' budget. ||| Begrenst het videogeheugen dat het spel gebruikt, zodat er ruimte blijft voor andere programma's. Een getal in MB, minstens 2048. Leeg: het budget van Windows.
+Clear shader cache ||| Shadercache wissen
+On: Deletes the translated shaders at start, so they are built again. Use after an update breaks the picture. ||| Aan: verwijdert bij het starten de vertaalde shaders, zodat ze opnieuw worden gebouwd. Gebruik dit na een update die het beeld breekt.
+Preload shaders ||| Shaders vooraf laden
+On: Builds all shaders before the game starts. Fewer stutters later, but a long first wait. ||| Aan: bouwt alle shaders voordat het spel start. Later minder haperingen, maar een lange eerste wachttijd.
+On: The drawing calls of the game are recorded on our threads. Usually faster. Frame generation needs it, or async submit. ||| Aan: de tekenopdrachten van het spel worden op onze threads opgenomen. Meestal sneller. Framegeneratie heeft dat nodig, of async submit.
+Join parts ||| Onderdelen samenvoegen
+How many parts of the game work are sent to the card as one. 8 sends fewer, bigger pieces: Less CPU time. ||| Hoeveel onderdelen van het spelwerk als één naar de kaart worden gestuurd. 8 stuurt minder, grotere stukken: minder CPU-tijd.
+Async submit (frame gen without thin) ||| Async submit (framegen zonder dunne lijsten)
+On: Work for the card is sent from a thread of ours, in order. Lets frame generation run with thin lists off. ||| Aan: werk voor de kaart wordt in volgorde vanuit een van onze threads verstuurd. Hiermee kan framegeneratie draaien met dunne lijsten uit.
+Controls and display ||| Besturing en weergave
+Frame generation ||| Framegeneratie
+Performance (advanced) ||| Prestaties (geavanceerd)
+Picture ||| Beeld
+Hardware ray tracing ||| Hardware-ray tracing
+The rays of the game on the ray tracing cores of the card. A trial: in place of Ray tracing above, not with it. The ray tracing shaders are translated again. ||| De stralen van het spel op de ray tracing-cores van de kaart. Een proef: in plaats van Ray tracing hierboven, niet ermee. De ray tracing-shaders worden opnieuw vertaald.
+More options ||| Meer opties
+Delete darner.exe in folder ||| darner.exe in map verwijderen
+Deletes the darner.exe in the folder you chose. ||| Verwijdert de darner.exe in de map die je hebt gekozen.
+Stop the game before deleting darner.exe. ||| Stop het spel voordat je darner.exe verwijdert.
+There is no darner.exe to delete yet. Install the runner first. ||| Er is nog geen darner.exe om te verwijderen. Installeer eerst de runner.
+Could not delete darner.exe: {0} ||| Kon darner.exe niet verwijderen: {0}
+1. Custom Runner 1 ||| 1. Aangepaste runner 1
+2. Custom Runner 2 ||| 2. Aangepaste runner 2
+3. Custom Runner 3 ||| 3. Aangepaste runner 3
+1. Get FoxHound ||| 1. FoxHound ophalen
+1080p to 1440p ||| 1080p naar 1440p
+1113x626 (Balanced) ||| 1113x626 (Gebalanceerd)
+1280x720 (Quality) ||| 1280x720 (Kwaliteit)
+2. Game Settings ||| 2. Spelinstellingen
+3. Settings ||| 3. Instellingen
+30 (the game) ||| 30 (het spel)
+640x360 (Ultra Performance, fastest) ||| 640x360 (Ultra Performance, snelst)
+6x (most) ||| 6x (meest)
+960x540 (Performance) ||| 960x540 (Prestaties)
+Auto ||| Automatisch
+Auto (by mode) ||| Automatisch (per modus)
+Balanced ||| Gebalanceerd
+DARK AREAS (number, e.g. 0.8) ||| DONKERE GEBIEDEN (getal, bijv. 0.8)
+DISPLAY ||| WEERGAVE
+DLAA (native) ||| DLAA (native)
+Default ||| Standaard
+Downloads foxhound-windows-x64.zip from the latest release and unpacks it. ||| Downloadt foxhound-windows-x64.zip van de nieuwste release en pakt die uit.
+FRAME RATE ||| FRAMESNELHEID
+FSR 3 (older cards) ||| FSR 3 (oudere kaarten)
+Full (default) ||| Volledig (standaard)
+GAME EXE (game_scarlett_master.exe) ||| SPEL-EXE (game_scarlett_master.exe)
+Half ||| Half
+High ||| Hoog
+Install ||| Installeren
+LOG (e.g. warn) ||| LOG (bijv. warn)
+Launch Game ||| Spel starten
+Low ||| Laag
+Medium ||| Gemiddeld
+Needs a restart. Loading screens and menu art stay at full resolution on every setting. ||| Vereist een herstart. Laadschermen en menu-afbeeldingen blijven bij elke instelling op volledige resolutie.
+None ||| Geen
+Off ||| Uit
+Open FoxHound ||| FoxHound openen
+PROCESS PRIORITY ||| PROCESPRIORITEIT
+PROFILE ||| PROFIEL
+Quality ||| Kwaliteit
+RESOLUTION ||| RESOLUTIE
+Releases page ||| Releasepagina
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Draait zelfstandig. Installeren downloadt de FoxHound-zip en pakt die uit; Spel starten start Foxhound.exe, dat een eigen instellingenvenster heeft (druk in het spel op F1 voor de instellingen).
+STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| STREAMLINE-MAP (voor DLSS; bin\x64 van de Streamline SDK van NVIDIA)
+Series S (faster) ||| Series S (sneller)
+Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| Start Foxhound.exe. De instellingen (resolutie, DLSS, mappen ...) staan in het eigen venster.
+TEXTURE LOADING ||| TEXTUURLADEN
+TEXTURE QUALITY (lower uses less video memory) ||| TEXTUURKWALITEIT (lager gebruikt minder videogeheugen)
+Ultra Performance ||| Ultra Performance
+VRAM LIMIT (GB, or auto) ||| VRAM-LIMIET (GB, of auto)
+WATER (value from launcher.ini) ||| WATER (waarde uit launcher.ini)
+Written as it is. Use the value your launcher.ini already has. ||| Wordt letterlijk overgenomen. Gebruik de waarde die je launcher.ini al heeft.
+Americas Launcher crashed ||| Americas Launcher is gecrasht
+Turn on "Mouse and keyboard" and save. In the game, press F1 > Key bindings (mouse and keyboard) to change the keys. ||| Zet "Muis en toetsenbord" aan en sla op. Druk in het spel op F1 > Key bindings (muis en toetsenbord) om de toetsen te wijzigen.
+Could not save: ||| Kon niet opslaan:
+Downloading FoxHound... ||| FoxHound downloaden...
+Game exe (game_scarlett_master.exe) ||| Spel-exe (game_scarlett_master.exe)
+Run Foxhound.exe once first: the settings file is created then. ||| Voer eerst Foxhound.exe één keer uit: dan wordt het instellingenbestand aangemaakt.
+Saved. FoxHound uses them the next time it starts. ||| Opgeslagen. FoxHound gebruikt ze de volgende keer dat het start.
+Streamline folder (bin\x64) ||| Streamline-map (bin\x64)
+Unpacking... ||| Uitpakken...
+The mods folder could not be created: ||| De modsmap kon niet worden aangemaakt:
+Could not check: ||| Kon niet controleren:
+Custom Runner ||| Aangepaste runner
+Auto Update failed: ||| Automatisch bijwerken mislukt:
+Could not check for updates: ||| Kon niet controleren op updates:
+Failed to load: ||| Laden mislukt:
+Install failed: ||| Installeren mislukt:
+Loaded from ||| Geladen van
+Update failed: ||| Update mislukt:
+Custom Runner 1 ||| Aangepaste runner 1
+Custom Runner 2 ||| Aangepaste runner 2
+Custom Runner 3 ||| Aangepaste runner 3
+Prebuilt: Install last or Install old downloads leila.exe. Nothing is built. ||| Vooraf gebouwd: Nieuwste installeren of Oudere installeren downloadt leila.exe. Er wordt niets gebouwd.
+Could not load the FoxHound releases: {0} ||| Kon de FoxHound-releases niet laden: {0}
+(experimental) ||| (experimenteel)
+(installed) ||| (geïnstalleerd)
+No releases with a foxhound zip were found. ||| Er zijn geen releases met een foxhound-zip gevonden.
+Choose a FoxHound release to download: ||| Kies een FoxHound-release om te downloaden:
+Install last downloads the newest stable FoxHound. Install old lets you pick any release, experimental ones included. ||| Nieuwste installeren downloadt de nieuwste stabiele FoxHound. Oudere installeren laat je elke release kiezen, ook experimentele.
+Downloads the newest stable foxhound-windows-x64.zip. Experimental releases are not used. ||| Downloadt de nieuwste stabiele foxhound-windows-x64.zip. Experimentele releases worden niet gebruikt.
+Pick any FoxHound release, including experimental ones. ||| Kies een FoxHound-release, ook experimentele.
+Darner Save ||| Darner-opslag
+VIctory Based Runners Save ||| VIctory-gebaseerde runners-opslag
+Darner Mods ||| Darner-mods
+VIctory Based Runners Mods ||| VIctory-gebaseerde runners-mods
+Works with the Victory based runners. ||| Werkt met de op Victory gebaseerde runners.
+No save folder yet. Run a Victory-based runner once; the folder is created automatically. ||| Nog geen opslagmap. Start één keer een op Victory gebaseerde runner; de map wordt automatisch aangemaakt.
+Found automatically: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden: %LOCALAPPDATA%\victory\data\<TITLE_ID>\saves. De titel-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
+%LOCALAPPDATA%\victory\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\victory\mods. De launcher maakt hem aan als hij ontbreekt. De map kan hier niet worden gewijzigd.
+Recommended Runners for now ||| Aanbevolen runners voor nu
+NVIDIA ||| NVIDIA
+AMD ||| AMD
+•  Darner ||| •  Darner
+•  Foxhound ||| •  Foxhound
+•  ReVIctory ||| •  ReVIctory
+Auto Mod Installer ||| Automatische mod-installatie
+ViceX-Darner ||| ViceX-Darner
+GitHub ||| GitHub
+Check for updates ||| Controleren op updates
+Delete ||| Verwijderen
+Clear all mods ||| Alle mods wissen
+Darner Mods Folder ||| Darner-modsmap
+VIctory Based Runners Mods Folder ||| VIctory-gebaseerde runners-modsmap
+Not installed for any runner. ||| Niet geïnstalleerd voor een runner.
+Warning: the mods listed here are the responsibility of their authors. Check the GitHub page yourself and make sure you trust a mod before you install or update it. This launcher does not check them for safety. ||| Let op: de hier vermelde mods vallen onder de verantwoordelijkheid van hun auteurs. Controleer zelf de GitHub-pagina en zorg dat je een mod vertrouwt voordat je hem installeert of bijwerkt. Deze launcher controleert ze niet op veiligheid.
+Working... ||| Bezig...
+Check manually added exe ||| Handmatig toegevoegde exe controleren
+Pick a darner.exe you put in place yourself. It counts as downloaded; its version is shown as unknown. ||| Kies een darner.exe die je zelf hebt neergezet. Die telt als gedownload; de versie wordt als onbekend getoond.
+Delete everything about darner ||| Alles over darner verwijderen
+Deletes darner.exe and the darner folder in %LOCALAPPDATA% (settings, cache, NVIDIA files, saves). ||| Verwijdert darner.exe en de darner-map in %LOCALAPPDATA% (instellingen, cache, NVIDIA-bestanden, opslag).
+Stop the game before deleting darner. ||| Stop het spel voordat je darner verwijdert.
+There is nothing to delete yet. Install the runner first. ||| Er is nog niets om te verwijderen. Installeer eerst de runner.
+Wait until darner has finished. ||| Wacht tot darner klaar is.
+Choose the darner.exe you added yourself ||| Kies de darner.exe die je zelf hebt toegevoegd
+The file must be darner.exe. ||| Het bestand moet darner.exe zijn.
+Checking darner.exe against all releases... ||| darner.exe controleren tegen alle releases...
+darner.exe is set. Note: game_scarlett_master.exe was not found in that folder; darner must be in the game's folder. ||| darner.exe is ingesteld. Let op: game_scarlett_master.exe is in die map niet gevonden; darner moet in de spelmap staan.
+NVIDIA REFLEX ||| NVIDIA REFLEX
+On ||| Aan
+On + Boost ||| Aan + Boost
+UPSCALE ||| UPSCALE
+SERIES X INPUT (sets the DLSS mode) ||| SERIES X INPUT (stelt de DLSS-modus in)
+SERIES S INPUT (sets the DLSS mode) ||| SERIES S INPUT (stelt de DLSS-modus in)
+SERIES X OUTPUT ||| SERIES X OUTPUT
+SERIES S OUTPUT ||| SERIES S OUTPUT
+Off (no DLSS) ||| Uit (geen DLSS)
+Off (no DLSS): 1280x720 ||| Uit (geen DLSS): 1280x720
+DLAA: 1920x1080 (not supported on Series S) ||| DLAA: 1920x1080 (niet ondersteund op Series S)
+Quality: 1280x720 ||| Kwaliteit: 1280x720
+Balanced: 1113x626 ||| Gebalanceerd: 1113x626
+Performance: 960x540 ||| Prestaties: 960x540
+Ultra Performance: 640x360 ||| Ultra Performance: 640x360
+1920x1080 (the game's) ||| 1920x1080 (die van het spel)
+2560x1440 (experimental) ||| 2560x1440 (experimenteel)
+3840x2160 (experimental, 8 GB cards may run out of memory) ||| 3840x2160 (experimenteel, kaarten met 8 GB kunnen tekortkomen aan geheugen)
+Needs DLSS on, or FSR 4 as the frame generation type. ||| Vereist DLSS aan, of FSR 4 als framegeneratietype.
+Get NVIDIA DLSS files ||| NVIDIA DLSS-bestanden ophalen
+Get AMD FSR files ||| AMD FSR-bestanden ophalen
+Open darner-settings.txt ||| darner-settings.txt openen
+Preloads the shaders once, for this start only, then launches the game. ||| Laadt de shaders één keer, alleen voor deze start, en start daarna het spel.
+Downloads: each button opens a window that runs the Darner command (darner get-dlss, or darner get-fsr) and stays open until you close it. ||| Downloads: elke knop opent een venster dat het Darner-commando uitvoert (darner get-dlss of darner get-fsr) en open blijft tot je het sluit.
+Pipeline / shared cache for Darner ||| Pipeline- / gedeelde cache voor Darner
+Storage & Cache ||| Opslag & cache
+Auto Save ||| Automatisch opslaan
+Re-Save ||| Opnieuw opslaan
+Darner Save folder ||| Darner-opslagmap
+VIctory Based Runners Save folder ||| VIctory-gebaseerde runners-opslagmap
+Saves from the saves folder of the GitHub repository. Install puts the chosen save into Darner, the Victory based runners, or both. ||| Opslagbestanden uit de saves-map van de GitHub-repository. Installeren zet de gekozen opslag in Darner, de op Victory gebaseerde runners, of beide.
+Controls and display ||| Besturing en weergave
+Performance (advanced) ||| Prestaties (geavanceerd)
+FPS and stats position ||| Positie van FPS en statistieken
+Which corner the frame-rate line and the stats panel sit in. Pick one where they do not cover the game's own display, such as health (top left) or cash and ammo (top right). ||| In welke hoek de framesnelheidsregel en het statistiekenpaneel staan. Kies er een waar ze de eigen weergave van het spel niet bedekken, zoals gezondheid (linksboven) of geld en munitie (rechtsboven).
+Top left ||| Linksboven
+Top right ||| Rechtsboven
+Bottom left ||| Linksonder
+Bottom right ||| Rechtsonder
+Stats panel transparency ||| Transparantie statistiekenpaneel
+How see-through the stats panel is. ||| Hoe doorzichtig het statistiekenpaneel is.
+HDR (turn on Windows HDR first) ||| HDR (zet eerst HDR in Windows aan)
+On: The game renders HDR for your screen's brightness. Off: SDR, as before. ||| Aan: het spel rendert HDR voor de helderheid van je scherm. Uit: SDR, zoals voorheen.
+Map key speed ||| Snelheid kaartbewegingen
+How far the keys push the stick in the map and menus, so WASD moves the selection slower. 1 is full speed, as the game has it. On foot keys are not changed. ||| Hoe ver de toetsen de stick in de kaart en menu's laten bewegen, zodat WASD de selectie langzamer verplaatst. 1 is volle snelheid, zoals het spel die heeft. Toetsen te voet worden niet gewijzigd.
+0.5 (default) ||| 0.5 (standaard)
+1 (full) ||| 1 (volledig)
+Skip intro videos ||| Introvideo's overslaan
+On: Skips the logos and intro videos at the start. Videos during play still play. ||| Aan: slaat de logo's en introvideo's aan het begin over. Video's tijdens het spelen worden nog steeds afgespeeld.
+Sharpen amount ||| Scherpte-instelling
+Sharpens the picture DLSS makes, before the interface is drawn. Higher is sharper. Only with DLSS on. ||| Verscherpt het beeld dat DLSS maakt, voordat de interface wordt getekend. Hoger is scherper. Alleen met DLSS aan.
+Sharpener ||| Verscherper
+NIS follows edges. CAS sharpens fine texture too. CAS only works on a picture of 8-bit colour; else NIS. ||| NIS volgt randen. CAS verscherpt ook fijne textuur. CAS werkt alleen op een beeld met 8-bits kleur; anders NIS.
+Texture LOD bias ||| Textuur-LOD-bias
+A texture level-of-detail bias added to the samplers the game makes. OFF is the game's own. ||| Een textuur-detailniveau-bias die wordt toegevoegd aan de samplers die het spel maakt. UIT is die van het spel zelf.
+AUTO (DLSS) ||| AUTO (DLSS)
+AUTO SOFT ||| AUTO SOFT
+Card reads game memory ||| Kaart leest spelgeheugen
+On: The card reads parts of the game memory where they are, not a copy. Less PC memory. May be slower or not work with every card. Off: copies, as before. ||| Aan: de kaart leest delen van het spelgeheugen waar ze staan, niet een kopie. Minder pc-geheugen. Kan langzamer zijn of niet werken met elke kaart. Uit: kopieën, zoals voorheen.
+Off (copies) ||| Uit (kopieën)
+Part ||| Deel
+Part and buffers ||| Deel en buffers
+World Smith Trainer VI ||| World Smith Trainer VI
+Install worldsmith.dll into: ||| worldsmith.dll installeren in:
+Choose at least one runner. ||| Kies minstens één runner.
+WARNING: This warning applies to ALL mods in this list. The mods are the responsibility of their authors. Check each mod's GitHub page yourself and make sure you trust it before you install it. ||| WAARSCHUWING: Deze waarschuwing geldt voor ALLE mods in deze lijst. De mods vallen onder de verantwoordelijkheid van hun auteurs. Controleer de GitHub-pagina van elke mod zelf en zorg dat je hem vertrouwt voordat je hem installeert.
+1. Get ReVIctory ||| 1. ReVIctory ophalen
+Launch ReVIctory ||| ReVIctory starten
+Running... ||| Bezig...
+Choose a ReVIctory release to download: ||| Kies een ReVIctory-release om te downloaden:
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| Installeren downloadt victory.exe naar je spelmap (ingesteld bij Instellingen). Spel starten start hem; Spel stoppen beëindigt hem.
+Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Stel eerst de spelmap in bij Instellingen. victory.exe wordt daarin gedownload.
+Delete victory.exe in folder ||| victory.exe in map verwijderen
+Delete everything about ReVIctory ||| Alles over ReVIctory verwijderen
+ASPECT RATIO (Series X 1440p picture) ||| ASPECTVERHOUDING (Series X 1440p-beeld)
+1.5. Get Community Fix ||| 1.5. Community-fix ophalen
+3. Game settings ||| 3. Spelinstellingen
+A community patch/fix for larp.exe, but it is not required. When you update the runner normally, you need to apply this patch again. ||| Een community-patch/fix voor larp.exe, maar die is niet verplicht. Wanneer je de runner normaal bijwerkt, moet je deze patch opnieuw toepassen.
+(Patch applied) ||| (Patch toegepast)
+(Not applied, but not required) ||| (Niet toegepast, maar niet verplicht)
+Install V ||| V installeren
+Delete Community fix ||| Community-fix verwijderen
+Change game folder ||| Spelmap wijzigen
+Change folder ||| Map wijzigen
+Pick the game folder. It is also the Game Folder in Settings, and game-dir.txt is rewritten with it. ||| Kies de spelmap. Die is ook de Spelmap in Instellingen, en game-dir.txt wordt daarmee herschreven.
+Choose the game folder ||| Kies de spelmap
+Choose a fix release (newest first): ||| Kies een fix-release (nieuwste eerst):
+Choose a CNF release to download: ||| Kies een CNF-release om te downloaden:
+Download the normal runner first: 1. Get the runner. ||| Download eerst de normale runner: 1. Runner ophalen.
+Not applied yet. Click Install V. ||| Nog niet toegepast. Klik op V installeren.
+Puts back the normal larp.exe (larp-original.exe). Works only while the fix is applied. ||| Zet de normale larp.exe terug (larp-original.exe). Werkt alleen zolang de fix is toegepast.
+Launch options could not be opened ({0}). Changes will not be saved until the launcher is restarted. ||| Startopties konden niet worden geopend ({0}). Wijzigingen worden niet opgeslagen tot de launcher opnieuw is gestart.
+Launch options could not be read ({0}). Changes will not be saved until the launcher is restarted. ||| Startopties konden niet worden gelezen ({0}). Wijzigingen worden niet opgeslagen tot de launcher opnieuw is gestart.
+Launch options could not be read ({0}). The file was kept as {1}. ||| Startopties konden niet worden gelezen ({0}). Het bestand is bewaard als {1}.
+The launch options file was damaged; it was kept as {0} and rewritten. ||| Het bestand met startopties was beschadigd; het is bewaard als {0} en opnieuw geschreven.
+Unknown error ||| Onbekende fout
+2x ||| 2x
+3x ||| 3x
+4x ||| 4x
+5x ||| 5x
+1920x1080 (DLAA) ||| 1920x1080 (DLAA)
+Memory ||| Geheugen
+Tools ||| Hulpmiddelen
+Keyboard ||| Toetsenbord
+Gamepad ||| Gamepad
+DualSense (native) ||| DualSense (native)
+Left out ||| Weggelaten
+Run (slower, smears) ||| Uitvoeren (trager, uitgesmeerd)
+Every frame ||| Elk frame
+Every 4 frames ||| Elke 4 frames
+0% (off) ||| 0% (uit)
+10% ||| 10%
+20% ||| 20%
+30% ||| 30%
+40% ||| 40%
+50% ||| 50%
+60% ||| 60%
+70% ||| 70%
+80% ||| 80%
+90% ||| 90%
+100% (max) ||| 100% (max)
+1 (off) ||| 1 (uit)
+0 (off) ||| 0 (uit)
+Saved in {0}. FoxHound reads them when it starts. Keys this page does not show are kept as they are. ||| Opgeslagen in {0}. FoxHound leest ze bij het starten. Toetsen die deze pagina niet toont, blijven zoals ze zijn.
+No FoxHound settings yet. Run Foxhound.exe once and choose its game folder; then these settings appear here. ||| Nog geen FoxHound-instellingen. Voer Foxhound.exe één keer uit en kies de spelmap; daarna verschijnen deze instellingen hier.
+GPU: AMD ||| GPU: AMD
+GPU: Nvidia ||| GPU: Nvidia
+GitHub ↗ ||| GitHub ↗
+•  CNF ||| •  CNF
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for: {0}. ||| Je huidige opslag is bewaard in een back-upmap genaamd saves.old, naast de opslagmap, voor: {0}.
+This backup stays the same from now on, however often you install. To bring your current save back, press Re-Save. ||| Deze back-up blijft vanaf nu hetzelfde, hoe vaak je ook installeert. Om je huidige opslag terug te zetten, druk op Opnieuw opslaan.
+VIctory Based Runners ||| VIctory-gebaseerde runners
+There is no victory.exe to delete yet. Install the runner first. ||| Er is nog geen victory.exe om te verwijderen. Installeer eerst de runner.
+{0} is not in the CNF folder. Install CNF again. ||| {0} staat niet in de CNF-map. Installeer CNF opnieuw.
+Delete everything in the mods folder of {0}? ||| Alles in de modsmap van {0} verwijderen?
+Some files could not be deleted: ||| Sommige bestanden konden niet worden verwijderd:
+Frame-rate cap ||| Framerate-limiet
+Upscaler ||| Upscaler
+Upscaler mode ||| Upscaler-modus
+Upscaler sharpening ||| Upscaler-scherpte
+Frame generator ||| Framegenerator
+Texture detail ||| Textuurdetail
+Render scale (title's) ||| Renderschaal (van de titel)
+Temporal anti-aliasing ||| Temporele anti-aliasing
+Motion blur ||| Bewegingsvervaging
+Motion blur limit ||| Limiet bewegingsvervaging
+Motion blur scale ||| Schaal bewegingsvervaging
+Gamma ||| Gamma
+Sync interval ||| Sync-interval
+Desired frame rate ||| Gewenste framerate
+Sun shadow quality ||| Kwaliteit zonneschaduwen
+Global illumination quality ||| Kwaliteit globale verlichting
+Graphics quality preset ||| Grafische kwaliteitspreset
+Lighting quality ||| Kwaliteit van verlichting
+Local shadow quality ||| Kwaliteit lokale schaduwen
+Mirror quality ||| Kwaliteit spiegels
+Particle quality ||| Kwaliteit deeltjes
+Reflection quality ||| Kwaliteit reflecties
+Subsurface scattering ||| Subsurface scattering
+Tessellation ||| Tessellatie
+Texture quality ||| Texturekwaliteit
+Volumetrics quality ||| Kwaliteit volumetrie
+Water quality ||| Waterkwaliteit
+Asynchronous compute ||| Asynchrone berekening
+Light through thin surfaces ||| Licht door dunne oppervlakken
+Ray-tracing structure quality ||| Kwaliteit ray-tracingstructuren
+Damage models ||| Schademodellen
+Decal quality ||| Kwaliteit decals
+Decoration texture shift ||| Verschuiving decoratietextuur
+Deep surface quality ||| Kwaliteit diepe oppervlakken
+Sun screen-space shadows ||| Schermruimte-zonneschaduwen
+Fur display quality ||| Kwaliteit vachtweergave
+Grass detail distance ||| Afstand graslaag-detail
+Hair memory budget ||| Haargeheugenbudget
+Hair simulation quality ||| Kwaliteit haarsimulatie
+Object detail distance ||| Afstand objectdetail
+Texture distance, all ||| Texturafstand, alle
+Texture distance, high mat ||| Texturafstand, hoge mat
+Texture distance, medium mat ||| Texturafstand, middelmatige mat
+Texture distance, low mat ||| Texturafstand, lage mat
+Texture distance, buildings ||| Texturafstand, gebouwen
+Texture distance, objects ||| Texturafstand, objecten
+Texture distance, HD models ||| Texturafstand, HD-modellen
+Texture distance, lone HD ||| Texturafstand, losse HD
+Texture distance, distant ||| Texturafstand, verre
+Texture distance, far 1 ||| Texturafstand, ver 1
+Texture distance, far 2 ||| Texturafstand, ver 2
+Texture distance, far 3 ||| Texturafstand, ver 3
+Texture distance, far 4 ||| Texturafstand, ver 4
+Small object cull size ||| Minimale grootte objectuitsluiting
+Texture upgrades a frame ||| Texturupgrades per frame
+Texture streaming quality ||| Kwaliteit textuurstreaming
+Lens flare resolution shift ||| Verschuiving lensflare-resolutie
+People texture limit ||| Limiet texturen personen
+People props texture limit ||| Limiet texturen personen en rekwisieten
+Parallax occlusion quality ||| Kwaliteit parallax occlusion
+Ray-traced sun shadows ||| Ray-traced zonneschaduwen
+Ray-traced local shadows ||| Ray-traced lokale schaduwen
+Ray-traced distant lights ||| Ray-traced verre lichten
+Ray-traced moving shadows ||| Ray-traced bewegende schaduwen
+See-through shadow quality ||| Kwaliteit doorzichtige schaduwen
+Tinted see-through shadows ||| Gekleurde doorzichtige schaduwen
+Grass shadows ||| Grasschaduwen
+Long shadows ||| Lange schaduwen
+Particle shadows ||| Deeltjesschaduwen
+Soft shadows ||| Zachte schaduwen
+Sharpening strength (adv.) ||| Scherptesterkte (geavanceerd)
+Screen-space samples ||| Samples in schermruimte
+Transfer queues ||| Overdrachtswachtrijen
+Tree quality ||| Kwaliteit bomen
+Tree tessellation ||| Tessellatie van bomen
+Imposter quality ||| Kwaliteit imposters
+Vehicle detail bias ||| Detailbias voertuigen
+Vehicle texture limit ||| Limiet texturen voertuigen
+High-detail vehicles ||| Voertuigen met hoog detail
+Volumetric lighting quality ||| Kwaliteit volumetrische verlichting
+Volumetric full resolution ||| Volumetrie op volledige resolutie
+Water lighting quality ||| Kwaliteit waterverlichting
+Water reflection width ||| Breedte waterreflectie
+Water reflection height ||| Hoogte waterreflectie
+Water screen-space reflection ||| Schermruimte-reflectie op water
+Water simulation quality ||| Kwaliteit watersimulatie
+Water wave simulation ||| Golfsimulatie water
+Water tessellation ||| Tessellatie water
+Weapon texture limit ||| Limiet texturen wapens
+Height-map shadow quality ||| Kwaliteit hoogtemap-schaduwen
+Map multisampling ||| Multisampling kaart
+Variable-rate shading ||| Variable-rate shading
+Time-of-day quality ||| Kwaliteit dag-/nachtcyclus
+Texture level bias ||| Textuur-niveaubias
+Output size the title renders at: its window, its back buffers and the targets sized from the output (the render size is a part of it). Takes effect at the next start (the title makes its window and back buffers at this size once, at start). ||| Uitvoergrootte waarmee de titel rendert: het venster, de back buffers en de doelen op basis van de uitvoer (de rendergrootte is er een deel van). Wordt bij de volgende start toegepast (de titel maakt zijn venster en back buffers eenmalig op deze grootte, bij het starten).
+Frames a second the title aims for: the frame interval it asks for and the least step of its game clock. Takes effect at once. ||| Frames per seconde waarop de titel mikt: het frame-interval dat hij vraagt en de kleinste stap van zijn spelklok. Wordt direct toegepast.
+What upscales the picture: NVIDIA DLSS, or AMD FSR (FSR 4 on the AMD cards that have it, else FSR 3.1), in place of the title's own, which renders at two thirds of the output size (off). Takes effect at once: the title makes its renderer's resources again. ||| Wat het beeld opschaalt: NVIDIA DLSS, of AMD FSR (FSR 4 op AMD-kaarten die dat hebben, anders FSR 3.1), in plaats van de eigen opschaling van de titel, die op twee derde van de uitvoergrootte rendert (uit). Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Render size while DLSS or FSR upscales, each side as a part of the output's: quality 0.667, balanced 0.58, performance 0.5, ultra performance 0.333, to the nearest multiple of 16 pixels. Takes effect at once: the title makes its renderer's resources again. ||| Rendergrootte terwijl DLSS of FSR opschaalt, elke zijde als deel van die van de uitvoer: kwaliteit 0.667, gebalanceerd 0.58, prestaties 0.5, ultra performance 0.333, naar het dichtstbijzijnde veelvoud van 16 pixels. Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Sharpening of the upscaled picture: FSR's own under FSR, NVIDIA Image Scaling's under DLSS, none with the title's own upscaler. The title's own sharpening never runs with an upscaler. Takes effect at once. ||| Verscherping van het opgeschaalde beeld: die van FSR onder FSR, die van NVIDIA Image Scaling onder DLSS, geen bij de eigen opschaler van de titel. De eigen verscherping van de titel draait nooit met een opschaler. Wordt direct toegepast.
+Pictures generated between the title's frames: one, two or three to each (2x to 4x; FSR makes one). Needs DLSS or FSR upscaling. Takes effect at once. ||| Beelden die worden gegenereerd tussen de frames van de titel: één, twee of drie per frame (2x tot 4x; FSR maakt er één). Vereist DLSS- of FSR-opschaling. Wordt direct toegepast.
+What generates the pictures between the title's frames: NVIDIA DLSS frame generation, or AMD FSR's. Either works with either upscaler. Takes effect at once. ||| Wat de beelden tussen de frames van de titel genereert: NVIDIA DLSS-framegeneratie, of die van AMD FSR. Beide werken met beide opschalers. Wordt direct toegepast.
+The driver starts each frame's game tick as late as the card can take the frame, so what the pad does shows sooner. Boost also holds the card at its highest clock. NVIDIA cards. Takes effect at once. ||| Het stuurprogramma start de spelticks van elk frame zo laat als de kaart het frame aankan, zodat wat het pad doet sneller zichtbaar wordt. Boost houdt de kaart ook op zijn hoogste kloksnelheid. NVIDIA-kaarten. Wordt direct toegepast.
+Streamed textures one or two levels coarser than the title asks for, at every distance: each level down takes about three quarters off the nearest textures' memory on the card. For a card whose memory fills (the VRAM row of the panel, F9). Takes effect at once. ||| Gestreamde texturen één of twee niveaus grover dan de titel vraagt, op elke afstand: elk niveau lager haalt ongeveer driekwart van het geheugen van de dichtstbijzijnde texturen op de kaart af. Voor een kaart waarvan het geheugen vol raakt (de VRAM-regel van het paneel, F9). Wordt direct toegepast.
+The title's temporal anti-aliasing: 0 turns it off, above 0 on (1 is the title's default). Takes effect at once: the title makes its renderer's resources again. ||| De temporele anti-aliasing van de titel: 0 zet hem uit, boven 0 aan (1 is de standaard van de titel). Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Longest blur, the limit of the motion blur's length (the title's default is 16). Takes effect at once. ||| Langste vervaging, de limiet van de lengte van de bewegingsvervaging (de standaard van de titel is 16). Wordt direct toegepast.
+Strength of the motion blur, a factor on its length (the title's default is 1). Takes effect at once. ||| Sterkte van de bewegingsvervaging, een factor op de lengte (de standaard van de titel is 1). Wordt direct toegepast.
+Display refreshes a frame; it sets the frame rate only while the frame-rate cap is 0. Takes effect at once: the title makes its renderer's resources again. ||| Het beeldscherm ververst een frame; het stelt de framerate alleen in zolang de framerate-limiet 0 is. Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Quality of the sun's shadows. Takes effect at once: the title makes its renderer's resources again. ||| Kwaliteit van de zonneschaduwen. Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Quality of the global illumination. Takes effect at once: the title makes its renderer's resources again. ||| Kwaliteit van de globale verlichting. Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+The title's graphics preset number; no reader of it was found. Takes effect at once. ||| Het grafische presetnummer van de titel; er is geen lezer ervan gevonden. Wordt direct toegepast.
+Quality of the lighting. Takes effect at once. ||| Kwaliteit van de verlichting. Wordt direct toegepast.
+Quality of mirror reflections. Takes effect at once: the title makes its renderer's resources again. ||| Kwaliteit van spiegelreflecties. Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Quality of particles. Takes effect at once. ||| Kwaliteit van deeltjes. Wordt direct toegepast.
+Quality of reflections. Takes effect at once: the title makes its renderer's resources again. ||| Kwaliteit van reflecties. Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Quality of subsurface scattering (skin and the like). Takes effect at once: the title makes its renderer's resources again. ||| Kwaliteit van subsurface scattering (huid en dergelijke). Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Tessellation level. Takes effect at once. ||| Tessellatieniveau. Wordt direct toegepast.
+Texture quality; no reader of it was found. Takes effect at once. ||| Texturekwaliteit; er is geen lezer ervan gevonden. Wordt direct toegepast.
+Quality of volumetric effects (fog, light shafts). Takes effect at once. ||| Kwaliteit van volumetrische effecten (mist, lichtstralen). Wordt direct toegepast.
+Quality of water. Takes effect at once. ||| Waterkwaliteit. Wordt direct toegepast.
+Quality of light through thin surfaces (leaves, cloth). Takes effect at once. ||| Kwaliteit van licht door dunne oppervlakken (bladeren, stof). Wordt direct toegepast.
+Quality of the ray-tracing structures. Takes effect at once. ||| Kwaliteit van de ray-tracingstructuren. Wordt direct toegepast.
+Damage models of vehicles and objects. Takes effect at once. ||| Schademodellen van voertuigen en objecten. Wordt direct toegepast.
+Quality of decals. Takes effect at once. ||| Kwaliteit van decals. Wordt direct toegepast.
+Quality of deep surfaces (snow, mud, sand that deforms). Takes effect at once: the title makes its renderer's resources again. ||| Kwaliteit van diepe oppervlakken (sneeuw, modder, zand dat vervormt). Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Quality of the sun's screen-space shadows. Takes effect at once. ||| Kwaliteit van de schermruimte-zonneschaduwen. Wordt direct toegepast.
+Quality of fur. Takes effect at once. ||| Kwaliteit van vacht. Wordt direct toegepast.
+Distance scale of grass detail. Takes effect at once. ||| Afstandsschaal van graslaag-detail. Wordt direct toegepast.
+Memory budget of hair on the card. Takes effect at once. ||| Geheugenbudget voor haar op de kaart. Wordt direct toegepast.
+Quality of the hair simulation. Takes effect at once. ||| Kwaliteit van de haarsimulatie. Wordt direct toegepast.
+Distance scale of object detail. Takes effect at once. ||| Afstandsschaal van objectdetail. Wordt direct toegepast.
+Size under which small objects are not drawn. Takes effect at once. ||| Grootte waaronder kleine objecten niet worden getekend. Wordt direct toegepast.
+Quality of texture streaming. Takes effect at once. ||| Kwaliteit van textuurstreaming. Wordt direct toegepast.
+Quality of parallax occlusion mapping. Takes effect at once. ||| Kwaliteit van parallax occlusion mapping. Wordt direct toegepast.
+Ray-traced shadows of the sun. Takes effect at once. ||| Ray-traced schaduwen van de zon. Wordt direct toegepast.
+Ray-traced shadows of local lights. Takes effect at once. ||| Ray-traced schaduwen van lokale lichten. Wordt direct toegepast.
+Ray-traced shadows of distant lights. Takes effect at once. ||| Ray-traced schaduwen van verre lichten. Wordt direct toegepast.
+Ray-traced shadows of moving objects. Takes effect at once. ||| Ray-traced schaduwen van bewegende objecten. Wordt direct toegepast.
+Quality of shadows of see-through surfaces. Takes effect at once. ||| Kwaliteit van schaduwen van doorzichtige oppervlakken. Wordt direct toegepast.
+Tinted shadows of see-through surfaces. Takes effect at once. ||| Gekleurde schaduwen van doorzichtige oppervlakken. Wordt direct toegepast.
+Quality of grass shadows. Takes effect at once. ||| Kwaliteit van grasschaduwen. Wordt direct toegepast.
+Long shadows. Takes effect at once. ||| Lange schaduwen. Wordt direct toegepast.
+Shadows of particles. Takes effect at once. ||| Schaduwen van deeltjes. Wordt direct toegepast.
+Soft shadows. Takes effect at once: the title makes its renderer's resources again. ||| Zachte schaduwen. Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Samples of the screen-space reflection and occlusion. Takes effect at once. ||| Samples van de schermruimte-reflectie en -occlusie. Wordt direct toegepast.
+Quality of trees. Takes effect at once. ||| Kwaliteit van bomen. Wordt direct toegepast.
+Tessellation of trees. Takes effect at once. ||| Tessellatie van bomen. Wordt direct toegepast.
+Quality of imposters (flat stand-ins for distant objects). Takes effect at once. ||| Kwaliteit van imposters (platte stand-ins voor verre objecten). Wordt direct toegepast.
+Detail bias of vehicles. Takes effect at once. ||| Detailbias van voertuigen. Wordt direct toegepast.
+Quality of the lighting of volumetric effects. Takes effect at once: the title makes its renderer's resources again. ||| Kwaliteit van de verlichting van volumetrische effecten. Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Quality of the lighting of water. Takes effect at once: the title makes its renderer's resources again. ||| Kwaliteit van de verlichting van water. Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Width of the water reflection. Takes effect at once. ||| Breedte van de waterreflectie. Wordt direct toegepast.
+Height of the water reflection. Takes effect at once. ||| Hoogte van de waterreflectie. Wordt direct toegepast.
+Screen-space reflections on water. Takes effect at once. ||| Schermruimte-reflecties op water. Wordt direct toegepast.
+Quality of the water simulation. Takes effect at once: the title makes its renderer's resources again. ||| Kwaliteit van de watersimulatie. Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Quality of the water surface wave simulation. Takes effect at once. ||| Kwaliteit van de golfsimulatie van het wateroppervlak. Wordt direct toegepast.
+Tessellation of water. Takes effect at once. ||| Tessellatie van water. Wordt direct toegepast.
+Quality of the world height-map shadows. Takes effect at once. ||| Kwaliteit van de hoogtemap-schaduwen van de wereld. Wordt direct toegepast.
+Multisampling of the map. Takes effect at once. ||| Multisampling van de kaart. Wordt direct toegepast.
+Variable-rate shading. Takes effect at once. ||| Variable-rate shading. Wordt direct toegepast.
+Quality of the time-of-day effects. Takes effect at once. ||| Kwaliteit van de dag-/nachteffecten. Wordt direct toegepast.
+Texture level bias added by hand (below 0 sharper, above 0 blurrier). Takes effect at once. ||| Met de hand toegevoegde textuur-niveaubias (onder 0 scherper, boven 0 wazer). Wordt direct toegepast.
+Screen effects ||| Schermeffecten
+Vignette ||| Vignet
+The picture's own vignette. Off removes it. On is the game's own. Needs a restart. ||| Het eigen vignet van het beeld. Uit verwijdert het. Aan is dat van het spel. Vereist een herstart.
+Aim and speed vignette ||| Vignet bij richten en snelheid
+The darker vignette when aiming or moving fast. Off removes it; the exposure metering then stays as it is in those moments. On is the game's own. Needs a restart. ||| Het donkerdere vignet bij richten of snel bewegen. Uit verwijdert het; de belichtingsmeting blijft dan in die momenten zoals ze is. Aan is dat van het spel. Vereist een herstart.
+Dark screen edges ||| Donkere schermranden
+The darkening at the top, bottom and sides. Off removes it. On is the game's own. Needs a restart. ||| De verdonkering boven, onder en aan de zijkanten. Uit verwijdert die. Aan is die van het spel. Vereist een herstart.
+Screen overlay ||| Schermoverlay
+The full-screen texture over the picture. Off removes it. On is the game's own. Needs a restart. ||| De textuur over het hele scherm boven het beeld. Uit verwijdert die. Aan is die van het spel. Vereist een herstart.
+Lens flare ||| Lensflare
+Lens flare. Off removes it. Patches the 1.0.2.1 executable; another build is left alone. On is the game's own. Needs a restart. ||| Lensflare. Uit verwijdert hem. Past het 1.0.2.1-uitvoerbare bestand aan; een andere build blijft ongemoeid. Aan is die van het spel. Vereist een herstart.
+Depth of field ||| Scherptediepte
+The blur of what is nearer or farther than the focus. Off removes it. On is the game's own. Needs a restart. ||| De vervaging van wat dichterbij of verder weg ligt dan de focus. Uit verwijdert die. Aan is die van het spel. Vereist een herstart.
+The ray tracing of the game: Light, shadows, reflections. Off: Light estimate stands in. Software: The game's own ray tracing, slower and needs more card memory. Hardware: Its rays run on the ray tracing cores of the card. A trial. ||| De ray tracing van het spel: licht, schaduwen, reflecties. Uit: lichtschatting neemt de plaats in. Software: de eigen ray tracing van het spel, trager en heeft meer geheugen van de kaart nodig. Hardware: de stralen draaien op de ray tracing-cores van de kaart. Een proef.
+Hardware ||| Hardware
+Software ||| Software
+Installing {0}... ||| {0} wordt geïnstalleerd...
+{0} = {1} written to settings.ini. ||| {0} = {1} geschreven naar settings.ini.
+Installed for: {0} ||| Geïnstalleerd voor: {0}
+Update available: {0} ||| Update beschikbaar: {0}
+Latest version: {0} ||| Nieuwste versie: {0}
+Up to date ({0}). ||| Up-to-date ({0}).
+Installed: {0}. Update available: {1}. ||| Geïnstalleerd: {0}. Update beschikbaar: {1}.
+Installed: {0} (up to date). ||| Geïnstalleerd: {0} (up-to-date).
+Latest release: {0}. Click Install to download it. ||| Nieuwste release: {0}. Klik op Installeren om hem te downloaden.
+Input: {0} ||| Invoer: {0}
+Output: {0} ||| Uitvoer: {0}
+■  Stop Game ||| ■  Spel stoppen
+Updated ||| Bijgewerkt
+Updated: {0} ||| Bijgewerkt: {0}
+1 level down ||| 1 niveau lager
+2 levels down ||| 2 niveaus lager
+boost ||| boost
+full ||| volledig
+ultra ||| ultra
+{0}  (experimental) ||| {0}  (experimenteel)
+Cleared. This Custom Runner's buttons are disabled until a GitHub URL is set. ||| Gewist. De knoppen van deze aangepaste runner zijn uitgeschakeld totdat een GitHub-URL is ingesteld.
+Saved: {0} ||| Opgeslagen: {0}
+This runner has no console selection. ||| Deze runner heeft geen consolekeuze.
+the latest release has no darner.exe. ||| de nieuwste release heeft geen darner.exe.
+the latest release has no {0}. ||| de nieuwste release heeft geen {0}.
+the latest release has no {0}. Use the Releases page. ||| de nieuwste release heeft geen {0}. Gebruik de releasepagina.
+Foxhound.exe was not found in the zip. ||| Foxhound.exe is niet gevonden in de zip.
+Installed in {0} ||| Geïnstalleerd in {0}
+The installed version is unknown. Latest release: {0}. Click Install to get it. ||| De geïnstalleerde versie is onbekend. Nieuwste release: {0}. Klik op Installeren om hem te krijgen.
+Add variable ||| Variabele toevoegen
+No GitHub URL set yet. Set it in Custom Runners above. ||| Nog geen GitHub-URL ingesteld. Stel die in bij Aangepaste runners hierboven.
+Exe runs ||| Exe start
+First frame ||| Eerste frame
+Main menu ||| Hoofdmenu
+In the world ||| In de wereld
+Playable ||| Speelbaar
+Complete ||| Voltooid
+Groundwork ||| Voorbereiding
+RT on ||| RT aan
+RT off ||| RT uit
+{n0} testers · {n1} with evidence ||| {n0} testers · {n1} met bewijs
+All files ||| Alle bestanden
+1080p class: Series S (lightest) ||| 1080p-klasse: Series S (lichtst)
+1440p: Series X (tested) ||| 1440p: Series X (getest)
+4K: Series X profile ||| 4K: Series X-profiel
+Fullscreen (borderless) ||| Volledig scherm (zonder rand)
+Borderless window ||| Venster zonder rand
+Window with a title bar ||| Venster met titelbalk
+30 fps (the title's own) ||| 30 fps (van de titel zelf)
+60 fps (experimental) ||| 60 fps (experimenteel)
+Detail on demand ||| Detail op aanvraag
+All detail loaded ||| Alle detail geladen
+Normal ||| Normaal
+Above normal ||| Boven normaal
+Profile 1 ||| Profiel 1
+Profile 2 ||| Profiel 2
+Profile 3 ||| Profiel 3
+Profile 4 ||| Profiel 4
+The title's own render size as a part of the output size; while DLSS or FSR upscales its size is used instead. Takes effect at once: the title makes its renderer's resources again. ||| De eigen rendergrootte van de titel als deel van de uitvoergrootte; terwijl DLSS of FSR opschaalt, wordt in plaats daarvan diens grootte gebruikt. Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Quality of the shadows of local lights. Takes effect at once: the title makes its renderer's resources again. ||| Kwaliteit van de schaduwen van lokale lichten. Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Lets the title run work on its asynchronous compute queue. Takes effect at once. ||| Laat de titel werk uitvoeren op zijn asynchrone rekenwachtrij. Wordt direct toegepast.
+Resolution of decoration textures, as a power-of-two shift down. Takes effect at once: the title makes its renderer's resources again. ||| Resolutie van decoratietexturen, als een verschuiving naar beneden in machten van twee. Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Texture detail distance scale, all textures. Takes effect at once. ||| Afstandsschaal van texturdetail, alle texturen. Wordt direct toegepast.
+Texture detail distance scale, high-detail materials. Takes effect at once. ||| Afstandsschaal van texturdetail, materialen met hoog detail. Wordt direct toegepast.
+Texture detail distance scale, medium-detail materials. Takes effect at once. ||| Afstandsschaal van texturdetail, materialen met middelmatig detail. Wordt direct toegepast.
+Texture detail distance scale, low-detail materials. Takes effect at once. ||| Afstandsschaal van texturdetail, materialen met laag detail. Wordt direct toegepast.
+Texture detail distance scale, buildings. Takes effect at once. ||| Afstandsschaal van texturdetail, gebouwen. Wordt direct toegepast.
+Texture detail distance scale, objects. Takes effect at once. ||| Afstandsschaal van texturdetail, objecten. Wordt direct toegepast.
+Texture detail distance scale, high-detail models. Takes effect at once. ||| Afstandsschaal van texturdetail, modellen met hoog detail. Wordt direct toegepast.
+Texture detail distance scale, high-detail models without a parent. Takes effect at once. ||| Afstandsschaal van texturdetail, modellen met hoog detail zonder ouder. Wordt direct toegepast.
+Texture detail distance scale, distant models. Takes effect at once. ||| Afstandsschaal van texturdetail, verre modellen. Wordt direct toegepast.
+Texture detail distance scale, far models, level 1. Takes effect at once. ||| Afstandsschaal van texturdetail, verre modellen, niveau 1. Wordt direct toegepast.
+Texture detail distance scale, far models, level 2. Takes effect at once. ||| Afstandsschaal van texturdetail, verre modellen, niveau 2. Wordt direct toegepast.
+Texture detail distance scale, far models, level 3. Takes effect at once. ||| Afstandsschaal van texturdetail, verre modellen, niveau 3. Wordt direct toegepast.
+Texture detail distance scale, far models, level 4. Takes effect at once. ||| Afstandsschaal van texturdetail, verre modellen, niveau 4. Wordt direct toegepast.
+Texture detail upgrades the streamer makes a frame at most. Takes effect at once. ||| Texturdetail-upgrades die de streamer per frame maximaal maakt. Wordt direct toegepast.
+Resolution of lens flares, as a power-of-two division of the screen. Takes effect at once. ||| Resolutie van lensflares, als een deling van het scherm in machten van twee. Wordt direct toegepast.
+Highest texture quality of people. Takes effect at once. ||| Hoogste texturkwaliteit van personen. Wordt direct toegepast.
+Highest texture quality of people's props. Takes effect at once. ||| Hoogste texturkwaliteit van rekwisieten van personen. Wordt direct toegepast.
+Lets the title use its transfer queues. Takes effect at once. ||| Laat de titel zijn overdrachtswachtrijen gebruiken. Wordt direct toegepast.
+Highest texture quality of vehicles. Takes effect at once. ||| Hoogste texturkwaliteit van voertuigen. Wordt direct toegepast.
+Vehicles in high detail at once. Takes effect at once. ||| Voertuigen in hoog detail tegelijk. Wordt direct toegepast.
+Ray marching of volumetric effects at an unclamped resolution. Takes effect at once: the title makes its renderer's resources again. ||| Ray marching van volumetrische effecten op een niet-begrensde resolutie. Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+Highest texture quality of weapons. Takes effect at once. ||| Hoogste texturkwaliteit van wapens. Wordt direct toegepast.
+  by ReTerryDavis |||   door ReTerryDavis
+  by readmet3xt-lab |||   door readmet3xt-lab
+  by recklessfish |||   door recklessfish
+Top 10 of The race, from  ||| Top 10 van The race, van 
+The title's motion blur. Takes effect at once: the title makes its renderer's resources again. ||| De bewegingsvervaging van de titel. Wordt direct toegepast: de titel maakt zijn renderer-bronnen opnieuw aan.
+The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6). Takes effect at once. ||| De gamma van het beeld, 2.4 bij de standaard van de titel van 15 (gamma x 0.0533 + 1.6). Wordt direct toegepast.
+A frame rate the title keeps beside the cap; no reader of it was found. Takes effect at once. ||| Een framerate die de titel naast de limiet houdt; er is geen lezer ervan gevonden. Wordt direct toegepast.
+A second sharpening strength, of the advanced part; no reader of it was found. Takes effect at once. ||| Een tweede verscherpingssterkte, van het geavanceerde deel; er is geen lezer ervan gevonden. Wordt direct toegepast.
+Installed in {0} (release {1}) ||| Geïnstalleerd in {0} (release {1})
+Only Install "Update" if you have a full build! ||| Installeer alleen "Bijwerken" als je een volledige build hebt!
+Export/Import Save ||| Opslag exporteren/importeren
+Export Save ||| Opslag exporteren
+Import Save ||| Opslag importeren
+Choose the runner whose save you want to export. ||| Kies de runner waarvan je de opslag wilt exporteren.
+No installed runner has a saves folder yet. ||| Geen geïnstalleerde runner heeft nog een opslagmap.
+Exported {0}. ||| {0} geëxporteerd.
+Do not select a sub-folder or a parent folder of the saves folder. You must select the saves folder itself. ||| Selecteer geen submap of bovenliggende map van de opslagmap. Je moet de opslagmap zelf selecteren.
+Name this save ||| Geef deze opslag een naam
+Give the save a name: ||| Geef de opslag een naam:
+A save with this name already exists. ||| Er bestaat al een opslag met deze naam.
+Imported {0}. ||| {0} geïmporteerd.
+Export failed: {0} ||| Exporteren mislukt: {0}
+Import failed: {0} ||| Importeren mislukt: {0}
+The folder must be named "saves". Choose the saves folder itself. ||| De map moet "saves" heten. Kies de opslagmap zelf.
+The name contains characters that are not allowed in a file name. ||| De naam bevat tekens die niet zijn toegestaan in een bestandsnaam.
+Choose folder ||| Map kiezen
+MFG Unlocker for Nvidia ||| MFG Unlocker voor Nvidia
+Unlocks Multi Frame Generation for Nvidia cards. It does NOT work on AMD cards! ||| Ontgrendelt Multi Frame Generation voor Nvidia-kaarten. Dit werkt NIET op AMD-kaarten!
+Install MFG Unlocker into: ||| MFG Unlocker installeren in:
+Could not read the MFG Unlocker release page: {0} ||| Kon de releasepagina van MFG Unlocker niet lezen: {0}
+The newest release has no MFGUnlocker zip. ||| De nieuwste release heeft geen MFGUnlocker-zip.
+Could not read the MFG Unlocker releases: {0} ||| Kon de releases van MFG Unlocker niet lezen: {0}
+No MFG Unlocker release with a zip was found. ||| Geen MFG Unlocker-release met een zip gevonden.
+Choose an MFG Unlocker version to download: ||| Kies een MFG Unlocker-versie om te downloaden:
+Install an older MFG Unlocker ||| Een oudere MFG Unlocker installeren
+Delete winmm.dll from: {0}? Other mods are not touched. ||| winmm.dll uit {0} verwijderen? Andere mods worden niet aangeraakt.
+Could not install MFG Unlocker: {0} ||| MFG Unlocker installeren mislukt: {0}
+The zip has no MFGUnlocker.dll. ||| De zip bevat geen MFGUnlocker.dll.
+(newest) ||| (nieuwste)
+Select Version (+ Pre-Release) ||| Build(All) selecteren
+Stable Last ||| Stabiel, laatste
+Controller Navigation: ON ||| Controllernavigatie: AAN
+Controller Navigation: OFF ||| Controllernavigatie: UIT
+Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| Navigeer door de launcher met een Xbox (XInput)-controller: D-pad of linker stick om te bewegen, A om te selecteren, B om terug te gaan, LB/RB om van pagina te wisselen. Gepauzeerd terwijl een spel draait. PlayStation-pads werken via Steam Input of DS4Windows.
+Delete the selected local save. GitHub saves cannot be deleted. ||| Verwijder de geselecteerde lokale opslag. GitHub-opslag kan niet worden verwijderd.
+Only local saves can be deleted. Saves from GitHub are not affected. ||| Alleen lokale opslag kan worden verwijderd. Opslag van GitHub wordt niet beïnvloed.
+Delete this local save? This cannot be undone. ||| Deze lokale opslag verwijderen? Dit kan niet ongedaan worden gemaakt.
+Could not delete the save: {0} ||| Kon de opslag niet verwijderen: {0}
+Deleted {0}. ||| {0} verwijderd.
+Quit ||| Afsluiten
+Quit Americas Launcher? ||| Americas Launcher afsluiten?
+Game ||| Game
+Runners & Storage ||| Runners & opslag
+Check folders.txt and finish any pending folder move in Darner, then refresh. ||| Controleer folders.txt en voltooi eventuele openstaande mapverplaatsingen in Darner. Vernieuw daarna de pagina.
+Check the Vodka data folder in Launch Options before managing saves. ||| Controleer de gegevensmap van Vodka in de startopties voordat je opgeslagen spellen beheert.
+Limit startup update checks to once every 10 hours ||| Bij het starten hoogstens eens per 10 uur op updates controleren
+Uninstall Darner… ||| Darner verwijderen…
+Uninstall ReVIctory… ||| ReVIctory verwijderen…
+Saves, data and mods are kept by default. ||| Opgeslagen spellen, gegevens en mods blijven standaard behouden.
+Delete only {0}? Other files are kept. ||| Alleen {0} verwijderen? Andere bestanden blijven behouden.
+Remove {0} and its local files? The game folder is kept. ||| {0} en de lokale bestanden verwijderen? De spelmap blijft behouden.
+Clear this box to also delete saves, data and mods. ||| Vink dit vakje uit om ook opgeslagen spellen, gegevens en mods te verwijderen.
+Keep saves, data and mods ||| Opgeslagen spellen, gegevens en mods behouden
+Remove only bin\larp.exe? Other files in this custom folder are kept. ||| Alleen bin\larp.exe verwijderen? De overige bestanden in deze aangepaste map blijven behouden.
+Launcher updates ||| Launcher-updates
+Yes ||| Ja
+No ||| Nee
+Folders ||| Mappen
+soon ||| binnenkort
+Update Available ||| Update beschikbaar
+Launcher Language ||| Launchertaal
+Show Runners Name: ON ||| Runnernaam tonen: AAN
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Toon de naam van de runner op Discord terwijl een spel draait. Zet dit uit om alleen GTA VI te tonen.
+Pipeline / shared cache for CNF ||| Pipeline- / gedeelde cache voor CNF
+Pipeline / shared cache for Original CNF ||| Pipeline- / gedeelde cache voor Originele CNF
+Pipeline / shared cache for Larpcity ||| Pipeline- / gedeelde cache voor Larpcity
+Pipeline / shared cache for Larp-AMD ||| Pipeline- / gedeelde cache voor Larp-AMD
+Show your Americas Launcher status on Discord while the launcher is open. ||| Toon je Americas Launcher-status op Discord terwijl de launcher open is.
+Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Toon de naam van de actieve build op Discord terwijl een spel draait. Zet dit uit om alleen GTA VI te tonen.
+If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| Als Windows-beveiliging een waarschuwing geeft voor Original CNF, laat het bestand dan geblokkeerd. Controleer de downloadbron en vraag de beheerders van de runner om de melding te beoordelen voordat je het uitvoert.
+Mods for CNF may not work yet. This has not been tested. ||| Mods voor CNF werken misschien nog niet. Dit is niet getest.
+%LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. De launcher maakt hem aan als hij ontbreekt. De map kan hier niet worden gewijzigd.
+Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. De titel-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
+Not found yet. Start CNF once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Nog niet gevonden. Start CNF één keer zodat de map data\TITLE_ID\saves wordt aangemaakt, en druk daarna op Vernieuwen.
+Not found yet. Start CNF once, so its data\TITLE_ID folder is made, then open this page again. ||| Nog niet gevonden. Start CNF één keer, zodat de map data\TITLE_ID wordt gemaakt, en open daarna deze pagina opnieuw.
+Play Series S ||| Speel Series S
+Play Series X ||| Speel Series X
+The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| De GitHub-adressen van de runners staan hier. Klik op een runner om de pagina in je browser te openen.
+Which runner's saves do you want to bring back? ||| Van welke runner wil je de opslag terugzetten?
+There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Er is nog geen saves.old-back-up om terug te zetten. Een back-up wordt de eerste keer gemaakt als je op Installeren drukt.
+Restore the original saves for {0}? ||| Oorspronkelijke opgeslagen spellen voor {0} herstellen?
+The oldest backup is from {0}. ||| De oudste back-up is van {0}.
+Your current saves will move to saves.replaced and replace any previous copy there. ||| Je huidige opgeslagen spellen worden verplaatst naar saves.replaced en vervangen daar een eventuele eerdere kopie.
+Re-Saved: {0}. ||| Opnieuw opgeslagen: {0}.
+Installed {0} into {1}. ||| {0} geïnstalleerd in {1}.
+Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| Start {0} eerst één keer, zodat de opslagmap (data\<TITLE_ID>\saves) wordt aangemaakt. Er is hier niets geïnstalleerd.
+Choose a save in the list first. ||| Kies eerst een opslag in de lijst.
+Loading saves... ||| Opslagen laden...
+No saves in the list yet. ||| Nog geen opslagen in de lijst.
+Wait until CNF has finished. ||| Wacht tot CNF klaar is.
+Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Stel eerst de spelmap in bij Instellingen. game-dir.txt wordt daarmee geschreven.
+Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Installeren downloadt larp.zip, pakt die uit en schrijft game-dir.txt met je spelmap. Spelen start series-s.cmd of series-x.cmd.
+Downloads the newest larp.zip. ||| Downloadt de nieuwste larp.zip.
+Different build ||| Andere build
+Installed build: {0}. Use Install to switch to {1}. ||| Geïnstalleerde build: {0}. Klik op Installeren om naar {1} te wisselen.
+Install save ||| Opslag installeren
+(applied) ||| (toegepast)
+This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| Dit verwijdert victory.exe en de hele map {0}, inclusief de instellingen, cache en opslag. Doorgaan?
+This deletes darner.exe and the whole folder {0}, including its settings, cache, NVIDIA files and any Darner saves. Continue? ||| Dit verwijdert darner.exe en de hele map {0}, inclusief de instellingen, cache, NVIDIA-bestanden en alle Darner-opslag. Doorgaan?
+Delete ViceX-Darner (vicex.dll and the vicex folder) from: {0}? Other mods are not touched. ||| ViceX-Darner (vicex.dll en de vicex-map) verwijderen uit: {0}? Andere mods worden niet aangeraakt.
+Delete worldsmith.dll from: {0}? Other mods are not touched. ||| worldsmith.dll verwijderen uit: {0}? Andere mods worden niet aangeraakt.
+Could not check for updates (offline?). ||| Kon niet controleren op updates (offline?).
+Could not check the release page: {0} ||| Kon de releasepagina niet controleren: {0}
+Could not delete everything about ReVIctory: {0} ||| Kon niet alles over ReVIctory verwijderen: {0}
+Could not delete everything about darner: {0} ||| Kon niet alles over darner verwijderen: {0}
+Could not delete everything: {0} ||| Kon niet alles verwijderen: {0}
+Could not delete victory.exe: {0} ||| Kon victory.exe niet verwijderen: {0}
+Could not install ViceX-Darner: {0} ||| ViceX-Darner installeren mislukt: {0}
+Could not install World Smith Trainer VI: {0} ||| World Smith Trainer VI installeren mislukt: {0}
+Could not load the CNF releases: {0} ||| Kon de CNF-releases niet laden: {0}
+Could not load the ReVIctory releases: {0} ||| Kon de ReVIctory-releases niet laden: {0}
+Could not load the fix releases: {0} ||| Kon de fix-releases niet laden: {0}
+Could not load the other releases from the release page: {0} ||| Kon de andere releases niet laden van de releasepagina: {0}
+Could not load the saves list: {0} ||| Kon de lijst met opslagen niet laden: {0}
+Could not make the saves.old backup: {0} ||| Kon de saves.old-back-up niet maken: {0}
+Could not open the file: {0} ||| Kon het bestand niet openen: {0}
+Could not read the CNF release page: {0} ||| Kon de CNF-releasepagina niet lezen: {0}
+Could not read the ViceX-Darner release page: {0} ||| Kon de ViceX-Darner-releasepagina niet lezen: {0}
+Could not read the World Smith Trainer VI release page: {0} ||| Kon de World Smith Trainer VI-releasepagina niet lezen: {0}
+Could not read the fix releases: {0} ||| Kon de fix-releases niet lezen: {0}
+Could not start Foxhound.exe: {0} ||| Kon Foxhound.exe niet starten: {0}
+Could not start darner.exe: {0} ||| Kon darner.exe niet starten: {0}
+Re-Save failed: {0} ||| Opnieuw opslaan mislukt: {0}
+Failed to delete Darner cache: {0} ||| Darner-cache verwijderen mislukt: {0}
+Failed to delete the CNF cache: {0} ||| CNF-cache verwijderen mislukt: {0}
+Changes are written to {0} at once. Some take effect at the next start. ||| Wijzigingen worden direct naar {0} geschreven. Sommige worden pas bij de volgende start toegepast.
+Not written: {0} ||| Niet geschreven: {0}
+Install failed (is the game still running?): {0} ||| Installeren mislukt (draait het spel nog?): {0}
+Delete failed (is the game still running?): {0} ||| Verwijderen mislukt (draait het spel nog?): {0}
+Downloading larp.zip... ||| larp.zip downloaden...
+Downloading victory.exe... ||| victory.exe downloaden...
+Downloads the newest leila.exe into the folder you choose. ||| Downloadt de nieuwste leila.exe naar de map die je kiest.
+Downloads the newest victory.exe. ||| Downloadt de nieuwste victory.exe.
+Deletes the victory.exe in the game folder. ||| Verwijdert de victory.exe in de spelmap.
+Deletes victory.exe and the revictory folder in %LOCALAPPDATA% (settings, cache, saves). ||| Verwijdert victory.exe en de revictory-map in %LOCALAPPDATA% (instellingen, cache, opslag).
+Install darner.exe first (Install last or Install old). ||| Installeer eerst darner.exe (Nieuwste installeren of Oudere installeren).
+Install last downloads the newest victory.exe. Install old lets you pick any release. ||| Nieuwste installeren downloadt de nieuwste victory.exe. Oudere installeren laat je elke release kiezen.
+No Windows fix was found in the releases. ||| Er is geen Windows-fix gevonden in de releases.
+No darner.exe is in that folder yet. Click Install to download it there. ||| Er staat nog geen darner.exe in die map. Klik op Installeren om hem daar te downloaden.
+No releases with a larp.zip were found. ||| Er zijn geen releases met een larp.zip gevonden.
+No releases with a leila.exe were found. ||| Er zijn geen releases met een leila.exe gevonden.
+No releases with a victory.exe were found. ||| Er zijn geen releases met een victory.exe gevonden.
+Open Release ||| Release openen
+Open this build's test report on portwatch-vi.xyz ||| Open het testrapport van deze build op portwatch-vi.xyz
+Open this project's repository ||| Open de repository van dit project
+Opens portwatch-vi.xyz in your browser to report a test. ||| Opent portwatch-vi.xyz in je browser om een test te melden.
+Pick a victory.exe you put in place yourself. It counts as downloaded; its version is shown as unknown if no release matches. ||| Kies een victory.exe die je zelf hebt neergezet. Die telt als gedownload; de versie wordt als onbekend getoond als geen release overeenkomt.
+Pick an earlier release of leila.exe. ||| Kies een eerdere release van leila.exe.
+Pick any ReVIctory release. ||| Kies een willekeurige ReVIctory-release.
+Pick any release. ||| Kies een willekeurige release.
+Pick the folder where darner.exe is (the folder with the game's exe). Nothing is downloaded. ||| Kies de map waar darner.exe staat (de map met de exe van het spel). Er wordt niets gedownload.
+Stop the game before deleting ReVIctory. ||| Stop het spel voordat je ReVIctory verwijdert.
+Stop the game before deleting victory.exe. ||| Stop het spel voordat je victory.exe verwijdert.
+The file must be victory.exe. ||| Het bestand moet victory.exe zijn.
+Wait until victory.exe has finished. ||| Wacht tot victory.exe klaar is.
+Choose the victory.exe you added yourself ||| Kies de victory.exe die je zelf hebt toegevoegd
+Checking victory.exe against all releases... ||| victory.exe controleren tegen alle releases...
+Choose a release of leila.exe to download: ||| Kies een release van leila.exe om te downloaden:
+Choose the folder for leila.exe (Leila sets up its game folder on first start) ||| Kies de map voor leila.exe (Leila zet zijn spelmap bij de eerste start klaar)
+Closest effort to playable ||| Dichtst bij speelbaar
+CNF Mods Folder ||| CNF-modsmap
+CNF Save folder ||| CNF-opslagmap
+Install "{0}" into: ||| "{0}" installeren in:
+Top 10 of The race, from ||| Top 10 van The race, van
+The options of the game's F10 menu. Each change is written to settings.ini. ||| De opties van het F10-menu van het spel. Elke wijziging wordt naar settings.ini geschreven.
+F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 toont het prestatiepaneel (framerate en tijd, geheugen); F10 het instellingenmenu: de upscaler (DLSS of FSR) met zijn modus en verscherping, framegeneratie (via DLSS of FSR) en Reflex, bewaard voor de volgende start.
+First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Alleen bij de eerste start: CNF compileert shaders — dit kan tientallen minuten duren (volgens meldingen ongeveer 30–40 min op een kaart van 16 GB); laden is traag, sluit het niet af. Blijft het scherm grijs/inactief na het compileren, druk dan één keer op Enter in het spelvenster.
+FSR 4 (experimental) ||| FSR 4 (experimenteel)
+Frame rate ||| Framerate
+Graphical fidelity ||| Grafische getrouwheid
+Memory use ||| Geheugengebruik
+GPU: N/A ||| GPU: n.v.t.
+Game executable (*.exe) ||| Spel-exe (*.exe)
+DLSS {0} draws the input size and upscales it to the output. ||| DLSS {0} tekent de invoergrootte en schaalt die op naar de uitvoer.
+DLSS {0} draws this size and upscales it to 1080p. ||| DLSS {0} tekent deze grootte en schaalt die op naar 1080p.
+by {0} ||| door {0}
+darner-settings.txt does not exist yet. Start Darner once: the game creates it. ||| darner-settings.txt bestaat nog niet. Start Darner één keer: het spel maakt het aan.
+Could not connect to git.gtahub.st. The site may be blocked on your network or temporarily unavailable. Check your internet connection (or try a different network), then try again. ||| Kon geen verbinding maken met git.gtahub.st. De site kan op je netwerk geblokkeerd zijn of tijdelijk onbeschikbaar. Controleer je internetverbinding (of probeer een ander netwerk) en probeer het opnieuw.
+Check manually added CNF ||| CNF handmatig toegevoegd controleren
+Pick a CNF-Larp folder you put in place yourself. Updates, the shared cache and the saves then use that folder. ||| Kies een CNF-Larp-map die je zelf hebt neergezet. Updates, de gedeelde cache en de opslag gebruiken dan die map.
+Move CNF folder ||| CNF-map verplaatsen
+Larpcity (Community) ||| Larpcity (Community)
+Downloads the newest worldsmith.dll. ||| Downloadt de nieuwste worldsmith.dll.
+Original CNF Mods Folder ||| Originele CNF-modsmap
+Mods for Original CNF do not work yet. This has not been tested. ||| Mods voor Originele CNF werken nog niet. Dit is niet getest.
+Larpcity (Community) Mods Folder ||| Larpcity (Community)-modsmap
+The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| De modsmap binnen de Community CNF-Larp-map. De launcher maakt hem aan als hij ontbreekt. De map kan hier niet worden gewijzigd.
+Larp-AMD Mods Folder ||| Larp-AMD-modsmap
+The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| De modsmap binnen de Larp-AMD-map. De launcher maakt hem aan als hij ontbreekt. De map kan hier niet worden gewijzigd.
+Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Vodka, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| Installeert worldsmith.dll in de runners die je kiest: Darner, op VIctory gebaseerde runners, Vodka, Community CNF-Larp en Larp-AMD. Originele CNF is niet inbegrepen.
+Choose a World Smith Trainer VI version to download: ||| Kies een World Smith Trainer VI-versie om te downloaden:
+Install an older World Smith Trainer VI ||| Een oudere World Smith Trainer VI installeren
+Could not read the World Smith Trainer VI releases: {0} ||| Kon de World Smith Trainer VI-releases niet laden: {0}
+No World Smith Trainer VI release with a worldsmith.dll was found. ||| Geen World Smith Trainer VI-release met een worldsmith.dll gevonden.
+•  Larpcity (Community) ||| •  Larpcity (Community)
+•  Original CNF ||| •  Originele CNF
+•  Larp-AMD ||| •  Larp-AMD
+Original CNF save folder ||| Opslagmap Originele CNF
+Larpcity (Community) save folder ||| Opslagmap Larpcity (Community)
+Phone photos ||| Telefoonfoto’s
+Export PNG ||| PNG exporteren
+No phone photos found. Choose the game's storage folder. ||| Geen foto’s gevonden. Kies de map storage van het spel.
+Cannot read this folder. Choose the game's storage folder. ||| Kan deze map niet lezen. Kies de map storage van het spel.
+Cannot read this photo. Try another file or refresh. ||| Kan de foto niet lezen. Probeer een ander bestand of vernieuw de lijst.
+Could not export. Choose a new PNG file name. ||| Exporteren mislukt. Kies een nieuwe PNG-bestandsnaam.
+The game may ignore files in the second saves folder. Back up both folders before making changes. ||| Het spel negeert mogelijk bestanden in de tweede map saves. Maak een reservekopie van beide mappen voordat je iets wijzigt.
+Gimzzy save folder ||| Opslagmap Gimzzy
+Not found yet. Start Gimzzy once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Nog niet gevonden. Start Gimzzy één keer zodat de map data\TITLE_ID\saves wordt aangemaakt, en druk daarna op Vernieuwen.
+Achievements ||| Prestaties
+Only IDs and progress recorded on this PC are available. ||| Alleen de ID’s en voortgang die op deze pc zijn vastgelegd, zijn beschikbaar.
+Recorded {0} · Completed {1} ||| Vastgelegd {0} · Voltooid {1}
+No local progress yet. LarpCity v1.3.1 and earlier do not record achievements. ||| Nog geen lokale voortgang. LarpCity v1.3.1 en eerdere versies houden geen prestaties bij.
+Some records could not be read. Check the data folder and refresh. ||| Sommige gegevens konden niet worden gelezen. Controleer de gegevensmap en vernieuw de lijst.
+Choose data folder ||| Gegevensmap kiezen
+Larp-AMD save folder ||| Opslagmap Larp-AMD
+Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden in de CNF-Larp-Community-map: data\<TITLE_ID>\saves. De titel-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
+Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden in de CNF-Larp-AMD-map: data\<TITLE_ID>\saves. De titel-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
+Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Installeren downloadt de zip-release van github.com/iceboerg00/larp-amd en voert daarna configure.cmd uit in het log hieronder. Spelen start series-s.cmd of series-x.cmd.
+Original CNF ||| Originele CNF
+original CNF build ||| originele CNF-build
+Community CNF-Larp ||| Community CNF-Larp
+Larp-AMD ||| Larp-AMD
+Community Larp for AMD Gpu ||| Community Larp voor AMD-gpu
+Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Installeren downloadt de nvidia-FULL- of amd-FULL-release van github.com/larpcity/larp en voert daarna configure.cmd uit in het log hieronder. Spelen start series-s.cmd of series-x.cmd.
+Broken for now. It will be fixed later. ||| Voorlopig kapot. Dit wordt later opgelost.
+Please continue from the log below. ||| Ga verder vanuit het log hieronder.
+Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Installeren downloadt larp.zip, pakt die uit en voert daarna configure.cmd uit in het log hieronder. Spelen start series-s.cmd of series-x.cmd.
+Set the Game Folder in Settings first. configure.cmd asks for it as its first question. ||| Stel eerst de spelmap in bij Instellingen. configure.cmd vraagt daar als eerste naar.
+Download it manually and set it up by choosing the CNF folder with the gear icon at the top right. ||| Download het handmatig en stel het in door de CNF-map te kiezen met het tandwielpictogram rechtsboven.
+(please extract the file from the zip) ||| (pak het bestand uit de zip)
+Set default folder ||| Standaardmap instellen
+Use the standard CNF-Larp folder in your AppData again. Files are not moved. ||| Gebruik weer de standaard CNF-Larp-map in je AppData. Bestanden worden niet verplaatst.
+Move the whole CNF-Larp folder to another place. Updates, the shared cache and the saves then use the new place. ||| Verplaats de hele CNF-Larp-map naar een andere plek. Updates, de gedeelde cache en de opslag gebruiken daarna de nieuwe plek.
+Choose the CNF-Larp folder ||| Kies de CNF-Larp-map
+Choose where to move CNF-Larp ||| Kies waar CNF-Larp naartoe moet
+This folder does not look like CNF-Larp. Pick the folder that contains bin\larp.exe, series-s.cmd or series-x.cmd. ||| Deze map lijkt niet op CNF-Larp. Kies de map die bin\larp.exe, series-s.cmd of series-x.cmd bevat.
+The CNF-Larp folder will be moved to a new place. Moving it can break system settings that point to the old folder, for example shortcuts or links. Continue carefully? ||| De CNF-Larp-map wordt naar een nieuwe plek verplaatst. Verplaatsen kan systeeminstellingen breken die naar de oude map wijzen, bijvoorbeeld snelkoppelingen of links. Voorzichtig doorgaan?
+CNF is not installed here, so there is nothing to move. ||| CNF is hier niet geïnstalleerd, dus er is niets om te verplaatsen.
+A folder named CNF-Larp already exists in {0}. Pick another place. ||| Er bestaat al een map met de naam CNF-Larp in {0}. Kies een andere plek.
+Could not move CNF-Larp: {0} ||| CNF-Larp verplaatsen mislukt: {0}
+CNF-Larp was moved to: {0} ||| CNF-Larp is verplaatst naar: {0}
+Pick a place outside the CNF-Larp folder. ||| Kies een plek buiten de CNF-Larp-map.
+Preparing the move... ||| Verplaatsen voorbereiden...
+Moving CNF-Larp: {0}% ({1} of {2}) ||| CNF-Larp verplaatsen: {0}% ({1} van {2})
+Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden in de CNF-Larp-map: data\<TITLE_ID>\saves. De titel-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
+The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| De modsmap binnen de CNF-Larp-map. De launcher maakt hem aan als hij ontbreekt. De map kan hier niet worden gewijzigd.
+Add Custom Runner ||| Aangepaste runner toevoegen
+Add to favourites ||| Aan favorieten toevoegen
+Remove from favourites ||| Uit favorieten verwijderen
+Remove this custom runner? ||| Deze aangepaste runner verwijderen?
+Open page ||| Pagina openen
+Installed ||| Geïnstalleerd
+Has its own page: Launch > {0} ||| Heeft een eigen pagina: Starten > {0}
+Settings on its own page ||| Instellingen op eigen pagina
+Open its page: settings, updates and the log. ||| Opent de eigen pagina: instellingen, updates en het logboek.
+Game Settings ||| Spelinstellingen
+# Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
+Open Vodka's GitHub page in your browser. ||| Opent de GitHub-pagina van Vodka in je browser.
+Select Version ||| Versie kiezen
+Pick any GitHub release, pre-releases included. Its commit is downloaded and built. ||| Kies een GitHub-release, ook pre-releases. De commit ervan wordt gedownload en gebouwd.
+Checks whether a newer release or commit is available. ||| Controleert of er een nieuwere release of commit is.
+New source is downloaded. Build it to get vodka.exe. ||| Nieuwe broncode is gedownload. Bouw die om vodka.exe te krijgen.
+First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Alleen bij de eerste start: Vodka compileert shaders — dit kan tientallen minuten duren (ongeveer 30–40 min gemeld op een kaart met 16 GB); laden gaat traag, sluit het niet. Blijft het scherm na het compileren grijs of stil, druk dan één keer op Enter in het spelvenster.
+Larpcity in Larp Based ||| Larpcity in Larp Based
+Original CNF in Larp Based ||| Originele CNF in Larp Based
+Larp-AMD in Larp Based ||| Larp-AMD in Larp Based
+Built from source (Stable or Select Version) ||| Gebouwd vanaf broncode (stabiel of gekozen versie)
+Gimzzy - Based Larp-CNF Runner ||| Gimzzy - Larp-gebaseerde Larp-CNF-runner
+Vodka Mods Folder ||| Vodka-modsmap
+The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here. ||| De modsmap in de Vodka-map (standaard %LOCALAPPDATA%\larp\mods). Vodka laadt bij de volgende start elke .dll en .asi daarin. Het laadt ook de mods in de map mods naast vodka.exe, die hier niet wordt getoond. De map kan hier niet worden gewijzigd.
+Gimzzy Mods Folder ||| Gimzzy-modsmap
+The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here. ||| De modsmap in de Gimzzy-map. De launcher maakt die niet aan. De map kan hier niet worden gewijzigd.
+Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy laadt nog geen mods. Bestanden in deze map hebben geen effect.
+Pipeline / shared cache for Vodka ||| Pipeline- / gedeelde cache voor Vodka
+Interface size ||| Interfacegrootte
+# Play time
+Play time ||| Speeltijd
+No play time yet. It is counted from Play until the game closes. ||| Nog geen speeltijd. Die wordt geteld vanaf Spelen tot het spel sluit.
+{n0} h {n1} min ||| {n0} u {n1} min
+{n0} h ||| {n0} u
+{n0} min ||| {n0} min
+less than a minute ||| minder dan een minuut
+Played: {0} ||| Gespeeld: {0}
+In all: {0} ||| In totaal: {0}
+Running now ||| Draait nu
+Last played {0} ||| Laatst gespeeld {0}
+Played {0} this time, {1} in all. ||| Deze keer {0} gespeeld, {1} in totaal.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| Quick Play is nog niet ingesteld. Stel het eerst in op Home.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} is niet geïnstalleerd. Installeer het eerst op de pagina Larp Based.
+{0} is not installed. Install it in the launcher first. ||| {0} is niet geïnstalleerd. Installeer het eerst in de launcher.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| Er is geen runner met de naam '{0}'. Gebruik cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay of de id van een runner (vodka, sandbar, ...).
+# Discord button
+Discord ||| Discord
+Join our Discord for support ||| Word lid van onze Discord voor ondersteuning
+No file chooser found. Install zenity or kdialog, or type the path in the box and press Enter. ||| Geen bestandskiezer gevonden. Installeer zenity of kdialog, of typ het pad in het vak en druk op Enter.
+The game folder does not exist: {0} ||| De gamemap bestaat niet: {0}
+The game exe does not exist: {0} ||| Het game-exe-bestand bestaat niet: {0}
+Local folder... ||| Lokale map...
+Use a local source folder instead of a GitHub URL: nothing is downloaded, updated or checked. ||| Gebruik een lokale bronmap in plaats van een GitHub-adres: er wordt niets gedownload, bijgewerkt of gecontroleerd.
+# Portwatch Mods
+Browse Portwatch mods ||| Portwatch-mods bekijken
+Portwatch Mods ||| Portwatch-mods
+Search mods or creators ||| Zoek mods of makers
+All categories ||| Alle categorieën
+Most liked ||| Meeste likes
+Newest ||| Nieuwste
+Mod menus ||| Modmenu’s
+Script hooks ||| Scripthooks
+Graphics ||| Beeld
+Fun ||| Plezier
+Multiplayer ||| Multiplayer
+Launchers ||| Launchers
+Other ||| Overig
+Choose a runner ||| Kies een runner
+No eligible runners ||| Geen geschikte runners
+Only reported working ||| Alleen mods die volgens gebruikers werken
+Creator’s page ↗ ||| Pagina van de maker ↗
+Compatibility ||| Compatibiliteit
+Positive reports / total reports ||| Positieve meldingen / alle meldingen
+No compatibility reports yet. ||| Nog geen meldingen over compatibiliteit.
+Reported working ||| Werkt volgens gebruikers
+No reports for this runner. Check compatibility with the creator. ||| Geen meldingen voor deze runner. Vraag de maker naar de compatibiliteit.
+Compatibility is uncertain. Check the creator’s instructions. ||| Compatibiliteit onzeker. Lees de instructies van de maker.
+Choose a runner in the built-in installer. ||| Kies een runner in het ingebouwde installatieprogramma.
+Follow the creator’s setup instructions for this project. ||| Volg de installatie-instructies van de maker.
+Install a supported runner, then refresh. ||| Installeer een ondersteunde runner en vernieuw de lijst.
+Choose a runner to review the install. ||| Kies een runner om de installatie te controleren.
+Open installer ||| Installatieprogramma openen
+Review install ||| Installatie controleren
+View project ||| Project bekijken
+Review installation ||| Installatie controleren
+Only install mods from creators you trust. Mods can run code when you start the runner. ||| Installeer alleen mods van makers die je vertrouwt. Mods kunnen code uitvoeren wanneer de runner start.
+Files to add ||| Toe te voegen bestanden
+Existing files will not be replaced. ||| Bestaande bestanden worden niet vervangen.
+VIctory runners share their mods folder. ||| VIctory-runners delen hun modmap.
+No matching mods. Try a different search or filter. ||| Geen mods gevonden. Wijzig je zoekopdracht of filter.
+See the creator’s page for details. ||| Bekijk de pagina van de maker voor meer informatie.
+Loading Portwatch mods… ||| Portwatch-mods laden…
+Live reports are unavailable. Showing Portwatch’s published catalog. ||| Live meldingen zijn niet beschikbaar. Je ziet de gepubliceerde catalogus van Portwatch.
+Could not load the Portwatch catalog. ||| Kan de Portwatch-catalogus niet laden.
+Checking the latest release… ||| Nieuwste versie controleren…
+Choose the release file for your runner. ||| Kies het bestand voor je runner.
+Downloading and checking files… ||| Bestanden downloaden en controleren…
+Installing… ||| Installeren…
+Cancelled. ||| Geannuleerd.
+The request timed out. Try again. ||| De aanvraag duurde te lang. Probeer het opnieuw.
+No published release was found. Open the creator’s page. ||| Geen gepubliceerde versie gevonden. Open de pagina van de maker.
+No supported release file with a SHA-256 was found. Open the creator’s page. ||| Geen ondersteund bestand met SHA-256 gevonden. Open de pagina van de maker.
+This package needs a custom setup. Open the creator’s page for installation instructions. ||| Dit pakket vereist een speciale installatie. Lees de instructies op de pagina van de maker.
+The runner changed or is busy. Check the selection and try again. ||| De runner is gewijzigd of bezet. Controleer je keuze en probeer het opnieuw.
+This file already exists. No existing files will be replaced. ||| Dit bestand bestaat al. Bestaande bestanden worden niet vervangen.
+Install VISE with the required plugins in this runner first. ||| Installeer eerst VISE met de vereiste plug-ins in deze runner.
+This package needs ViceHook in the runner’s mods folder. ||| Dit pakket vereist ViceHook in de modmap van de runner.
+This ASI needs a single identifiable loader. Check the creator’s instructions for VISE or ViceHook. ||| Voor deze ASI moet precies één loader herkend worden. Lees de instructies van de maker voor VISE of ViceHook.
+The download does not match GitHub’s SHA-256. No files were installed. ||| De SHA-256 komt niet overeen met die van GitHub. Er zijn geen bestanden geïnstalleerd.
+GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub beperkt het aantal aanvragen. Probeer het later of open de pagina van de maker.
+This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| Deze runner heeft geen eigen modmap. Controleer de instellingen of lees de instructies van de maker.
+Wait for the current operation or game to finish. ||| Wacht tot de bewerking of het spel is afgelopen.
+""";
+}

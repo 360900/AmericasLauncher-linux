@@ -32,6 +32,9 @@ public sealed class AnsiLogBox : ScrollViewer
         Content = _text;
     }
 
+    /// <summary>The text on screen, for Copy or save log.</summary>
+    internal string PlainText => string.Concat(_text.Inlines!.Select(i => i is Run run ? run.Text : i is LineBreak ? "\n" : ""));
+
     internal void AppendLines(IReadOnlyList<string> lines)
     {
         if (lines.Count == 0) return;

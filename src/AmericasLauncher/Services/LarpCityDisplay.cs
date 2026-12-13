@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.Runtime.InteropServices;
+using AmericasLauncher.Models;
 using Windows.Win32;
 using Windows.Win32.Devices.Display;
 using Windows.Win32.Foundation;
@@ -52,16 +53,29 @@ internal sealed record LarpCityDisplay(string Id, string Device, string Name, bo
         return displays;
     }
 
-    // If a saved monitor is unplugged, use LarpCity's output until it reconnects.
-    public static LarpCityDisplay? Select(List<LarpCityDisplay> displays, string? id) =>
-        displays.Find(d => string.Equals(d.Id, id, StringComparison.OrdinalIgnoreCase)) ?? displays.Find(d => d.DefaultOutput);
+    public static LarpCityMonitorSelection Select(List<LarpCityDisplay> displays, LarpCityHdr? hdr)
+    {
+        var runner = displays.Find(d => d.DefaultOutput);
+        var target = displays.Find(d => string.Equals(d.Id, hdr?.MonitorId, StringComparison.OrdinalIgnoreCase));
+        string? fallback = null;
+        if (!string.IsNullOrEmpty(hdr?.MonitorId) && target == null)
+        {
+            var saved = string.IsNullOrWhiteSpace(hdr.MonitorName) ? "The saved game monitor" : hdr.MonitorName;
+            var output = runner == null ? "the runner default" : $"{runner.Name} (runner default)";
+            fallback = $"{saved} is unavailable. Using {output} until it reconnects.";
+        }
+        return new(target, runner, fallback);
+    }
 
     public bool PlaceWindow(IntPtr handle)
     {
         var hwnd = new HWND(handle);
         Span<char> name = stackalloc char[64];
         var length = PInvoke.GetClassName(hwnd, name);
-        if (!name[..length].SequenceEqual("larp") || !PInvoke.GetWindowRect(hwnd, out var rect)) return false;
+        // LarpCity presents into the title's window when available, or its own "larp" window as a fallback.
+        var windowClass = name[..length];
+        if (!(windowClass.SequenceEqual("sgaWindowClass") || windowClass.SequenceEqual("larp"))
+            || !PInvoke.GetWindowRect(hwnd, out var rect)) return false;
         var source = new MONITORINFO { cbSize = (uint)Marshal.SizeOf<MONITORINFO>() };
         if (!PInvoke.GetMonitorInfo(PInvoke.MonitorFromWindow(hwnd, MONITOR_FROM_FLAGS.MONITOR_DEFAULTTONEAREST), ref source)) return false;
         if (source.rcMonitor.Equals(Bounds)) return true;
@@ -76,9 +90,11 @@ internal sealed record LarpCityDisplay(string Id, string Device, string Name, bo
             width = targetWidth;
             height = targetHeight - trim;
         }
-        return PInvoke.SetWindowPos(hwnd, default, Bounds.left + Math.Max(0, (targetWidth - width) / 2),
+        if (!PInvoke.SetWindowPos(hwnd, default, Bounds.left + Math.Max(0, (targetWidth - width) / 2),
             Bounds.top + Math.Max(0, (targetHeight - height) / 2), width, height,
-            SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE | SET_WINDOW_POS_FLAGS.SWP_NOZORDER);
+            SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE | SET_WINDOW_POS_FLAGS.SWP_NOZORDER)) return false;
+        return PInvoke.GetMonitorInfo(PInvoke.MonitorFromWindow(hwnd, MONITOR_FROM_FLAGS.MONITOR_DEFAULTTONEAREST), ref source)
+            && source.rcMonitor.Equals(Bounds);
     }
 
     private static unsafe (string Id, string Name, bool? Supported, int? White) TargetInfo(string device)
@@ -115,4 +131,14 @@ internal sealed record LarpCityDisplay(string Id, string Device, string Name, bo
 
     private static unsafe DISPLAYCONFIG_DEVICE_INFO_HEADER Header<T>(DISPLAYCONFIG_DEVICE_INFO_TYPE type, LUID adapter, uint id)
         where T : unmanaged => new() { type = type, size = (uint)sizeof(T), adapterId = adapter, id = id };
+}
+
+internal sealed record LarpCityMonitorSelection(LarpCityDisplay? Target, LarpCityDisplay? RunnerDefault, string? FallbackNotice)
+{
+    public LarpCityDisplay? Effective => Target ?? RunnerDefault;
+
+    // v1.3.0 checks adapter 0, output 0 before it considers the luminance overrides.
+    public string? HdrNotice => Target is { Active: true } && RunnerDefault is { Active: false }
+        ? $"LarpCity v1.3.0 falls back to SDR while Windows HDR is off on its first output ({RunnerDefault.Name})."
+        : null;
 }

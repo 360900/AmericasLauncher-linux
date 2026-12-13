@@ -59,7 +59,8 @@ public partial class MainWindow
                 using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
                 var lines = new ConcurrentQueue<string>();
                 var code = await ProcessRunner.RunAsync(exe, "nv-profile", bin, lines.Enqueue, timeout.Token);
-                var report = lines.FirstOrDefault(s => s.StartsWith("larp.exe:", StringComparison.OrdinalIgnoreCase));
+                var reports = lines.Where(s => s.StartsWith("larp.exe:", StringComparison.OrdinalIgnoreCase)).Take(2).ToArray();
+                var report = reports.Length == 1 ? reports[0] : null;
                 current = code == 0 && report != null ? LarpCityShaderHeap.Parse(report) : null;
                 if (current == null)
                 {

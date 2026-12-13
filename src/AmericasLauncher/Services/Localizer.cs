@@ -16,6 +16,8 @@ public static partial class Localizer
     public const string English = "en";
     public const string Thai = "th";
     public const string Russian = "ru";
+    public const string Ukrainian = "uk";
+    public const string Romanian = "ro";
     public const string Spanish = "es";
     public const string Italian = "it";
     public const string French = "fr";
@@ -23,16 +25,22 @@ public static partial class Localizer
     public const string Polish = "pl";
     public const string Portuguese = "pt";
     public const string Persian = "fa";
+    public const string Arabic = "ar";
     public const string SimplifiedChinese = "zh-Hans";
     public const string TraditionalChinese = "zh-Hant";
     public const string Catalan = "ca";
     public const string Galician = "gl";
+    public const string German = "de";
+    public const string Dutch = "nl";
     public const string SimplifiedChineseRegion = "zh-CN";
 
     /// <summary>True while a language other than English is on.</summary>
     public static bool Translating => Language != English;
 
-    public static bool RightToLeft => Language == Persian;
+    public static bool RightToLeft => Language is Persian or Arabic;
+
+    /// <summary>The language tag of the window while a right-to-left language is on (shaping, line breaking and fonts).</summary>
+    private static string RightToLeftTag => Language == Arabic ? "ar" : "fa-IR";
 
     public static string Language { get; private set; } = English;
 
@@ -56,16 +64,21 @@ public static partial class Localizer
         {
             Spanish => EsData,
             Thai => ThData,
+            Ukrainian => UkData,
+            Romanian => RoData,
             Italian => ItData,
             French => FrData,
             Turkish => TrData,
             Polish => PlData,
             Portuguese => PtData,
             Persian => FaData,
+            Arabic => ArData,
             SimplifiedChinese => ZhData,
             TraditionalChinese => ZhHantData,
             Catalan => CaData,
             Galician => GlData,
+            German => DeData,
+            Dutch => NlData,
             _ => RuData
         };
         foreach (var raw in data.Split('\n'))
@@ -78,7 +91,7 @@ public static partial class Localizer
         }
         // A shorter pattern such as "Installed: {0}" must not swallow a longer
         // message that also includes an update, a version, or a warning.
-        if (Language is Persian or Thai or TraditionalChinese or Catalan or Galician)
+        if (Language is Persian or Arabic or Thai or Ukrainian or Romanian or TraditionalChinese or Catalan or Galician)
             Patterns.Sort((left, right) => right.Specificity.CompareTo(left.Specificity));
     }
 
@@ -137,7 +150,7 @@ public static partial class Localizer
                 if (!g.Success) return p.Value;
                 var value = Translate(g.Value);
                 // Keep paths, version numbers and other inserted values in their own
-                // bidirectional context when they appear in Persian sentences.
+                // bidirectional context when they appear in right-to-left sentences.
                 return RightToLeft ? "\u2068" + value + "\u2069" : value;
             });
         }
@@ -183,7 +196,7 @@ public static partial class Localizer
         if (_toEnglish == null)
         {
             var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var data in new[] { RuData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData, FaData, ThData, ZhHantData, CaData, GlData })
+            foreach (var data in new[] { RuData, UkData, RoData, EsData, FrData, TrData, PlData, PtData, ZhData, ItData, FaData, ArData, ThData, ZhHantData, CaData, GlData, DeData, NlData })
                 foreach (var raw in data.Split('\n'))
                 {
                     var line = raw.TrimEnd('\r');

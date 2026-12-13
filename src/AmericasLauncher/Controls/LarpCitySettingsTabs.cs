@@ -1,15 +1,20 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #if !AVALONIA
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
 #endif
+using AmericasLauncher.Services;
 
 namespace AmericasLauncher.Controls;
 
 /// <summary>Placement follows LarpCity's F10 settings/look.rs. Values still come from the installed runner.</summary>
-internal sealed class LarpCitySettingsTabs
+internal sealed class LarpCitySettingsTabs(bool bindingsExpanded, Action<bool> rememberBindingsExpanded)
 {
+#if AVALONIA
+    private enum AutomationHeadingLevel { Level2 = 2, Level3 = 3 }
+#endif
     private static readonly (string Tab, string Section, string Keys)[] Layout =
     [
         ("Display", "Output", "monitor console display_mode resolution frame_rate sync_interval stretch"),
@@ -40,6 +45,17 @@ internal sealed class LarpCitySettingsTabs
         ("Water and volumetrics", Untested, "")
     ];
     private const string Untested = "Untested: read by the title, their effect here is not known";
+    // controls.ini keys name pad buttons. Group them by the in-game action shown to the player.
+    private static readonly (string Title, string[] Keys)[] BindingGroups =
+    [
+        ("Movement and interaction", ["move_up", "move_down", "move_left", "move_right", "walk", "crouch", "sprint", "reload", "interact"]),
+        ("Combat", ["aim_key", "shoot_key", "weapon_wheel", "cover", "jump", "melee", "focus"]),
+        ("Driving", ["enter_vehicle", "handbrake", "horn", "radio_wheel", "headlights"]),
+        ("Aircraft", ["flight_throttle_up", "flight_throttle_down", "flight_yaw_left", "flight_yaw_right", "flight_pitch_down",
+            "flight_pitch_up", "flight_roll_left", "flight_roll_right", "flight_fire", "flight_gear"]),
+        ("Camera and puzzles", ["view", "look_behind", "right_stick_mouse", "left_stick_drag", "right_stick_drag"]),
+        ("D-pad and menus", ["dpad_up", "dpad_down", "dpad_left", "dpad_right", "menu", "pause", "map", "confirm", "cancel"]),
+    ];
     private readonly Dictionary<(string Tab, string Section, string Key), WrapPanel> _panels = new();
 
     public Panel For(string key, string source = "")
@@ -52,6 +68,7 @@ internal sealed class LarpCitySettingsTabs
 
     private static (string Tab, string Section) Place(string key, string source)
     {
+        if (source == "bindings") return ("Controls", "Bindings");
         if (source == "untested")
         {
             if (key.Contains("shadow") || key.StartsWith("rt_", StringComparison.Ordinal)) return ("Shadows", Untested);
@@ -65,7 +82,50 @@ internal sealed class LarpCitySettingsTabs
         if (source == "layer") return ("Memory", "Pipeline cache");
         foreach (var (tab, section, keys) in Layout)
             if (keys.Split(' ').Contains(key)) return (tab, section);
-        return source == "bindings" ? ("Controls", "Bindings") : ("Display", "Other");
+        return ("Display", "Other");
+    }
+
+    private static void AddSection(Panel content, string title, WrapPanel rows, AutomationHeadingLevel level)
+    {
+        if (rows.Children.Count == 0) return;
+        var header = new TextBlock
+        {
+            Text = title, FontWeight = FontWeights.SemiBold, Foreground = ThemeBrushes.Get("Text.Primary"),
+            TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 6)
+        };
+        AutomationProperties.SetHeadingLevel(header, (int)level);
+        content.Children.Add(header);
+        content.Children.Add(rows);
+    }
+
+    private Expander GroupBindings(Dictionary<string, WrapPanel> controls)
+    {
+        var content = new StackPanel { Margin = new Thickness(12, 4, 0, 0) };
+        if (controls.Remove("profile", out var profile)) content.Children.Add(profile);
+        foreach (var (title, keys) in BindingGroups)
+        {
+            var rows = new WrapPanel();
+            foreach (var key in keys)
+                if (controls.Remove(key, out var editor)) rows.Children.Add(editor);
+            AddSection(content, title, rows, AutomationHeadingLevel.Level3);
+        }
+        if (controls.Count > 0)
+        {
+            var rows = new WrapPanel();
+            foreach (var editor in controls.Values) rows.Children.Add(editor);
+            AddSection(content, "Other controls", rows, AutomationHeadingLevel.Level3);
+        }
+        var header = new TextBlock { Text = "Bindings", FontWeight = FontWeights.SemiBold, Foreground = ThemeBrushes.Get("Text.Primary") };
+        AutomationProperties.SetHeadingLevel(header, (int)AutomationHeadingLevel.Level2);
+        var expander = new Expander
+        {
+            Header = header, Content = content, Foreground = ThemeBrushes.Get("Text.Primary"),
+            IsExpanded = bindingsExpanded, Margin = new Thickness(0, 10, 0, 6)
+        };
+        AutomationProperties.SetLabeledBy(expander, header);
+        expander.Expanded += (_, _) => rememberBindingsExpanded(true);
+        expander.Collapsed += (_, _) => rememberBindingsExpanded(false);
+        return expander;
     }
 
     public void Render(TabControl tabs, string? selected)
@@ -76,29 +136,30 @@ internal sealed class LarpCitySettingsTabs
             foreach (var (_, section, keys) in group)
             {
                 var order = keys.Split(' ');
-                var items = _panels.Where(p => p.Key.Tab == group.Key && p.Key.Section == section)
-                    .OrderBy(p => Array.IndexOf(order, p.Key.Key)).Select(p => p.Value);
+                var items = _panels.Where(p => p.Key.Tab == group.Key && p.Key.Section == section);
+                if (section == "Bindings")
+                {
+                    var controls = items.ToDictionary(p => p.Key.Key, p => p.Value, StringComparer.OrdinalIgnoreCase);
+                    if (controls.Count > 0) content.Children.Add(GroupBindings(controls));
+                    continue;
+                }
                 var rows = new WrapPanel();
-                foreach (var panel in items)
+                foreach (var panel in items.OrderBy(p => Array.IndexOf(order, p.Key.Key)).Select(p => p.Value))
                 {
                     var children = panel.Children.Cast<UIElement>().ToList();
                     panel.Children.Clear();
                     foreach (var child in children) rows.Children.Add(child);
                 }
-                if (rows.Children.Count == 0) continue;
-                if (section == "Bindings")
-                {
-                    // Long list of keys: a collapsed expander, closed on first open.
-                    content.Children.Add(new Expander { Header = section, IsExpanded = false, Margin = new Thickness(0, 10, 0, 6),
-                        Foreground = Brushes.White, Content = rows });
-                    continue;
-                }
-                content.Children.Add(new TextBlock { Text = section, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White,
-                    TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 6) });
-                content.Children.Add(rows);
+                AddSection(content, section, rows, AutomationHeadingLevel.Level2);
             }
             if (content.Children.Count == 0) continue;
-            var tab = new TabItem { Header = group.Key, Tag = group.Key, Content = content };
+            // Keep the segmented style even while a tab is being detached during a settings refresh.
+            // The default WPF tab template tries to bind to a TabControl that is no longer its parent.
+            var tab = new TabItem {
+#if !AVALONIA
+                Style = tabs.ItemContainerStyle,
+#endif
+                Header = group.Key, Tag = group.Key, Content = content };
             tabs.Items.Add(tab);
             if (group.Key == selected) tabs.SelectedItem = tab;
         }

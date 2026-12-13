@@ -20,6 +20,25 @@ Settings ||| Configuració
 Language ||| Idioma
 A new launcher update is available ||| Hi ha una versió nova del llançador
 Questions & Requests? ||| Preguntes o suggeriments?
+Collapse menu ||| Redueix el menú
+Expand menu ||| Amplia el menú
+General ||| General
+Library ||| Biblioteca
+More ||| Més
+Show runner pages ||| Mostra les pàgines dels runners
+Hide runner pages ||| Amaga les pàgines dels runners
+Latest ||| Darrera
+Contributors ||| Col·laboradors
+release ||| versió
+releases ||| versions
+Newer ||| Més recent
+Older ||| Més antiga
+change ||| canvi
+changes ||| canvis
+areas ||| àrees
+fix ||| correcció
+fixes ||| correccions
+Fix ||| Correcció
 Click here ||| Fes clic aquí
 Rename this runner ||| Canvia el nom de l’executor
 Launch options for this runner ||| Opcions d’inici de l’executor
@@ -37,6 +56,8 @@ Install / Update ||| Instal·lar / Actualitzar
 ⚙  Build ||| ⚙  Compilar
 Build the source that is already downloaded. The source is not updated. ||| Compila el codi ja descarregat. El codi no s'actualitza.
 ▶  Launch Game ||| ▶  Iniciar joc
+Ultrawide (native) ||| Ultrapanoràmic (natiu)
+Start maximized ||| Inicia amb la finestra maximitzada
 Emulator version: - ||| Versió de l'emulador: -
 Emulator version: not installed ||| Versió de l'emulador: no instal·lat
 Emulator version: unknown ||| Versió de l'emulador: desconeguda
@@ -81,6 +102,33 @@ Planned / Future Updates ||| Actualitzacions planificades / futures
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  S'afegirà l’executor Kelvaroq. El seu desenvolupador encara l'està creant i s'afegirà aquí quan es publiqui.
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  S'admetran les actualitzacions dels executors, i el llançador es mantindrà al dia amb elles.
 Release Notes ||| Notes de la versió
+Record run ||| Enregistra
+Frame count ||| Nombre de fotogrames
+Slowest {0} · FPS ||| {0} més lent · FPS
+Measure performance ||| Mesura el rendiment
+Use the same route and settings. FPS is based on PresentMon intervals. ||| Utilitza la mateixa ruta i configuració. Els FPS es calculen amb els intervals de PresentMon.
+Import CSV ||| Importa CSV
+Copy report ||| Copia l’informe
+Export JSON ||| Exporta JSON
+Clear results ||| Esborra els resultats
+Average FPS ||| FPS mitjans
+Duration (s) ||| Durada (s)
+Swap chains ||| Cadenes d’intercanvi
+Start a game or import a PresentMon CSV. ||| Inicia un joc o importa un CSV de PresentMon.
+Run this PresentMon console? Capture starts after 5 seconds. ||| Vols executar aquesta consola de PresentMon? La captura comença en 5 segons.
+Reports include measurements only. ||| Els informes només inclouen les mesures.
+Capture failed. Check the game and PresentMon. ||| La captura ha fallat. Comprova el joc i PresentMon.
+Choose a CSV for one process with MsBetweenPresents. ||| Tria un CSV d’un sol procés amb MsBetweenPresents.
+Report copied. ||| S’ha copiat l’informe.
+Copy or save log ||| Copia o desa el registre
+Copy log ||| Copia el registre
+Save log ||| Desa el registre
+Log copied. ||| S’ha copiat el registre.
+Common paths are hidden. Remove any remaining personal details before sharing. ||| S’han amagat els camins habituals. Suprimeix les altres dades personals abans de compartir-lo.
+Apply ||| Aplica
+Vodka in Larp Based ||| Vodka a Larp Based
+Gimzzy in Larp Based ||| Gimzzy a Larp Based
+Not every runtime is required to run the game. You can download only the ones you need. ||| No calen tots els components per executar el joc. Descarrega només els que necessitis.
 Buy me a coffee ||| Convida'm a un cafè
 Runner: {0}. Check Update, Build, then Play. ||| Executor: {0}. Buscar actualització, Compilar i després Jugar.
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| Configura-ho una vegada: tria un executor i els seus ajustos. Després només queda Buscar actualització, Compilar i Jugar.
@@ -107,6 +155,9 @@ Darner: DLSS settings ||| Darner: ajustos de DLSS
 {0}: Recommended settings & Launch options ||| {0}: ajustos recomanats i opcions de llançament
 Save and finish setup ||| Guardar i acabar la configuració
 Save and close ||| Guardar i tancar
+New Custom Runner ||| Nou Custom Runner
+{0}: settings ||| {0}: ajustos
+Add runner ||| Afegeix el runner
 Enter the GitHub URL of this Custom Runner first. ||| Primer introdueix la URL de GitHub d'aquest Custom Runner.
 Delete the Quick Play setup? Installed runners and their settings are kept. ||| Eliminar la configuració de inici ràpid? Els executors instal·lats i els seus ajustos es conserven.
 Start a new setup? It replaces the current one. ||| Iniciar una nova configuració? Reemplaçarà l'actual.
@@ -230,6 +281,8 @@ Auto Update: OFF ||| Actualització automàtica: no
 Auto Update: ON ||| Actualització automàtica: SÍ
 Discord RPC: OFF ||| Discord RPC: no
 Discord RPC: ON ||| Discord RPC: SÍ
+Show Build: OFF ||| Mostrar compilació: no
+Show Build: ON ||| Mostrar compilació: SÍ
 Current version ||| Versió actual
 Current version: v{0} ||| Versió actual: v{0}
 Update Now ||| Actualitzar ara
@@ -237,8 +290,16 @@ Game Folder ||| Carpeta del joc
 Select Game Folder ||| Seleccionar carpeta del joc
 Game Executable ||| Executable del joc
 Select Game Exe ||| Seleccionar exe del joc
+In Settings, select the folder containing your game files. ||| A Configuració, tria la carpeta que conté els fitxers del joc.
+In Settings, select the game's .exe file inside the Game Folder. ||| A Configuració, tria el fitxer .exe del joc dins de la carpeta del joc.
+Use the folder containing this .exe as your new Game Folder? ||| Vols fer servir la carpeta que conté aquest .exe com a nova carpeta del joc?
+Open Settings ||| Obre la configuració
 Custom Runners ||| Executors personalitzats
-Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Tres ranures per als teus propis runners. Introdueix la URL del repositori de GitHub sense «.git» al final. Exemple: https://github.com/Marvisak/VIctory
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Runners que has afegit des de la llista d'Inici. Introdueix la URL del repositori de GitHub sense «.git» al final. Exemple: https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| El nom i la URL s'esborren. Els fitxers instal·lats es conserven.
+GitHub repository URL ||| URL del repositori de GitHub
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| Exemple: https://github.com/Marvisak/VIctory (sense «.git» al final)
+Progress and logs for {0} are on its page. ||| El progrés i els registres de {0} són a la seva pàgina.
 Recommended Settings & Launch Options ||| Ajustos recomanats i opcions de llançament
 What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones. ||| El que recomana el projecte de cada executor (tria el teu GPU en la pantalla de llançament) i els teus propis arguments i variables addicionals. Els teus tenen prioritat sobre els recomanats.
 Recommended settings ||| Ajustos recomanats
@@ -262,9 +323,11 @@ Copy these variables as NAME=value lines ||| Còpia aquestes variables com a lí
 Remove all ||| Llevar totes
 Remove every variable for this runner ||| Quitació totes les variables d'aquest executor
 Storage & Cache ||| Emmagatzematge i memòria cau
-Installed runners, the pipeline / shader cache and custom folders. Cool Start resets everything. ||| Executors instal·lats, memòria cau de pipelines / shaders i carpetes personalitzades. Cool Start ho restableix tot.
+Cool Start removes default builds and caches. Saves, mods and custom folders are kept. ||| Cool Start elimina les compilacions i les memòries cau predeterminades. Es conserven les partides, els mods i les carpetes personalitzades.
+Remove the builds and caches listed below? ||| Vols suprimir les compilacions i les memòries cau de la llista?
+This deletes files in these folders except data, saves and mods. Your local save exports, custom folders and game files are kept. ||| Se suprimiran els fitxers d'aquestes carpetes excepte data, saves i mods. Es conservaran les partides exportades, les carpetes personalitzades i els fitxers del joc.
 Cool Start (Reset) ||| Cool Start (restablir)
-Delete all runners, cache, and Americas Launcher local files to start fresh ||| Elimina tots els executors, la memòria cau i els arxius locals de Americas Launcher per a començar de zero
+Review default builds and caches before deleting them ||| Revisa les compilacions i les memòries cau predeterminades abans de suprimir-les
 Refresh Sizes ||| Actualitzar grandàries
 Custom Directories ||| Carpetes personalitzades
 Runners Folder ||| Carpeta de executors
@@ -281,7 +344,7 @@ Splits Install / Update into Update Source (downloads the runner with git, build
 Select Custom Runners Directory ||| Selecciona la carpeta de executors personalitzats
 Select Custom Pipeline / Shader Cache Directory ||| Selecciona la carpeta de la memòria cau de pipelines / shaders
 Select the game folder ||| Selecciona la carpeta del joc
-Select the game exe (Game.exe) ||| Selecciona l’executable del joc (Game.exe)
+Select the game exe (game_scarlett_master.exe) ||| Selecciona l’executable del joc (game_scarlett_master.exe)
 Recommended settings are disabled for Darner (the runner manages its own settings). ||| Els ajustos recomanats estan desactivats per a Darner (l’executor gestiona els seus propis ajustos).
 GPU is set to Off — recommended settings are disabled. ||| La GPU està desactivada: els ajustos recomanats estan desactivats.
 This runner has no recommended settings. ||| Aquest executor no té ajustos recomanats.
@@ -458,7 +521,7 @@ PROFILE ||| perfil
 Quality ||| Qualitat
 RESOLUTION ||| RESOLUCIÓ
 Releases page ||| Pàgina de versions
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Funciona per si sol. Instal·lar descàrrega el zip de FoxHound i ho descomprimeix; Obrir FoxHound inicia Foxhound.exe, que té la seva pròpia finestra d'ajustos (prem F1 en el joc per als seus ajustos).
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Funciona per si sol. Instal·lar descàrrega el zip de FoxHound i ho descomprimeix; Iniciar joc inicia Foxhound.exe, que té la seva pròpia finestra d'ajustos (prem F1 en el joc per als seus ajustos).
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| carpeta DE STREAMLINE (per a DLSS; bin\x64 del SDK Streamline de NVIDIA)
 Series S (faster) ||| Series S (més ràpid)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| Inicia Foxhound.exe. Els seus ajustos (resolució, DLSS, carpetes...) estan en la seva pròpia finestra.
@@ -598,7 +661,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| Iniciar ReVIctory
 Running... ||| Executant-se...
 Choose a ReVIctory release to download: ||| Tria una versió de ReVIctory per a descarregar:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install descàrrega victory.exe en la teva Carpeta del joc (en Ajustos). Launch ReVIctory ho inicia; Stop ho deté.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| Install descàrrega victory.exe en la teva Carpeta del joc (en Ajustos). Iniciar joc ho inicia; Detenir joc ho deté.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Primer configura la Carpeta del joc en Ajustos. victory.exe es descarrega aquí.
 Delete victory.exe in folder ||| Esborrar victory.exe de la carpeta
 Delete everything about ReVIctory ||| Esborrar tot sobre ReVIctory
@@ -960,7 +1023,7 @@ Could not read the MFG Unlocker releases: {0} ||| No es van poder llegir les ver
 No MFG Unlocker release with a zip was found. ||| No es va trobar cap versió de MFG Unlocker amb zip.
 Choose an MFG Unlocker version to download: ||| Tria una versió de MFG Unlocker per a descarregar:
 Install an older MFG Unlocker ||| Instal·lar una versió anterior de MFG Unlocker
-Delete winmm.dll from: {0}? Other mods are not touched. ||| Eliminar winmm.dll de: {0}? Els altres mods no es toquen.
+Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| Eliminar MFGUnlocker.dll de: {0}? Els altres mods no es toquen.
 Could not install MFG Unlocker: {0} ||| No es va poder instal·lar MFG Unlocker: {0}
 The zip has no MFGUnlocker.dll. ||| El zip no té MFGUnlocker.dll.
 (newest) ||| (més recent)
@@ -969,7 +1032,8 @@ Pipeline / shared cache for Original CNF ||| Pipeline / memòria cau compartida 
 Pipeline / shared cache for Larpcity ||| Pipeline / memòria cau compartida de Larpcity
 Pipeline / shared cache for Larp-AMD ||| Pipeline / memòria cau compartida de Larp-AMD
 Show your Americas Launcher status on Discord while the launcher is open. ||| Mostra l'estat de Americas Launcher en Discord mentre el llançador està obert.
-The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| Es creu que l'arxiu d'Original CNF conté un virus per un fals positiu. En realitat és segur. Ha de llevar el bloqueig de Defensar manualment.
+Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Mostra el nom de la compilació activa en Discord mentre un joc està en execució. Desactiva-ho per a mostrar només GTA VI.
+If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| Si la Seguretat del Windows alerta sobre Original CNF, mantén el fitxer bloquejat. Comprova l’origen de la baixada i demana als responsables del runner que revisin l’avís abans d’executar-lo.
 Mods for CNF may not work yet. This has not been tested. ||| Els mods de CNF pot ser que encara no funcionin. No s'ha provat.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. El llançador la crea si mancada. La carpeta no es pot canviar aquí.
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Es troba automàticament: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. El ID del títol és diferent en cada ordinador, així que el llançador el busca per tu. La carpeta no es pot canviar aquí.
@@ -980,7 +1044,9 @@ Play Series X ||| Jugar Series X
 The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| Aquí estan les direccions de GitHub dels runners. Fes clic en un executor per a obrir la seva pàgina en el navegador.
 Which runner's saves do you want to bring back? ||| De quin executor vols recuperar les partides?
 There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Encara no hi ha una còpia saves.old que restaurar. Es crea la primera vegada que prems Install.
-Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Re-Save retorna les partides d'abans de Install per a: {0}. La carpeta de partides actual s'esborrarà. Continuar?
+Restore the original saves for {0}? ||| Vols restaurar les partides originals de {0}?
+The oldest backup is from {0}. ||| La còpia de seguretat més antiga és del {0}.
+Your current saves will move to saves.replaced and replace any previous copy there. ||| Les partides actuals es mouran a saves.replaced i substituiran la còpia anterior, si n’hi ha.
 Re-Saved: {0}. ||| Restaurat: {0}.
 Installed {0} into {1}. ||| Instal·lat {0} en {1}.
 Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| Primer inicia {0} una vegada, perquè es creï la seva carpeta de partides (data\<TITLE_ID>\saves). No es va instal·lar res allí.
@@ -991,6 +1057,8 @@ Wait until CNF has finished. ||| Espera al fet que CNF acabi.
 Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Primer defineix la Game Folder en Ajustos. Amb ella s'escriu game-dir.txt.
 Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install descàrrega larp.zip, ho extreu i escriu game-dir.txt amb la teva Game Folder. Play executa series-s.cmd o series-x.cmd.
 Downloads the newest larp.zip. ||| Descàrrega el larp.zip més recent.
+Different build ||| Compilació diferent
+Installed build: {0}. Use Install to switch to {1}. ||| Compilació instal·lada: {0}. Prem Instal·la per canviar a {1}.
 Install save ||| Instal·lar partida
 (applied) ||| (aplicat)
 This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| S'esborraran victory.exe i tota la carpeta {0}, inclosos els seus ajustos, memòria cau i partides. Continuar?
@@ -1084,7 +1152,7 @@ Larpcity (Community) Mods Folder ||| Carpeta de mods de Larpcity (Community)
 The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Carpeta de mods dins de la carpeta de Community CNF-Larp. El llançador la crea si mancada. La carpeta no es pot canviar aquí.
 Larp-AMD Mods Folder ||| Carpeta de mods de Larp-AMD
 The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Carpeta de mods dins de la carpeta de Larp-AMD. El llançador la crea si mancada. La carpeta no es pot canviar aquí.
-Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| Instal·la worldsmith.dll en els executors que triïs: Darner, VIctory Based Executors, Community CNF-Larp i Larp-AMD. Original CNF no està inclòs.
+Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Vodka, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| Instal·la worldsmith.dll en els executors que triïs: Darner, VIctory Based Executors, Vodka, Community CNF-Larp i Larp-AMD. Original CNF no està inclòs.
 Choose a World Smith Trainer VI version to download: ||| Tria una versió de World Smith Trainer VI per a descarregar:
 Install an older World Smith Trainer VI ||| Instal·lar una versió anterior de World Smith Trainer VI
 Could not read the World Smith Trainer VI releases: {0} ||| No es van poder llegir les versions de World Smith Trainer VI: {0}
@@ -1094,6 +1162,21 @@ No World Smith Trainer VI release with a worldsmith.dll was found. ||| No es va 
 •  Larp-AMD ||| •  Larp-AMD
 Original CNF save folder ||| Carpeta de guardats de CNF original
 Larpcity (Community) save folder ||| Carpeta de guardats de CNF-Larp de la comunitat
+Phone photos ||| Fotos del telèfon
+Export PNG ||| Exporta en PNG
+No phone photos found. Choose the game's storage folder. ||| No s’han trobat fotos. Tria la carpeta storage del joc.
+Cannot read this folder. Choose the game's storage folder. ||| No es pot llegir aquesta carpeta. Tria la carpeta storage del joc.
+Cannot read this photo. Try another file or refresh. ||| No es pot llegir la foto. Prova un altre fitxer o actualitza la llista.
+Could not export. Choose a new PNG file name. ||| No s’ha pogut exportar. Tria un nom de fitxer PNG nou.
+The game may ignore files in the second saves folder. Back up both folders before making changes. ||| El joc pot ignorar els fitxers de la segona carpeta saves. Fes una còpia de seguretat de totes dues abans de fer canvis.
+Gimzzy save folder ||| Carpeta de guardats de Gimzzy
+Not found yet. Start Gimzzy once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Encara no es troba. Inicia Gimzzy una vegada perquè es creï la carpeta data\TITLE_ID\saves i després prem Refresh.
+Achievements ||| Assoliments
+Only IDs and progress recorded on this PC are available. ||| Només es mostren els identificadors i el progrés registrats en aquest ordinador.
+Recorded {0} · Completed {1} ||| Registrats {0} · Completats {1}
+No local progress yet. LarpCity v1.3.1 and earlier do not record achievements. ||| Encara no hi ha progrés local. LarpCity v1.3.1 i les versions anteriors no registren assoliments.
+Some records could not be read. Check the data folder and refresh. ||| No s’han pogut llegir alguns registres. Comprova la carpeta de dades i actualitza la llista.
+Choose data folder ||| Tria la carpeta de dades
 Larp-AMD save folder ||| Carpeta de guardats de Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Es troba automàticament en la carpeta CNF-Larp-Community: data\<TITLE_ID>\saves. El ID del títol és diferent en cada equip, així que el llançador el busca per tu. La carpeta no es pot canviar aquí.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Es troba automàticament en la carpeta CNF-Larp-AMD: data\<TITLE_ID>\saves. El ID del títol és diferent en cada equip, així que el llançador el busca per tu. La carpeta no es pot canviar aquí.
@@ -1103,7 +1186,7 @@ original CNF build ||| compilació original de CNF
 Community CNF-Larp ||| CNF-Larp de la comunitat
 Larp-AMD ||| Larp-AMD
 Community Larp for AMD Gpu ||| Larp comunitari per a gpu AMD
-Install downloads the nvidia-FULL or amd-FULL release from github.com/gamingwithhomie/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install descàrrega la versió nvidia-FULL o amd-FULL de github.com/gamingwithhomie/larp, després executa configure.cmd en el registre de baix. Play executa series-s.cmd o series-x.cmd.
+Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install descàrrega la versió nvidia-FULL o amd-FULL de github.com/larpcity/larp, després executa configure.cmd en el registre de baix. Play executa series-s.cmd o series-x.cmd.
 Broken for now. It will be fixed later. ||| Ara com ara està trencat. S'arreglarà més endavant.
 Please continue from the log below. ||| Continuï des del registre de baix.
 Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install descàrrega larp.zip, ho extreu i després executa configure.cmd en el registre de baix. Play executa series-s.cmd o series-x.cmd.
@@ -1145,8 +1228,220 @@ Wait until the CNF runner has finished, then delete it. ||| Espera que l’execu
 A folder named CNF-Larp already exists in {0}. Rename or move it first. ||| Ja hi ha una carpeta anomenada CNF-Larp a {0}. Primer canvia-li el nom o mou-la.
 CNF-Larp was copied to {0}, and CNF now uses that folder. {1} ||| S’ha copiat CNF-Larp a {0}. CNF ara fa servir aquesta carpeta. {1}
 Delete {0}? Its whole folder is removed, including everything saved in it. ||| Vols eliminar {0}? Se suprimiran la carpeta sencera i tot el que conté.
+  by ReTerryDavis |||   per ReTerryDavis
+  by TrustNo1-Coder |||   per TrustNo1-Coder
+  by readmet3xt-lab |||   per readmet3xt-lab
+  by recklessfish |||   per recklessfish
+%LocalAppData%\darner\cache ||| %LocalAppData%\darner\cache
+Add local folder ||| Afegeix una carpeta local
+CNF-Larp was copied to  ||| CNF-Larp s'ha copiat a 
+Change Console ||| Canvia la consola
+Check for updates ||| Comprova si hi ha actualitzacions
+Controller Navigation: OFF ||| Navegació amb comandament: DESACTIVADA
+Controller Navigation: ON ||| Navegació amb comandament: ACTIVADA
+Cool Start failed:  ||| Ha fallat Cool Start: 
+Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh? ||| Cool Start eliminarà tots els runners instal·lats (Victory / XCL), la memòria cau de pipeline/shaders i restablirà els fitxers locals d'Americas Launcher.\n\nEstàs segur que vols començar de nou?
+Could not check the release page:  ||| No s'ha pogut comprovar la pàgina de versions: 
+Could not delete darner.exe:  ||| No s'ha pogut eliminar darner.exe: 
+Could not delete everything about ReVIctory:  ||| No s'ha pogut eliminar tot el relacionat amb ReVIctory: 
+Could not delete everything about darner:  ||| No s'ha pogut eliminar tot el relacionat amb darner: 
+Could not delete everything:  ||| No s'ha pogut eliminar tot: 
+Could not delete the save: {0} ||| No s'ha pogut eliminar la partida desada: {0}
+Could not delete victory.exe:  ||| No s'ha pogut eliminar victory.exe: 
+Could not install World Smith Trainer VI:  ||| No s'ha pogut instal·lar World Smith Trainer VI: 
+Could not load the other releases from the release page:  ||| No s'han pogut carregar les altres versions de la pàgina de versions: 
+Could not make the saves.old backup:  ||| No s'ha pogut fer la còpia de seguretat saves.old: 
+Could not move CNF-Larp:  ||| No s'ha pogut moure CNF-Larp: 
+Could not move everything:  ||| No s'ha pogut moure tot: 
+Could not move the file:  ||| No s'ha pogut moure el fitxer: 
+Could not open browser:  ||| No s'ha pogut obrir el navegador: 
+Could not open the file:  ||| No s'ha pogut obrir el fitxer: 
+Could not open the folder:  ||| No s'ha pogut obrir la carpeta: 
+Could not read the World Smith Trainer VI release page:  ||| No s'ha pogut llegir la pàgina de versions de World Smith Trainer VI: 
+Could not read the World Smith Trainer VI releases:  ||| No s'han pogut llegir les versions de World Smith Trainer VI: 
+Could not rename the folder to CNF-Larp:  ||| No s'ha pogut canviar el nom de la carpeta a CNF-Larp: 
+Could not start darner.exe:  ||| No s'ha pogut iniciar darner.exe: 
+Data is fetched live from  ||| Les dades s'obtenen en directe de 
+Delete everything in the mods folder of  ||| Elimina tot el contingut de la carpeta de mods de 
+Delete the selected local save. GitHub saves cannot be deleted. ||| Elimina la partida desada local seleccionada. Les partides de GitHub no es poden eliminar.
+Delete this local save? This cannot be undone. ||| Vols eliminar aquesta partida desada local? Aquesta acció no es pot desfer.
+Delete worldsmith.dll from:  ||| Elimina worldsmith.dll de: 
+Deleted {0}. ||| S'ha eliminat {0}.
+FRAME GENERATION ||| GENERACIÓ DE FOTOGRAMES
+FRAME RATE ||| TAXA DE FOTOGRAMES
+Failed to delete Darner cache:  ||| No s'ha pogut eliminar la memòria cau de Darner: 
+Failed to delete pipeline cache:  ||| No s'ha pogut eliminar la memòria cau de la pipeline: 
+Folders ||| Carpetes
+Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trobat automàticament a la carpeta CNF-Larp: data\&lt;TITLE_ID&gt;\saves. L'ID del títol és diferent a cada ordinador, de manera que el launcher el busca per tu. Aquí no es pot canviar la carpeta.
+Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trobat automàticament a la carpeta CNF-Larp-AMD: data\&lt;TITLE_ID&gt;\saves. L'ID del títol és diferent a cada ordinador, de manera que el launcher el busca per tu. Aquí no es pot canviar la carpeta.
+Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trobat automàticament a la carpeta CNF-Larp-Community: data\&lt;TITLE_ID&gt;\saves. L'ID del títol és diferent a cada ordinador, de manera que el launcher el busca per tu. Aquí no es pot canviar la carpeta.
+Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trobat automàticament: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. L'ID del títol és diferent a cada ordinador, de manera que el launcher el busca per tu. Aquí no es pot canviar la carpeta.
+Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trobat automàticament: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. L'ID del títol és diferent a cada ordinador, de manera que el launcher el busca per tu. Aquí no es pot canviar la carpeta.
+GAME EXE (game_scarlett_master.exe) ||| EXE DEL JOC (game_scarlett_master.exe)
+Install failed:  ||| Ha fallat la instal·lació: 
+Launch Options ||| Opcions d'inici
+Launcher Language ||| Idioma del launcher
+Move folder ||| Mou la carpeta
+Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| Navega pel launcher amb un comandament Xbox (XInput): creu direccional o palanca esquerra per moure't, A per seleccionar, B per tornar, LB/RB per canviar de pàgina. Es pausa mentre hi ha un joc en marxa. Els comandaments de PlayStation funcionen amb Steam Input o DS4Windows.
+New ||| Nou
+Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| Encara no s'ha trobat. Inicia CNF una vegada perquè es creï la carpeta data\\TITLE_ID\\saves i després prem Actualitza.
+Only local saves can be deleted. Saves from GitHub are not affected. ||| Només es poden eliminar les partides desades locals. Les partides de GitHub no es veuen afectades.
+Open this runner's GitHub page in your browser. ||| Obre la pàgina de GitHub d'aquest runner al navegador.
+Quit ||| Surt
+Quit Americas Launcher? ||| Vols sortir d'Americas Launcher?
+Game ||| Joc
+Runners & Storage ||| Executors i emmagatzematge
+Check folders.txt and finish any pending folder move in Darner, then refresh. ||| Comprova folders.txt i completa qualsevol trasllat de carpeta pendent al Darner. Després, actualitza la pàgina.
+Check the Vodka data folder in Launch Options before managing saves. ||| Comprova la carpeta de dades del Vodka a les opcions d’inici abans de gestionar les partides.
+Limit startup update checks to once every 10 hours ||| Limita les comprovacions en iniciar a una cada 10 hores
+Uninstall Darner… ||| Desinstal·la Darner…
+Uninstall ReVIctory… ||| Desinstal·la ReVIctory…
+Saves, data and mods are kept by default. ||| Per defecte es conserven les partides, les dades i els mods.
+Delete only {0}? Other files are kept. ||| Vols suprimir només {0}? Es conservaran els altres fitxers.
+Remove {0} and its local files? The game folder is kept. ||| Vols eliminar {0} i els fitxers locals? Es conservarà la carpeta del joc.
+Clear this box to also delete saves, data and mods. ||| Desmarca la casella per suprimir també les partides, les dades i els mods.
+Keep saves, data and mods ||| Conserva les partides, les dades i els mods
+Remove only bin\larp.exe? Other files in this custom folder are kept. ||| Vols suprimir només bin\larp.exe? Es conservaran els altres fitxers d’aquesta carpeta personalitzada.
+Launcher updates ||| Actualitzacions del llançador
+Yes ||| Sí
+No ||| No
+Re-Save brings back the saves from before Install for:  ||| Re-Save recupera les partides desades d'abans de la instal·lació de: 
+Re-Save failed:  ||| Ha fallat Re-Save: 
+Select Version (+ Pre-Release) ||| Selecciona Build(All)
+Show Runners Name: ON ||| Mostra el nom dels runners: ACTIVAT
+Show the runner's name on Discord while a game is running. Turn this off to only show GTA VI. ||| Mostra el nom del runner a Discord mentre hi ha un joc en marxa. Desactiva-ho per mostrar només GTA VI.
+Some files could not be deleted:\n ||| No s'han pogut eliminar alguns fitxers:\n
+Stable Last ||| Última estable
+Start  ||| Inicia 
+Streamline folder (bin\\x64) ||| Carpeta Streamline (bin\\x64)
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play. ||| La versió de consola que triïs aquí es desarà i els següents inicis obriran directament la consola seleccionada. Més endavant pots canviar aquesta opció a la configuració de dalt a la dreta de Quick Play.
+The folder must be named \ ||| La carpeta s'ha d'anomenar \
+This deletes darner.exe and the whole folder  ||| Això elimina darner.exe i tota la carpeta 
+This deletes victory.exe and the whole folder  ||| Això elimina victory.exe i tota la carpeta 
+This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd. ||| Aquesta carpeta no sembla CNF-Larp. Tria la carpeta que conté bin\\larp.exe, series-s.cmd o series-x.cmd.
+Top 10 of The race, from  ||| Top 10 de The race, des de 
+Update Available ||| Hi ha una actualització disponible
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| La teva partida desada actual s'ha conservat en una carpeta de còpia de seguretat anomenada saves.old, al costat de la carpeta saves, per a: 
+Your own extra arguments and environment variables for each runner. ||| Els teus propis arguments addicionals i variables d'entorn per a cada runner.
+darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe s'ha de descarregar a la carpeta on són els fitxers del joc i l'exe del joc 
+soon ||| aviat
+Adding OptiScaler will be available from the mod list. ||| L'addició d'OptiScaler estarà disponible des de la llista de mods.
+Easier setup: a getting-started guide will be added so new users can get going faster. ||| Configuració més fàcil: s'afegirà una guia d'inici perquè els usuaris nous comencin més de pressa.
+•  Larp-AMD in CNF ||| •  Larp-AMD a CNF
+•  Larpcity in CNF ||| •  Larpcity a CNF
+•  Original CNF in CNF ||| •  CNF original a CNF
+Quick Play will be more useful and better looking. ||| Quick Play serà més útil i es veurà millor.
+The Mods section will be improved and its mod list expanded. ||| La secció de Mods es millorarà i la llista de mods s'ampliarà.
+Vodka, Larp-dilih and Gimzzy runners will be added. ||| S'afegiran els runners Vodka, Larp-dilih i Gimzzy.
+Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| Vols un nou idioma al launcher? Envia la teva sol·licitud a través de l'enllaç de Preguntes i sol·licituds, a baix a l'esquerra.
+Add Custom Runner ||| Afegeix un Custom Runner
+Add to favourites ||| Afegeix a preferits
+Remove from favourites ||| Treu de preferits
+Remove this custom runner? ||| Vols llevar aquest Custom Runner?
+Open page ||| Obre la pàgina
+Installed ||| Instal·lat
+Has its own page: Launch > {0} ||| Té la seva pròpia pàgina: Inicia > {0}
+Settings on its own page ||| Configuració a la seva pàgina
+Open its page: settings, updates and the log. ||| Obre la seva pàgina: configuració, actualitzacions i el registre.
+Game Settings ||| Ajustos del joc
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| La versió de consola que triïs aquí es desarà i els següents inicis obriran directament la consola seleccionada. Més endavant pots canviar aquesta opció a la configuració de dalt a la dreta de Quick Play.
+# Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
+Open Vodka's GitHub page in your browser. ||| Obre la pàgina de GitHub de Vodka al navegador.
+Select Version ||| Tria una versió
+Pick any GitHub release, pre-releases included. Its commit is downloaded and built. ||| Tria qualsevol versió de GitHub, incloses les prèvies. Es descarrega i es compila el seu commit.
+Checks whether a newer release or commit is available. ||| Comprova si hi ha una versió o un commit més nou.
+New source is downloaded. Build it to get vodka.exe. ||| S'ha descarregat codi nou. Compila'l per obtenir vodka.exe.
+First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Només el primer inici: Vodka compila els shaders — pot trigar desenes de minuts (uns 30–40 min en una targeta de 16 GB); les càrregues són lentes, no el tanquis. Si la pantalla es queda grisa o aturada després de compilar, prem Enter un cop a la finestra del joc.
+Larpcity in Larp Based ||| Larpcity a Larp Based
+Original CNF in Larp Based ||| CNF original a Larp Based
+Larp-AMD in Larp Based ||| Larp-AMD a Larp Based
+Built from source (Stable or Select Version) ||| Compilat des del codi (estable o versió triada)
+Gimzzy - Based Larp-CNF Runner ||| Gimzzy - Runner Larp-CNF basat en Larp
+Vodka Mods Folder ||| Carpeta de mods de Vodka
+The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here. ||| La carpeta de mods dins la carpeta de Vodka (%LOCALAPPDATA%\larp\mods per defecte). Vodka carrega tots els .dll i .asi que hi ha en el següent inici. També carrega els mods de la carpeta mods al costat de vodka.exe, que no es mostra aquí. La carpeta no es pot canviar aquí.
+Gimzzy Mods Folder ||| Carpeta de mods de Gimzzy
+The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here. ||| La carpeta de mods dins la carpeta de Gimzzy. El llançador no la crea. La carpeta no es pot canviar aquí.
+Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy encara no carrega mods. Els fitxers d'aquesta carpeta no tenen cap efecte.
+Pipeline / shared cache for Vodka ||| Memòria cau de pipeline / compartida per a Vodka
+Interface size ||| Mida de la interfície
+# Play time
+Play time ||| Temps de joc
+No play time yet. It is counted from Play until the game closes. ||| Encara no hi ha temps de joc. Es compta des de Jugar fins que es tanca el joc.
+{n0} h {n1} min ||| {n0} h {n1} min
+{n0} h ||| {n0} h
+{n0} min ||| {n0} min
+less than a minute ||| menys d'un minut
+Played: {0} ||| Jugat: {0}
+In all: {0} ||| En total: {0}
+Running now ||| En marxa ara
+Last played {0} ||| Última partida {0}
+Played {0} this time, {1} in all. ||| Has jugat {0} aquesta vegada, {1} en total.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| El Joc ràpid encara no està configurat. Configura'l primer a Inici.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} no està instal·lat. Instal·la'l primer a la pàgina Larp Based.
+{0} is not installed. Install it in the launcher first. ||| {0} no està instal·lat. Instal·la'l primer al llançador.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| No hi ha cap runner anomenat '{0}'. Fes servir cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay o l'id d'un runner (vodka, sandbar, ...).
 # Discord button
 Discord ||| Discord
 Join our Discord for support ||| Uniu-vos al nostre Discord per obtenir ajuda
+# Portwatch Mods
+Browse Portwatch mods ||| Explora els mods de Portwatch
+Portwatch Mods ||| Mods de Portwatch
+Search mods or creators ||| Cerca mods o creadors
+All categories ||| Totes les categories
+Most liked ||| Més populars
+Newest ||| Més recents
+Mod menus ||| Menús de mods
+Script hooks ||| Hooks de scripts
+Graphics ||| Gràfics
+Fun ||| Diversió
+Multiplayer ||| Multijugador
+Launchers ||| Llançadors
+Other ||| Altres
+Choose a runner ||| Tria un runner
+No eligible runners ||| Cap runner compatible
+Only reported working ||| Només els que funcionen segons els usuaris
+Creator’s page ↗ ||| Pàgina del creador ↗
+Compatibility ||| Compatibilitat
+Positive reports / total reports ||| Informes positius / total d’informes
+No compatibility reports yet. ||| Encara no hi ha informes de compatibilitat.
+Reported working ||| Funciona segons els usuaris
+No reports for this runner. Check compatibility with the creator. ||| No hi ha informes per a aquest runner. Consulta la compatibilitat amb el creador.
+Compatibility is uncertain. Check the creator’s instructions. ||| Compatibilitat incerta. Consulta les instruccions del creador.
+Choose a runner in the built-in installer. ||| Tria un runner a l’instal·lador integrat.
+Follow the creator’s setup instructions for this project. ||| Segueix les instruccions del creador per a aquest projecte.
+Install a supported runner, then refresh. ||| Instal·la un runner compatible i actualitza la llista.
+Choose a runner to review the install. ||| Tria un runner per revisar la instal·lació.
+Open installer ||| Obre l’instal·lador
+Review install ||| Revisa la instal·lació
+View project ||| Mostra el projecte
+Review installation ||| Revisa la instal·lació
+Only install mods from creators you trust. Mods can run code when you start the runner. ||| Instal·la només mods de creadors de confiança. Els mods poden executar codi quan s’inicia el runner.
+Files to add ||| Fitxers que s’afegiran
+Existing files will not be replaced. ||| No se substituiran els fitxers existents.
+VIctory runners share their mods folder. ||| Els runners de VIctory comparteixen la carpeta de mods.
+No matching mods. Try a different search or filter. ||| No s’ha trobat cap mod. Canvia la cerca o el filtre.
+See the creator’s page for details. ||| Consulta els detalls a la pàgina del creador.
+Loading Portwatch mods… ||| S’estan carregant els mods de Portwatch…
+Live reports are unavailable. Showing Portwatch’s published catalog. ||| Els informes en directe no estan disponibles. Es mostra el catàleg publicat per Portwatch.
+Could not load the Portwatch catalog. ||| No s’ha pogut carregar el catàleg de Portwatch.
+Checking the latest release… ||| S’està comprovant la versió més recent…
+Choose the release file for your runner. ||| Tria el fitxer de la versió per al teu runner.
+Downloading and checking files… ||| S’estan baixant i comprovant els fitxers…
+Installing… ||| S’està instal·lant…
+Cancelled. ||| S’ha cancel·lat.
+The request timed out. Try again. ||| S’ha esgotat el temps d’espera. Torna-ho a provar.
+No published release was found. Open the creator’s page. ||| No s’ha trobat cap versió publicada. Obre la pàgina del creador.
+No supported release file with a SHA-256 was found. Open the creator’s page. ||| No s’ha trobat cap fitxer compatible amb SHA-256. Obre la pàgina del creador.
+This package needs a custom setup. Open the creator’s page for installation instructions. ||| Aquest paquet requereix una configuració especial. Consulta les instruccions d’instal·lació del creador.
+The runner changed or is busy. Check the selection and try again. ||| El runner ha canviat o està ocupat. Revisa la selecció i torna-ho a provar.
+This file already exists. No existing files will be replaced. ||| Aquest fitxer ja existeix. No se substituirà cap fitxer existent.
+Install VISE with the required plugins in this runner first. ||| Primer instal·la VISE amb els connectors necessaris en aquest runner.
+This package needs ViceHook in the runner’s mods folder. ||| Aquest paquet necessita ViceHook a la carpeta de mods del runner.
+This ASI needs a single identifiable loader. Check the creator’s instructions for VISE or ViceHook. ||| Aquest ASI necessita un únic carregador identificable. Consulta les instruccions del creador per a VISE o ViceHook.
+The download does not match GitHub’s SHA-256. No files were installed. ||| El SHA-256 no coincideix amb el de GitHub. No s’ha instal·lat cap fitxer.
+GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub limita les sol·licituds. Torna-ho a provar més tard o obre la pàgina del creador.
+This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| Aquest runner no té una carpeta pròpia de mods. Revisa els paràmetres o les instruccions del creador.
+Wait for the current operation or game to finish. ||| Espera que acabi l’operació actual o el joc.
 """;
 }

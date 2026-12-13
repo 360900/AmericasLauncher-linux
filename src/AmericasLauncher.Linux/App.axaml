@@ -41,6 +41,10 @@
             <Setter Property="CornerRadius" Value="4"/>
             <Setter Property="MinHeight" Value="8"/>
         </Style>
+        <!-- Fluent's theme asks 200 px of a horizontal bar, which runs over narrow table columns -->
+        <Style Selector="ProgressBar:horizontal">
+            <Setter Property="MinWidth" Value="0"/>
+        </Style>
         <Style Selector="Separator">
             <Setter Property="Background" Value="{DynamicResource Border.Subtle}"/>
             <Setter Property="Height" Value="1"/>
@@ -55,6 +59,14 @@
             <Setter Property="Padding" Value="12,8"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="MaxWidth" Value="420"/>
+        </Style>
+        <!-- A runner row's favourite star shows on the hovered or selected row, and always once it is a favourite -->
+        <Style Selector="ListBoxItem:pointerover Button#StarButton, ListBoxItem:selected Button#StarButton, ListBoxItem:focus-within Button#StarButton">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+        <Style Selector="Button#StarButton.favorite">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="Foreground" Value="{DynamicResource Accent.Gold}"/>
         </Style>
     </Application.Styles>
 </Application>

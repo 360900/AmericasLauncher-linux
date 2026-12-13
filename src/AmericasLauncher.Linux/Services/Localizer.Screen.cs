@@ -26,6 +26,8 @@ public static partial class Localizer
         Language = language switch
         {
             Russian => Russian,
+            Ukrainian or "uk-UA" => Ukrainian,
+            Romanian or "ro-RO" => Romanian,
             Spanish => Spanish,
             Thai => Thai,
             Italian => Italian,
@@ -34,10 +36,13 @@ public static partial class Localizer
             Polish => Polish,
             Portuguese => Portuguese,
             Persian => Persian,
+            Arabic => Arabic,
             SimplifiedChinese or SimplifiedChineseRegion => SimplifiedChinese,
             TraditionalChinese or "zh-TW" or "zh-HK" or "zh-MO" => TraditionalChinese,
             Catalan => Catalan,
             Galician => Galician,
+            German => German,
+            Dutch => Dutch,
             _ => English
         };
         Cache.Clear();
@@ -53,7 +58,38 @@ public static partial class Localizer
         }
     }
 
-    private static void OnTick(object? sender, EventArgs e) => ApplyAll();
+    /// <summary>One pass in this many while no launcher window is in front (about 2 s at 300 ms).</summary>
+    private const int IdleEvery = 7;
+    private static int _idleTicks;
+    private static readonly HashSet<Avalonia.Controls.Window> Watched = new();
+
+    // As on Windows: with no launcher window in front, one pass in IdleEvery is enough (a game may be running), and a
+    // hidden or minimized launcher shows no text, so it is skipped. Activating a window translates it at once.
+    private static void OnTick(object? sender, EventArgs e)
+    {
+        if (!AnyWindowShown(out var active)) return;
+        if (!active && ++_idleTicks % IdleEvery != 0) return;
+        ApplyAll();
+    }
+
+    private static bool AnyWindowShown(out bool active)
+    {
+        active = false;
+        if (Application.Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime life) return false;
+        var shown = false;
+        foreach (var window in life.Windows.ToArray())
+        {
+            if (Watched.Add(window))
+            {
+                window.Activated += (_, _) => { if (Translating) ApplyAll(); };
+                window.Closed += (_, _) => Watched.Remove(window);
+            }
+            if (!window.IsVisible || window.WindowState == WindowState.Minimized) continue;
+            shown = true;
+            active |= window.IsActive;
+        }
+        return shown;
+    }
 
     public static void ApplyAll()
     {

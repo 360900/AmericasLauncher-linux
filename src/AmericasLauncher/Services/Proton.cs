@@ -143,7 +143,7 @@ public static class Proton
             if (Directory.Exists(tmp)) Directory.Delete(tmp, true);
             Directory.CreateDirectory(tmp);
             var file = Path.Combine(tmp, "dxc.zip");
-            await using (var src = await http.GetStreamAsync(url, ct))
+            await using (var src = await DownloadCheck.DownloadAsync(http, url, ct))
             await using (var dst = File.Create(file))
                 await src.CopyToAsync(dst, ct);
             using (var zip = ZipFile.OpenRead(file))
@@ -186,7 +186,7 @@ public static class Proton
             var tmp = UmuDir + ".tmp";
             if (Directory.Exists(tmp)) Directory.Delete(tmp, true);
             Directory.CreateDirectory(tmp);
-            await using (var tar = await http.GetStreamAsync(url, ct))
+            await using (var tar = await DownloadCheck.DownloadAsync(http, url, ct))
                 await TarFile.ExtractToDirectoryAsync(tar, tmp, overwriteFiles: true, ct);
             if (Directory.Exists(UmuDir)) Directory.Delete(UmuDir, true);
             Directory.Move(tmp, UmuDir);
@@ -228,8 +228,25 @@ public static class Proton
         if (string.IsNullOrEmpty(psi.WorkingDirectory)) psi.WorkingDirectory = Path.GetDirectoryName(args[0]);
 
         SetEnv(psi);
+        UseLocalLoaders(psi, Path.GetDirectoryName(args[0])!);
         LimitMemory(psi, log);
         return psi;
+    }
+
+    /// <summary>
+    /// Mod loaders beside the exe (xinput1_4.dll for Kerosene and VISE, dxgi.dll or version.dll for Menyoo): Windows
+    /// takes them first, Wine takes its own unless told "native". A choice already in WINEDLLOVERRIDES is kept.
+    /// </summary>
+    public static void UseLocalLoaders(ProcessStartInfo psi, string exeDir)
+    {
+        if (!Directory.Exists(exeDir)) return;
+        var overrides = psi.Environment.TryGetValue("WINEDLLOVERRIDES", out var o) && !string.IsNullOrEmpty(o) ? o
+            : Environment.GetEnvironmentVariable("WINEDLLOVERRIDES") ?? "";
+        var names = Directory.EnumerateFiles(exeDir).Select(f => Path.GetFileName(f).ToLowerInvariant()).ToHashSet();
+        foreach (var name in new[] { "xinput1_4", "dxgi", "version" })
+            if (names.Contains(name + ".dll") && !overrides.Contains(name, StringComparison.OrdinalIgnoreCase))
+                overrides += (overrides.Length > 0 ? ";" : "") + name + "=n,b";
+        if (overrides.Length > 0) psi.Environment["WINEDLLOVERRIDES"] = overrides;
     }
 
     /// <summary>

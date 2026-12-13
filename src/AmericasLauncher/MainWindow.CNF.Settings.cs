@@ -18,6 +18,8 @@ namespace AmericasLauncher;
 
 public partial class MainWindow
 {
+    private bool _bindingsExpanded;
+
     private void CnfSettings_Expanded(object sender, RoutedEventArgs e)
     {
         if (ReferenceEquals(sender, e.OriginalSource)) LoadCnfSettings();
@@ -54,7 +56,7 @@ public partial class MainWindow
             var canEdit = file != null && (!community || File.Exists(file));
             CnfSettingsStatusText.Text = canEdit ? "The game reads these changes at its next start. Title settings: " + file
                 : "Start the game once to generate its title settings.";
-            var tabs = community ? new LarpCitySettingsTabs() : null;
+            var tabs = community ? new LarpCitySettingsTabs(_bindingsExpanded, expanded => _bindingsExpanded = expanded) : null;
             var packageSetsRate = false;
             if (tabs != null)
             {
@@ -128,7 +130,7 @@ public partial class MainWindow
 
     private void AddHdrSettings(LarpCitySettingsTabs tabs)
     {
-        var status = new TextBlock { Foreground = Brushes.White, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) };
+        var status = new TextBlock { Foreground = ThemeBrushes.Get("Text.Primary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) };
         var panel = new WrapPanel();
         var group = new StackPanel();
         group.Children.Add(status);
@@ -155,6 +157,9 @@ public partial class MainWindow
         LabelCnfInput(picker, monitorLabel);
         if (TryFindResource("ModernComboBox") is Style pickerStyle) picker.Style = pickerStyle;
         pickerRow.Children.Add(picker);
+        var monitorNotice = new TextBlock { Foreground = Brushes.White, TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 4, 0, 0), Visibility = Visibility.Collapsed };
+        pickerRow.Children.Add(monitorNotice);
         var updating = false;
         var peakField = NitsField("Peak luminance (nits)", 200, 10000, () => hdr.PeakNits, n => Save(hdr with { PeakNits = n }));
         var whiteField = NitsField("HUD paper white (nits)", 80, 500, () => hdr.PaperWhite, n => Save(hdr with { PaperWhite = n }));
@@ -165,7 +170,7 @@ public partial class MainWindow
             var line = new DockPanel();
             var box = new TextBox { Padding = new Thickness(8, 4, 8, 4), VerticalContentAlignment = VerticalAlignment.Center };
             LabelCnfInput(box, caption);
-            var save = new Button { Content = "Save" };
+            var save = new Button { Content = "Apply" };
             var auto = new Button { Content = "Auto", ToolTip = "Use the current display value" };
             foreach (var button in new[] { auto, save })
             {
@@ -185,7 +190,7 @@ public partial class MainWindow
                 if (force || box.Text == lastShown)
                     box.Text = lastShown = (manual() ?? detected)?.ToString(CultureInfo.InvariantCulture) ?? "";
             }
-            save.Click += (_, _) => { if (TryCnfSave(() => store(OptionalNumber(box.Text.Trim(), min, max)))) Show(detected, true); };
+            save.Click += (_, _) => { if (TryCnfSave(() => store(OptionalNumber((box.Text ?? "").Trim(), min, max)))) Show(detected, true); };
             auto.Click += (_, _) => { if (TryCnfSave(() => store(null))) Show(detected, true); };
             return Show;
         }
@@ -193,16 +198,26 @@ public partial class MainWindow
         void Refresh(bool changedMonitor = false)
         {
             var displays = LarpCityDisplay.Connected();
-            var display = LarpCityDisplay.Select(displays, hdr.MonitorId);
-            var runner = displays.Find(d => d.DefaultOutput);
+            var selection = LarpCityDisplay.Select(displays, hdr);
+            var display = selection.Effective;
+            var noticeText = selection.FallbackNotice;
+            // Older launcher configs have only the device ID. Remember its label the first time we see it.
+            if (selection.Target is { } target && string.IsNullOrWhiteSpace(hdr.MonitorName))
+            {
+                try { Save(hdr with { MonitorName = target.Name }); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    noticeText = $"Could not save the monitor name: {ex.Message}";
+                }
+            }
             var choices = displays.Select(d => new ComboBoxItem
             {
                 Tag = d.Id,
                 Content = displays.Count(other => other.Name == d.Name) > 1 ? $"{d.Name} ({d.Device})" : d.Name
             }).ToList();
             choices.Insert(0, new ComboBoxItem { Tag = "", Content = "Runner default" });
-            var missing = hdr.MonitorId != null && displays.All(d => !string.Equals(d.Id, hdr.MonitorId, StringComparison.OrdinalIgnoreCase));
-            if (missing) choices.Add(new ComboBoxItem { Tag = hdr.MonitorId, Content = "Disconnected monitor (using runner default)" });
+            if (selection.FallbackNotice != null)
+                choices.Add(new ComboBoxItem { Tag = hdr.MonitorId, Content = hdr.MonitorName ?? "Saved monitor (unavailable)" });
             updating = true;
             try
             {
@@ -210,10 +225,12 @@ public partial class MainWindow
                 if (!picker.Items.Cast<ComboBoxItem>().Select(i => (i.Tag, i.Content))
                     .SequenceEqual(choices.Select(i => (i.Tag, i.Content))))
                     picker.ItemsSource = choices;
-                picker.SelectedValue = hdr.MonitorId ?? "";
+                picker.SelectedValue = selection.Target?.Id ?? hdr.MonitorId ?? "";
             }
             finally { updating = false; }
-            panel.IsEnabled = display?.Active != false && runner?.Active != false;
+            monitorNotice.Text = noticeText ?? "";
+            monitorNotice.Visibility = noticeText == null ? Visibility.Collapsed : Visibility.Visible;
+            panel.IsEnabled = display?.Active != false;
             panel.Opacity = panel.IsEnabled ? 1 : 0.55;
             peakField(display?.PeakNits, changedMonitor);
             whiteField(display?.WhiteNits ?? (display?.Active == true ? 150 : null), changedMonitor);
@@ -222,16 +239,18 @@ public partial class MainWindow
                 null => "Windows display information is unavailable. Manual HDR settings are available.",
                 { Active: false, Supported: false } => $"{display.Name} does not support HDR in its current configuration.",
                 { Active: false } => $"Windows HDR is off or unavailable on {display.Name}.",
-                _ when runner?.Active == false => $"LarpCity also requires Windows HDR on its first output ({runner.Name}).",
                 _ => $"{display.Name} \u00b7 Windows HDR on" +
                     (display.PeakNits is int peak ? $" \u00b7 Windows peak {peak} nits" : " \u00b7 Windows peak unavailable") +
                     (display.WhiteNits is int white ? $" \u00b7 SDR white {white} nits" : "")
             };
+            if (selection.HdrNotice is { } notice) status.Text += Environment.NewLine + notice;
         }
         picker.SelectionChanged += (_, _) =>
         {
-            if (updating || picker.SelectedValue is not string id || id == (hdr.MonitorId ?? "")) return;
-            var saved = TryCnfSave(() => Save(hdr with { MonitorId = id.Length == 0 ? null : id }));
+            if (updating || picker.SelectedItem is not ComboBoxItem { Tag: string id } item
+                || string.Equals(id, hdr.MonitorId ?? "", StringComparison.OrdinalIgnoreCase)) return;
+            var saved = TryCnfSave(() => Save(hdr with { MonitorId = id.Length == 0 ? null : id,
+                MonitorName = id.Length == 0 ? null : item.Content as string }));
             Refresh(saved);
         };
         void DisplayChanged(object? sender, EventArgs e) => Dispatcher.InvokeAsync(() => { if (group.IsLoaded) Refresh(); });
@@ -356,8 +375,8 @@ public partial class MainWindow
     private static (StackPanel Row, TextBlock Caption) CnfLabel(Panel parent, string label, string hint)
     {
         var row = new StackPanel { Width = 270, Margin = new Thickness(0, 0, 24, 12), ToolTip = hint };
-        var caption = new TextBlock { Text = label.ToUpperInvariant(), FontSize = 11.5, FontWeight = FontWeights.SemiBold,
-            Foreground = new SolidColorBrush(Color.FromRgb(0x94, 0xA3, 0xB8)), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) };
+        var caption = new TextBlock { Text = label.ToUpperInvariant(), FontSize = 12, FontWeight = FontWeights.SemiBold,
+            Foreground = ThemeBrushes.Get("Text.Muted"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) };
         row.Children.Add(caption);
         parent.Children.Add(row);
         return (row, caption);
@@ -437,7 +456,7 @@ public partial class MainWindow
     {
         var (row, caption) = CnfLabel(parent, label, hint);
         var line = new DockPanel();
-        var button = new Button { Content = "Save", Margin = new Thickness(6, 0, 0, 0), Padding = new Thickness(7, 2, 7, 2) };
+        var button = new Button { Content = "Apply", Margin = new Thickness(6, 0, 0, 0), Padding = new Thickness(7, 2, 7, 2) };
         NameCnfButton(button, caption);
         DockPanel.SetDock(button, Dock.Right);
         line.Children.Add(button);
@@ -446,7 +465,7 @@ public partial class MainWindow
             var box = new TextBox { Text = value };
             LabelCnfInput(box, caption);
             line.Children.Add(box);
-            button.Click += (_, _) => TryCnfSave(() => save(box.Text.Trim()));
+            button.Click += (_, _) => TryCnfSave(() => save((box.Text ?? "").Trim()));
         }
         else
         {
@@ -477,25 +496,32 @@ public partial class MainWindow
     private static bool CnfGameRunning(string folder, Action<Process>? onMatch = null)
     {
         var exe = Path.GetFullPath(Path.Combine(folder, "bin", "larp.exe"));
-        foreach (var process in Process.GetProcessesByName("larp"))
+        return CheckCnfProcesses(exe, Process.GetProcessesByName("larp"), onMatch);
+    }
+
+    private static bool CheckCnfProcesses(string exe, Process[] candidates, Action<Process>? onMatch)
+    {
+        var running = false;
+        foreach (var process in candidates)
         {
+            // GetProcessesByName returns an array of owned handles. Finish the scan even when the first
+            // copy is unreadable or an older game, since the newly started window can be further down.
             try
             {
-                if (!string.Equals(process.MainModule?.FileName, exe, StringComparison.OrdinalIgnoreCase))
-                    continue;
+                if (process.HasExited) continue;
+                var path = process.MainModule?.FileName;
+                if (path == null) { running = true; continue; }
+                if (!string.Equals(path, exe, StringComparison.OrdinalIgnoreCase)) continue;
+                running = true;
                 onMatch?.Invoke(process);
-                return true;
             }
             catch (Exception)
             {
-                return true;
+                running = true;  // keep controls read-only if a matching name cannot be inspected
             }
-            finally
-            {
-                process.Dispose();
-            }
+            finally { process.Dispose(); }
         }
-        return false;
+        return running;
     }
 
     /// <summary>

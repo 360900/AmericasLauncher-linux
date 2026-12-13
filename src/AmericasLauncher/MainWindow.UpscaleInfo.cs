@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
+#if !AVALONIA
 using System.Windows;
+#endif
 
 namespace AmericasLauncher;
 

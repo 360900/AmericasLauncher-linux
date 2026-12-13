@@ -65,3 +65,21 @@ jobs:
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
         run: python3 .github/scripts/discord.py release
+
+  # Issues that waited for a release are marked as fixed. (A release made by a workflow starts no other workflow, so
+  # this is a job here.)
+  mark-fixed:
+    name: Mark fixed issues
+    needs: build-linux
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Relabel the issues this release fixes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/triage.py released

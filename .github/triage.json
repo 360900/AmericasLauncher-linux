@@ -1,0 +1,151 @@
+{
+  "runners": [
+    [
+      "runner: vodka",
+      "vodka|voka"
+    ],
+    [
+      "runner: darner",
+      "darner"
+    ],
+    [
+      "runner: foxhound",
+      "foxhound"
+    ],
+    [
+      "runner: minixs",
+      "minixs"
+    ],
+    [
+      "runner: victory",
+      "sandbar|bogdy|victory|xmem"
+    ],
+    [
+      "runner: larp-amd",
+      "larp-amd|larp amd"
+    ],
+    [
+      "runner: larpcity",
+      "larpcity|larp city|community cnf"
+    ],
+    [
+      "runner: gimzzy",
+      "gimzzy"
+    ],
+    [
+      "runner: cnf",
+      "original cnf|\\bcnf\\b"
+    ]
+  ],
+  "areas": [
+    [
+      "area: saves",
+      "\\bsaves?\\b|savegame"
+    ],
+    [
+      "area: mods",
+      "\\bmods?\\b|trainer|menyoo|truekeys|kerosene|portwatch"
+    ],
+    [
+      "area: steam",
+      "\\bsteam\\b"
+    ],
+    [
+      "area: install",
+      "install or build|\\binstall|\\bbuild|exit code|download"
+    ],
+    [
+      "area: launch",
+      "starting the game|crash|black screen|won't start|not start"
+    ],
+    [
+      "area: settings",
+      "settings|resolution|ultrawide"
+    ],
+    [
+      "area: folders",
+      "folders or storage|\\bfolder|storage"
+    ],
+    [
+      "area: update",
+      "launcher update|auto update"
+    ],
+    [
+      "area: translation",
+      "translation|language"
+    ]
+  ],
+  "graphics": [
+    [
+      "gpu: nvidia",
+      "nvidia|geforce|\\brtx\\b|\\bgtx\\b|\\b(rtx|gtx)\\s*\\d"
+    ],
+    [
+      "gpu: amd",
+      "\\bamd\\b|radeon|\\brx\\s*\\d"
+    ],
+    [
+      "gpu: intel",
+      "\\bintel\\b|\\barc\\b"
+    ]
+  ],
+  "paths": [
+    [
+      "area: saves",
+      "Save"
+    ],
+    [
+      "area: mods",
+      "(Mods\\.|ModPackage|ModsFolder|ModInstallers|Menyoo|Kerosene|Portwatch|TrueKeys|Radio|WorldSmith|MfgUnlocker)"
+    ],
+    [
+      "area: steam",
+      "Steam"
+    ],
+    [
+      "area: install",
+      "(Install|Runner|ReleaseDownload|GitHubRelease|VerifiedZip|DownloadCheck|Toolset|Dependency)"
+    ],
+    [
+      "area: launch",
+      "(LaunchService|Proton|PlayRun|ProcessRunner|RunProblems|Runtime)"
+    ],
+    [
+      "area: settings",
+      "(Settings|AppConfig|ConfigService)"
+    ],
+    [
+      "area: folders",
+      "(Folder|GameFinder|GamePaths)"
+    ],
+    [
+      "area: update",
+      "(LauncherUpdate|ReleaseUpdate)"
+    ],
+    [
+      "area: translation",
+      "Localizer"
+    ],
+    [
+      "area: ci",
+      "^\\.github/|^packaging/"
+    ]
+  ],
+  "types": {
+    "fix": "bug",
+    "feat": "enhancement",
+    "docs": "documentation"
+  },
+  "colors": {
+    "runner": "1d76db",
+    "area": "c5def5",
+    "gpu": "bfd4f2",
+    "Fixed": "0e8a16"
+  },
+  "rebase": "must rebase",
+  "waiting": "wait for update",
+  "fixed": "Fixed",
+  "drop_when_fixed": [
+    "to-do"
+  ]
+}

@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-only
 // What behaves differently on Linux. Run on Linux: dotnet run --project tests/LinuxChecks
 // An argument names a downloaded get-runtimes.ps1 of Vodka, to check that today's script can still be read.
 using System.IO.Compression;
@@ -188,6 +188,13 @@ try
     start.Environment["WINEDLLOVERRIDES"] = "d3dcompiler_47=n";
     Proton.UseLocalLoaders(start, runner);
     Check(start.Environment["WINEDLLOVERRIDES"] == "d3dcompiler_47=n;xinput1_4=n,b", "the loader beside the exe is native for Wine");
+
+    // ---- Proton gets the runner as a Windows path, or its output never reaches the log ----
+    var runStart = new System.Diagnostics.ProcessStartInfo("x");
+    runStart.Environment.Remove("STEAM_COMPAT_INSTALL_PATH");
+    Check(Proton.AsWindowsProgram(runStart, "/games/My Runner/larp.exe") == "Z:\\games\\My Runner\\larp.exe"
+        && runStart.Environment["STEAM_COMPAT_INSTALL_PATH"] == "/games/My Runner",
+        "a runner is started by its Windows path, with its folder shared");
 
     // ---- Performance report from a MangoHud log ----
     var log = Path.Combine(root, "larp.csv");

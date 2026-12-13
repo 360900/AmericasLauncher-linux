@@ -218,19 +218,33 @@ public static class Proton
         InstallD3dCompiler();
         var umu = UmuRun!;
 
-        var args = new List<string> { psi.FileName };
+        var exe = psi.FileName;
+        var args = new List<string> { exe };
         args.AddRange(psi.ArgumentList.Count > 0 ? psi.ArgumentList : SplitArgs(psi.Arguments));
         psi.UseShellExecute = false;
         psi.FileName = umu;
         psi.Arguments = "";
         psi.ArgumentList.Clear();
         foreach (var a in args) psi.ArgumentList.Add(a);
-        if (string.IsNullOrEmpty(psi.WorkingDirectory)) psi.WorkingDirectory = Path.GetDirectoryName(args[0]);
+        if (string.IsNullOrEmpty(psi.WorkingDirectory)) psi.WorkingDirectory = Path.GetDirectoryName(exe);
 
         SetEnv(psi);
-        UseLocalLoaders(psi, Path.GetDirectoryName(args[0])!);
+        psi.ArgumentList[0] = AsWindowsProgram(psi, exe);
+        UseLocalLoaders(psi, Path.GetDirectoryName(exe)!);
         LimitMemory(psi, log);
         return psi;
+    }
+
+    /// <summary>
+    /// The exe as umu-run gets it: a Windows path. Given a Linux path, Proton starts the program through its umu.exe
+    /// helper, which hands on no standard handles, so nothing the runner prints reaches the log. umu takes the folder
+    /// to share with its container from a Linux path only, so it is set here.
+    /// </summary>
+    public static string AsWindowsProgram(ProcessStartInfo psi, string exe)
+    {
+        if (!Path.IsPathRooted(exe)) return exe;
+        psi.Environment.TryAdd("STEAM_COMPAT_INSTALL_PATH", Path.GetDirectoryName(exe));
+        return WinPath(exe);
     }
 
     /// <summary>

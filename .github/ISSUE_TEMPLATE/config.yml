@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Known issues
+    url: https://github.com/isaac-btw/AmericasLauncher-linux/blob/main/docs/known-issues.md
+    about: The problems that are asked about most, with their answers. Please read this first.
+  - name: Discord
+    url: https://discord.gg/NSMRVUbHmJ
+    about: Chat with other users and the contributors.
+  - name: Windows launcher
+    url: https://github.com/isaac-btw/AmericasLauncher/issues/new/choose
+    about: A problem with the Windows launcher goes to its own repository.

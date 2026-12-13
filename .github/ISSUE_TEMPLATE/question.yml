@@ -1,0 +1,45 @@
+name: Question or help
+description: 'How do I..., where is..., it does not start for me.'
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read the [known issues](https://github.com/isaac-btw/AmericasLauncher-linux/blob/main/docs/known-issues.md) first. Quick questions are often answered faster on [Discord](https://discord.gg/NSMRVUbHmJ).
+  - type: input
+    id: version
+    attributes:
+      label: Launcher version
+      description: Shown at the bottom of the sidebar.
+      placeholder: v3.2.1
+    validations:
+      required: true
+  - type: dropdown
+    id: runner
+    attributes:
+      label: Runner
+      description: The runner the question is about.
+      options:
+        - Vodka
+        - Darner
+        - FoxHound
+        - ReVIctory
+        - VIctory - SandBar
+        - VIctory-bogdy
+        - VIctory xmem (Linux, AMD)
+        - MiniXS
+        - Original CNF
+        - Larpcity (Community CNF-Larp)
+        - Larp-AMD
+        - Gimzzy
+        - Custom runner
+        - None (the launcher itself)
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What you did and what happened. For an error, paste the text from the launcher's log box.
+    validations:
+      required: true

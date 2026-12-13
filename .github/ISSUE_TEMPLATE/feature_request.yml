@@ -1,0 +1,46 @@
+name: Feature request
+description: Something the launcher should be able to do.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search the [open issues](https://github.com/isaac-btw/AmericasLauncher-linux/issues?q=is%3Aissue+label%3Aenhancement) first. If the request is already there, give it a thumbs-up instead of opening a new one: that is how requests are counted.
+
+        The launcher starts the runners; it does not change how they run the game. A request about the game itself (graphics, performance, crashes in game) belongs with the runner's own project.
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Checked first
+      options:
+        - label: I searched the open issues, and this is not there.
+          required: true
+  - type: dropdown
+    id: runner
+    attributes:
+      label: Runner
+      description: The runner the request is about.
+      options:
+        - Vodka
+        - Darner
+        - FoxHound
+        - ReVIctory
+        - VIctory - SandBar
+        - VIctory-bogdy
+        - VIctory xmem (Linux, AMD)
+        - MiniXS
+        - Original CNF
+        - Larpcity (Community CNF-Larp)
+        - Larp-AMD
+        - Gimzzy
+        - Custom runner
+        - None (the launcher itself)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should the launcher do
+      description: One request per issue. Say what you want to do and why the launcher does not let you today.
+    validations:
+      required: true

@@ -14,6 +14,7 @@ public partial class KeybindsWindow : Window
     public KeybindsWindow(string settingsFolder)
     {
         InitializeComponent();
+        Services.ThemeService.ApplyWindowTheme(this);
         Loaded += (_, _) => AmericasLauncher.Services.Localizer.Apply(this);   // the launcher language
         KeyRows.ItemsSource = new KeybindRow[]
         {

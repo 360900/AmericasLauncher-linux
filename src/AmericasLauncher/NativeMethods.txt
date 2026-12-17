@@ -13,3 +13,16 @@ GetWindowRect
 MonitorFromWindow
 GetMonitorInfoW
 SetWindowPos
+GetFileInformationByHandle
+SetFileInformationByHandle
+CreateFileW
+FILE_DISPOSITION_INFO
+FILE_DISPOSITION_INFO_EX
+FILE_ACCESS_RIGHTS
+OpenProcess
+QueryFullProcessImageName
+GetExitCodeProcess
+TerminateProcess
+DeviceIoControl
+FSCTL_SET_REPARSE_POINT
+IO_REPARSE_TAG_MOUNT_POINT

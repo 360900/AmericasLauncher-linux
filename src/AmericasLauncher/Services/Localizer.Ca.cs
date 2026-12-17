@@ -545,7 +545,7 @@ Custom Runner ||| Executor personalitzat
 Auto Update failed: ||| L'actualització automàtica va fallar:
 Could not check for updates: ||| No es va poder buscar actualitzacions:
 Failed to load: ||| No es va poder carregar:
-Install failed: ||| La instal·lació va fallar:
+Install failed:  ||| La instal·lació va fallar: 
 Loaded from ||| Carregat des de
 Update failed: ||| L'actualització va fallar:
 Custom Runner 1 ||| Executor personalitzat 1
@@ -574,7 +574,7 @@ AMD ||| AMD
 •  Darner ||| •  Darner
 •  Foxhound ||| •  Foxhound
 •  ReVIctory ||| •  ReVIctory
-Auto Mod Installer ||| Instal·lador automàtic de mods
+Mods Installer ||| Instal·lador de mods
 ViceX-Darner ||| ViceX-Darner
 GitHub ||| GitHub
 Clear all mods ||| Esborrar tots els mods
@@ -1180,7 +1180,7 @@ Choose data folder ||| Tria la carpeta de dades
 Larp-AMD save folder ||| Carpeta de guardats de Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Es troba automàticament en la carpeta CNF-Larp-Community: data\<TITLE_ID>\saves. El ID del títol és diferent en cada equip, així que el llançador el busca per tu. La carpeta no es pot canviar aquí.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Es troba automàticament en la carpeta CNF-Larp-AMD: data\<TITLE_ID>\saves. El ID del títol és diferent en cada equip, així que el llançador el busca per tu. La carpeta no es pot canviar aquí.
-Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install descàrrega la versió zip de github.com/iceboerg00/larp-amd, després executa configure.cmd en el registre de baix. Play executa series-s.cmd o series-x.cmd.
+Install downloads the zip release from git.gtahub.st/github/iceboerg00--larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install descàrrega la versió zip de git.gtahub.st/github/iceboerg00--larp-amd, després executa configure.cmd en el registre de baix. Play executa series-s.cmd o series-x.cmd.
 Original CNF ||| CNF original
 original CNF build ||| compilació original de CNF
 Community CNF-Larp ||| CNF-Larp de la comunitat
@@ -1282,6 +1282,40 @@ Install failed:  ||| Ha fallat la instal·lació:
 Launch Options ||| Opcions d'inici
 Launcher Language ||| Idioma del launcher
 Move folder ||| Mou la carpeta
+Shared saves ||| Partides compartides
+Share progress across runners and keep each runner’s original saves. ||| Comparteix el progrés entre runners i conserva les partides originals de cadascun.
+Sharing with {0} ||| Es comparteix amb {0}
+Shared progress is kept. Turn on to resume or change runners. ||| Es conserva el progrés compartit. Activa l’opció per reprendre’l o canviar els runners.
+Shared save folder ||| Carpeta de partides compartides
+View saves ||| Mostra les partides
+Choose runners ||| Tria els runners
+Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| Tria almenys dos runners per al mateix joc. Es copiaran totes les partides del runner d’inici.
+Use compatible save versions. The launcher does not merge or convert saves. ||| Fes servir versions de partida compatibles. El llançador no fusiona ni converteix partides.
+Start here ||| Comença aquí
+Turn on ||| Activa
+Resume shared saves ||| Reprèn les partides compartides
+Choose at least two runners. Progress made while sharing was off stays separate. ||| Tria almenys dos runners. El progrés assolit mentre l’opció estava desactivada es manté separat.
+Resume ||| Reprèn
+No readable saves ||| No hi ha partides llegibles
+Different game title. ||| Joc diferent.
+Start two runners for the same game and save in at least one of them. ||| Inicia dos runners per al mateix joc i desa una partida amb almenys un d’ells.
+Last saved by {0} ||| Darrera partida desada amb {0}
+Unknown runner ||| Runner desconegut
+Restore each runner’s original saves? Shared progress will stay in this folder. ||| Vols restaurar les partides originals de cada runner? El progrés compartit es mantindrà en aquesta carpeta.
+Could not read shared saves. Check the folder and refresh. ||| No s’han pogut llegir les partides compartides. Comprova la carpeta i actualitza la vista.
+Finish the interrupted move or restore before playing. ||| Acaba el trasllat o la restauració interromputs abans de jugar.
+Turn off sharing to finish restoring the original saves. ||| Desactiva la compartició per acabar de restaurar les partides originals.
+Windows could not switch save folders for {0}. Close File Explorer tabs and apps using the save folders or their subfolders, then try again. ||| El Windows no ha pogut canviar la carpeta de partides de {0}. Tanca les pestanyes de l’Explorador de fitxers i les aplicacions que facin servir les carpetes de partides o les seves subcarpetes i torna-ho a provar.
+Close the game and wait for save or folder operations to finish first. ||| Tanca el joc i espera que acabin les operacions amb partides o carpetes.
+The selected runner folder or its shared link changed. ||| La carpeta del runner seleccionat o el seu enllaç compartit ha canviat.
+A saved original already exists. ||| Ja hi ha una còpia de l’original.
+Shared save backups ||| Còpies de partides compartides
+Move back to the default folder ||| Torna a la carpeta per defecte
+Move shared saves to this folder? ||| Voleu moure les partides compartides a aquesta carpeta?
+Private saves and backup history will stay where they are. ||| Les partides privades i l’historial de còpies de seguretat es mantindran al seu lloc.
+Restore the shared backup from {0}? ||| Voleu restaurar la còpia compartida del {0}?
+This replaces shared progress for every participating runner. The launcher will verify a backup first. Private saves stay unchanged. ||| Se substituirà el progrés compartit de tots els executors participants. Primer es verificarà una còpia de seguretat. Les partides privades no canviaran.
+Shared saves and the best independent save each get {0} backup slots. ||| Hi ha {0} espais per a les partides compartides i tants més per a la millor partida independent.
 Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| Navega pel launcher amb un comandament Xbox (XInput): creu direccional o palanca esquerra per moure't, A per seleccionar, B per tornar, LB/RB per canviar de pàgina. Es pausa mentre hi ha un joc en marxa. Els comandaments de PlayStation funcionen amb Steam Input o DS4Windows.
 New ||| Nou
 Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| Encara no s'ha trobat. Inicia CNF una vegada perquè es creï la carpeta data\\TITLE_ID\\saves i després prem Actualitza.
@@ -1443,5 +1477,216 @@ The download does not match GitHub’s SHA-256. No files were installed. ||| El 
 GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub limita les sol·licituds. Torna-ho a provar més tard o obre la pàgina del creador.
 This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| Aquest runner no té una carpeta pròpia de mods. Revisa els paràmetres o les instruccions del creador.
 Wait for the current operation or game to finish. ||| Espera que acabi l’operació actual o el joc.
+Adds one shortcut to Steam that opens the launcher. Steam must be closed while it is added. ||| Afegeix una drecera a Steam que obre el llançador. Steam s'ha de tancar mentre s'afegeix.
+Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music and settings. VISE is removed too when no other mod uses it. ||| Afegeix la teva pròpia emissora a la roda de ràdio: música local, YouTube, Plex o Spotify. Instal·la executa l'instal·lador de l'autor per a cada runner triat (VISE també s'instal·la si falta). Suprimeix conserva la teva música i la configuració. VISE també s'elimina quan cap altre mod no l'utilitza.
+Allow Co-Op ||| Permet Co-Op
+Before you start the game, press Runtime and download the required files. ||| Abans de començar el joc, prem Runtime i descarrega els fitxers necessaris.
+Direct3D Agility SDK is missing. Download it in Runtime to enable Play. ||| Falta Direct3D Agility SDK. Descarrega'l a Runtime per habilitar Reproduir.
+Download a ready-made build from the repository's GitHub releases. Nothing is built. ||| Descarrega una compilació preparada des de les releases de GitHub del repositori. No es compila res.
+Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe. ||| Descarrega els fitxers de runtime (DLSS, Streamline, FSR, ...) al costat de vodka.exe.
+Download the runtime files MiniXS uses, into its folder. ||| Descarrega els fitxers de runtime que fa servir MiniXS, a la seva carpeta.
+Downloads the newest release and runs its installer. ||| Descarrega la versió més recent i executa el seu instal·lador.
+Downloads the newest stable MiniXS.exe. ||| Descarrega el MiniXS.exe estable més recent.
+Drop a runner folder to use it ||| Arrossega una carpeta de runner per fer-la servir
+For Darner, enable mods when asked during install. You can also change Load mods under Game Settings → Other settings → Tools. Restart the game, then press F8. ||| Per a Darner, activa els mods quan se't demani durant la instal·lació. També pots canviar Carrega mods a Configuració del joc → Altres configuracions → Eines. Reinicia el joc i prem F8.
+Found automatically: %LOCALAPPDATA%\larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Trobada automàticament: %LOCALAPPDATA%\larp\data\<TITLE_ID>\saves. L'ID del títol és diferent a cada ordinador, així que el llançador el busca per tu. La carpeta no es pot canviar aquí.
+Game settings: to change the game's settings, press F10 in the game. ||| Configuració del joc: per canviar la configuració del joc, prem F10 dins del joc.
+Gameplay mod for VIctory, darner and the larp runners. Install asks which runner it is for. ||| Mod de joc per a VIctory, darner i els runners de larp. En instal·lar pregunta per a quin runner és.
+Install Stable ||| Instal·la l'estable
+Install latest release ||| Instal·la la darrera versió
+Keyboard and mouse controls for Vodka, through the release's own installer. Install downloads the newest release and checks it. ||| Controls de teclat i ratolí per a Vodka, mitjançant l'instal·lador propi de la versió. Instal·la descarrega la versió més recent i la verifica.
+More runners will be added in the future. ||| Se n'afegiran més runners en el futur.
+Music folder ||| Carpeta de música
+New Mods ||| Mods nous
+Nothing is copied, moved or downloaded. ||| No es copia, no es mou i no es descarrega res.
+Open the LarpCity error guide ||| Obre la guia d'errors de LarpCity
+Pick any release, pre-releases included. ||| Tria qualsevol versió, inclosos els prellançaments.
+Remove truekeys from Vodka ||| Suprimeix truekeys de Vodka
+Steam shows this name for the Americas Launcher shortcut. Click Add your runner to steam again after changing it. ||| Steam mostra aquest nom per a la drecera d'Americas Launcher. Torna a prémer Afegeix el teu runner a Steam després de canviar-lo.
+The commit of the latest GitHub release (recommended). ||| El commit de la darrera release de GitHub (recomanat).
+The newest release with a Windows zip or exe. ||| La versió més recent amb un zip o exe per a Windows.
+Unlock notifications, a progress list and the 100% checklist. Installs Achievements.dll into the runners you choose: Vodka, Community CNF-Larp, Larp-AMD and MiniXS. Press F11 in the game to see the list. ||| Notificacions de desbloqueig, una llista de progrés i la llista de assoliments al 100%. Instal·la Achievements.dll als runners que triïs: Vodka, Community CNF-Larp, Larp-AMD i MiniXS. Prem F11 al joc per veure la llista.
+custom3 ||| custom3
+dlaa ||| dlaa
+dlss ||| dlss
+fsr ||| fsr
+fsr4 ||| fsr4
+gimzzy ||| gimzzy
+https://buymeacoffee.com/americaslauncher ||| https://buymeacoffee.com/americaslauncher
+https://git.gtahub.st/recklessfish/CNF-Larp/ ||| https://git.gtahub.st/recklessfish/CNF-Larp/
+minixs ||| minixs
+new:game ||| new:game
+new:gimzzy ||| new:gimzzy
+new:larp ||| new:larp
+new:launch ||| new:launch
+new:mods ||| new:mods
+new:runtime ||| new:runtime
+new:savebackup ||| new:savebackup
+new:vodka ||| new:vodka
+original ||| original
+portwatch-vi.xyz ||| portwatch-vi.xyz
+runnerNew ||| runnerNew
+series-s ||| series-s
+series-x ||| series-x
+ultraperformance ||| ultraperformance
+vodka ||| vodka
+zh-Hans ||| zh-Hans
+zh-Hant ||| zh-Hant
+Changes are saved at once. The game reads most of them while it runs. ||| Els canvis es desen a l'instant. El joc llegeix la majoria mentre s'executa.
+Choose a SumoNoir Achievements version to download: ||| Tria una versió de SumoNoir Achievements per descarregar:
+Choose a Vise Mod + Custom Radio version to download: ||| Tria una versió de Vise Mod + Custom Radio per descarregar:
+Choose the folder that has {0} ||| Tria la carpeta que conté {0}
+Choose the parent folder of Vodka's data, cache or mods folder. ||| Tria la carpeta pare de les dades, la memòria cau o la carpeta de mods de Vodka.
+Close Steam first, then try again. Steam rewrites its shortcut file while it runs, so the change would be lost. ||| Tanca Steam primer i torna-ho a provar. Steam reescriu el seu fitxer de dreceres mentre s'executa, així que el canvi es perdria.
+Close the game first, then install or remove truekeys. ||| Tanca primer el joc i després instal·la o elimina truekeys.
+Close the game first. A save cannot be restored while a game is running. ||| Tanca primer el joc. No es pot restaurar una partida mentre hi ha un joc en marxa.
+Continue? ||| Continuar?
+Contributions ||| Contribucions
+Cool Start ||| Cool Start
+Cool Start finished. Your save exports, data, mods and custom folders were kept. ||| Cool Start ha acabat. Es van conservar les teves exportacions de partides, dades, mods i carpetes personalitzades.
+Could not download Kerosene:  ||| No s'ha pogut descarregar Kerosene: 
+Could not download Menyoo DX12:  ||| No s'ha pogut descarregar Menyoo DX12: 
+Could not download Vise Mod + Custom Radio:  ||| No s'ha pogut descarregar Vise Mod + Custom Radio: 
+Could not get the Vise Mod + Custom Radio installer to remove it:  ||| No s'ha pogut obtenir l'instal·lador de Vise Mod + Custom Radio per eliminar-lo: 
+Could not install SumoNoir Achievements:  ||| No s'ha pogut instal·lar SumoNoir Achievements: 
+Could not move the MiniXS folder:  ||| No s'ha pogut moure la carpeta de MiniXS: 
+Could not move the Vodka folder:  ||| No s'ha pogut moure la carpeta de Vodka: 
+Could not open the music folder:  ||| No s'ha pogut obrir la carpeta de música: 
+Could not open truekeys.ini:  ||| No s'ha pogut obrir truekeys.ini: 
+Could not read the SumoNoir Achievements release page:  ||| No s'ha pogut llegir la pàgina de releases de SumoNoir Achievements: 
+Could not read the SumoNoir Achievements releases:  ||| No s'han pogut llegir les releases de SumoNoir Achievements: 
+Could not read the Vise Mod + Custom Radio release page:  ||| No s'ha pogut llegir la pàgina de releases de Vise Mod + Custom Radio: 
+Could not read the Vise Mod + Custom Radio releases:  ||| No s'han pogut llegir les releases de Vise Mod + Custom Radio: 
+Could not start the Kerosene script:  ||| No s'ha pogut iniciar el script de Kerosene: 
+Could not start the Menyoo installer:  ||| No s'ha pogut iniciar l'instal·lador de Menyoo: 
+Could not start the Vise Mod + Custom Radio installer:  ||| No s'ha pogut iniciar l'instal·lador de Vise Mod + Custom Radio: 
+Delete Achievements.dll from:  ||| Elimina Achievements.dll de: 
+Download the runtime files that Vodka uses. "Download all" puts every file next to vodka.exe. ||| Descarrega els fitxers de runtime que fa servir Vodka. "Descarrega-ho tot" posa cada fitxer al costat de vodka.exe.
+Enable mods for Darner? Darner will load every DLL in its mods folder the next time it starts. ||| Activar els mods per a Darner? Darner carregarà totes les DLL de la seva carpeta de mods la propera vegada que s'iniciï.
+Install Achievements.dll into: ||| Instal·la Achievements.dll a:
+Install an older SumoNoir Achievements ||| Instal·la una SumoNoir Achievements anterior
+Install an older Vise Mod + Custom Radio ||| Instal·la un Vise Mod + Custom Radio anterior
+Install into the plugins folder of: ||| Instal·la a la carpeta de plugins de:
+Installs on this PC ||| S'instal·la en aquest PC
+Kerosene is not installed for any runner. ||| Kerosene no està instal·lat per a cap runner.
+Larp build (not recognised) ||| Compilació de larp (no reconeguda)
+LarpCity ·  ||| LarpCity · 
+Move Vodka folder ||| Mou la carpeta de Vodka
+No SumoNoir Achievements release with an Achievements.dll was found. ||| No s'ha trobat cap release de SumoNoir Achievements amb Achievements.dll.
+No Vise Mod + Custom Radio release with  ||| No s'ha trobat cap release de Vise Mod + Custom Radio amb 
+No default builds or caches to remove. Custom folders are kept. ||| No hi ha compilacions predeterminades ni memòries cau per eliminar. Les carpetes personalitzades es conserven.
+No larp or Vodka runner with its game exe was found. Set the runner's folder first (under its Play button). ||| No s'ha trobat cap runner de larp o Vodka amb el seu exe del joc. Defineix primer la carpeta del runner (sota el seu botó Reproduir).
+No releases with a Windows zip or exe were found. ||| No s'ha trobat cap release amb un zip o exe per a Windows.
+No runner has a saves folder yet. Start a runner once so its saves folder (data\TITLE_ID\saves) is created. ||| Cap runner té encara una carpeta de partides desades. Inicia un runner una vegada perquè es creï la seva carpeta de desats (data\TITLE_ID\saves).
+No runner was found in that folder. Drop the folder that holds the runner's .exe. ||| No s'ha trobat cap runner en aquesta carpeta. Arrossega la carpeta que conté l'.exe del runner.
+No runner with its game exe was found. Install the runner first, then try again. ||| No s'ha trobat cap runner amb el seu exe del joc. Instal·la primer el runner i torna-ho a provar.
+No runner with its game exe was found. Set the runner's folder first (under its Play button). ||| No s'ha trobat cap runner amb el seu exe del joc. Defineix primer la carpeta del runner (sota el seu botó Reproduir).
+No saves were found in that folder. Choose a saves folder, the data folder that holds TITLE_ID\saves, or the runner folder that holds data. ||| No s'han trobat partides desades en aquesta carpeta. Tria una carpeta de desats, la carpeta data que conté TITLE_ID\saves o la carpeta del runner que conté data.
+Nothing found. Drag the runner's folder onto the launcher instead. ||| No s'ha trobat res. Arrossega la carpeta del runner al llançador.
+Pick a place outside the Vodka folder. ||| Tria un lloc fora de la carpeta de Vodka.
+Portable mode needs a writable folder. Move the launcher to a folder you can write to. ||| El mode portàtil necessita una carpeta on es pugui escriure. Mou el llançador a una carpeta on puguis escriure.
+Remove truekeys from the game folder? Its truekeys.ini (your key bindings) is deleted too. Copy that file first if you want to keep it. ||| Eliminar truekeys de la carpeta del joc? També se suprimeix el seu truekeys.ini (les teves assignacions de tecles). Copia primer aquest fitxer si vols conservar-lo.
+Restore this save into  ||| Restaura aquesta partida a 
+Search finished. ||| Cerca acabada.
+Set the game first (its folder and game.exe). truekeys goes into the game's folder. ||| Defineix primer el joc (la seva carpeta i game.exe). truekeys va a la carpeta del joc.
+Several runners use this folder. Check the folder shown under each runner's Play button before deleting it. ||| Diversos runners fan servir aquesta carpeta. Revisa la carpeta que apareix sota el botó Reproduir de cada runner abans d'eliminar-la.
+Something went wrong. The launcher stays open; restart it if it does not behave as expected. The details are also in crash.log. ||| Alguna cosa ha fallat. El llançador es manté obert; reinicia'l si no es comporta com esperes. Els detalls també són a crash.log.
+That folder is gone. ||| Aquella carpeta ja no hi és.
+The Vodka folder was moved to:  ||| La carpeta de Vodka s'ha mogut a: 
+The current save there is backed up first, then replaced. The replaced folder is also kept as saves.replaced until the next restore or install. ||| La partida actual d'allà es fa primer una còpia de seguretat i després es reemplaça. La carpeta reemplaçada es conserva com a saves.replaced fins a la propera restauració o instal·lació.
+The game has not created its settings file yet. Start the game once (Launch Game), then open Game Settings again. ||| El joc encara no ha creat el seu fitxer de configuració. Inicia el joc una vegada (Inicia el joc) i després obre de nou la Configuració del joc.
+The game is in more than one folder. Choose the one to play; you can change it in Settings. ||| El joc és en més d'una carpeta. Tria la que vols fer servir; ho pots canviar a Configuració.
+The game was not found. Choose the Game Folder and Game Executable yourself. ||| No s'ha trobat el joc. Tria tu la Carpeta del joc i l'Executable del joc.
+The launcher does not know this build. Choose the page that should run it. Install or Update on that page would replace its files, and the launcher asks before it does. ||| El llançador no reconeix aquesta compilació. Tria la pàgina que l'hauria d'executar. Instal·la o Actualitza en aquella pàgina reemplaçaria els seus fitxers, i el llançador pregunta abans.
+The minixs folder in that location is not empty. Pick another folder. ||| La carpeta minixs d'aquella ubicació no està buida. Tria una altra carpeta.
+The save folder is gone. Start Vodka once, then press Refresh. ||| La carpeta de partides ja no hi és. Inicia Vodka una vegada i després prem Actualitza.
+The save folder is gone. Start a Victory based runner once, then press Refresh. ||| La carpeta de partides ja no hi és. Inicia una vegada un runner basat en Victory i després prem Actualitza.
+The save folder is gone. Start the runner once, then press Refresh. ||| La carpeta de partides ja no hi és. Inicia el runner una vegada i després prem Actualitza.
+The setup was not completed: configure did not finish. Check the log, then choose this CNF version in Quick Play again to run configure again. ||| La configuració no s'ha completat: configure no ha acabat. Revisa el registre i després tria aquesta versió de CNF a Joc ràpid per tornar a executar configure.
+This backup is locked. ||| Aquesta còpia de seguretat està bloquejada.
+This replaces the runner files in a folder you chose yourself: ||| Això reemplaça els fitxers del runner en una carpeta que has triat tu:
+This runs the program below with nvprofile. It changes the NVIDIA driver profile for vodka.exe and any other applications sharing it. The setting stays after uninstalling Vodka. ||| Això executa el programa següent amb nvprofile. Canvia el perfil del controlador NVIDIA per a vodka.exe i per a qualsevol altra aplicació que el comparteixi. La configuració es manté després de desinstal·lar Vodka.
+This truekeys release has no SHA-256 list, so its download cannot be checked. Install it anyway? ||| Aquesta versió de truekeys no té llista SHA-256, així que la descàrrega no es pot verificar. Instal·lar-la igualment?
+This victory.exe does not say which runner it is. Choose the runner that should use it. ||| Aquest victory.exe no diu de quin runner és. Tria el runner que l'ha d'utilitzar.
+To add a CNF folder you downloaded yourself, click Choose folder under the Play button, or drop the folder onto the launcher. ||| Per afegir una carpeta de CNF que has descarregat tu, prem Tria carpeta sota el botó Reproduir o arrossega la carpeta al llançador.
+Use this folder for {0}? ||| Fer servir aquesta carpeta per a {0}?
+VISE was not removed, because its installer could not be downloaded:  ||| VISE no s'ha eliminat, perquè no s'ha pogut descarregar el seu instal·lador: 
+VIctory build (not recognised) ||| Compilació de VIctory (no reconeguda)
+Vodka now uses  ||| Vodka ara fa servir 
+Wait for the current operation or game to finish before changing a Custom Runner. ||| Espera que acabi l'operació o el joc actual abans de canviar un Custom Runner.
+Wait for the current operation or game to finish before changing the folder. ||| Espera que acabi l'operació o el joc actual abans de canviar la carpeta.
+Wait for the current operation or game to finish before deleting files. ||| Espera que acabi l'operació o el joc actual abans d'eliminar fitxers.
+Wait for the current operation or game to finish before resetting storage. ||| Espera que acabi l'operació o el joc actual abans de restablir l'emmagatzematge.
+Which CNF version should Quick Play use? ||| Quina versió de CNF ha de fer servir Joc ràpid?
+Which copy of the game? ||| Quina còpia del joc?
+Which runner is Kerosene for? ||| De quin runner és Kerosene?
+Which runner is Menyoo for? ||| De quin runner és Menyoo?
+Which runner is this? ||| De quin runner és aquest?
+You can change it in Settings. ||| Ho pots canviar a Configuració.
+You have ||| Tens
+Your game was found and selected: ||| El teu joc s'ha trobat i seleccionat:
+is ready to install ||| està a punt per instal·lar
+truekeys is not installed in the game folder yet. ||| truekeys no està instal·lat a la carpeta del joc encara.
+{0} is not in that folder. Pick the folder that holds its .exe. ||| {0} no és en aquella carpeta. Tria la carpeta que conté el seu .exe.
+Select your language ||| Selecciona el teu idioma
+Welcome to Americas Launcher. This launcher automatically sets up, updates, builds, and launches Xbox Series X|S (GDK) compatibility layers. This project is intended only for games you legally own, unpacked on your own PC. Americas Launcher does not include, download, or distribute games, keys, or console SDK files. ||| Benvingut a Americas Launcher. Aquest launcher configura, actualitza, compila i inicia automàticament les capes de compatibilitat de Xbox Series X|S (GDK). Aquest projecte està pensat només per a jocs que tens legalment, desempaquetats al teu PC. Americas Launcher no inclou, no descarrega ni distribueix jocs, claus ni fitxers SDK de consola.
+Lets Start: ||| Comencem:
+Select Game folder and exe: ||| Selecciona la carpeta i l'exe del joc:
+We recommend selecting the game folder and exe. ||| Et recomanem que triïs la carpeta i l'exe del joc.
+The game exe must be directly inside the game folder. If it is not, first move the game exe into the game folder. ||| L'exe del joc ha d'estar directament dins de la carpeta del joc. Si no ho està, primer mou l'exe a la carpeta del joc.
+Let's begin ||| Comencem
+Welcome to ||| Benvingut a
+Press Play to start the game with your runner. If you skipped the runner, press Start setup here first. ||| Prem Juga per iniciar el joc amb el teu executor. Si has omès l'executor, prem primer Iniciar configuració aquí.
+Install, update and start the other runners. ||| Instal·la, actualitza i inicia els altres executors.
+Add mods to your runners and open their mod folders. ||| Afegeix mods als teus executors i obre les seves carpetes de mods.
+Change the game folder, the exe, the language and more. ||| Canvia la carpeta del joc, l'exe, l'idioma i més.
+You can choose them on the first page of this setup. ||| Els pots triar a la primera pàgina d'aquesta configuració.
+Set folder and exe ||| Carpeta i exe
+How to use ||| Com s'utilitza
+empty ||| buit
+Back ||| Enrere
+Skip ||| Omet
+Finish ||| Acaba
+Welcome ||| Benvingut
+to ||| a
+Setup your Runner ||| Configura el teu runner
+Xbox console ||| Consola Xbox
+Resolution ||| Resolució
+Installing ||| S'està instal·lant
+Install Done ||| Instal·lació feta
+Building ||| S'està compilant
+Build Done ||| Compilació feta
+The install did not finish. Check the log. ||| La instal·lació no ha acabat. Revisa el registre.
+The build did not finish. Check the log. ||| La compilació no ha acabat. Revisa el registre.
+Building can take 5 to 10 minutes. Please wait. ||| La compilació pot trigar entre 5 i 10 minuts. Espera, si us plau.
+MiniXS installs its latest stable release. Nothing needs to be built. ||| MiniXS instal·la la versió estable més recent. No cal compilar res.
+Click one of the runners below to set up your runner, or click Other runners to install other runners. ||| Fes clic a un dels runners de sota per configurar el teu runner, o fes clic a Altres runners per instal·lar altres runners.
+Other runners ||| Altres runners
+Some files in this runner's source were changed on this PC, and the update changes them too: ||| Alguns fitxers del codi font d'aquest executor s'han modificat en aquest PC, i l'actualització també els canvia:
+Replace them with the new version? A copy of your files is saved first. ||| Vols substituir-los per la versió nova? Primer es desa una còpia dels teus fitxers.
+Uninstall ||| Desinstal·la
+Uninstall this recomp from your device. ||| Desinstal·la aquest recomp del dispositiu.
+Uninstall Darner from your device. ||| Desinstal·la Darner del dispositiu.
+Uninstall this CNF runner from your device. ||| Desinstal·la aquest runner CNF del dispositiu.
+Delete FoxHound's installed files? ||| Voleu suprimir els fitxers instal·lats de FoxHound?
+The launcher did not download this copy, so it does not delete it. ||| El llançador no ha baixat aquesta còpia, per això no la suprimeix.
+VarIable Weather Everywhere ||| VarIable Weather Everywhere
+SixM ||| SixM
+More varied weather ||| Un temps més variat
+When this mod runs, Vodka's own Weather fix setting is turned off. ||| Quan s'executa aquest mod, la configuració Weather fix pròpia de Vodka es desactiva.
+Weather Settings ||| Configuració del temps
+Opens VarIableWeather.ini in the mods folder. ||| Obre VarIableWeather.ini a la carpeta de mods.
+Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| El temps arriba en períodes: temps bo del joc, i després temps inestable amb núvols, pluja, trons i tempestes. La instal·lació pregunta per a quin runner és. Weather Settings edita VarIableWeather.ini (durada dels períodes, variància, huracans).
+Press F8 in the game to open the SixM menu. Choose a server to join and play together. ||| Prem F8 al joc per obrir el menú de SixM. Tria un servidor per unir-te i jugar junts.
+Host server ||| Allotja un servidor
+Opens the hosting guide. ||| Obre la guia d'allotjament.
+Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Multijugador per a Larp: veuràs els altres, conduiràs, lluitaràs i parlaràs junts. La instal·lació pregunta per a quin runner és. Allotjar un servidor explica com n'executes un.
+Vodka-RDNA ||| Vodka-RDNA
+Vodka - AMD Radeon ||| Vodka - AMD Radeon
+Theme ||| Tema
+Dark ||| Fosc
+Light ||| Clar
+System ||| Sistema
+Off by default. Turn it on to share one save folder between runners of the same game. Each runner keeps its own settings. ||| Desactivat per defecte. Activa-ho per compartir una sola carpeta de partides entre els executors del mateix joc. Cada executor manté la seva configuració.
 """;
 }

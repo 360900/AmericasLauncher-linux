@@ -47,7 +47,10 @@ public static class RuntimeCheck
     public static async Task<RuntimeResult> VerifyAsync(RuntimeSet set, string root)
     {
         var results = new List<ComponentResult>();
-        foreach (var group in set.Files.GroupBy(f => f.Component))
+        // DLSS 5 Neural Rendering has two builds in the manifest; only the one this PC uses counts.
+        foreach (var group in set.Files
+                     .Where(f => f.Component != DlssNeuralRendering.Key || DlssNeuralRendering.Applies(f.Path))
+                     .GroupBy(f => f.Component))
         {
             int ok = 0;
             foreach (var file in group)

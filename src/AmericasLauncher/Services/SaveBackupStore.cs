@@ -16,6 +16,10 @@ public sealed class SaveBackupStore
     public const int SlotCount = 10;
     private const string IndexName = "index.json";
     private const string FilePrefix = "backup-";
+    private const string DeletingSuffix = ".deleting";
+
+    public sealed record SaveOrigin(string Id, string Name);
+    public sealed record SharedSlot(SaveScanner.SaveSlot Save, SaveOrigin? WrittenBy);
 
     public sealed class Entry
     {
@@ -35,6 +39,11 @@ public sealed class SaveBackupStore
         public bool Manual { get; set; }
         /// <summary>A free note, e.g. "Before restore".</summary>
         public string Note { get; set; } = "";
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        public IReadOnlyList<SharedSlot>? SharedSlots { get; set; }
+        /// <summary>Game title ID for the shared group. Title above is the mission name.</summary>
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        public string? SharedTitle { get; set; }
     }
 
     public enum Outcome { Created, Unchanged, AllLocked }
@@ -50,11 +59,28 @@ public sealed class SaveBackupStore
 
     public string PathOf(Entry e) => Path.Combine(Root, e.File);
 
+    /// <summary>Copies a folder; files the game holds open are still read (FileShare.ReadWrite).</summary>
+    internal static void CopySnapshot(string from, string to)
+    {
+        Directory.CreateDirectory(to);
+        foreach (var dir in Directory.EnumerateDirectories(from, "*", SearchOption.AllDirectories))
+            Directory.CreateDirectory(Path.Combine(to, Path.GetRelativePath(from, dir)));
+        foreach (var file in Directory.EnumerateFiles(from, "*", SearchOption.AllDirectories))
+        {
+            var target = Path.Combine(to, Path.GetRelativePath(from, file));
+            using (var input = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+            using (var output = File.Create(target))
+                input.CopyTo(output);
+            File.SetLastWriteTimeUtc(target, File.GetLastWriteTimeUtc(file));
+        }
+    }
+
     /// <summary>The backups, newest first. Entries whose zip is gone are dropped.</summary>
     public List<Entry> List()
     {
         lock (_gate)
         {
+            SweepDeleting();
             var list = Load();
             var kept = list.Where(e => System.IO.File.Exists(PathOf(e))).ToList();
             var adopted = AdoptOrphans(kept);
@@ -68,18 +94,36 @@ public sealed class SaveBackupStore
     /// <paramref name="hash"/> is <see cref="SaveScanner.ContentHash"/> of the folder, worked out by the caller.
     /// <paramref name="sourcePath"/> is the folder the save came from, when <paramref name="saves"/> is a snapshot of it.
     /// </summary>
-    public Result Create(string saves, string source, string hash, SaveScanner.SaveSummary summary, bool manual, string note = "", string? sourcePath = null)
+    public Result Create(string saves, string source, string hash, SaveScanner.SaveSummary summary, bool manual,
+        string note = "", string? sourcePath = null, IReadOnlyList<SharedSlot>? sharedSlots = null, string? sharedTitle = null)
     {
         lock (_gate)
         {
-            var list = Load().Where(e => System.IO.File.Exists(PathOf(e))).ToList();
-            var same = list.FirstOrDefault(e => e.Hash == hash);
-            if (same != null) return new Result(Outcome.Unchanged, same, Array.Empty<Entry>());
+            SweepDeleting();
+            var raw = Load();
+            var list = raw.Where(e => System.IO.File.Exists(PathOf(e))).ToList();
+            var adopted = AdoptOrphans(list);
+            // A matching index row is not proof the player can restore it. Reuse a shared
+            // backup only if the actual archive and slot owners still match.
+            var same = list.FirstOrDefault(e => e.Hash == hash && (sharedTitle == null ||
+                (e.SharedTitle == sharedTitle && e.SharedSlots != null && sharedSlots != null
+                    && e.SharedSlots.Select(s => (s.Save.Identity, s.WrittenBy)).OrderBy(s => s.Identity)
+                        .SequenceEqual(sharedSlots.Select(s => (s.Save.Identity, s.WrittenBy)).OrderBy(s => s.Identity))
+                    && VerifiedCopy(PathOf(e), hash))));
+            if (same != null)
+            {
+                if (list.Count != raw.Count || adopted) Write(list);
+                return new Result(Outcome.Unchanged, same, Array.Empty<Entry>());
+            }
 
             // Room for one more: the oldest backups that are not locked make way.
             var removable = list.Where(e => !e.Locked).OrderBy(e => e.CreatedUtc).ToList();
             var toRemove = Math.Max(0, list.Count + 1 - SlotCount);
-            if (toRemove > removable.Count) return new Result(Outcome.AllLocked, null, Array.Empty<Entry>());
+            if (toRemove > removable.Count)
+            {
+                if (list.Count != raw.Count || adopted) Write(list);
+                return new Result(Outcome.AllLocked, null, Array.Empty<Entry>());
+            }
 
             Directory.CreateDirectory(Root);
             var now = DateTime.UtcNow;
@@ -88,6 +132,11 @@ public sealed class SaveBackupStore
                 file = FilePrefix + now.ToString("yyyyMMdd-HHmmss") + "-" + n + ".zip";
             var path = Path.Combine(Root, file);
             WriteZip(saves, path);
+            if (sharedTitle != null && !VerifiedCopy(path, hash))
+            {
+                TryDelete(path);
+                throw new IOException("Could not verify the shared save backup. No earlier backup was removed.");
+            }
 
             var entry = new Entry
             {
@@ -103,17 +152,66 @@ public sealed class SaveBackupStore
                 Bytes = new FileInfo(path).Length,
                 Manual = manual,
                 Note = note,
+                SharedSlots = sharedSlots,
+                SharedTitle = sharedTitle,
             };
             list.Add(entry);
 
-            var removed = removable.Take(toRemove).ToList();
-            foreach (var old in removed)
+            // Stage rotated-out zips under a non-backup-*.zip suffix before persisting index.json.
+            // If a zip is locked, keep it unlocked in index.json so a future rotation retries it cleanly
+            // instead of letting AdoptOrphans resurrect it as Locked = true.
+            var stagedDeletes = new List<(Entry Old, string OriginalPath, string PendingPath)>();
+            foreach (var old in removable.Take(toRemove))
             {
-                list.Remove(old);
-                TryDelete(PathOf(old));
+                var orig = PathOf(old);
+                if (!System.IO.File.Exists(orig))
+                {
+                    list.Remove(old);
+                    continue;
+                }
+                var pending = orig + "." + Guid.NewGuid().ToString("N")[..8] + DeletingSuffix;
+                try
+                {
+                    System.IO.File.Move(orig, pending, overwrite: false);
+                    stagedDeletes.Add((old, orig, pending));
+                    list.Remove(old);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    // Locked by Defender/Explorer: keep unlocked in list so the next rotation retires it.
+                }
             }
-            Write(list);
+            try
+            {
+                Write(list);
+            }
+            catch
+            {
+                foreach (var (_, orig, pending) in stagedDeletes)
+                    TryMove(pending, orig);
+                // Remove the newly written zip too so a failed index write cannot leave an orphan
+                // that AdoptOrphans would later resurrect with Locked = true.
+                TryDelete(path);
+                throw;
+            }
+            foreach (var (_, _, pending) in stagedDeletes)
+                TryDelete(pending);
+            var removed = stagedDeletes.Select(x => x.Old).ToList();
             return new Result(Outcome.Created, entry, removed);
+        }
+    }
+
+    private static bool VerifiedCopy(string path, string hash)
+    {
+        try
+        {
+            var matches = false;
+            VerifiedZip.WithSaves(path, path, folder => matches = SaveScanner.ContentHash(folder) == hash);
+            return matches;
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
+        {
+            return false;
         }
     }
 
@@ -135,12 +233,16 @@ public sealed class SaveBackupStore
         lock (_gate)
         {
             var list = Load();
-            list.RemoveAll(x => x.File == entry.File);
             // Only a backup zip directly in the backups folder is ever deleted.
+            // Delete the file before removing its index entry so a locked zip is reported instead of
+            // being resurrected later by AdoptOrphans as a locked "Recovered" entry.
             var path = PathOf(entry);
-            if (string.Equals(Path.GetDirectoryName(Path.GetFullPath(path)), Path.GetFullPath(Root), StringComparison.OrdinalIgnoreCase)
-                && Path.GetFileName(path).StartsWith(FilePrefix, StringComparison.OrdinalIgnoreCase))
-                TryDelete(path);
+            var rootNorm = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Root));
+            if (string.Equals(Path.GetDirectoryName(Path.GetFullPath(path)), rootNorm, StringComparison.OrdinalIgnoreCase)
+                && Path.GetFileName(path).StartsWith(FilePrefix, StringComparison.OrdinalIgnoreCase)
+                && System.IO.File.Exists(path))
+                System.IO.File.Delete(path);
+            list.RemoveAll(x => x.File == entry.File);
             Write(list);
         }
     }
@@ -150,8 +252,7 @@ public sealed class SaveBackupStore
     {
         var files = Directory.EnumerateFiles(saves, "*", SearchOption.AllDirectories).ToList();
         if (files.Count == 0) throw new InvalidDataException("The saves folder is empty.");
-        var temp = zipPath + ".tmp";
-        if (System.IO.File.Exists(temp)) System.IO.File.Delete(temp);
+        var temp = zipPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
             using (var zip = ZipFile.Open(temp, ZipArchiveMode.Create))
@@ -222,7 +323,11 @@ public sealed class SaveBackupStore
         try
         {
             if (!System.IO.File.Exists(path)) return new List<Entry>();
-            return JsonSerializer.Deserialize<List<Entry>>(System.IO.File.ReadAllText(path)) ?? new List<Entry>();
+            var entries = JsonSerializer.Deserialize<List<Entry>>(System.IO.File.ReadAllText(path)) ?? [];
+            // Rotation and restore may only touch backup archives directly under this root.
+            return entries.Where(e => e?.File != null && e.File.StartsWith(FilePrefix, StringComparison.OrdinalIgnoreCase)
+                && e.File.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)
+                && !e.File.Contains(':') && Path.GetFileName(e.File) == e.File).ToList();
         }
         catch (JsonException)
         {
@@ -236,9 +341,27 @@ public sealed class SaveBackupStore
     {
         Directory.CreateDirectory(Root);
         var path = Path.Combine(Root, IndexName);
-        var temp = path + ".tmp";
-        System.IO.File.WriteAllText(temp, JsonSerializer.Serialize(list, Json));
-        System.IO.File.Move(temp, path, true);
+        var temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            System.IO.File.WriteAllText(temp, JsonSerializer.Serialize(list, Json));
+            System.IO.File.Move(temp, path, true);
+        }
+        finally
+        {
+            TryDelete(temp);
+        }
+    }
+
+    private void SweepDeleting()
+    {
+        if (!Directory.Exists(Root)) return;
+        try
+        {
+            foreach (var pending in Directory.EnumerateFiles(Root, FilePrefix + "*" + DeletingSuffix))
+                TryDelete(pending);
+        }
+        catch { }
     }
 
     private static void TryDelete(string path)

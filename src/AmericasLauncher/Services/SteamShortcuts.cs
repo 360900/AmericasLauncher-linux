@@ -24,7 +24,8 @@ public static class SteamShortcuts
             return LinuxSteamDirs().FirstOrDefault(d => Directory.Exists(Path.Combine(d, "userdata")));
         try
         {
-            var path = Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam")?.GetValue("SteamPath") as string;
+            using var key = Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam");
+            var path = key?.GetValue("SteamPath") as string;
             if (!string.IsNullOrWhiteSpace(path) && Directory.Exists(path)) return path.Replace('/', '\\');
         }
         catch (Exception) { }
@@ -56,27 +57,35 @@ public static class SteamShortcuts
         }
     }
 
-    public static bool IsRunning() => Process.GetProcessesByName("steam").Length > 0;
+    public static bool IsRunning()
+    {
+        var procs = Process.GetProcessesByName("steam");
+        try { return procs.Length > 0; }
+        finally { foreach (var p in procs) p.Dispose(); }
+    }
 
     /// <summary>The shortcut's app id Steam derives from its quoted exe path and its name (CRC-32, high bit set).</summary>
     public static uint AppId(string quotedExe, string name) => Crc32(Encoding.UTF8.GetBytes(quotedExe + name)) | 0x80000000u;
 
-    /// <summary>The shortcuts.vdf of every account that has a userdata folder. Missing config folders are created.</summary>
+    /// <summary>The shortcuts.vdf path of every numeric Steam3 account (&gt; 0) under userdata. Read-only; does not create folders.</summary>
     public static List<string> ShortcutFiles(string steam)
     {
         var list = new List<string>();
         var userdata = Path.Combine(steam, "userdata");
         if (!Directory.Exists(userdata)) return list;
-        foreach (var account in Directory.GetDirectories(userdata))
+        string[] accounts;
+        try { accounts = Directory.GetDirectories(userdata); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return list; }
+        foreach (var account in accounts)
         {
-            var config = Path.Combine(account, "config");
-            Directory.CreateDirectory(config);
-            list.Add(Path.Combine(config, "shortcuts.vdf"));
+            var idName = Path.GetFileName(account);
+            if (!uint.TryParse(idName, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var accountId) || accountId == 0) continue;
+            list.Add(Path.Combine(account, "config", "shortcuts.vdf"));
         }
         return list;
     }
 
-    /// <summary>Added: new shortcuts. Updated: an existing shortcut for the same exe and options was replaced (its name may have changed).</summary>
+    /// <summary>Added: new shortcuts. Updated: an existing shortcut for the same launcher exe was replaced (its name may have changed).</summary>
     public sealed record AddResult(int Added, int Updated, List<string> Errors);
 
     /// <summary>
@@ -88,14 +97,17 @@ public static class SteamShortcuts
         var errors = new List<string>();
         foreach (var file in ShortcutFiles(steam))
         {
+            var tmp = file + "." + Guid.NewGuid().ToString("N") + ".tmp";
             try
             {
+                if (Path.GetDirectoryName(file) is { } configDir)
+                    Directory.CreateDirectory(configDir);
                 var top = File.Exists(file) ? ReadFile(file) : new List<Node> { new(TypeMap, "shortcuts", new List<Node>()) };
-                var shortcuts = top.FirstOrDefault(n => n.Type == TypeMap && n.Name == "shortcuts")?.Value as List<Node>
+                var shortcuts = top.FirstOrDefault(n => n.Type == TypeMap && string.Equals(n.Name, "shortcuts", StringComparison.OrdinalIgnoreCase))?.Value as List<Node>
                     ?? throw new InvalidDataException("no shortcuts section");
 
                 int before = shortcuts.Count;
-                shortcuts.RemoveAll(e => e.Value is List<Node> l && IsSame(l, quotedExe, launchOptions));
+                shortcuts.RemoveAll(e => e.Value is List<Node> l && IsSame(l, quotedExe));
                 bool replaced = shortcuts.Count != before;
 
                 var appId = AppId(quotedExe, name);
@@ -123,29 +135,57 @@ public static class SteamShortcuts
                 for (int i = 0; i < shortcuts.Count; i++) shortcuts[i] = shortcuts[i] with { Name = i.ToString() };
 
                 if (File.Exists(file))
-                    File.Copy(file, file + ".bak-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"), overwrite: false);
-                File.WriteAllBytes(file, WriteFile(top));
+                {
+                    var bak = file + ".bak-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
+                    if (File.Exists(bak)) bak += "-" + Guid.NewGuid().ToString("N")[..8];
+                    File.Copy(file, bak, overwrite: false);
+                }
+                File.WriteAllBytes(tmp, WriteFile(top));
+                File.Move(tmp, file, overwrite: true);
                 if (replaced) updated++; else added++;
             }
             catch (Exception ex)
             {
                 errors.Add($"{file}: {ex.Message}");
             }
+            finally
+            {
+                try { if (File.Exists(tmp)) File.Delete(tmp); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            }
         }
         return new AddResult(added, updated, errors);
     }
 
-    private static bool IsSame(List<Node> entry, string quotedExe, string launchOptions) =>
-        string.Equals(Str(entry, "exe"), quotedExe, StringComparison.OrdinalIgnoreCase);   // any earlier shortcut to this launcher
+    private static bool IsSame(List<Node> entry, string quotedExe) =>
+        string.Equals(NormalizeExePath(Str(entry, "exe")), NormalizeExePath(quotedExe), StringComparison.OrdinalIgnoreCase);
+
+    private static string NormalizeExePath(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return "";
+        var unquoted = value.Trim().Trim('"').Trim();
+        if (unquoted.Length == 0) return "";
+        try { return Path.GetFullPath(unquoted); }
+        catch { return unquoted.Replace('/', '\\'); }
+    }
 
     private static string? Str(List<Node> l, string name) =>
-        l.FirstOrDefault(n => n.Type == TypeString && n.Name == name)?.Value as string;
+        l.FirstOrDefault(n => n.Type == TypeString && string.Equals(n.Name, name, StringComparison.OrdinalIgnoreCase))?.Value as string;
 
     /// <summary>Reads the file. Throws when the file does not read back to the same bytes (so it is never rewritten wrongly).</summary>
     public static List<Node> ReadFile(string path)
     {
         var bytes = File.ReadAllBytes(path);
-        var top = ParseMap(new BinaryReader(new MemoryStream(bytes), Encoding.UTF8, leaveOpen: false));
+        List<Node> top;
+        try
+        {
+            using var reader = new BinaryReader(new MemoryStream(bytes), Encoding.UTF8, leaveOpen: false);
+            top = ParseMap(reader);
+        }
+        catch (EndOfStreamException ex)
+        {
+            throw new InvalidDataException("shortcuts.vdf is truncated or has an unexpected layout, so it was not changed.", ex);
+        }
         if (!WriteFile(top).AsSpan().SequenceEqual(bytes))
             throw new InvalidDataException("shortcuts.vdf has a layout this launcher does not know, so it was not changed.");
         return top;
@@ -203,6 +243,7 @@ public static class SteamShortcuts
 
     private static void WriteCString(BinaryWriter w, string s)
     {
+        if (s.Contains('\0')) s = s.Replace("\0", "");
         w.Write(Encoding.UTF8.GetBytes(s));
         w.Write((byte)0);
     }

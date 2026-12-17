@@ -1,0 +1,197 @@
+<UserControl x:Class="AmericasLauncher.LmbPanel"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:AmericasLauncher.Controls"
+             Background="Transparent">
+    <!-- The Larp Based detail panel for Larp More Better: laid out like Vodka's (banner, Console switch, actions,
+         install folder, log). The actions are in LmbPanel.xaml.cs. -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Theme="{StaticResource OverlayScroller}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Key-art banner: the picture is added in code (MainWindow.AddKeyArt) -->
+                <Border x:Name="Banner" Grid.Row="0" CornerRadius="16" MinHeight="{StaticResource Banner.Height}" Background="{DynamicResource Surface.Card}">
+                    <Border CornerRadius="16" Background="{DynamicResource Surface.BannerContent}">
+                        <Grid Margin="20,12,16,12">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" MinHeight="36"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- State -->
+                            <Border Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,44,0"
+                                    Background="{DynamicResource Surface.Glass}" CornerRadius="8" Padding="12,6">
+                                <DockPanel>
+                                    <Ellipse x:Name="StatusDot" DockPanel.Dock="Left" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center" IsVisible="False"/>
+                                    <TextBlock x:Name="StatusText" FontSize="{StaticResource Type.Small}" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis" Text=""/>
+                                </DockPanel>
+                            </Border>
+
+                            <!-- Name and description, just above the console -->
+                            <DockPanel Grid.Row="1" LastChildFill="False">
+                                <StackPanel x:Name="BannerText" DockPanel.Dock="Bottom" HorizontalAlignment="Left" MaxWidth="680">
+                                    <TextBlock Text="Larp More Better" FontFamily="{DynamicResource Font.Display}" FontSize="{StaticResource Type.Display}"
+                                               FontWeight="Bold" Foreground="{DynamicResource Text.Heading}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="Launch with Series S or Series X, get the runtime files, install or update."
+                                               FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.BodyMuted}"
+                                               TextWrapping="Wrap" MaxWidth="470" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+
+                            <!-- Console and Launch Game -->
+                            <StackPanel Grid.Row="2">
+                                <Grid Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*" MaxWidth="270"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,12,0">
+                                        <TextBlock Text="Console" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource Text.BodyMuted}" Margin="0,0,0,6"/>
+                                        <Grid Width="200" Height="44" HorizontalAlignment="Left">
+                                            <Border CornerRadius="22" Background="{DynamicResource Surface.Input}" BorderBrush="{DynamicResource Border.Input}" BorderThickness="1"/>
+                                            <Border x:Name="ThumbOffsetOwner" CornerRadius="18" Width="96" Height="36" Margin="3,0,0,0" HorizontalAlignment="Left"
+                                                    Background="{DynamicResource Accent.Red}" IsHitTestVisible="False">
+                                                <Border.RenderTransform>
+                                                    <TranslateTransform X="0"/>
+                                                </Border.RenderTransform>
+                                            </Border>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Button x:Name="SeriesSButton" Grid.Column="0" Background="Transparent" BorderThickness="0"
+                                                        Foreground="{DynamicResource Text.OnAccent}" Content="Series S" FontWeight="SemiBold" Cursor="Hand" Click="SeriesS_Click"/>
+                                                <Button x:Name="SeriesXButton" Grid.Column="1" Background="Transparent" BorderThickness="0"
+                                                        Foreground="{DynamicResource Text.OnAccent}" Content="Series X" FontWeight="SemiBold" Cursor="Hand" Click="SeriesX_Click"/>
+                                            </Grid>
+                                        </Grid>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Orientation="Horizontal">
+                                        <Button x:Name="GameSettingsButton" Theme="{StaticResource DockButton}" Tag="&#xE713;" Content="Game Settings"
+                                                HorizontalAlignment="Left" ToolTip.Tip="The game's graphics options (resolution, frame rate, upscaler and more)."
+                                                Click="GameSettings_Click"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <WrapPanel Margin="0,12,0,0">
+                                    <Button x:Name="LaunchButton" Theme="{StaticResource PatriotRedButton}" Content="▶  Launch Game"
+                                            Padding="20,10" MinWidth="150" Margin="0,0,10,8" FontSize="{StaticResource Type.BodyStrong}" Click="Launch_Click"/>
+                                    <Button x:Name="RuntimeButton" Theme="{StaticResource DockButton}" Tag="&#xE70F;" Content="Runtime"
+                                            Margin="0,0,10,8" ToolTip.Tip="Download the runtime files next to the game exe." Click="Runtime_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+
+                            <!-- At the bottom: updates and install, then the version line -->
+                            <StackPanel Grid.Row="3" Margin="0,4,0,0">
+                                <Border Theme="{StaticResource ActionDock}" HorizontalAlignment="Left" Margin="0,0,0,8">
+                                    <WrapPanel>
+                                        <Button x:Name="CheckButton" Theme="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates"
+                                                ToolTip.Tip="Checks whether a newer release is available." Click="Check_Click"/>
+                                        <Button x:Name="InstallButton" Theme="{StaticResource DockButton}" Tag="&#xE896;" Content="Install ▾"
+                                                Click="Install_Click"/>
+                                    </WrapPanel>
+                                </Border>
+                                <WrapPanel>
+                                    <TextBlock x:Name="VersionText" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.BodyMuted}"
+                                               Text="Version: -" VerticalAlignment="Center" Margin="0,0,18,0" TextTrimming="CharacterEllipsis"/>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="-8,0,0,0">
+                                        <Button x:Name="GithubButton" Theme="{StaticResource LinkAction}" Height="28" Padding="8,0"
+                                                FontSize="{StaticResource Type.Small}" Content="GitHub"
+                                                ToolTip.Tip="Open the Larp More Better GitHub page in your browser." Click="Github_Click"/>
+                                    </StackPanel>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Border>
+
+                <!-- Install folder (the same bar as Vodka's "Installed in") -->
+                <Border x:Name="LocationBar" Grid.Row="1" Theme="{StaticResource SubPageCard}" Padding="14,10,8,10" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="40" Height="40" CornerRadius="10" Background="{DynamicResource Surface.Input}"
+                                Margin="0,0,14,0" VerticalAlignment="Center">
+                            <TextBlock Text="&#xE8B7;" FontFamily="{DynamicResource Font.Icon}" FontSize="16"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Text.Muted}"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Installed in" FontSize="{StaticResource Type.Caption}" Foreground="{DynamicResource Text.BodyMuted}"/>
+                            <Border Background="{DynamicResource Surface.Input}" CornerRadius="6" Padding="8,4"
+                                    HorizontalAlignment="Left" MaxWidth="640" Margin="0,4,0,0">
+                                <TextBlock x:Name="PathText" FontSize="{StaticResource Type.Caption}" Foreground="{DynamicResource Text.BodyMuted}"
+                                           TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight"/>
+                            </Border>
+                        </StackPanel>
+                        <Button x:Name="OpenFolderButton" Grid.Column="2" Theme="{StaticResource DockButton}" Tag="&#xE8B7;" Content="Open"
+                                VerticalAlignment="Center" Margin="0" Click="OpenFolder_Click"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Log: the same card and console as Vodka's, with its input row -->
+        <Border Grid.Row="1" Margin="0,12,0,0" Background="{DynamicResource Surface.Console}" CornerRadius="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <controls:AnsiLogBox x:Name="LogBox" FlowDirection="LeftToRight" Background="Transparent"
+                                     Foreground="{DynamicResource Text.BodyMuted}" BorderThickness="0" IsReadOnly="True"
+                                     VerticalScrollBarVisibility="Auto" FontFamily="Cascadia Mono, Consolas"
+                                     FontSize="{StaticResource Type.Small}" Padding="16,12,12,8"/>
+                <Border Grid.Row="1" Height="1" Background="{DynamicResource Border.Divider}" Margin="16,0"/>
+                <Grid Grid.Row="1" Margin="16,6,8,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="&#xE76C;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal"
+                               FontSize="12" Foreground="{DynamicResource Accent.Light}"
+                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBox x:Name="LogInputBox" FlowDirection="LeftToRight" Grid.Column="1" Background="Transparent"
+                             Foreground="{DynamicResource Text.Heading}" CaretBrush="{DynamicResource Accent.Light}"
+                             BorderThickness="0" FontFamily="Cascadia Mono, Consolas" FontSize="{StaticResource Type.Small}"
+                             VerticalContentAlignment="Center" Padding="0,6" KeyDown="LogInputBox_KeyDown"/>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                        <Button Content="Send" Theme="{StaticResource SecondaryButton}" FontSize="{StaticResource Type.Small}"
+                                Padding="14,6" Margin="8,0,0,0" Click="LogInputSend_Click"/>
+                        <Button x:Name="LogExportButton" Theme="{StaticResource LogExportAction}" ToolTip.Tip="Copy or save log"
+                                Click="LogExport_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Install menu: the themed popup, as Vodka's Install menu -->
+        <Popup x:Name="InstallMenu" Placement="Bottom" IsLightDismissEnabled="True">
+            <Border Theme="{StaticResource MenuSurface}">
+                <StackPanel MinWidth="220">
+                    <Button x:Name="InstallLastButton" Theme="{StaticResource MenuItemButton}" Content="Install last"
+                            Click="InstallLast_Click" ToolTip.Tip="The newest release."/>
+                    <Button x:Name="InstallPickButton" Theme="{StaticResource MenuItemButton}" Content="Select Version"
+                            Click="InstallPick_Click" ToolTip.Tip="Pick a release from the list."/>
+                </StackPanel>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

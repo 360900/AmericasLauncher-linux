@@ -1671,4 +1671,137 @@
     <ControlTheme x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
         <Setter Property="Foreground" Value="{DynamicResource Status.DangerText}"/>
     </ControlTheme>
+
+    <!-- New Windows 3.x theme entries -->
+    <ControlTheme x:Key="ModPickCard" TargetType="RadioButton">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,0,0,4"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="Face" Background="Transparent" CornerRadius="10" Padding="10">
+                    <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Face"><Setter Property="Background" Value="{DynamicResource Surface.Card}"/></Style>
+        <Style Selector="^:checked /template/ Border#Face"><Setter Property="Background" Value="{DynamicResource Surface.Elevated}"/></Style>
+    </ControlTheme>
+    <ControlTheme x:Key="FolderListRow" TargetType="Border">
+        <Setter Property="Padding" Value="18,18,16,18"/>
+        <Setter Property="MinHeight" Value="98"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Border.Divider}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    </ControlTheme>
+    <ControlTheme x:Key="PageTabBar" TargetType="Border">
+        <Setter Property="BorderBrush" Value="{DynamicResource Border.Divider}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        <Setter Property="Margin" Value="0,14,0,20"/>
+    </ControlTheme>
+    <ControlTheme x:Key="PageTab" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource Text.Muted}"/>
+        <Setter Property="FontSize" Value="{StaticResource Type.BodyStrong}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,0,28,0"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Background="Transparent">
+                    <ContentPresenter Margin="0,8,0,12" HorizontalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    <Border x:Name="Line" Height="2" CornerRadius="1" VerticalAlignment="Bottom" Background="Transparent"/>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover"><Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/></Style>
+        <Style Selector="^:checked /template/ Border#Line"><Setter Property="Background" Value="{DynamicResource Accent.Light}"/></Style>
+        <Style Selector="^:checked"><Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/></Style>
+    </ControlTheme>
+    <ControlTheme x:Key="OpenSection" TargetType="Expander">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="RailItem" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
+        <Setter Property="FontSize" Value="{StaticResource Type.BodyStrong}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,0,0,2"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="Face" Background="Transparent" CornerRadius="10" Padding="12,10">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{TemplateBinding Tag}" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" FontSize="15" Width="28" VerticalAlignment="Center"/>
+                        <ContentPresenter VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Face"><Setter Property="Background" Value="{DynamicResource Surface.Card}"/></Style>
+        <Style Selector="^:pointerover"><Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/></Style>
+        <Style Selector="^:checked /template/ Border#Face"><Setter Property="Background" Value="{DynamicResource Surface.Elevated}"/></Style>
+        <Style Selector="^:checked"><Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/></Style>
+    </ControlTheme>
+    <ControlTheme x:Key="StatLabel" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource Type.Small}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Text.Muted}"/>
+    </ControlTheme>
+    <ControlTheme x:Key="StatValue" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Display}"/>
+        <Setter Property="FontSize" Value="{StaticResource Type.Title}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/>
+        <Setter Property="Margin" Value="0,4,0,0"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </ControlTheme>
+    <ControlTheme x:Key="CardHeading" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource Type.Subtitle}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/>
+    </ControlTheme>
+    <ControlTheme x:Key="ModTile" TargetType="Border">
+        <Setter Property="Width" Value="40"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Margin" Value="0,0,12,0"/>
+    </ControlTheme>
+    <ControlTheme x:Key="ModTileGlyph" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Icon}"/>
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </ControlTheme>
+    <ControlTheme x:Key="PathChip" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource Surface.Inset}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Text.Body}"/>
+        <Setter Property="FontSize" Value="{StaticResource Type.Small}"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="Face" Background="{TemplateBinding Background}" CornerRadius="8" BorderThickness="1" BorderBrush="Transparent" Padding="{TemplateBinding Padding}">
+                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Face"><Setter Property="BorderBrush" Value="{DynamicResource Border.Strong}"/></Style>
+    </ControlTheme>
+    <ControlTheme x:Key="PathSegment" TargetType="Button" BasedOn="{StaticResource PathChip}">
+        <Setter Property="Padding" Value="7,3"/>
+    </ControlTheme>
+    <LinearGradientBrush x:Key="Mod.WorldSmith" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#1E7BC4" Offset="0"/><GradientStop Color="#0D3F66" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.Leonida" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#6A9A2E" Offset="0"/><GradientStop Color="#2F4F14" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.TrueKeys" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#1F9A8A" Offset="0"/><GradientStop Color="#0E4A43" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.Menyoo" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#4E9A3A" Offset="0"/><GradientStop Color="#244A1B" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.Radio" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#D0496B" Offset="0"/><GradientStop Color="#661F33" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.Modmee" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#7C6BD6" Offset="0"/><GradientStop Color="#352A73" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.Achievements" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#C79225" Offset="0"/><GradientStop Color="#5F430C" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.VarIable" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#2F6DB5" Offset="0"/><GradientStop Color="#15315C" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.Sixm" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#3FA37A" Offset="0"/><GradientStop Color="#1B4D3A" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.Kerosene" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#D2622A" Offset="0"/><GradientStop Color="#672B0E" Offset="1"/></LinearGradientBrush>
 </ResourceDictionary>

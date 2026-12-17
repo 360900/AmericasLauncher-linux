@@ -28,6 +28,25 @@ public partial class App : Application
     {
         // Started by the self-updater: wait for the old version to exit, then delete the files it left behind.
         Services.LauncherUpdateService.FinishUpdate(e.Args);
+        if (Services.Paths.IsPortable)
+        {
+            try
+            {
+                Directory.CreateDirectory(Services.Paths.Root);
+                using var probe = new FileStream(Path.Combine(Services.Paths.Root, Path.GetRandomFileName()),
+                    FileMode.CreateNew, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Services.LocBox.Show("Portable mode needs a writable folder. Move the launcher to a folder you can write to."
+                    + "\n\n" + Services.Paths.Root + "\n" + ex.Message, "Americas Launcher", MessageBoxButton.OK, MessageBoxImage.Error);
+                Shutdown(1);
+                return;
+            }
+        }
+        // Apply saved colour theme before the main window is created so there is no dark-to-light flash.
+        Services.ThemeService.Apply(new Services.ConfigService().Load().Theme);
+        Exit += (_, _) => Services.ThemeService.Shutdown();
         base.OnStartup(e);
     }
 

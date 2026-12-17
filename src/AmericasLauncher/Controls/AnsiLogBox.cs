@@ -107,7 +107,11 @@ public sealed partial class AnsiLogBox : RichTextBox
     [GeneratedRegex(@"^(?<label>[A-Z][A-Za-z ]{1,24}):\s(?=\S)")]
     private static partial Regex Label();
 
-    private Brush Res(string key, Color fallback) => TryFindResource(key) as Brush ?? GetBrush(fallback);
+    private static T BindColor<T>(T element, string key) where T : TextElement
+    {
+        element.SetResourceReference(TextElement.ForegroundProperty, key);
+        return element;
+    }
 
     /// <summary>Tints a plain line by what it is. Returns false to leave it as it is.</summary>
     private bool Decorate(Paragraph paragraph, string text)
@@ -115,38 +119,39 @@ public sealed partial class AnsiLogBox : RichTextBox
         if (text.Length == 0) return false;
         var inlines = paragraph.Inlines;
         var rest = text;
-        Brush? tone = null;
+        string? toneKey = null;
         if (text.StartsWith("> "))
         {
             // A command the launcher ran or you typed: a prompt mark, the command brighter, a little air above it.
             paragraph.Margin = new Thickness(0, 6, 0, 0);
-            inlines.Add(new Run("> ") { Foreground = Res("Accent.Light", Colors.DeepSkyBlue) });
-            tone = Res("Text.Heading", Colors.White);
+            inlines.Add(BindColor(new Run("> "), "Accent.Light"));
+            toneKey = "Text.Heading";
             rest = text[2..];
         }
-        else if (Problem().IsMatch(text)) tone = Res("Status.DangerText", Colors.IndianRed);
-        else if (Notice().IsMatch(text)) tone = Res("Status.Attention", Colors.Goldenrod);
+        else if (Problem().IsMatch(text)) toneKey = "Status.DangerText";
+        else if (Notice().IsMatch(text)) toneKey = "Status.Attention";
         else if (Label().Match(text) is { Success: true } label)
         {
-            inlines.Add(new Run(label.Value) { Foreground = Res("Text.Tertiary", Colors.Gray) });
+            inlines.Add(BindColor(new Run(label.Value), "Text.Tertiary"));
             rest = text[label.Length..];
-            tone = Res("Text.Secondary", Colors.Silver);
+            toneKey = "Text.Secondary";
         }
         var at = 0;
         foreach (Match m in Url().Matches(rest))
         {
-            if (m.Index > at) inlines.Add(Tinted(rest[at..m.Index], tone));
+            if (m.Index > at) inlines.Add(Tinted(rest[at..m.Index], toneKey));
             var url = m.Value.TrimEnd('.', ',', ')', ';');
             var link = new Hyperlink(new Run(url)) { Foreground = Res("Text.LinkSoft", Colors.SkyBlue), Cursor = Cursors.Hand };
             link.Click += (_, _) => { try { AmericasLauncher.Services.ExternalLink.Open(url); } catch { } };
             inlines.Add(link);
             at = m.Index + url.Length;
         }
-        if (at < rest.Length) inlines.Add(Tinted(rest[at..], tone));
+        if (at < rest.Length) inlines.Add(Tinted(rest[at..], toneKey));
         return true;
     }
 
-    private static Run Tinted(string text, Brush? tone) => tone == null ? new Run(text) : new Run(text) { Foreground = tone };
+    private static Run Tinted(string text, string? toneKey) =>
+        toneKey == null ? new Run(text) : BindColor(new Run(text), toneKey);
 
     private Run CreateRun(string text, TerminalText.Style style)
     {
@@ -157,12 +162,26 @@ public sealed partial class AnsiLogBox : RichTextBox
             var color = foreground ?? (Foreground as SolidColorBrush)?.Color ?? Colors.LightGray;
             foreground = Color.FromArgb(160, color.R, color.G, color.B);
         }
-        if (foreground is { } fg) run.Foreground = GetBrush(fg);
+        if (foreground is { } fg)
+        {
+            if (ThemeService.IsLight && style.Background == null)
+                fg = DarkenForLightLog(fg);
+            run.Foreground = GetBrush(fg);
+        }
         if (style.Background is { } bg) run.Background = GetBrush(bg);
         if (style.Bold) run.FontWeight = FontWeights.Bold;
         if (style.Italic) run.FontStyle = FontStyles.Italic;
         if (style.Underline) run.TextDecorations = TextDecorations.Underline;
         return run;
+    }
+
+    private static Color DarkenForLightLog(Color c)
+    {
+        // Relative luminance approximation: clamp bright ANSI colors so white/yellow stay legible on Surface.Log.
+        var lum = (0.2126 * c.R + 0.7152 * c.G + 0.0722 * c.B) / 255.0;
+        if (lum <= 0.45) return c;
+        var scale = 0.42 / lum;
+        return Color.FromArgb(c.A, (byte)(c.R * scale), (byte)(c.G * scale), (byte)(c.B * scale));
     }
 
     private Brush GetBrush(Color color)

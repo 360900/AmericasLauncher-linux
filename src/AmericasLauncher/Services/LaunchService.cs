@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.Diagnostics;
 using System.IO;
+using System.Text.RegularExpressions;
 using AmericasLauncher.Models;
 
 namespace AmericasLauncher.Services;
@@ -8,11 +9,11 @@ namespace AmericasLauncher.Services;
 public sealed class LaunchService
 {
     // Vodka takes 16:10 sizes directly. Its native ultrawide mode instead reads the monitor's dimensions.
-    internal static void ApplyVodkaResolution(Dictionary<string, string?> env, string resolution)
+    internal static void ApplyVodkaResolution(Dictionary<string, string?> env, string resolution, string prefix = "LARP_")
     {
-        if (resolution == "default" || env.ContainsKey("LARP_RESOLUTION")) return;
-        if (resolution == "ultrawide") env.TryAdd("LARP_ULTRAWIDE", "1");
-        else env["LARP_RESOLUTION"] = resolution;
+        if (resolution == "default" || env.ContainsKey(prefix + "RESOLUTION")) return;
+        if (resolution == "ultrawide") env.TryAdd(prefix + "ULTRAWIDE", "1");
+        else env[prefix + "RESOLUTION"] = resolution;
     }
 
     /// <summary>
@@ -79,20 +80,25 @@ public sealed class LaunchService
         options = merged;
 
         var env = LaunchOptionsService.ResolveEnv(options, runDir, gameFolder, gameExe, log);
-        if (p.Id == "vodka") ApplyVodkaResolution(env, resolution);
+        if (p.Id is "vodka" or "vodka-rdna" or "kovak") ApplyVodkaResolution(env, resolution, p.Id == "kovak" ? "KOVAK_" : "LARP_");
         if (!env.ContainsKey("VICTORY_NO_WATCHDOG"))
             env["VICTORY_NO_WATCHDOG"] = "1";
-        // Vodka: data and cache follow the folder chosen for its saves (LARP_DATA_DIR / LARP_CACHE_DIR).
-        if (p.Id == "vodka" && (Paths.IsPortable || !string.IsNullOrWhiteSpace(RunnerService.VodkaRoot)))
+        // Vodka: data and cache are pinned to the runner's root (LARP_DATA_DIR / LARP_CACHE_DIR). With no custom root this is
+        // the game's own default, so it changes nothing; the shader translation cache stays out of the build folder.
+        if (p.Id is "vodka" or "vodka-rdna" or "kovak")
         {
-            if (!env.ContainsKey("LARP_CACHE_DIR")) env["LARP_CACHE_DIR"] = Path.Combine(RunnerService.VodkaRootDirectory, "cache");
-            if (!env.ContainsKey("LARP_DATA_DIR")) env["LARP_DATA_DIR"] = Path.Combine(RunnerService.VodkaRootDirectory, "data");
+            var prefix = p.Id == "kovak" ? "KOVAK_" : "LARP_";
+            if (!env.ContainsKey(prefix + "CACHE_DIR")) env[prefix + "CACHE_DIR"] = Path.Combine(RunnerService.VodkaRootFor(p), "cache");
+            if (!env.ContainsKey(prefix + "DATA_DIR")) env[prefix + "DATA_DIR"] = Path.Combine(RunnerService.VodkaRootFor(p), "data");
         }
-        if (p.Id == "vodka") UseLocalVodkaShaders(workDir, env, log);
+        if (p.Id is "vodka" or "vodka-rdna") UseLocalVodkaShaders(workDir, env, log);
         // Vodka: by itself it reads mods only from a mods folder beside vodka.exe (inside the build output). The
         // launcher's mods folder is given with LARP_MODS_DIR, so the mods survive a rebuild and the Mods page finds them.
-        if (p.Id == "vodka" && !env.ContainsKey("LARP_MODS_DIR"))
-            env["LARP_MODS_DIR"] = RunnerService.VodkaModsDirectory;
+        if (p.Id is "vodka" or "vodka-rdna" && !env.ContainsKey("LARP_MODS_DIR"))
+            env["LARP_MODS_DIR"] = RunnerService.VodkaModsFor(p);
+        // Project-Kovak reads its mods folder from KOVAK_MODS_DIR (the same folder the Mods page uses).
+        if (p.Id == "kovak" && !env.ContainsKey("KOVAK_MODS_DIR"))
+            env["KOVAK_MODS_DIR"] = RunnerService.VodkaModsFor(p);
         if ((Paths.IsPortable || !string.IsNullOrWhiteSpace(RunnerService.CustomCacheRoot)) && !env.ContainsKey("VICTORY_CACHE_DIR"))
             env["VICTORY_CACHE_DIR"] = RunnerService.PipelineCacheDir;
         if (preset != null)
@@ -117,6 +123,14 @@ public sealed class LaunchService
             args += consoleMode == "s" ? " --console series-s" : " --console series-x";
         if (p.SupportsConsole)
             log($"Console: {(consoleMode == "off" ? "OFF" : consoleMode == "s" ? "Xbox Series S" : "Xbox Series X")}");
+        // Vodka reads its own options before "--"; everything after it goes to the game. -skipToIIS is a game argument,
+        // so it must come after "--" (before it, the parser reads "-skipToIIS" as short flags and fails on "-s").
+        if (p.Id is "vodka" or "vodka-rdna" or "kovak" && Regex.IsMatch(args, @"(^|\s)-skipToIIS(?=\s|$)"))
+        {
+            args = Regex.Replace(args, @"(^|\s)-skipToIIS(?=\s|$)", " ").Trim() + " -- -skipToIIS";
+            // Project-Kovak takes the skip only as a game argument after "--" (its CLI has no environment switch).
+            if (p.Id != "kovak") env["LARP_SKIP_INTRO"] = "1";
+        }
         log($"> {args}");
 
         Directory.CreateDirectory(Path.GetDirectoryName(GameLogPath)!);

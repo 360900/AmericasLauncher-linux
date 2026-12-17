@@ -46,6 +46,8 @@ Emulator version: {0} ||| إصدار المحاكي: {0}
 Source: {0} · not built yet ||| المصدر: {0} · لم يُبنَ بعد
 Source: {0} · built: {1} ||| المصدر: {0} · تم البناء: {1}
 Game Folder and Game Exe are not selected. Please select them in Settings. ||| لم يتم اختيار مجلد اللعبة وملف تشغيلها. يرجى اختيارهما من الإعدادات.
+Versions this old have many bugs that are already fixed. Update to get the latest features and a smoother experience. ||| الإصدارات القديمة إلى هذا الحد فيها أخطاء كثيرة تم إصلاحها. حدّث للحصول على أحدث الميزات وتجربة أكثر سلاسة.
+Your launcher is very out of date ||| إصدار المشغّل لديك قديم جدًا
 Send ||| إرسال
 Git is unavailable ||| Git غير متاح
 Downloaded, not built ||| تم التنزيل، لم يُبنَ بعد
@@ -518,7 +520,7 @@ Custom Runner ||| مشغّل مخصص
 Auto Update failed: ||| فشل التحديث التلقائي:
 Could not check for updates: ||| تعذّر البحث عن تحديثات:
 Failed to load: ||| فشل التحميل:
-Install failed: ||| فشل التثبيت:
+Install failed:  ||| فشل التثبيت: 
 Loaded from ||| تم التحميل من
 Update failed: ||| فشل التحديث:
 Custom Runner 1 ||| المشغّل المخصص 1
@@ -547,7 +549,7 @@ AMD ||| AMD
 •  Darner ||| •  Darner
 •  Foxhound ||| •  Foxhound
 •  ReVIctory ||| •  ReVIctory
-Auto Mod Installer ||| مثبّت المودات التلقائي
+Mods Installer ||| مثبّت المودات
 ViceX-Darner ||| ViceX-Darner
 GitHub ||| GitHub
 Clear all mods ||| مسح كل المودات
@@ -684,6 +686,10 @@ Every 4 frames ||| كل 4 إطارات
 70% ||| 70%
 80% ||| 80%
 90% ||| 90%
+Backups ||| النسخ الاحتياطية
+Selected save ||| الحفظ المحدد
+Search saves ||| البحث في الحفظات
+Pick a save from the list ||| اختر حفظًا من القائمة
 100% (max) ||| 100% (الأقصى)
 1 (off) ||| 1 (إيقاف)
 0 (off) ||| 0 (إيقاف)
@@ -1153,7 +1159,7 @@ Choose data folder ||| اختيار مجلد البيانات
 Larp-AMD save folder ||| مجلد حفظ Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp-Community: ‎data\<TITLE_ID>\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| يُعثر عليه تلقائيًا في مجلد CNF-Larp-AMD: ‎data\<TITLE_ID>\saves‎. يختلف معرّف اللعبة (Title ID) من جهاز لآخر، لذلك يبحث عنه اللانشر نيابةً عنك. لا يمكن تغيير المجلد من هنا.
-Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| زر التثبيت ينزّل الإصدار المضغوط من ‎github.com/iceboerg00‎/larp-amd‎، ثم يشغّل configure.cmd في السجل أدناه. زر اللعب يشغّل series-s.cmd أو series-x.cmd.
+Install downloads the zip release from git.gtahub.st/github/iceboerg00--larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| زر التثبيت ينزّل الإصدار المضغوط من ‎github.com/iceboerg00‎/larp-amd‎، ثم يشغّل configure.cmd في السجل أدناه. زر اللعب يشغّل series-s.cmd أو series-x.cmd.
 Original CNF ||| CNF الأصلي
 original CNF build ||| بناء CNF الأصلي
 Community CNF-Larp ||| CNF-Larp الخاص بالمجتمع
@@ -1245,6 +1251,40 @@ Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The tit
 Install failed:  ||| فشل التثبيت: 
 Launcher Language ||| لغة اللانشر
 Move folder ||| نقل المجلد
+Shared saves ||| الحفظات المشتركة
+Share progress across runners and keep each runner’s original saves. ||| شارك التقدم بين المشغّلات واحتفظ بالحفظات الأصلية لكل مشغّل.
+Sharing with {0} ||| تتم المشاركة مع {0}
+Shared progress is kept. Turn on to resume or change runners. ||| تم الاحتفاظ بالتقدم المشترك. فعّل المشاركة للمتابعة أو لتغيير المشغّلات.
+Shared save folder ||| مجلد الحفظات المشتركة
+View saves ||| عرض الحفظات
+Choose runners ||| اختيار المشغّلات
+Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| اختر مشغّلَين على الأقل للعبة نفسها. ستُنسخ جميع الحفظات من مشغّل البداية.
+Use compatible save versions. The launcher does not merge or convert saves. ||| استخدم إصدارات حفظ متوافقة. لا يدمج اللانشر الحفظات ولا يحوّلها.
+Start here ||| ابدأ من هنا
+Turn on ||| تفعيل
+Resume shared saves ||| استئناف الحفظات المشتركة
+Choose at least two runners. Progress made while sharing was off stays separate. ||| اختر مشغّلَين على الأقل. يظل التقدم المحرز أثناء إيقاف المشاركة منفصلًا.
+Resume ||| استئناف
+No readable saves ||| لا توجد حفظات قابلة للقراءة
+Different game title. ||| لعبة مختلفة.
+Start two runners for the same game and save in at least one of them. ||| شغّل مشغّلَين للعبة نفسها واحفظ اللعبة في واحد منهما على الأقل.
+Last saved by {0} ||| تم آخر حفظ باستخدام {0}
+Unknown runner ||| مشغّل غير معروف
+Restore each runner’s original saves? Shared progress will stay in this folder. ||| هل تريد استعادة الحفظات الأصلية لكل مشغّل؟ سيبقى التقدم المشترك في هذا المجلد.
+Could not read shared saves. Check the folder and refresh. ||| تعذّرت قراءة الحفظات المشتركة. تحقّق من المجلد وحدّث العرض.
+Finish the interrupted move or restore before playing. ||| أكمل عملية النقل أو الاستعادة المتوقفة قبل اللعب.
+Turn off sharing to finish restoring the original saves. ||| أوقف المشاركة لإكمال استعادة الحفظات الأصلية.
+Windows could not switch save folders for {0}. Close File Explorer tabs and apps using the save folders or their subfolders, then try again. ||| تعذّر على Windows تبديل مجلد الحفظات الخاص بـ {0}. أغلق علامات تبويب مستكشف الملفات والتطبيقات التي تستخدم مجلدات الحفظات أو مجلداتها الفرعية، ثم حاول مرة أخرى.
+Close the game and wait for save or folder operations to finish first. ||| أغلق اللعبة وانتظر انتهاء عمليات الحفظات أو المجلدات أولًا.
+The selected runner folder or its shared link changed. ||| تغيّر مجلد المشغّل المحدد أو رابط الحفظات المشتركة الخاص به.
+A saved original already exists. ||| توجد نسخة محفوظة من الأصل بالفعل.
+Shared save backups ||| النسخ الاحتياطية للحفظات المشتركة
+Move back to the default folder ||| نقل إلى المجلد الافتراضي مجددًا
+Move shared saves to this folder? ||| هل تريد نقل الحفظات المشتركة إلى هذا المجلد؟
+Private saves and backup history will stay where they are. ||| ستبقى الحفظات الخاصة وسجل النسخ الاحتياطية في مكانهما.
+Restore the shared backup from {0}? ||| هل تريد استعادة النسخة الاحتياطية المشتركة من {0}؟
+This replaces shared progress for every participating runner. The launcher will verify a backup first. Private saves stay unchanged. ||| سيؤدي هذا إلى استبدال التقدم المشترك لكل مشغّل مشارك. سيتحقق المشغّل من نسخة احتياطية أولًا. ستبقى الحفظات الخاصة كما هي.
+Shared saves and the best independent save each get {0} backup slots. ||| تتوفر {0} خانات نسخ احتياطي لكل من الحفظات المشتركة وأفضل حفظ مستقل.
 Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| تنقّل في اللانشر بيد تحكم Xbox (XInput): الأسهم أو العصا اليسرى للتنقل، وA للاختيار، وB للرجوع، وLB/RB للتبديل بين الصفحات. يتوقف أثناء تشغيل اللعبة. أيادي PlayStation تعمل عبر Steam Input أو DS4Windows.
 New ||| جديد
 Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| لم يُعثر عليه بعد. شغّل CNF مرة واحدة حتى يُنشأ مجلد data\\TITLE_ID\\saves الخاص به، ثم اضغط «تحديث».
@@ -1363,6 +1403,7 @@ Panel corner ||| زاوية اللوحة
 Position of the performance panel. ||| موضع لوحة الأداء.
 Panel background ||| خلفية اللوحة
 Opacity of the panel background. ||| عتامة خلفية اللوحة.
+Truekeys for Vodka ||| Truekeys لمشغّل Vodka
 Panel colour ||| لون اللوحة
 Color of the panel background. ||| لون خلفية اللوحة.
 Frame time and 1% low ||| زمن الإطار وأدنى 1%
@@ -1605,6 +1646,209 @@ The mods folder inside the Gimzzy folder. The launcher does not create it. The f
 Gimzzy does not load mods yet. Files in this folder have no effect. ||| لا يحمّل Gimzzy المودات بعد. الملفات في هذا المجلد ليس لها أي تأثير.
 Pipeline / shared cache for Vodka ||| كاش البايبلاين / الكاش المشترك لـ Vodka
 Interface size ||| حجم الواجهة
+# Save Backup: dialogs and status text
+Vodka's data folder (not set) ||| مجلد بيانات Vodka (غير محدد)
+{0}: no saves folder found. ||| {0}: لم يُعثر على مجلد saves.
+{0} has not changed since the last backup. ||| لم يتغير {0} منذ آخر نسخة احتياطية.
+{0} is being written by the game. The next check tries again. ||| اللعبة تكتب في {0} الآن. سيُعاد المحاولة في الفحص التالي.
+{0}: the saves folder is empty. ||| {0}: مجلد saves فارغ.
+Backed up {0}: {1}, {2}. ||| تم نسخ {0} احتياطيًا: {1}، {2}.
+Backed up {0}: {1}, {2}. The oldest backup made room. ||| تم نسخ {0} احتياطيًا: {1}، {2}. حُذفت أقدم نسخة احتياطية لإفساح المجال.
+Backed up {0}. ||| تم نسخ {0} احتياطيًا.
+Backed up {0}. The oldest backup made room. ||| تم نسخ {0} احتياطيًا. حُذفت أقدم نسخة احتياطية لإفساح المجال.
+{0} is already backed up ({1}). ||| لدى {0} نسخة احتياطية بالفعل ({1}).
+All {n0} slots are locked. Unlock or delete a backup to make room. ||| جميع الخانات ({n0}) مقفلة. ألغِ قفل نسخة احتياطية أو احذفها لإفساح المجال.
+No saves found yet. ||| لم يُعثر على ملفات حفظ بعد.
+{0}: automatic backup failed: {1} ||| {0}: فشل النسخ الاحتياطي التلقائي: {1}
+A backup is running. Try again in a moment. ||| يجري نسخ احتياطي الآن. حاول مرة أخرى بعد لحظة.
+{0} (launcher started): {1} ||| {0} (بدء اللانشر): {1}
+{0} (game closed): {1} ||| {0} (إغلاق اللعبة): {1}
+{0} (turned on): {1} ||| {0} (عند التفعيل): {1}
+{0} (every {n1} min): {2} ||| {0} (كل {n1} دقيقة): {2}
+Automatic backup ||| النسخ الاحتياطي التلقائي
+Looks in every runner for the best save (the most story progress, or the newest: see Best save) and keeps it in one of {n0} backup slots. Runs when the launcher starts, every few minutes, and after a game closes. An unchanged save is not backed up twice; when the slots are full, the oldest backup that is not locked makes room. ||| يبحث في كل مشغّل عن أفضل ملف حفظ (الأكثر تقدمًا في القصة أو الأحدث: انظر «أفضل ملف حفظ») ويحتفظ به في إحدى خانات النسخ الاحتياطي ({n0}). يعمل عند بدء اللانشر، وكل بضع دقائق، وبعد إغلاق اللعبة. لا يُنسخ ملف الحفظ نفسه مرتين دون تغيير؛ وعندما تمتلئ الخانات، تُحذف أقدم نسخة احتياطية غير مقفلة لإفساح المجال.
+Automatic backup: ON ||| النسخ الاحتياطي التلقائي: تشغيل
+Automatic backup: OFF ||| النسخ الاحتياطي التلقائي: إيقاف
+Most progress, then newest ||| الأكثر تقدمًا ثم الأحدث
+Newest, then most progress ||| الأحدث ثم الأكثر تقدمًا
+Only on start and after a game ||| عند البدء وبعد اللعب فقط
+Every {n0} minutes ||| كل {n0} دقيقة
+Best save ||| أفضل ملف حفظ
+No saves found yet. Start a runner and save the game once, or add a folder below. ||| لم يُعثر على ملفات حفظ بعد. شغّل مشغّلًا واحفظ اللعبة مرة واحدة، أو أضف مجلدًا أدناه.
+Best save now: {0} · {1} · {2} · saved {3} ||| أفضل ملف حفظ الآن: {0} · {1} · {2} · حُفظ {3}
+Back up best save now ||| انسخ أفضل ملف حفظ احتياطيًا الآن
+Backing up {0}... ||| جارٍ النسخ الاحتياطي لـ {0}...
+Open backups folder ||| فتح مجلد النسخ الاحتياطية
+Last check: {0} ||| آخر فحص: {0}
+Add folder ||| إضافة مجلد
+Add a saves folder the launcher does not know, e.g. a copy on another drive ||| أضف مجلد saves لا يعرفه اللانشر، مثل نسخة على قرص آخر
+Saves found ||| ملفات الحفظ التي عُثر عليها
+No saves folder yet: {0}. ||| لا يوجد مجلد saves بعد: {0}.
+A runner makes its saves folder (data\TITLE_ID\saves) the first time it runs. ||| ينشئ المشغّل مجلد saves الخاص به (data\TITLE_ID\saves) عند تشغيله أول مرة.
+Added folder ||| مجلد مضاف
+Could not read: {0} ||| تعذّرت القراءة: {0}
+No saves folder found in {0} ||| لم يُعثر على مجلد saves في {0}
+No save slots in this folder yet. ||| لا توجد خانات حفظ في هذا المجلد بعد.
+Last: {0} · {n1} save slot ||| الأخير: {0} · خانة حفظ واحدة ({n1})
+Last: {0} · {n1} save slots ||| الأخير: {0} · خانات الحفظ: {n1}
+untitled ||| بلا عنوان
+Restore ||| استعادة
+Unlock ||| إلغاء القفل
+Lock ||| قفل
+Manual ||| يدوي
+Locked ||| مقفلة
+Put this save back into a runner's saves folder ||| أعِد ملف الحفظ هذا إلى مجلد saves لأحد المشغّلات
+Locked: this backup is kept when the slots fill up. ||| مقفلة: تبقى هذه النسخة الاحتياطية عند امتلاء الخانات.
+Unlocked: this backup can make room for newer ones. ||| أُلغي القفل: يمكن حذف هذه النسخة الاحتياطية لإفساح المجال لنسخ أحدث.
+Let the rotation delete this backup when the slots are full ||| اسمح بحذف هذه النسخة الاحتياطية عند امتلاء الخانات
+Keep this backup: the rotation never deletes a locked backup ||| احتفظ بهذه النسخة الاحتياطية: لا تُحذف النسخ المقفلة أبدًا
+Empty slot ||| خانة فارغة
+Untitled save ||| ملف حفظ بلا عنوان
+Saved in game {0} · backed up {1} · {2} ||| حُفظ في اللعبة {0} · نُسخ احتياطيًا {1} · {2}
+Saved in game {0} · backed up {1} · {2} · Before restore ||| حُفظ في اللعبة {0} · نُسخ احتياطيًا {1} · {2} · قبل الاستعادة
+backed up {0} · {1} ||| نُسخ احتياطيًا {0} · {1}
+backed up {0} · {1} · Before restore ||| نُسخ احتياطيًا {0} · {1} · قبل الاستعادة
+No saves were found in that folder. Choose a saves folder, the data folder that holds TITLE_ID\saves, or the runner folder that holds data. ||| لم يُعثر على ملفات حفظ في ذلك المجلد. اختر مجلد saves، أو مجلد data الذي يحتوي على TITLE_ID\saves، أو مجلد المشغّل الذي يحتوي على data.
+Delete the backup "{0}" from {1}? This cannot be undone. ||| حذف النسخة الاحتياطية «{0}» من {1}؟ لا يمكن التراجع عن ذلك.
+This backup is locked. ||| هذه النسخة الاحتياطية مقفلة.
+Deleting... ||| جارٍ الحذف...
+Deleted the backup from {0}. ||| حُذفت النسخة الاحتياطية من {0}.
+Close the game first. A save cannot be restored while a game is running. ||| أغلق اللعبة أولًا. لا يمكن استعادة ملف حفظ أثناء تشغيل لعبة.
+No runner has a saves folder yet. Start a runner once so its saves folder (data\TITLE_ID\saves) is created. ||| لا يملك أي مشغّل مجلد saves بعد. شغّل مشغّلًا مرة واحدة ليُنشأ مجلد saves الخاص به (data\TITLE_ID\saves).
+Restore this save into {0}? ||| استعادة ملف الحفظ هذا إلى {0}؟
+The current save there is backed up first, then replaced. The replaced folder is also kept as saves.replaced until the next restore or install. ||| يُنسخ ملف الحفظ الحالي هناك احتياطيًا أولًا ثم يُستبدل. ويُحتفظ أيضًا بالمجلد المستبدل باسم saves.replaced حتى الاستعادة أو التثبيت التالي.
+Restoring into {0}... ||| جارٍ الاستعادة إلى {0}...
+Before restore ||| قبل الاستعادة
+Restored "{0}" into {1}. {2} ||| استُعيد «{0}» إلى {1}. {2}
+Restore "{0}" into: ||| استعادة «{0}» إلى:
+{0}  (where it came from) ||| {0}  (مصدره الأصلي)
+# Steam: dialogs and status text
+Add to Steam ||| إضافة إلى Steam
+Steam was not found on this computer (no SteamPath in the registry). ||| لم يُعثر على Steam على هذا الكمبيوتر (لا يوجد SteamPath في السجل).
+Close Steam first, then try again. Steam rewrites its shortcut file while it runs, so the change would be lost. ||| أغلق Steam أولًا ثم حاول مرة أخرى. يعيد Steam كتابة ملف الاختصارات أثناء تشغيله، فيضيع التغيير.
+Added "{0}" to {n1} Steam account(s). ||| أُضيف «{0}» إلى حسابات Steam: {n1}.
+Updated "{0}" in {n1} Steam account(s). ||| حُدّث «{0}» في حسابات Steam: {n1}.
+No Steam account folder was found. ||| لم يُعثر على مجلد حساب Steam.
+Start Steam again to see it in your library. ||| شغّل Steam مرة أخرى لتراه في مكتبتك.
+# truekeys: dialogs and status text
+Set the game first: its folder and game.exe. ||| حدّد اللعبة أولًا: مجلدها وgame.exe.
+Installed: version unknown. ||| مثبّت: الإصدار غير معروف.
+Installed: version unknown. Up to date. ||| مثبّت: الإصدار غير معروف. محدَّث.
+Installed: {0}. Up to date. ||| مثبّت: {0}. محدَّث.
+Installed: version unknown. Newer version {0} is out: press Install. ||| مثبّت: الإصدار غير معروف. صدر إصدار أحدث {0}: اضغط «تثبيت».
+Installed: {0}. Newer version {1} is out: press Install. ||| مثبّت: {0}. صدر إصدار أحدث {1}: اضغط «تثبيت».
+Not installed. ||| غير مثبّت.
+Not installed. Latest version: {0}. ||| غير مثبّت. أحدث إصدار: {0}.
+truekeys is not installed in the game folder yet. ||| truekeys غير مثبّت في مجلد اللعبة بعد.
+Could not open truekeys.ini: {0} ||| تعذّر فتح truekeys.ini: {0}
+Remove truekeys from the game folder? Its truekeys.ini (your key bindings) is deleted too. Copy that file first if you want to keep it. ||| إزالة truekeys من مجلد اللعبة؟ سيُحذف أيضًا ملف truekeys.ini (تعيينات المفاتيح الخاصة بك). انسخ هذا الملف أولًا إذا أردت الاحتفاظ به.
+Set the game first (its folder and game.exe). truekeys goes into the game's folder. ||| حدّد اللعبة أولًا (مجلدها وgame.exe). يُثبَّت truekeys في مجلد اللعبة.
+Close the game first, then install or remove truekeys. ||| أغلق اللعبة أولًا، ثم ثبّت truekeys أو أزله.
+Done. ||| تم.
+VODKA's bindings.ini was not found, so VODKA's keyboard mode could not be switched off. Start VODKA once, then reinstall truekeys. ||| لم يُعثر على bindings.ini الخاص بـ VODKA، لذا تعذّر إيقاف وضع لوحة المفاتيح في VODKA. شغّل VODKA مرة واحدة، ثم أعد تثبيت truekeys.
+Could not change VODKA's bindings.ini: {0} ||| تعذّر تعديل bindings.ini الخاص بـ VODKA: {0}
+This truekeys release has no SHA-256 list, so its download cannot be checked. Install it anyway? ||| لا يحتوي إصدار truekeys هذا على قائمة SHA-256، لذا لا يمكن التحقق من التنزيل. هل تريد تثبيته على أي حال؟
+truekeys-installer.exe did not start. ||| لم يبدأ truekeys-installer.exe.
+# Vodka Game Settings: dialogs and status text
+The game has not created its settings file yet. Start the game once (Launch Game), then open Game Settings again. ||| لم تُنشئ اللعبة ملف إعداداتها بعد. شغّل اللعبة مرة واحدة (تشغيل اللعبة)، ثم افتح «إعدادات اللعبة» مجددًا.
+Graphics (settings.ini) ||| الرسوميات (settings.ini)
+Changes are saved at once. The game reads most of them while it runs. ||| تُحفظ التغييرات فورًا. وتقرأ اللعبة معظمها أثناء تشغيلها.
+Draw distance ||| مسافة الرؤية
+Crowd density ||| كثافة الحشود
+Traffic density ||| كثافة حركة المرور
+# Kerosene: dialogs and status text
+No runner with its game exe was found. Set the runner's folder first (under its Play button). ||| لم يُعثر على مشغّل لديه ملف تشغيل اللعبة. حدّد مجلد المشغّل أولًا (أسفل زر اللعب الخاص به).
+Install Kerosene ||| تثبيت Kerosene
+Which runner is Kerosene for? ||| لأي مشغّل Kerosene؟
+Could not start the Kerosene script: {0} ||| تعذّر بدء سكربت Kerosene: {0}
+Kerosene log ||| سجل Kerosene
+Could not start the Kerosene script. ||| تعذّر بدء سكربت Kerosene.
+Finished. ||| انتهى.
+Downloading the newest Kerosene... ||| جارٍ تنزيل أحدث إصدار من Kerosene...
+Could not download Kerosene: {0} ||| تعذّر تنزيل Kerosene: {0}
+Running the Kerosene installer... ||| جارٍ تشغيل أداة تثبيت Kerosene...
+Kerosene is not installed for any runner. ||| Kerosene غير مثبّت لأي مشغّل.
+Delete Kerosene ||| حذف Kerosene
+Remove Kerosene from {n0} mods folder(s)? ||| إزالة Kerosene من مجلدات المودات ({n0})؟
+Kerosene.asi, ViceHook.dll and the larp loader (xinput1_4.dll) are deleted. ||| سيُحذف Kerosene.asi وViceHook.dll ومُحمّل larp ‏(xinput1_4.dll).
+The Kerosene folder (settings, bookmarks, outfits) is kept. ||| يُحتفظ بمجلد Kerosene (الإعدادات والإشارات المرجعية والأزياء).
+Removing Kerosene... ||| جارٍ إزالة Kerosene...
+Removed {n0} file(s). The Kerosene folder (settings, bookmarks, outfits) was kept. ||| أُزيلت الملفات: {n0}. احتُفظ بمجلد Kerosene (الإعدادات والإشارات المرجعية والأزياء).
+Could not remove: ||| تعذّرت إزالة:
+Close the game and try again. ||| أغلق اللعبة وحاول مرة أخرى.
+Removed. ||| أُزيل.
+Some files could not be removed. ||| تعذّرت إزالة بعض الملفات.
+Running the Kerosene updater... ||| جارٍ تشغيل أداة تحديث Kerosene...
+# Menyoo DX12: dialogs and status text
+Which runner is Menyoo for? ||| لأي مشغّل Menyoo؟
+Install Menyoo DX12 ||| تثبيت Menyoo DX12
+No runner with its game exe was found. Install the runner first, then try again. ||| لم يُعثر على مشغّل لديه ملف تشغيل اللعبة. ثبّت المشغّل أولًا، ثم حاول مرة أخرى.
+1   Trainer (solo mod menu) ||| 1   مدرّب (قائمة مودات للعب الفردي)
+2   Online Co-Op (shared world) ||| 2   لعب تعاوني عبر الإنترنت (عالم مشترك)
+3   Both (Trainer + Online Co-Op) ||| 3   كلاهما (مدرّب + لعب تعاوني عبر الإنترنت)
+Install mode ||| وضع التثبيت
+Could not start the Menyoo installer: {0} ||| تعذّر بدء أداة تثبيت Menyoo: {0}
+Menyoo DX12 log ||| سجل Menyoo DX12
+Could not start the installer. ||| تعذّر بدء أداة التثبيت.
+Downloading the newest Menyoo DX12... ||| جارٍ تنزيل أحدث إصدار من Menyoo DX12...
+Could not download Menyoo DX12: {0} ||| تعذّر تنزيل Menyoo DX12: {0}
+Running the Menyoo installer... ||| جارٍ تشغيل أداة تثبيت Menyoo...
+Update Menyoo DX12 ||| تحديث Menyoo DX12
+Menyoo DX12 is not installed for any runner. Use Install first. ||| Menyoo DX12 غير مثبّت لأي مشغّل. استخدم «تثبيت» أولًا.
+Running the Menyoo updater... ||| جارٍ تشغيل أداة تحديث Menyoo...
+Delete Menyoo DX12 ||| حذف Menyoo DX12
+Menyoo DX12 is not installed for any runner. ||| Menyoo DX12 غير مثبّت لأي مشغّل.
+Remove Menyoo DX12 from {0}? ||| إزالة Menyoo DX12 من {0}؟
+Running the Menyoo uninstaller... ||| جارٍ تشغيل أداة إزالة Menyoo...
+Preparing the Menyoo package... ||| جارٍ تجهيز حزمة Menyoo...
+Opening the Co-Op firewall rule... ||| جارٍ فتح قاعدة الجدار الناري للعب التعاوني...
+# Vise Mod + Custom Radio: dialogs and status text
+Could not read the Vise Mod + Custom Radio release page: {0} ||| تعذّرت قراءة صفحة إصدار Vise Mod + Custom Radio: {0}
+Could not open the music folder: {0} ||| تعذّر فتح مجلد الموسيقى: {0}
+Remove Vise Mod + Custom Radio from: {0}? Your music and settings are kept. VISE stays installed. Close the game first. ||| إزالة Vise Mod + Custom Radio من: {0}؟ يُحتفظ بموسيقاك وإعداداتك. ويبقى VISE مثبّتًا. أغلق اللعبة أولًا.
+Could not get the Vise Mod + Custom Radio installer to remove it: {0} ||| تعذّر الحصول على أداة تثبيت Vise Mod + Custom Radio لإزالته: {0}
+Remove Vise Mod + Custom Radio ||| إزالة Vise Mod + Custom Radio
+Running the Vise Mod + Custom Radio uninstaller... ||| جارٍ تشغيل أداة إزالة Vise Mod + Custom Radio...
+No larp or Vodka runner with its game exe was found. Set the runner's folder first (under its Play button). ||| لم يُعثر على مشغّل larp أو Vodka لديه ملف تشغيل اللعبة. حدّد مجلد المشغّل أولًا (أسفل زر اللعب الخاص به).
+Install into the plugins folder of: ||| التثبيت في مجلد plugins الخاص بـ:
+Could not read the Vise Mod + Custom Radio releases: {0} ||| تعذّرت قراءة إصدارات Vise Mod + Custom Radio: {0}
+No Vise Mod + Custom Radio release with {0} was found. ||| لم يُعثر على إصدار من Vise Mod + Custom Radio يحتوي على {0}.
+Install an older Vise Mod + Custom Radio ||| تثبيت إصدار أقدم من Vise Mod + Custom Radio
+Choose a Vise Mod + Custom Radio version to download: ||| اختر إصدار Vise Mod + Custom Radio الذي تريد تنزيله:
+Could not download Vise Mod + Custom Radio: {0} ||| تعذّر تنزيل Vise Mod + Custom Radio: {0}
+Running the Vise Mod + Custom Radio installer... ||| جارٍ تشغيل أداة تثبيت Vise Mod + Custom Radio...
+Could not start the Vise Mod + Custom Radio installer: {0} ||| تعذّر بدء أداة تثبيت Vise Mod + Custom Radio: {0}
+Vise Mod + Custom Radio log ||| سجل Vise Mod + Custom Radio
+# MiniXS: dialogs and status text
+Not installed. Click Install. ||| غير مثبّت. اضغط «تثبيت».
+Installed: {0}. Download the Direct3D Agility SDK in Runtime first, Play stays off until then. ||| مثبّت: {0}. نزّل Direct3D Agility SDK من «ملفات التشغيل» أولًا، ويبقى زر اللعب معطّلًا حتى ذلك الحين.
+Installed: {0}. Set the Game Executable in Settings. ||| مثبّت: {0}. حدّد ملف تشغيل اللعبة في الإعدادات.
+unknown ||| غير معروف
+No stable release was found. ||| لم يُعثر على إصدار مستقر.
+No version was picked. ||| لم يُختر أي إصدار.
+Select MiniXS version ||| اختيار إصدار MiniXS
+Up to date: {0} is the newest stable release. ||| محدّث: {0} هو أحدث إصدار مستقر.
+Up to date: {0} is the newest release, pre-releases included. ||| محدّث: {0} هو أحدث إصدار، بما فيها الإصدارات التجريبية.
+New stable release: {0} -> {1}. Use Install to update. ||| إصدار مستقر جديد: {0} -> {1}. استخدم «تثبيت» للتحديث.
+New release: {0} -> {1}. Use Install to update. ||| إصدار جديد: {0} -> {1}. استخدم «تثبيت» للتحديث.
+Wait until MiniXS has finished. ||| انتظر حتى ينتهي MiniXS.
+Choose the folder for MiniXS (a minixs folder is created inside it) ||| اختر المجلد الخاص بـ MiniXS (سيُنشأ داخله مجلد minixs)
+The minixs folder in that location is not empty. Pick another folder. ||| مجلد minixs في ذلك الموقع ليس فارغًا. اختر مجلدًا آخر.
+Could not move the MiniXS folder: {0} ||| تعذّر نقل مجلد MiniXS: {0}
+Vodka's source is not downloaded. Pick Install Stable in the Vodka Install Source menu first. ||| لم يُنزَّل مصدر Vodka. اختر «تثبيت الإصدار المستقر» من قائمة مصدر تثبيت Vodka أولًا.
+Download all ||| تنزيل الكل
+Creates the "Larp (shader heap)" NVIDIA driver profile. Run it once, from an administrator console. ||| يُنشئ ملف تعريف برنامج تشغيل NVIDIA باسم «Larp (shader heap)». شغّله مرة واحدة من موجّه أوامر بصلاحيات المسؤول.
+NV-Profile did not start: {0} ||| لم يبدأ NV-Profile: {0}
+MiniXS runtime ||| ملفات تشغيل MiniXS
+# SumoNoir Achievements: dialogs and status text
+Could not read the SumoNoir Achievements release page: {0} ||| تعذّرت قراءة صفحة إصدار SumoNoir Achievements: {0}
+Delete Achievements.dll from: {0}? Other mods are not touched. Your progress and settings are kept. ||| حذف Achievements.dll من: {0}؟ لن تُمسّ المودات الأخرى. ويُحتفظ بتقدمك وإعداداتك.
+Install Achievements.dll into: ||| تثبيت Achievements.dll في:
+Could not read the SumoNoir Achievements releases: {0} ||| تعذّرت قراءة إصدارات SumoNoir Achievements: {0}
+No SumoNoir Achievements release with an Achievements.dll was found. ||| لم يُعثر على إصدار من SumoNoir Achievements يحتوي على Achievements.dll.
+Install an older SumoNoir Achievements ||| تثبيت إصدار أقدم من SumoNoir Achievements
+Choose a SumoNoir Achievements version to download: ||| اختر إصدار SumoNoir Achievements الذي تريد تنزيله:
+Could not install SumoNoir Achievements: {0} ||| تعذّر تثبيت SumoNoir Achievements: {0}
 # Play time
 Play time ||| وقت اللعب
 No play time yet. It is counted from Play until the game closes. ||| لا يوجد وقت لعب بعد. يُحسب من الضغط على تشغيل حتى تُغلق اللعبة.
@@ -1630,6 +1874,41 @@ The game folder does not exist: {0} ||| مجلد اللعبة غير موجود:
 The game exe does not exist: {0} ||| ملف تشغيل اللعبة غير موجود: {0}
 Local folder... ||| مجلد محلي...
 Use a local source folder instead of a GitHub URL: nothing is downloaded, updated or checked. ||| استخدم مجلد مصدر محليًا بدلًا من رابط GitHub: لا يُنزَّل أي شيء ولا يُحدَّث ولا يُفحص.
+# Save Backup, Steam, Install Release and the new mods
+Save Backup ||| النسخ الاحتياطي للحفظ
+New Mods ||| مودات جديدة
+Resolution and the game's graphics settings. ||| الدقة وإعدادات الرسوميات في اللعبة.
+Install Release ▾ ||| تثبيت إصدار ▾
+Download a ready-made build from the repository's GitHub releases. Nothing is built. ||| تنزيل نسخة جاهزة من إصدارات المستودع على GitHub. لا يُبنى أي شيء.
+Install latest release ||| تثبيت أحدث إصدار
+The newest release with a Windows zip or exe. ||| أحدث إصدار يحتوي على ملف zip أو exe لنظام Windows.
+Choose a release ||| اختيار إصدار
+Pick any release, pre-releases included. ||| اختر أي إصدار، بما فيها الإصدارات التجريبية.
+Download the runtime files MiniXS uses, into its folder. ||| تنزيل ملفات التشغيل التي يستخدمها MiniXS إلى مجلده.
+Direct3D Agility SDK is missing. Download it in Runtime to enable Play. ||| Direct3D Agility SDK غير موجود. نزّله من «ملفات التشغيل» لتفعيل زر اللعب.
+Downloads the newest stable MiniXS.exe. ||| ينزّل أحدث إصدار مستقر من MiniXS.exe.
+More runners will be added in the future. ||| ستُضاف مشغّلات أخرى في المستقبل.
+Vodka - Nvidia Only ||| Vodka - لكروت Nvidia فقط
+Keyboard and mouse controls for Vodka, through the release's own installer. Install downloads the newest release and checks it. ||| التحكم بلوحة المفاتيح والفأرة في Vodka عبر أداة التثبيت الخاصة بالإصدار. يُنزّل «تثبيت» أحدث إصدار ويتحقق منه.
+Remove truekeys from Vodka ||| إزالة truekeys من Vodka
+Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| قائمة مدرّب ولعب تعاوني عبر الإنترنت لمشغّلات DirectX 12. يسألك «تثبيت» عن المشغّل المقصود.
+Allow Co-Op ||| السماح باللعب التعاوني
+Vise Mod + Custom Radio ||| Vise Mod + راديو مخصص
+Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| يضيف محطتك الخاصة إلى عجلة الراديو: موسيقى محلية أو YouTube أو Plex أو Spotify. يشغّل «تثبيت» أداة التثبيت الخاصة بالمطوّر لكل مشغّل تختاره (ويُثبَّت VISE أيضًا إن لم يكن موجودًا). يحتفظ «حذف» بموسيقاك وإعداداتك وVISE.
+Music folder ||| مجلد الموسيقى
+Downloads the newest release and runs its installer. ||| ينزّل أحدث إصدار ويشغّل أداة التثبيت الخاصة به.
+Unlock notifications, a progress list and the 100% checklist. Installs Achievements.dll into the runners you choose: Vodka, Community CNF-Larp, Larp-AMD and MiniXS. Press F11 in the game to see the list. ||| إشعارات عند فتح الإنجازات، وقائمة بالتقدّم، وقائمة تحقق للوصول إلى 100%. يثبّت Achievements.dll في المشغّلات التي تختارها: Vodka وCommunity CNF-Larp وLarp-AMD وMiniXS. اضغط F11 داخل اللعبة لعرض القائمة.
+Downloads the newest Achievements.dll. ||| ينزّل أحدث نسخة من Achievements.dll.
+Gameplay mod for VIctory, darner and the larp runners. Install asks which runner it is for. ||| مود لأسلوب اللعب لمشغّلات VIctory وdarner وlarp. يسألك «تثبيت» عن المشغّل المقصود.
+Find my game ||| البحث عن لعبتي
+Show game name in Steam: OFF ||| إظهار اسم اللعبة في Steam: إيقاف
+Show game name in Steam: ON ||| إظهار اسم اللعبة في Steam: تشغيل
+Steam shows this name for the Americas Launcher shortcut. Click Add your runner to steam again after changing it. ||| يعرض Steam هذا الاسم لاختصار Americas Launcher. بعد تغييره، اضغط «أضف المشغّل إلى Steam» مرة أخرى.
+Game name shown in Steam ||| اسم اللعبة الظاهر في Steam
+Add your runner to steam ||| أضف المشغّل إلى Steam
+Adds one shortcut to Steam that opens the launcher. Steam must be closed while it is added. ||| يضيف اختصارًا واحدًا إلى Steam يفتح اللانشر. يجب إغلاق Steam أثناء الإضافة.
+Drop a runner folder to use it ||| أفلِت مجلد مشغّل هنا لاستخدامه
+Nothing is copied, moved or downloaded. ||| لا يُنسخ أي شيء ولا يُنقل ولا يُنزَّل.
 # Portwatch Mods
 Browse Portwatch mods ||| تصفّح مودات Portwatch
 Portwatch Mods ||| مودات Portwatch
@@ -1688,5 +1967,329 @@ The download does not match GitHub’s SHA-256. No files were installed. ||| ق�
 GitHub is limiting requests. Try again later or open the creator’s page. ||| يحدّ GitHub من عدد الطلبات. حاول لاحقًا أو افتح صفحة المطوّر.
 This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| لا يوجد مجلد مودات مخصّص لهذا المشغّل. راجع إعداداته أو تعليمات المطوّر.
 Wait for the current operation or game to finish. ||| انتظر انتهاء العملية الحالية أو إغلاق اللعبة.
+Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music and settings. VISE is removed too when no other mod uses it. ||| يضيف محطتك الخاصة إلى عجلة الراديو: موسيقى محلية أو YouTube أو Plex أو Spotify. يشغّل التثبيت مُثبِّت المؤلف لكل مشغّل مختار (يُثبَّت VISE أيضًا إذا كان مفقودًا). يحتفظ الحذف بموسيقاك وإعداداتك. يُزال VISE أيضًا عندما لا يستخدمه أي مود آخر.
+custom3 ||| custom3
+dlaa ||| dlaa
+dlss ||| dlss
+fsr ||| fsr
+fsr4 ||| fsr4
+gimzzy ||| gimzzy
+https://buymeacoffee.com/americaslauncher ||| https://buymeacoffee.com/americaslauncher
+https://git.gtahub.st/recklessfish/CNF-Larp/ ||| https://git.gtahub.st/recklessfish/CNF-Larp/
+minixs ||| minixs
+new:game ||| new:game
+new:gimzzy ||| new:gimzzy
+new:larp ||| new:larp
+new:launch ||| new:launch
+new:mods ||| new:mods
+new:runtime ||| new:runtime
+new:savebackup ||| new:savebackup
+new:vodka ||| new:vodka
+original ||| original
+portwatch-vi.xyz ||| portwatch-vi.xyz
+runnerNew ||| runnerNew
+series-s ||| series-s
+series-x ||| series-x
+ultraperformance ||| ultraperformance
+vodka ||| vodka
+zh-Hans ||| zh-Hans
+zh-Hant ||| zh-Hant
+Choose the folder that has {0} ||| اختر المجلد الذي يحتوي على {0}
+Choose the parent folder of Vodka's data, cache or mods folder. ||| اختر المجلد الأب لبيانات Vodka أو ذاكرته المؤقتة أو مجلد المودات الخاص به.
+Continue? ||| متابعة؟
+Contributions ||| المساهمات
+Cool Start ||| Cool Start
+Cool Start finished. Your save exports, data, mods and custom folders were kept. ||| انتهى Cool Start. تم الاحتفاظ بعمليات تصدير حفظك وبياناتك والمودات والمجلدات المخصصة.
+Could not download Kerosene:  ||| تعذر تنزيل Kerosene: 
+Could not download Menyoo DX12:  ||| تعذر تنزيل Menyoo DX12: 
+Could not download Vise Mod + Custom Radio:  ||| تعذر تنزيل Vise Mod + Custom Radio: 
+Could not get the Vise Mod + Custom Radio installer to remove it:  ||| تعذر الحصول على مُثبِّت Vise Mod + Custom Radio لإزالته: 
+Could not install SumoNoir Achievements:  ||| تعذر تثبيت SumoNoir Achievements: 
+Could not move the MiniXS folder:  ||| تعذر نقل مجلد MiniXS: 
+Could not move the Vodka folder:  ||| تعذر نقل مجلد Vodka: 
+Could not open the music folder:  ||| تعذر فتح مجلد الموسيقى: 
+Could not open truekeys.ini:  ||| تعذر فتح truekeys.ini: 
+Could not read the SumoNoir Achievements release page:  ||| تعذر قراءة صفحة إصدارات SumoNoir Achievements: 
+Could not read the SumoNoir Achievements releases:  ||| تعذر قراءة إصدارات SumoNoir Achievements: 
+Could not read the Vise Mod + Custom Radio release page:  ||| تعذر قراءة صفحة إصدارات Vise Mod + Custom Radio: 
+Could not read the Vise Mod + Custom Radio releases:  ||| تعذر قراءة إصدارات Vise Mod + Custom Radio: 
+Could not start the Kerosene script:  ||| تعذر تشغيل سكربت Kerosene: 
+Could not start the Menyoo installer:  ||| تعذر تشغيل مُثبِّت Menyoo: 
+Could not start the Vise Mod + Custom Radio installer:  ||| تعذر تشغيل مُثبِّت Vise Mod + Custom Radio: 
+Delete Achievements.dll from:  ||| احذف Achievements.dll من: 
+Download the runtime files that Vodka uses. "Download all" puts every file next to vodka.exe. ||| حمّل ملفات التشغيل التي يستخدمها Vodka. يضع "تنزيل الكل" كل ملف بجوار vodka.exe.
+Enable mods for Darner? Darner will load every DLL in its mods folder the next time it starts. ||| هل تفعّل المودات لـ Darner؟ سيحمّل Darner كل ملف DLL في مجلد المودات الخاص به في المرة القادمة التي يبدأ فيها.
+Installs on this PC ||| مثبّت على هذا الجهاز
+Larp build (not recognised) ||| بناء larp (غير معروف)
+LarpCity ·  ||| LarpCity · 
+Move Vodka folder ||| نقل مجلد Vodka
+No Vise Mod + Custom Radio release with  ||| لم يُعثر على إصدار Vise Mod + Custom Radio يحتوي على 
+No default builds or caches to remove. Custom folders are kept. ||| لا توجد بناءات افتراضية أو ذاكرات مؤقتة لإزالتها. المجلدات المخصصة محفوظة.
+No releases with a Windows zip or exe were found. ||| لم يُعثر على إصدارات تحتوي على ملف zip أو exe لنظام Windows.
+No runner was found in that folder. Drop the folder that holds the runner's .exe. ||| لم يُعثر على أي مشغّل في هذا المجلد. اسحب المجلد الذي يحتوي على ملف .exe الخاص بالمشغّل.
+Nothing found. Drag the runner's folder onto the launcher instead. ||| لم يُعثر على شيء. اسحب مجلد المشغّل إلى المشغّل بدلًا من ذلك.
+Pick a place outside the Vodka folder. ||| اختر مكانًا خارج مجلد Vodka.
+Portable mode needs a writable folder. Move the launcher to a folder you can write to. ||| يحتاج الوضع المحمول إلى مجلد قابل للكتابة. انقل المشغّل إلى مجلد يمكنك الكتابة فيه.
+Restore this save into  ||| استعادة هذا الحفظ إلى 
+Search finished. ||| انتهى البحث.
+Several runners use this folder. Check the folder shown under each runner's Play button before deleting it. ||| يستخدم عدة مشغّلات هذا المجلد. تحقق من المجلد الظاهر تحت زر التشغيل لكل مشغّل قبل الحذف.
+Something went wrong. The launcher stays open; restart it if it does not behave as expected. The details are also in crash.log. ||| حدث خطأ ما. يبقى المشغّل مفتوحًا؛ أعد تشغيله إذا لم يعمل كما هو متوقع. التفاصيل موجودة أيضًا في crash.log.
+That folder is gone. ||| هذا المجلد لم يعد موجودًا.
+The Vodka folder was moved to:  ||| تم نقل مجلد Vodka إلى: 
+The game is in more than one folder. Choose the one to play; you can change it in Settings. ||| توجد اللعبة في أكثر من مجلد. اختر المجلد الذي تريد اللعب منه؛ يمكنك تغييره في الإعدادات.
+The game was not found. Choose the Game Folder and Game Executable yourself. ||| لم يُعثر على اللعبة. اختر مجلد اللعبة وملف تشغيل اللعبة بنفسك.
+The launcher does not know this build. Choose the page that should run it. Install or Update on that page would replace its files, and the launcher asks before it does. ||| المشغّل لا يعرف هذا البناء. اختر الصفحة التي يجب أن تشغّله. سيؤدي التثبيت أو التحديث في تلك الصفحة إلى استبدال ملفاتها، وسيسألك المشغّل قبل ذلك.
+The save folder is gone. Start Vodka once, then press Refresh. ||| مجلد الحفظ لم يعد موجودًا. شغّل Vodka مرة واحدة ثم اضغط تحديث.
+The save folder is gone. Start a Victory based runner once, then press Refresh. ||| مجلد الحفظ لم يعد موجودًا. شغّل مشغّلًا مبنيًا على Victory مرة واحدة ثم اضغط تحديث.
+The save folder is gone. Start the runner once, then press Refresh. ||| مجلد الحفظ لم يعد موجودًا. شغّل المشغّل مرة واحدة ثم اضغط تحديث.
+The setup was not completed: configure did not finish. Check the log, then choose this CNF version in Quick Play again to run configure again. ||| لم يكتمل الإعداد: لم ينتهِ configure. تحقق من السجل، ثم اختر إصدار CNF هذا في اللعب السريع لتشغيل configure مرة أخرى.
+This replaces the runner files in a folder you chose yourself: ||| يستبدل هذا ملفات المشغّل في مجلد اخترته بنفسك:
+This runs the program below with nvprofile. It changes the NVIDIA driver profile for vodka.exe and any other applications sharing it. The setting stays after uninstalling Vodka. ||| هذا يشغّل البرنامج التالي باستخدام nvprofile. يغيّر ملف تعريف برنامج تشغيل NVIDIA لـ vodka.exe وأي تطبيقات أخرى تشاركه. يبقى الإعداد بعد إلغاء تثبيت Vodka.
+This victory.exe does not say which runner it is. Choose the runner that should use it. ||| لا يحدد ملف victory.exe هذا أي مشغّل هو. اختر المشغّل الذي يجب أن يستخدمه.
+To add a CNF folder you downloaded yourself, click Choose folder under the Play button, or drop the folder onto the launcher. ||| لإضافة مجلد CNF نزّلته بنفسك، اضغط اختيار مجلد أسفل زر التشغيل أو اسحب المجلد إلى المشغّل.
+Use this folder for {0}? ||| هل تستخدم هذا المجلد لـ {0}؟
+VISE was not removed, because its installer could not be downloaded:  ||| لم تتم إزالة VISE، لأنه تعذر تنزيل مُثبِّته: 
+VIctory build (not recognised) ||| بناء VIctory (غير معروف)
+Vodka now uses  ||| يستخدم Vodka الآن 
+Wait for the current operation or game to finish before changing a Custom Runner. ||| انتظر حتى تنتهي العملية أو اللعبة الحالية قبل تغيير Custom Runner.
+Wait for the current operation or game to finish before changing the folder. ||| انتظر حتى تنتهي العملية أو اللعبة الحالية قبل تغيير المجلد.
+Wait for the current operation or game to finish before deleting files. ||| انتظر حتى تنتهي العملية أو اللعبة الحالية قبل حذف الملفات.
+Wait for the current operation or game to finish before resetting storage. ||| انتظر حتى تنتهي العملية أو اللعبة الحالية قبل إعادة ضبط التخزين.
+Which CNF version should Quick Play use? ||| أي إصدار من CNF يجب أن يستخدمه اللعب السريع؟
+Which copy of the game? ||| أي نسخة من اللعبة؟
+Which runner is this? ||| أي مشغّل هذا؟
+You can change it in Settings. ||| يمكنك تغييره في الإعدادات.
+You have ||| لديك
+Your game was found and selected: ||| تم العثور على لعبتك وتحديدها:
+is ready to install ||| جاهز للتثبيت
+{0} is not in that folder. Pick the folder that holds its .exe. ||| {0} ليس في ذلك المجلد. اختر المجلد الذي يحتوي على ملف .exe الخاص به.
+Failed to delete Darner cache: ||| فشل حذف ذاكرة Darner المؤقتة:
+Failed to delete pipeline cache: ||| فشل حذف ذاكرة خط المعالجة المؤقتة:
+Re-Save brings back the saves from before Install for: ||| إعادة الحفظ تستعيد الحفظات من ما قبل التثبيت لـ:
+This deletes darner.exe and the whole folder ||| يحذف هذا darner.exe والمجلد بأكمله
+This deletes victory.exe and the whole folder ||| يحذف هذا victory.exe والمجلد بأكمله
+Back up saves ||| نسخ الحفظات احتياطيًا
+Keyboard controls ||| أزرار لوحة المفاتيح
+Runner folder ||| مجلد المشغّل
+Saves folder ||| مجلد الحفظات
+Stop game ||| إيقاف اللعبة
+Use the rest of the launcher ||| استخدام بقية المشغّل
+Game running ||| اللعبة قيد التشغيل
+Live log ||| السجل المباشر
+While you play ||| أثناء اللعب
+Type here to answer a question from the runner, then press Enter. ||| اكتب هنا للإجابة عن سؤال من المشغّل، ثم اضغط Enter.
+Stopping… ||| جارٍ الإيقاف…
+Return to game screen ||| العودة إلى شاشة اللعبة
+The game is not waiting for any input. ||| اللعبة لا تنتظر أي إدخال.
+Total play time ||| إجمالي وقت اللعب
+That folder does not exist yet. ||| هذا المجلد غير موجود بعد.
+Tip: inside the game, press F1 for the game's own menu. Settings changed here apply the next time the game starts. ||| تلميح: داخل اللعبة، اضغط F1 لفتح قائمة اللعبة نفسها. الإعدادات التي تغيّرها هنا تُطبَّق عند تشغيل اللعبة في المرة القادمة.
+Select your language ||| اختر لغتك
+Welcome to Americas Launcher. This launcher automatically sets up, updates, builds, and launches Xbox Series X|S (GDK) compatibility layers. This project is intended only for games you legally own, unpacked on your own PC. Americas Launcher does not include, download, or distribute games, keys, or console SDK files. ||| مرحباً بكم في Americas Launcher. يقوم هذا المشغّل تلقائياً بإعداد طبقات التوافق الخاصة بـ Xbox Series X|S (GDK) وتحديثها وبنائها وتشغيلها. هذا المشروع مخصص فقط للألعاب التي تملكها بشكل قانوني والمستخرجة على جهازك الشخصي. لا يتضمن Americas Launcher الألعاب أو المفاتيح أو ملفات SDK الخاصة بالأجهزة، ولا يقوم بتنزيلها أو توزيعها.
+Lets Start: ||| لنبدأ:
+Select Game folder and exe: ||| اختر مجلد اللعبة وملف exe:
+We recommend selecting the game folder and exe. ||| نوصي باختيار مجلد اللعبة وملف exe.
+The game exe must be directly inside the game folder. If it is not, first move the game exe into the game folder. ||| يجب أن يكون ملف exe للعبة موجوداً مباشرةً داخل مجلد اللعبة. إذا لم يكن كذلك، فانقل ملف exe إلى مجلد اللعبة أولاً.
+Let's begin ||| لنبدأ
+Welcome to ||| مرحبًا بك في
+Press Play to start the game with your runner. If you skipped the runner, press Start setup here first. ||| اضغط لعب لبدء اللعبة باستخدام المشغّل. إذا تخطيت المشغّل، فاضغط بدء الإعداد هنا أولًا.
+Install, update and start the other runners. ||| ثبّت المشغّلات الأخرى وحدّثها وشغّلها.
+Add mods to your runners and open their mod folders. ||| أضف المودات إلى مشغّلاتك وافتح مجلدات المودات.
+Change the game folder, the exe, the language and more. ||| غيّر مجلد اللعبة وملف exe واللغة وغير ذلك.
+You can choose them on the first page of this setup. ||| يمكنك اختيارها في الصفحة الأولى من هذا الإعداد.
+Set folder and exe ||| المجلد وexe
+How to use ||| طريقة الاستخدام
+empty ||| فارغ
+Back ||| رجوع
+Skip ||| تخطي
+Finish ||| إنهاء
+Welcome ||| مرحباً بكم
+to ||| في
+Setup your Runner ||| إعداد المشغّل الخاص بك
+Xbox console ||| وحدة التحكم في Xbox
+Resolution ||| الدقة
+Installing ||| جارٍ التثبيت
+Install Done ||| اكتمل التثبيت
+Building ||| جارٍ البناء
+Build Done ||| اكتمل البناء
+The install did not finish. Check the log. ||| لم ينتهِ التثبيت. تحقق من السجل.
+The build did not finish. Check the log. ||| لم ينتهِ البناء. تحقق من السجل.
+Building can take 5 to 10 minutes. Please wait. ||| قد يستغرق البناء من 5 إلى 10 دقائق. يُرجى الانتظار.
+MiniXS installs its latest stable release. Nothing needs to be built. ||| يثبّت MiniXS أحدث إصدار مستقر. لا حاجة إلى بناء أي شيء.
+Click one of the runners below to set up your runner, or click Other runners to install other runners. ||| اضغط على أحد المشغّلات أدناه لإعداد المشغّل الخاص بك، أو اضغط على مشغّلات أخرى لتثبيت مشغّلات أخرى.
+Other runners ||| مشغّلات أخرى
+Some files in this runner's source were changed on this PC, and the update changes them too: ||| بعض ملفات مصدر هذا المشغّل تم تغييرها على هذا الكمبيوتر، والتحديث يغيّرها أيضًا:
+Replace them with the new version? A copy of your files is saved first. ||| هل تريد استبدالها بالإصدار الجديد؟ تُحفظ نسخة من ملفاتك أولًا.
+Uninstall ||| إلغاء التثبيت
+Uninstall this recomp from your device. ||| إلغاء تثبيت هذا الـ recomp من جهازك.
+Uninstall Darner from your device. ||| إلغاء تثبيت Darner من جهازك.
+Uninstall this CNF runner from your device. ||| إلغاء تثبيت مشغّل CNF هذا من جهازك.
+Delete FoxHound's installed files? ||| هل تريد حذف ملفات FoxHound المثبتة؟
+The launcher did not download this copy, so it does not delete it. ||| لم ينزّل المشغّل هذه النسخة، لذلك لا يحذفها.
+Stop the running game before starting another one. ||| أوقف اللعبة التي تعمل قبل تشغيل لعبة أخرى.
+This game was already running, so its live log and input are not available here. ||| كانت هذه اللعبة تعمل بالفعل، لذا لا يتوفر هنا سجلها المباشر ولا الإدخال.
+Could not stop the game. Close it from the game itself or Task Manager. ||| تعذّر إيقاف اللعبة. أغلقها من داخل اللعبة أو من إدارة المهام.
+Back up your progress, install saves and open the save folders. ||| انسخ تقدمك احتياطيًا وثبّت ملفات الحفظ وافتح مجلدات الحفظ.
+Trainers, menus and add-ons for your runners. ||| مدرّبات وقوائم وإضافات لمشغّلاتك.
+Trainer ||| مدرّب
+About ||| حول
+Trainer and co-op menu ||| مدرّب وقائمة اللعب التعاوني
+Radio ||| الراديو
+Gameplay ||| أسلوب اللعب
+The version you have, and when the launcher looks for a new one. ||| الإصدار الذي لديك، ومتى يبحث المشغّل عن إصدار جديد.
+Where your copy of the game is. Every runner reads it from here. ||| مكان نسختك من اللعبة. يقرأها كل مشغّل من هنا.
+Your own runners, their addresses and their launch options. ||| مشغّلاتك الخاصة وعناوينها وخيارات تشغيلها.
+What the launcher keeps on this PC, and how to free space. ||| ما يحتفظ به المشغّل على هذا الكمبيوتر، وكيفية تحرير مساحة.
+Add the launcher to your Steam library. ||| أضف المشغّل إلى مكتبة Steam.
+Language, size and how the launcher behaves. ||| اللغة والحجم وطريقة عمل المشغّل.
+Now playing ||| قيد اللعب الآن
+Back to launcher ||| العودة إلى المشغّل
+This session ||| هذه الجلسة
+Started ||| بدأت
+Last save backup ||| آخر نسخة احتياطية للحفظ
+Shortcuts ||| اختصارات
+Session details ||| تفاصيل الجلسة
+Play time by runner ||| وقت اللعب حسب المشغّل
+Open game screen ||| فتح شاشة اللعبة
+Play is locked until this game is closed. ||| زر اللعب مقفل حتى تُغلق هذه اللعبة.
+Version ||| الإصدار
+None yet ||| لا يوجد بعد
+Backup history ||| سجل النسخ الاحتياطية
+No backups yet ||| لا توجد نسخ احتياطية بعد
+The first one appears here after a runner has saved the game. ||| تظهر أول نسخة هنا بعد أن يحفظ أحد المشغّلات اللعبة.
+Best save now ||| أفضل حفظ الآن
+Copy path ||| نسخ المسار
+Copied ||| تم النسخ
+Installed: release {0} ||| مثبّت: الإصدار {0}
+Keeps your best save in {0} backup slots. ||| يحتفظ بأفضل ملف حفظ لديك في {0} من خانات النسخ الاحتياطي.
+{0} of {1} ||| {0} من {1}
+Check ||| التحقق
+Back up ||| نسخ احتياطي
+Modmee Character Editor ||| محرر شخصيات Modmee
+Character editor ||| محرر الشخصيات
+Downloads the newest release. ||| ينزّل أحدث إصدار.
+Only works with the VISE mod. If VISE is not installed, it will not work. ||| يعمل فقط مع مود VISE. إذا لم يكن VISE مثبتًا فلن يعمل.
+Edit your character in the game. Install asks which runner it is for. ||| عدّل شخصيتك داخل اللعبة. يسألك التثبيت عن المشغّل المطلوب.
+Latest release: {0} ||| أحدث إصدار: {0}
+Could not read latest version. ||| تعذّرت قراءة أحدث إصدار.
+VarIable Weather Everywhere ||| VarIable Weather Everywhere
+SixM ||| SixM
+More varied weather ||| طقس أكثر تنوعًا
+When this mod runs, Vodka's own Weather fix setting is turned off. ||| عند تشغيل هذا المود، يتم إيقاف إعداد Weather fix الخاص بـ Vodka.
+Weather Settings ||| إعدادات الطقس
+Opens VarIableWeather.ini in the mods folder. ||| يفتح VarIableWeather.ini في مجلد المودات.
+Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| يأتي الطقس على شكل فترات: طقس صافٍ من اللعبة، ثم طقس متقلب من غيوم ومطر ورعد وعواصف. يسأل التثبيت لأي مشغّل هو. إعدادات الطقس تعدّل VarIableWeather.ini (مدة الفترات، والتقلب، والأعاصير).
+Press F8 in the game to open the SixM menu. Choose a server to join and play together. ||| اضغط F8 في اللعبة لفتح قائمة SixM. اختر خادمًا للانضمام واللعب معًا.
+Host server ||| استضافة خادم
+Opens the hosting guide. ||| يفتح دليل الاستضافة.
+Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| تعدد لاعبين للعبة Larp: شاهدوا بعضكم، وقودوا، وقاتلوا وتحدثوا معًا. يسأل التثبيت لأي مشغّل هو. استضافة خادم تشرح كيفية تشغيل الخادم.
+Vodka-RDNA ||| Vodka-RDNA
+Vodka - AMD Radeon ||| فودكا - AMD Radeon
+Theme ||| المظهر
+Dark ||| داكن
+Light ||| فاتح
+System ||| النظام
+Off by default. Turn it on to share one save folder between runners of the same game. Each runner keeps its own settings. ||| متوقف افتراضيًا. فعّله لمشاركة مجلد حفظ واحد بين المشغّلات للعبة نفسها. يحتفظ كل مشغّل بإعداداته.
+Installed: release {0} ({1}). Update to a newer release or pick another one. ||| المثبّت: الإصدار {0} ({1}). حدّث إلى إصدار أحدث أو اختر إصدارًا آخر.
+Continue ||| متابعة
+Which runner is Modmee Character Editor for? ||| لأي مشغّل تريد تثبيت Modmee Character Editor؟
+May not work for all runners. Known to work on Vodka, Larpcity, and Original Larp. ||| قد لا يعمل مع كل المشغّلات. من المعروف أنه يعمل مع Vodka وLarpcity وLarp الأصلي.
+Fetching latest release... ||| جارٍ جلب أحدث إصدار...
+No zip asset found in latest release. ||| لا يوجد ملف zip في أحدث إصدار.
+Fetching releases... ||| جارٍ جلب الإصدارات...
+No releases found. ||| لم يتم العثور على إصدارات.
+Installing... ||| جارٍ التثبيت...
+Ultimate Edition and Vice City Pack added in your game. ||| تمت إضافة Ultimate Edition وVice City Pack إلى لعبتك.
+Adds the Ultimate Edition and Vice City Pack store ids to Vodka's launch options (LARP_OWNED). ||| يضيف معرّفات المتجر الخاصة بـ Ultimate Edition وVice City Pack إلى خيارات تشغيل Vodka (LARP_OWNED).
+Turned off while VarIable Weather Everywhere is installed for Vodka (Mods page). ||| متوقف ما دام VarIable Weather Everywhere مثبّتًا لـ Vodka (صفحة المودات).
+Skip intro ||| تخطّي المقدمة
+Series S ||| Series S
+Series X ||| Series X
+The game picture will show here after the Quick Play setup. ||| ستظهر صورة اللعبة هنا بعد إعداد اللعب السريع.
+Runner default ||| افتراضي المشغّل
+F10 streaming budget (MB) ||| ميزانية البث في F10 (ميغابايت)
+ready ||| جاهز
+Downloading... ||| جارٍ التنزيل...
+Pick a release. Its commit is downloaded and built. Pre-releases are included. ||| اختر إصدارًا. يُنزَّل الكومِت الخاص به ويُبنى. القائمة تشمل الإصدارات التجريبية.
+Install Source ▾ ||| تثبيت الكود المصدري ▾
+Update Source ▾ ||| تحديث الكود المصدري ▾
+Gimzzy - Based from Larp ||| Gimzzy - مبني على Larp
+Resolution the game starts with ||| الدقة التي تبدأ بها اللعبة
+Truekeys-Only for ||| Truekeys - فقط لـ
+Update Release ▾ ||| تحديث الإصدار ▾
+(pre-release) ||| (إصدار تجريبي)
+New release available ||| يتوفر إصدار جديد
+Move folder… ||| نقل المجلد…
+Move… ||| نقل…
+Open saves folder ||| فتح مجلد الحفظ
+Use the launcher's own folder ||| استخدام مجلد اللانشر الافتراضي
+Open saves and mods folder ||| فتح مجلد الحفظ والمودات
+Use another saves folder… ||| استخدام مجلد حفظ آخر…
+Move saves, cache and mods… ||| نقل ملفات الحفظ والكاش والمودات…
+Reset saves folder ||| إعادة ضبط مجلد الحفظ
+Using your copy ||| يستخدم نسختك
+Your copy is no longer there ||| نسختك لم تعد موجودة
+Installed in ||| مثبّت في
+Source downloaded, not built ||| تم تنزيل الكود المصدري، ولم يُبنَ بعد
+Already have it? ||| موجود لديك مسبقًا؟
+Use the copy on your PC instead of downloading it again. ||| استخدم النسخة الموجودة على جهازك بدلًا من تنزيلها مجددًا.
+Find it for me ||| ابحث عنه
+Open ||| فتح
+Manage ||| إدارة
+Use a different copy… ||| استخدام نسخة أخرى…
+Search this PC… ||| البحث في هذا الجهاز…
+Stop using this copy ||| التوقف عن استخدام هذه النسخة
+Searching your drives… ||| جارٍ البحث في أقراصك…
+In use ||| قيد الاستخدام
+Use this ||| استخدام هذه
+Searching ||| جارٍ البحث
+Best ||| الأفضل
+Take this folder off the list. Nothing is deleted. ||| إزالة هذا المجلد من القائمة. لا يُحذف أي شيء.
+Choose a saves folder, a runner's data folder, or the runner folder ||| اختر مجلد حفظ، أو مجلد بيانات أحد المشغّلات، أو مجلد المشغّل
+Open release page ||| فتح صفحة الإصدار
+Available ||| متاح
+All ||| الكل
+Security ||| أمان
+Improved ||| تحسين
+Changed ||| تغيير
+Refactored ||| إعادة هيكلة
+Fixed ||| إصلاح
+Removed ||| إزالة
+This page is outside the launcher and opens in your web browser: ||| هذه الصفحة خارج اللانشر وتُفتح في متصفحك:
+Open it? ||| هل تريد فتحها؟
+Open in browser ||| فتح في المتصفح
+Unverified download ||| تنزيل لم يتم التحقق منه
+That .exe is a 32-bit program, not the game. In Settings, select game_scarlett_master.exe inside the Game Folder. ||| ملف .exe هذا برنامج 32-bit وليس اللعبة. من الإعدادات، اختر game_scarlett_master.exe داخل مجلد اللعبة.
+Game Exe is the launcher or a runner, not the game. In Settings, select the game's own .exe (usually game_scarlett_master.exe). ||| ملف تشغيل اللعبة المحدد هو اللانشر أو أحد المشغّلات، وليس اللعبة. من الإعدادات، اختر ملف .exe الخاص باللعبة نفسها (عادةً game_scarlett_master.exe).
+The runner does not recognise this game file ||| المشغّل لا يتعرّف على ملف اللعبة هذا
+In Settings, set Game Exe to game_scarlett_master.exe from your own game dump. A patched or modded exe, a different game version, or the launcher's own exe will not work. If it is the right file, update the runner's source and build it again. ||| من الإعدادات، اجعل ملف تشغيل اللعبة game_scarlett_master.exe من نسخة اللعبة التي استخرجتها بنفسك. لن يعمل ملف exe معدّل أو مُرقَّع، ولا إصدار مختلف من اللعبة، ولا ملف exe الخاص باللانشر. إذا كان الملف صحيحًا، فحدّث الكود المصدري للمشغّل وابنِه من جديد.
+The game ran on the wrong graphics card or out of video memory ||| عملت اللعبة على كرت الشاشة الخطأ أو نفدت ذاكرة الفيديو
+Replacement shaders are missing ||| الشيدرات البديلة مفقودة
+The runner's files are incomplete. Install it again, or build it again, and keep the shader-replace folder next to its exe. ||| ملفات المشغّل غير مكتملة. ثبّته أو ابنِه من جديد، وأبقِ مجلد shader-replace بجانب ملف exe الخاص به.
+This graphics card or driver is not supported ||| كرت الشاشة هذا أو تعريفه غير مدعوم
+The Direct3D runtime is too old ||| إصدار ملفات تشغيل Direct3D قديم جدًا
+The graphics driver reset (device removed) ||| أُعيد تشغيل تعريف كرت الشاشة (device removed)
+NVIDIA: raise the driver's shader heap (Vodka: Runtime, then NVIDIA profile; LarpCity: Game Settings, Shader Heap). Use Series S on cards with 12 GB or less, update the graphics driver, and remove overclocks and undervolts. ||| NVIDIA: ارفع كومة الشيدرات في التعريف (Vodka: ملفات التشغيل، ثم ملف تعريف NVIDIA؛ LarpCity: إعدادات اللعبة، ثم كومة الشيدرات). استخدم Series S مع الكروت ذات 12 غيغابايت أو أقل، وحدّث تعريف كرت الشاشة، وألغِ كسر السرعة وخفض الجهد.
+The AMD graphics driver crashed ||| تعطّل تعريف كرت الشاشة من AMD
+Update the AMD driver and the runner, then delete the runner's shader cache (Settings, Storage) and start again. ||| حدّث تعريف AMD والمشغّل، ثم احذف كاش الشيدرات الخاص بالمشغّل (الإعدادات، ثم التخزين) وشغّل اللعبة من جديد.
+The game crashed (access violation) ||| تعطّلت اللعبة (access violation)
+Update the runner, turn off mods, remove CPU and graphics overclocks, and try Series S. If it keeps happening, send the runner's crashes.log to the runner's project. ||| حدّث المشغّل، وأوقف المودات، وألغِ كسر سرعة المعالج وكرت الشاشة، وجرّب Series S. إذا استمرت المشكلة، فأرسل ملف crashes.log الخاص بالمشغّل إلى مشروع المشغّل.
+This processor is missing an instruction the runner uses ||| هذا المعالج لا يدعم تعليمة يستخدمها المشغّل
+The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target-cpu=native setting and build it again. ||| يجب أن يدعم المعالج AVX2. إذا بنيت المشغّل بنفسك، فأزل أي إعداد target-cpu=native من RUSTFLAGS وابنِه من جديد.
+Installed {0} to {1}. ||| تم تثبيت {0} في {1}.
+Removed from {0}. ||| تمت الإزالة من {0}.
+No {0} in {1}. ||| لا يوجد {0} في {1}.
+Delete SixM from {0}? ||| حذف SixM من {0}؟
+Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| حذف VarIable Weather Everywhere من {0}؟ ستُحذف أيضًا إعداداته في VarIableWeather.ini.
+New Setup: {0} ||| إعداد جديد: {0}
+Runner: {0}. Check Update, then Play Series S or Series X. ||| المشغّل: {0}. اضغط «البحث عن تحديث»، ثم «العب Series S» أو «العب Series X».
+Install latest release ({0}) ||| تثبيت أحدث إصدار ({0})
+Reinstall latest release ({0}) ||| إعادة تثبيت أحدث إصدار ({0})
+Release {0} is installed, but Launch Game starts the build from source. Install a release to use it again. ||| الإصدار {0} مثبّت، لكن «تشغيل اللعبة» يشغّل النسخة المبنية من الكود المصدري. ثبّت إصدارًا لاستخدامه من جديد.
+Choose a {0} release to download: ||| اختر إصدار {0} الذي تريد تنزيله:
+{n0} of {n1} ||| {n0} من {n1}
+{n0} of {n1} components ||| {n0} من {n1} مكوّنات
+Use Pre-Settings ||| استخدام الإعدادات الجاهزة
+Sets the runtime files, Ultimate Edition, launch options and game settings for an AMD or NVIDIA card. ||| يضبط ملفات التشغيل وUltimate Edition وخيارات التشغيل وإعدادات اللعبة لكرت AMD أو NVIDIA.
 """;
 }

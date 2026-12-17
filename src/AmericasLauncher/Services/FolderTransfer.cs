@@ -18,7 +18,7 @@ internal static class FolderTransfer
     private sealed record Entry(string RelativePath, bool Directory, long Length, DateTime Modified, bool ReadOnly);
     private readonly record struct FileId(uint Volume, ulong Index);
 
-    private static void CheckPath(string path)
+    internal static void CheckPath(string path)
     {
         if (!Path.IsPathFullyQualified(path) || Directory.GetParent(Path.TrimEndingDirectorySeparator(path)) == null)
             throw new IOException("Choose a folder below the drive root.");
@@ -63,12 +63,12 @@ internal static class FolderTransfer
     }
 
     internal static void Move(string source, string target, IProgress<(long Done, long Total)> progress, long total,
-        bool allowEmpty = false)
+        bool allowEmpty = false, Action<string>? verifyCopy = null)
     {
         CheckTarget(source, target, allowEmpty);
         if (!string.Equals(Path.GetPathRoot(source), Path.GetPathRoot(target), StringComparison.OrdinalIgnoreCase))
         {
-            CopyThenRemove(source, target, progress, total, allowEmpty);
+            CopyThenRemove(source, target, progress, total, allowEmpty, verifyCopy);
             return;
         }
         // A same-volume rename that fails (locked file, concurrent writer, etc.) is not a request to merge.
@@ -83,7 +83,7 @@ internal static class FolderTransfer
     }
 
     internal static void CopyThenRemove(string source, string target, IProgress<(long Done, long Total)> progress, long total,
-        bool allowEmpty = false)
+        bool allowEmpty = false, Action<string>? verifyCopy = null)
     {
         CheckTarget(source, target, allowEmpty);
         var snapshot = ReadTree(source).OrderBy(entry => entry.RelativePath, StringComparer.Ordinal).ToArray();
@@ -120,6 +120,7 @@ internal static class FolderTransfer
                 if (item.ReadOnly) new FileInfo(path).IsReadOnly = true;
             }
 
+            verifyCopy?.Invoke(staging);
             if (!snapshot.SequenceEqual(ReadTree(source).OrderBy(item => item.RelativePath, StringComparer.Ordinal)))
                 throw new IOException("The source folder changed while copying. No files were moved.");
             CheckTarget(source, target, allowEmpty);

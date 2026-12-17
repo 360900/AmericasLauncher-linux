@@ -551,7 +551,7 @@ Custom Runner ||| Aangepaste runner
 Auto Update failed: ||| Automatisch bijwerken mislukt:
 Could not check for updates: ||| Kon niet controleren op updates:
 Failed to load: ||| Laden mislukt:
-Install failed: ||| Installeren mislukt:
+Install failed:  ||| Installeren mislukt: 
 Loaded from ||| Geladen van
 Update failed: ||| Update mislukt:
 Custom Runner 1 ||| Aangepaste runner 1
@@ -580,7 +580,7 @@ AMD ||| AMD
 •  Darner ||| •  Darner
 •  Foxhound ||| •  Foxhound
 •  ReVIctory ||| •  ReVIctory
-Auto Mod Installer ||| Automatische mod-installatie
+Mods Installer ||| Mod-installatie
 ViceX-Darner ||| ViceX-Darner
 GitHub ||| GitHub
 Check for updates ||| Controleren op updates
@@ -1226,7 +1226,7 @@ Choose data folder ||| Gegevensmap kiezen
 Larp-AMD save folder ||| Opslagmap Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden in de CNF-Larp-Community-map: data\<TITLE_ID>\saves. De titel-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden in de CNF-Larp-AMD-map: data\<TITLE_ID>\saves. De titel-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
-Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Installeren downloadt de zip-release van github.com/iceboerg00/larp-amd en voert daarna configure.cmd uit in het log hieronder. Spelen start series-s.cmd of series-x.cmd.
+Install downloads the zip release from git.gtahub.st/github/iceboerg00--larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Installeren downloadt de zip-release van git.gtahub.st/github/iceboerg00--larp-amd en voert daarna configure.cmd uit in het log hieronder. Spelen start series-s.cmd of series-x.cmd.
 Original CNF ||| Originele CNF
 original CNF build ||| originele CNF-build
 Community CNF-Larp ||| Community CNF-Larp
@@ -1368,5 +1368,317 @@ The download does not match GitHub’s SHA-256. No files were installed. ||| De 
 GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub beperkt het aantal aanvragen. Probeer het later of open de pagina van de maker.
 This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| Deze runner heeft geen eigen modmap. Controleer de instellingen of lees de instructies van de maker.
 Wait for the current operation or game to finish. ||| Wacht tot de bewerking of het spel is afgelopen.
+Adds one shortcut to Steam that opens the launcher. Steam must be closed while it is added. ||| Voegt één snelkoppeling naar Steam toe die de launcher opent. Steam moet gesloten zijn terwijl het wordt toegevoegd.
+Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music and settings. VISE is removed too when no other mod uses it. ||| Voegt je eigen zender toe aan het radiowiel: lokale muziek, YouTube, Plex of Spotify. Installeren voert voor elke gekozen runner het installatieprogramma van de maker uit (VISE wordt ook geïnstalleerd als het ontbreekt). Verwijderen bewaart je muziek en instellingen. VISE wordt ook verwijderd wanneer geen andere mod het gebruikt.
+Allow Co-Op ||| Co-op toestaan
+Before you start the game, press Runtime and download the required files. ||| Voordat je het spel start, klik je op Runtime en download je de vereiste bestanden.
+Direct3D Agility SDK is missing. Download it in Runtime to enable Play. ||| Direct3D Agility SDK ontbreekt. Download het via Runtime om Play in te schakelen.
+Download a ready-made build from the repository's GitHub releases. Nothing is built. ||| Download een kant-en-klare build uit de GitHub-releases van de repository. Er wordt niets gebouwd.
+Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe. ||| Download de runtimebestanden (DLSS, Streamline, FSR, ...) naast vodka.exe.
+Download the runtime files MiniXS uses, into its folder. ||| Download de runtimebestanden die MiniXS gebruikt in de map ervan.
+Downloads the newest release and runs its installer. ||| Downloadt de nieuwste release en start het installatieprogramma.
+Downloads the newest stable MiniXS.exe. ||| Downloadt de nieuwste stabiele MiniXS.exe.
+Drop a runner folder to use it ||| Sleep een runnermap hierheen om hem te gebruiken
+For Darner, enable mods when asked during install. You can also change Load mods under Game Settings → Other settings → Tools. Restart the game, then press F8. ||| Schakel bij Darner mods in wanneer je daarnaar gevraagd wordt tijdens de installatie. Je kunt Mods laden ook wijzigen onder Spelinstellingen → Overige instellingen → Tools. Start het spel opnieuw en druk daarna op F8.
+Found automatically: %LOCALAPPDATA%\larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden: %LOCALAPPDATA%\larp\data\<TITLE_ID>\saves. De title-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
+Game settings: to change the game's settings, press F10 in the game. ||| Spelinstellingen: om de instellingen van het spel te wijzigen, druk je in het spel op F10.
+Gameplay mod for VIctory, darner and the larp runners. Install asks which runner it is for. ||| Gameplay-mod voor VIctory, darner en de larp-runners. Bij installatie wordt gevraagd voor welke runner hij is.
+Install Stable ||| Stabiele versie installeren
+Install latest release ||| Nieuwste release installeren
+Keyboard and mouse controls for Vodka, through the release's own installer. Install downloads the newest release and checks it. ||| Toetsenbord- en muisbediening voor Vodka, via het eigen installatieprogramma van de release. Installeren downloadt de nieuwste release en controleert deze.
+More runners will be added in the future. ||| In de toekomst worden er meer runners toegevoegd.
+Music folder ||| Muziekmap
+New Mods ||| Nieuwe mods
+Nothing is copied, moved or downloaded. ||| Er wordt niets gekopieerd, verplaatst of gedownload.
+Open the LarpCity error guide ||| Open de foutengids van LarpCity
+Pick any release, pre-releases included. ||| Kies een willekeurige release, ook pre-releases.
+Remove truekeys from Vodka ||| truekeys uit Vodka verwijderen
+Steam shows this name for the Americas Launcher shortcut. Click Add your runner to steam again after changing it. ||| Steam toont deze naam voor de snelkoppeling van Americas Launcher. Klik na een wijziging opnieuw op Runner aan Steam toevoegen.
+The commit of the latest GitHub release (recommended). ||| De commit van de nieuwste GitHub-release (aanbevolen).
+The newest release with a Windows zip or exe. ||| De nieuwste release met een Windows-zip of exe.
+Unlock notifications, a progress list and the 100% checklist. Installs Achievements.dll into the runners you choose: Vodka, Community CNF-Larp, Larp-AMD and MiniXS. Press F11 in the game to see the list. ||| Ontgrendelt meldingen, een voortgangslijst en de 100%-checklist. Installeert Achievements.dll in de runners die je kiest: Vodka, Community CNF-Larp, Larp-AMD en MiniXS. Druk in het spel op F11 om de lijst te zien.
+custom3 ||| custom3
+dlaa ||| dlaa
+dlss ||| dlss
+fsr ||| fsr
+fsr4 ||| fsr4
+gimzzy ||| gimzzy
+https://buymeacoffee.com/americaslauncher ||| https://buymeacoffee.com/americaslauncher
+https://git.gtahub.st/recklessfish/CNF-Larp/ ||| https://git.gtahub.st/recklessfish/CNF-Larp/
+minixs ||| minixs
+new:game ||| new:game
+new:gimzzy ||| new:gimzzy
+new:larp ||| new:larp
+new:launch ||| new:launch
+new:mods ||| new:mods
+new:runtime ||| new:runtime
+new:savebackup ||| new:savebackup
+new:vodka ||| new:vodka
+original ||| Origineel
+portwatch-vi.xyz ||| portwatch-vi.xyz
+runnerNew ||| runnerNew
+series-s ||| series-s
+series-x ||| series-x
+ultraperformance ||| ultraperformance
+vodka ||| vodka
+zh-Hans ||| zh-Hans
+zh-Hant ||| zh-Hant
+CNF-Larp was copied to  ||| CNF-Larp is gekopieerd naar 
+Changes are saved at once. The game reads most of them while it runs. ||| Wijzigingen worden meteen opgeslagen. Het spel leest de meeste ervan terwijl het draait.
+Choose a SumoNoir Achievements version to download: ||| Kies een SumoNoir Achievements-versie om te downloaden:
+Choose a Vise Mod + Custom Radio version to download: ||| Kies een Vise Mod + Custom Radio-versie om te downloaden:
+Choose the folder that has {0} ||| Kies de map die {0} bevat
+Choose the parent folder of Vodka's data, cache or mods folder. ||| Kies de bovenliggende map van de data-, cache- of modsmap van Vodka.
+Close Steam first, then try again. Steam rewrites its shortcut file while it runs, so the change would be lost. ||| Sluit eerst Steam en probeer het opnieuw. Steam herschrijft zijn snelkoppelingsbestand terwijl het draait, dus de wijziging zou verloren gaan.
+Close the game first, then install or remove truekeys. ||| Sluit eerst het spel en installeer of verwijder daarna truekeys.
+Close the game first. A save cannot be restored while a game is running. ||| Sluit eerst het spel. Een save kan niet worden hersteld terwijl een spel draait.
+Continue? ||| Doorgaan?
+Contributions ||| Bijdragen
+Cool Start ||| Cool Start
+Cool Start failed:  ||| Cool Start mislukt: 
+Cool Start finished. Your save exports, data, mods and custom folders were kept. ||| Cool Start voltooid. Je geëxporteerde saves, data, mods en aangepaste mappen zijn bewaard gebleven.
+Could not check the release page:  ||| De releasepagina kon niet worden gecontroleerd: 
+Could not delete darner.exe:  ||| darner.exe kon niet worden verwijderd: 
+Could not delete everything about ReVIctory:  ||| Niet alles over ReVIctory kon worden verwijderd: 
+Could not delete everything about darner:  ||| Niet alles over darner kon worden verwijderd: 
+Could not delete everything:  ||| Niet alles kon worden verwijderd: 
+Could not delete victory.exe:  ||| victory.exe kon niet worden verwijderd: 
+Could not download Kerosene:  ||| Kerosene kon niet worden gedownload: 
+Could not download Menyoo DX12:  ||| Menyoo DX12 kon niet worden gedownload: 
+Could not download Vise Mod + Custom Radio:  ||| Vise Mod + Custom Radio kon niet worden gedownload: 
+Could not get the Vise Mod + Custom Radio installer to remove it:  ||| Het installatieprogramma van Vise Mod + Custom Radio kon niet worden opgehaald om het te verwijderen: 
+Could not install SumoNoir Achievements:  ||| SumoNoir Achievements kon niet worden geïnstalleerd: 
+Could not install World Smith Trainer VI:  ||| World Smith Trainer VI kon niet worden geïnstalleerd: 
+Could not load the other releases from the release page:  ||| De andere releases konden niet van de releasepagina worden geladen: 
+Could not make the saves.old backup:  ||| De back-up saves.old kon niet worden gemaakt: 
+Could not move CNF-Larp:  ||| CNF-Larp kon niet worden verplaatst: 
+Could not move everything:  ||| Niet alles kon worden verplaatst: 
+Could not move the MiniXS folder:  ||| De MiniXS-map kon niet worden verplaatst: 
+Could not move the Vodka folder:  ||| De Vodka-map kon niet worden verplaatst: 
+Could not move the file:  ||| Het bestand kon niet worden verplaatst: 
+Could not open browser:  ||| Browser kon niet worden geopend: 
+Could not open the file:  ||| Het bestand kon niet worden geopend: 
+Could not open the folder:  ||| De map kon niet worden geopend: 
+Could not open the music folder:  ||| De muziekmap kon niet worden geopend: 
+Could not open truekeys.ini:  ||| truekeys.ini kon niet worden geopend: 
+Could not read the SumoNoir Achievements release page:  ||| De releasepagina van SumoNoir Achievements kon niet worden gelezen: 
+Could not read the SumoNoir Achievements releases:  ||| De releases van SumoNoir Achievements konden niet worden gelezen: 
+Could not read the Vise Mod + Custom Radio release page:  ||| De releasepagina van Vise Mod + Custom Radio kon niet worden gelezen: 
+Could not read the Vise Mod + Custom Radio releases:  ||| De releases van Vise Mod + Custom Radio konden niet worden gelezen: 
+Could not read the World Smith Trainer VI release page:  ||| De releasepagina van World Smith Trainer VI kon niet worden gelezen: 
+Could not read the World Smith Trainer VI releases:  ||| De releases van World Smith Trainer VI konden niet worden gelezen: 
+Could not rename the folder to CNF-Larp:  ||| De map kon niet worden hernoemd naar CNF-Larp: 
+Could not start darner.exe:  ||| darner.exe kon niet worden gestart: 
+Could not start the Kerosene script:  ||| Het Kerosene-script kon niet worden gestart: 
+Could not start the Menyoo installer:  ||| Het Menyoo-installatieprogramma kon niet worden gestart: 
+Could not start the Vise Mod + Custom Radio installer:  ||| Het installatieprogramma van Vise Mod + Custom Radio kon niet worden gestart: 
+Delete Achievements.dll from:  ||| Achievements.dll verwijderen uit: 
+Delete everything in the mods folder of  ||| Alles verwijderen in de modsmap van 
+Delete worldsmith.dll from:  ||| worldsmith.dll verwijderen uit: 
+Download the runtime files that Vodka uses. "Download all" puts every file next to vodka.exe. ||| Download de runtimebestanden die Vodka gebruikt. "Alles downloaden" plaatst elk bestand naast vodka.exe.
+Enable mods for Darner? Darner will load every DLL in its mods folder the next time it starts. ||| Mods voor Darner inschakelen? Darner laadt bij de volgende start elke DLL in zijn modsmap.
+Install Achievements.dll into: ||| Achievements.dll installeren in:
+Install an older SumoNoir Achievements ||| Een oudere SumoNoir Achievements installeren
+Install an older Vise Mod + Custom Radio ||| Een oudere Vise Mod + Custom Radio installeren
+Install into the plugins folder of: ||| Installeren in de pluginsmap van:
+Installs on this PC ||| Geïnstalleerd op deze pc
+Kerosene is not installed for any runner. ||| Kerosene is voor geen enkele runner geïnstalleerd.
+Larp build (not recognised) ||| Larp-build (niet herkend)
+LarpCity ·  ||| LarpCity · 
+Move Vodka folder ||| Vodka-map verplaatsen
+No SumoNoir Achievements release with an Achievements.dll was found. ||| Er is geen SumoNoir Achievements-release met een Achievements.dll gevonden.
+No Vise Mod + Custom Radio release with  ||| Geen Vise Mod + Custom Radio-release met 
+No default builds or caches to remove. Custom folders are kept. ||| Geen standaardbuilds of caches om te verwijderen. Aangepaste mappen blijven bewaard.
+No larp or Vodka runner with its game exe was found. Set the runner's folder first (under its Play button). ||| Geen larp- of Vodka-runner met zijn spel-exe gevonden. Stel eerst de map van de runner in (onder de knop Play).
+No releases with a Windows zip or exe were found. ||| Er zijn geen releases met een Windows-zip of exe gevonden.
+No runner has a saves folder yet. Start a runner once so its saves folder (data\TITLE_ID\saves) is created. ||| Nog geen runner heeft een saves-map. Start een runner één keer zodat de saves-map (data\TITLE_ID\saves) wordt aangemaakt.
+No runner was found in that folder. Drop the folder that holds the runner's .exe. ||| Er is geen runner gevonden in die map. Sleep de map die de .exe van de runner bevat hierheen.
+No runner with its game exe was found. Install the runner first, then try again. ||| Geen runner met zijn spel-exe gevonden. Installeer eerst de runner en probeer het daarna opnieuw.
+No runner with its game exe was found. Set the runner's folder first (under its Play button). ||| Geen runner met zijn spel-exe gevonden. Stel eerst de map van de runner in (onder de knop Play).
+No saves were found in that folder. Choose a saves folder, the data folder that holds TITLE_ID\saves, or the runner folder that holds data. ||| Er zijn geen saves gevonden in die map. Kies een saves-map, de datamap met TITLE_ID\saves of de runnermap die de datamap bevat.
+Nothing found. Drag the runner's folder onto the launcher instead. ||| Niets gevonden. Sleep in plaats daarvan de map van de runner naar de launcher.
+Pick a place outside the Vodka folder. ||| Kies een locatie buiten de Vodka-map.
+Portable mode needs a writable folder. Move the launcher to a folder you can write to. ||| Draagbare modus heeft een schrijfbare map nodig. Verplaats de launcher naar een map waarin je kunt schrijven.
+Re-Save failed:  ||| Re-Save mislukt: 
+Remove truekeys from the game folder? Its truekeys.ini (your key bindings) is deleted too. Copy that file first if you want to keep it. ||| truekeys uit de spelmap verwijderen? Het truekeys.ini-bestand (je toetsbindingen) wordt dan ook verwijderd. Kopieer dat bestand eerst als je het wilt bewaren.
+Restore this save into  ||| Deze save herstellen naar 
+Search finished. ||| Zoeken voltooid.
+Set the game first (its folder and game.exe). truekeys goes into the game's folder. ||| Stel eerst het spel in (de map en game.exe). truekeys gaat in de spelmap.
+Several runners use this folder. Check the folder shown under each runner's Play button before deleting it. ||| Meerdere runners gebruiken deze map. Controleer de map die onder de knop Play van elke runner staat voordat je hem verwijdert.
+Something went wrong. The launcher stays open; restart it if it does not behave as expected. The details are also in crash.log. ||| Er is iets misgegaan. De launcher blijft open; start hem opnieuw als hij niet werkt zoals verwacht. De details staan ook in crash.log.
+Start  ||| Start 
+That folder is gone. ||| Die map is verdwenen.
+The Vodka folder was moved to:  ||| De Vodka-map is verplaatst naar: 
+The current save there is backed up first, then replaced. The replaced folder is also kept as saves.replaced until the next restore or install. ||| De huidige save daar wordt eerst geback-upt en daarna vervangen. De vervangen map wordt ook bewaard als saves.replaced tot de volgende herstelling of installatie.
+The game has not created its settings file yet. Start the game once (Launch Game), then open Game Settings again. ||| Het spel heeft zijn instellingenbestand nog niet aangemaakt. Start het spel één keer (Spel starten) en open daarna de spelinstellingen opnieuw.
+The game is in more than one folder. Choose the one to play; you can change it in Settings. ||| Het spel staat in meer dan één map. Kies de map om mee te spelen; je kunt dit wijzigen in de instellingen.
+The game was not found. Choose the Game Folder and Game Executable yourself. ||| Het spel is niet gevonden. Kies zelf de spelmap en het uitvoerbare spelbestand.
+The launcher does not know this build. Choose the page that should run it. Install or Update on that page would replace its files, and the launcher asks before it does. ||| De launcher kent deze build niet. Kies de pagina die hem moet uitvoeren. Installeren of Bijwerken op die pagina zou de bestanden vervangen, en de launcher vraagt daar eerst om.
+The minixs folder in that location is not empty. Pick another folder. ||| De map minixs op die locatie is niet leeg. Kies een andere map.
+The save folder is gone. Start Vodka once, then press Refresh. ||| De saves-map is verdwenen. Start Vodka één keer en druk daarna op Vernieuwen.
+The save folder is gone. Start a Victory based runner once, then press Refresh. ||| De saves-map is verdwenen. Start één keer een op Victory gebaseerde runner en druk daarna op Vernieuwen.
+The save folder is gone. Start the runner once, then press Refresh. ||| De saves-map is verdwenen. Start de runner één keer en druk daarna op Vernieuwen.
+The setup was not completed: configure did not finish. Check the log, then choose this CNF version in Quick Play again to run configure again. ||| De installatie is niet voltooid: configure is niet klaar. Controleer het logboek en kies daarna deze CNF-versie opnieuw in Quick Play om configure opnieuw uit te voeren.
+This backup is locked. ||| Deze back-up is vergrendeld.
+This replaces the runner files in a folder you chose yourself: ||| Dit vervangt de runnerbestanden in een map die je zelf hebt gekozen:
+This runs the program below with nvprofile. It changes the NVIDIA driver profile for vodka.exe and any other applications sharing it. The setting stays after uninstalling Vodka. ||| Dit voert het onderstaande programma uit met nvprofile. Het wijzigt het NVIDIA-stuurprofiel voor vodka.exe en alle andere toepassingen die het delen. De instelling blijft na het verwijderen van Vodka bestaan.
+This truekeys release has no SHA-256 list, so its download cannot be checked. Install it anyway? ||| Deze truekeys-release heeft geen SHA-256-lijst, dus de download kan niet worden gecontroleerd. Toch installeren?
+This victory.exe does not say which runner it is. Choose the runner that should use it. ||| Deze victory.exe geeft niet aan welke runner het is. Kies de runner die hem moet gebruiken.
+To add a CNF folder you downloaded yourself, click Choose folder under the Play button, or drop the folder onto the launcher. ||| Om een zelf gedownloade CNF-map toe te voegen, klik je onder de knop Play op Map kiezen of sleep je de map naar de launcher.
+Use this folder for {0}? ||| Deze map gebruiken voor {0}?
+VISE was not removed, because its installer could not be downloaded:  ||| VISE is niet verwijderd omdat het installatieprogramma niet kon worden gedownload: 
+VIctory build (not recognised) ||| VIctory-build (niet herkend)
+Vodka now uses  ||| Vodka gebruikt nu 
+Wait for the current operation or game to finish before changing a Custom Runner. ||| Wacht tot de huidige bewerking of het spel klaar is voordat je een aangepaste runner wijzigt.
+Wait for the current operation or game to finish before changing the folder. ||| Wacht tot de huidige bewerking of het spel klaar is voordat je de map wijzigt.
+Wait for the current operation or game to finish before deleting files. ||| Wacht tot de huidige bewerking of het spel klaar is voordat je bestanden verwijdert.
+Wait for the current operation or game to finish before resetting storage. ||| Wacht tot de huidige bewerking of het spel klaar is voordat je de opslag reset.
+Which CNF version should Quick Play use? ||| Welke CNF-versie moet Quick Play gebruiken?
+Which copy of the game? ||| Welke kopie van het spel?
+Which runner is Kerosene for? ||| Voor welke runner is Kerosene?
+Which runner is Menyoo for? ||| Voor welke runner is Menyoo?
+Which runner is this? ||| Welke runner is dit?
+You can change it in Settings. ||| Je kunt dit wijzigen in de instellingen.
+You have ||| Je hebt
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| Je huidige save is bewaard in een back-upmap genaamd saves.old, naast de saves-map, voor: 
+Your game was found and selected: ||| Je spel is gevonden en geselecteerd:
+darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe moet worden gedownload naar de map waar je spelbestanden en de exe van het spel staan 
+is ready to install ||| is klaar om te installeren
+truekeys is not installed in the game folder yet. ||| truekeys is nog niet geïnstalleerd in de spelmap.
+{0} is not in that folder. Pick the folder that holds its .exe. ||| {0} staat niet in die map. Kies de map die de .exe ervan bevat.
+Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| MFGUnlocker.dll verwijderen uit: {0}? Andere mods blijven ongemoeid.
+%LocalAppData%\darner\cache ||| %LocalAppData%\darner\cache
+Add local folder ||| Lokale map toevoegen
+Change Console ||| Console wijzigen
+Choose the Game Folder and the Game Executable in Settings first. ||| Kies eerst in de instellingen de spelmap en het uitvoerbare spelbestand.
+Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh? ||| Cool Start verwijdert alle geïnstalleerde runners (Victory / XCL), de pipeline-/shader-cache en zet de lokale bestanden van Americas Launcher terug.\n\nWeet je zeker dat je opnieuw wilt beginnen?
+Export a save from this PC into a local zip, or import one back. ||| Exporteer een save van deze pc naar een lokaal zipbestand, of importeer er een terug.
+Export/Import ▾ ||| Exporteren/Importeren ▾
+Failed to delete Darner cache: ||| Darner-cache kon niet worden verwijderd:
+Failed to delete pipeline cache: ||| Pipeline-cache kon niet worden verwijderd:
+Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden in de CNF-Larp-map: data\&lt;TITLE_ID&gt;\saves. De title-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
+Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden in de CNF-Larp-AMD-map: data\&lt;TITLE_ID&gt;\saves. De title-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
+Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden in de CNF-Larp-Community-map: data\&lt;TITLE_ID&gt;\saves. De title-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
+Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. De title-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
+Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Automatisch gevonden: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. De title-ID verschilt per computer, dus de launcher zoekt hem voor je op. De map kan hier niet worden gewijzigd.
+Move folder ||| Map verplaatsen
+Shared saves ||| Gedeelde opgeslagen spellen
+Share progress across runners and keep each runner’s original saves. ||| Deel je voortgang tussen runners en bewaar de oorspronkelijke opgeslagen spellen van elke runner.
+Sharing with {0} ||| Gedeeld met {0}
+Shared progress is kept. Turn on to resume or change runners. ||| De gedeelde voortgang blijft bewaard. Schakel delen in om verder te gaan of de runners te wijzigen.
+Shared save folder ||| Map met gedeelde opgeslagen spellen
+View saves ||| Opgeslagen spellen bekijken
+Choose runners ||| Runners kiezen
+Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| Kies minstens twee runners voor hetzelfde spel. Alle opgeslagen spellen van de startrunner worden gekopieerd.
+Use compatible save versions. The launcher does not merge or convert saves. ||| Gebruik compatibele versies. De launcher voegt opgeslagen spellen niet samen en zet ze niet om.
+Start here ||| Hier beginnen
+Turn on ||| Inschakelen
+Resume shared saves ||| Gedeelde opgeslagen spellen hervatten
+Choose at least two runners. Progress made while sharing was off stays separate. ||| Kies minstens twee runners. Voortgang uit de periode waarin delen was uitgeschakeld, blijft apart.
+Resume ||| Hervatten
+No readable saves ||| Geen leesbare opgeslagen spellen
+Different game title. ||| Ander spel.
+Start two runners for the same game and save in at least one of them. ||| Start twee runners voor hetzelfde spel en sla met minstens één ervan het spel op.
+Last saved by {0} ||| Laatst opgeslagen met {0}
+Unknown runner ||| Onbekende runner
+Restore each runner’s original saves? Shared progress will stay in this folder. ||| De oorspronkelijke opgeslagen spellen van elke runner herstellen? De gedeelde voortgang blijft in deze map.
+Could not read shared saves. Check the folder and refresh. ||| Kan gedeelde opgeslagen spellen niet lezen. Controleer de map en vernieuw de weergave.
+Finish the interrupted move or restore before playing. ||| Voltooi de onderbroken verplaatsing of herstelbewerking voordat je speelt.
+Turn off sharing to finish restoring the original saves. ||| Schakel delen uit om het herstel van de oorspronkelijke opgeslagen spellen te voltooien.
+Windows could not switch save folders for {0}. Close File Explorer tabs and apps using the save folders or their subfolders, then try again. ||| Windows kan niet wisselen van opslagmap voor {0}. Sluit de tabbladen in Verkenner en de apps die de opslagmappen of de bijbehorende submappen gebruiken en probeer het opnieuw.
+Close the game and wait for save or folder operations to finish first. ||| Sluit het spel en wacht tot bewerkingen op opgeslagen spellen of mappen zijn voltooid.
+The selected runner folder or its shared link changed. ||| De geselecteerde runnermap of de gedeelde koppeling is gewijzigd.
+A saved original already exists. ||| Er bestaat al een kopie van het origineel.
+Shared save backups ||| Back-ups van gedeelde spellen
+Move back to the default folder ||| Terug naar de standaardmap verplaatsen
+Move shared saves to this folder? ||| Gedeelde opgeslagen spellen naar deze map verplaatsen?
+Private saves and backup history will stay where they are. ||| Privéspelstanden en de back-upgeschiedenis blijven op hun huidige locatie.
+Restore the shared backup from {0}? ||| De gedeelde back-up van {0} terugzetten?
+This replaces shared progress for every participating runner. The launcher will verify a backup first. Private saves stay unchanged. ||| De gedeelde voortgang wordt voor alle deelnemende runners vervangen. De launcher controleert eerst een back-up. Privéspelstanden blijven ongewijzigd.
+Shared saves and the best independent save each get {0} backup slots. ||| Gedeelde spellen en de beste afzonderlijke spelstand krijgen elk {0} back-upplaatsen.
+Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| Nog niet gevonden. Start CNF één keer zodat de map data\\TITLE_ID\\saves wordt aangemaakt en druk daarna op Vernieuwen.
+Open this runner's GitHub page in your browser. ||| Open de GitHub-pagina van deze runner in je browser.
+Please select the required information from the log. ||| Selecteer de vereiste informatie uit het logboek.
+Re-Save brings back the saves from before Install for: ||| Re-Save herstelt de saves van voor de installatie voor:
+Setup completed. ||| Installatie voltooid.
+Some files could not be deleted:\n ||| Sommige bestanden konden niet worden verwijderd:\n
+Streamline folder (bin\\x64) ||| Streamline-map (bin\\x64)
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play. ||| De consoleversie die je hier selecteert, wordt opgeslagen en volgende starts openen direct de geselecteerde console. Je kunt deze optie later wijzigen via de instellingen rechtsboven in Quick Play.
+The folder must be named \ ||| De map moet \"
+This deletes darner.exe and the whole folder ||| Hiermee worden darner.exe en de hele map verwijderd
+This deletes victory.exe and the whole folder ||| Hiermee worden victory.exe en de hele map verwijderd
+This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd. ||| Deze map lijkt niet op CNF-Larp. Kies de map die bin\\larp.exe, series-s.cmd of series-x.cmd bevat.
+Wait until the CNF runner has finished, then delete it. ||| Wacht tot de CNF-runner klaar is en verwijder hem daarna.
+Your own extra arguments and environment variables for each runner. ||| Je eigen extra argumenten en omgevingsvariabelen voor elke runner.
+Adding OptiScaler will be available from the mod list. ||| OptiScaler toevoegen wordt beschikbaar in de modlijst.
+Easier setup: a getting-started guide will be added so new users can get going faster. ||| Eenvoudiger instellen: er wordt een startgids toegevoegd zodat nieuwe gebruikers sneller aan de slag kunnen.
+•  Larp-AMD in CNF ||| •  Larp-AMD in CNF
+•  Larpcity in CNF ||| •  Larpcity in CNF
+•  Original CNF in CNF ||| •  Origineel CNF in CNF
+Quick Play will be more useful and better looking. ||| Quick Play wordt nuttiger en mooier.
+The Mods section will be improved and its mod list expanded. ||| Het modsgedeelte wordt verbeterd en de modlijst uitgebreid.
+Vodka, Larp-dilih and Gimzzy runners will be added. ||| De runners Vodka, Larp-dilih en Gimzzy worden toegevoegd.
+Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| Wil je een nieuwe taal in de launcher? Stuur je taalverzoek via de link Vragen en verzoeken linksonder.
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| De consoleversie die je hier selecteert, wordt opgeslagen en volgende starts openen direct de geselecteerde console. Je kunt deze optie later wijzigen via de instellingen rechtsboven op de Quick Play-kaart.
+Select your language ||| Selecteer je taal
+Welcome to Americas Launcher. This launcher automatically sets up, updates, builds, and launches Xbox Series X|S (GDK) compatibility layers. This project is intended only for games you legally own, unpacked on your own PC. Americas Launcher does not include, download, or distribute games, keys, or console SDK files. ||| Welkom bij Americas Launcher. Deze launcher zet Xbox Series X|S (GDK)-compatibiliteitslagen automatisch op, werkt ze bij, bouwt ze en start ze. Dit project is alleen bedoeld voor games die je legaal bezit en die je op je eigen pc hebt uitgepakt. Americas Launcher bevat, downloadt of verspreidt geen games, sleutels of console-SDK-bestanden.
+Lets Start: ||| Laten we beginnen:
+Select Game folder and exe: ||| Selecteer de gamemap en exe:
+We recommend selecting the game folder and exe. ||| We raden aan de gamemap en de exe te selecteren.
+The game exe must be directly inside the game folder. If it is not, first move the game exe into the game folder. ||| De game-exe moet direct in de gamemap staan. Zo niet, verplaats de game-exe dan eerst naar de gamemap.
+Let's begin ||| Laten we beginnen
+Welcome to ||| Welkom bij
+Press Play to start the game with your runner. If you skipped the runner, press Start setup here first. ||| Druk op Spelen om het spel met je runner te starten. Heb je de runner overgeslagen, druk hier dan eerst op Installatie starten.
+Install, update and start the other runners. ||| Andere runners installeren, bijwerken en starten.
+Add mods to your runners and open their mod folders. ||| Voeg mods toe aan je runners en open hun modmappen.
+Change the game folder, the exe, the language and more. ||| Wijzig de spelmap, de exe, de taal en meer.
+You can choose them on the first page of this setup. ||| Je kunt ze kiezen op de eerste pagina van deze installatie.
+Set folder and exe ||| Map en exe
+How to use ||| Gebruik
+empty ||| leeg
+Back ||| Terug
+Skip ||| Overslaan
+Finish ||| Voltooien
+Welcome ||| Welkom
+to ||| bij
+Setup your Runner ||| Je runner instellen
+Xbox console ||| Xbox-console
+Resolution ||| Resolutie
+Installing ||| Installeren
+Install Done ||| Installatie klaar
+Building ||| Bouwen
+Build Done ||| Build klaar
+The install did not finish. Check the log. ||| De installatie is niet voltooid. Controleer het logboek.
+The build did not finish. Check the log. ||| De build is niet voltooid. Controleer het logboek.
+Building can take 5 to 10 minutes. Please wait. ||| Bouwen kan 5 tot 10 minuten duren. Even geduld, alsjeblieft.
+MiniXS installs its latest stable release. Nothing needs to be built. ||| MiniXS installeert de nieuwste stabiele versie. Er hoeft niets gebouwd te worden.
+Click one of the runners below to set up your runner, or click Other runners to install other runners. ||| Klik op een van de runners hieronder om je runner in te stellen, of op Andere runners om andere runners te installeren.
+Other runners ||| Andere runners
+Some files in this runner's source were changed on this PC, and the update changes them too: ||| Sommige bestanden in de broncode van deze runner zijn op deze pc gewijzigd, en de update wijzigt ze ook:
+Replace them with the new version? A copy of your files is saved first. ||| Vervangen door de nieuwe versie? Eerst wordt een kopie van je bestanden opgeslagen.
+Uninstall ||| Verwijderen
+Uninstall this recomp from your device. ||| Verwijder deze recomp van je apparaat.
+Uninstall Darner from your device. ||| Verwijder Darner van je apparaat.
+Uninstall this CNF runner from your device. ||| Verwijder deze CNF-runner van je apparaat.
+Delete FoxHound's installed files? ||| De geïnstalleerde bestanden van FoxHound verwijderen?
+The launcher did not download this copy, so it does not delete it. ||| De launcher heeft deze kopie niet gedownload en verwijdert die daarom niet.
+VarIable Weather Everywhere ||| VarIable Weather Everywhere
+SixM ||| SixM
+More varied weather ||| Gevarieerder weer
+When this mod runs, Vodka's own Weather fix setting is turned off. ||| Wanneer deze mod draait, wordt de eigen Weather fix-instelling van Vodka uitgeschakeld.
+Weather Settings ||| Weerinstellingen
+Opens VarIableWeather.ini in the mods folder. ||| Opent VarIableWeather.ini in de modmap.
+Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| Het weer komt in periodes: eerst het weer van het spel, daarna onrustig weer met wolken, regen, donder en stormen. Installeren vraagt voor welke runner het is. Weerinstellingen bewerkt VarIableWeather.ini (duur van periodes, variatie, orkanen).
+Press F8 in the game to open the SixM menu. Choose a server to join and play together. ||| Druk in het spel op F8 om het SixM-menu te openen. Kies een server om samen te spelen.
+Host server ||| Server hosten
+Opens the hosting guide. ||| Opent de hostinggids.
+Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Multiplayer voor Larp: elkaar zien, rijden, vechten en samen praten. Installeren vraagt voor welke runner het is. Server hosten legt uit hoe je een server draait.
+Vodka-RDNA ||| Vodka-RDNA
+Vodka - AMD Radeon ||| Vodka - AMD Radeon
+Theme ||| Thema
+Dark ||| Donker
+Light ||| Licht
+System ||| Systeem
+Off by default. Turn it on to share one save folder between runners of the same game. Each runner keeps its own settings. ||| Standaard uit. Zet het aan om één savemap te delen tussen runners van hetzelfde spel. Elke runner behoudt zijn eigen instellingen.
 """;
 }

@@ -43,7 +43,7 @@ public static class VodkaSource
     public static async Task<string?> LatestReleaseTagAsync(string gitUrl, CancellationToken ct = default)
     {
         var repo = RepoPath(gitUrl);
-        if (repo == null) return null;
+        if (repo == null) return (await GitTagsAsync(gitUrl, ct)).FirstOrDefault();
         // Only the tag is needed, and the release page's own link gives it without spending one of the API's 60
         // requests an hour. The API is asked when that link gives no clear answer, and reports what is wrong.
         try
@@ -59,11 +59,33 @@ public static class VodkaSource
         return doc.RootElement.TryGetProperty("tag_name", out var tag) ? tag.GetString() : null;
     }
 
+    /// <summary>
+    /// The tags of a repository that is not on GitHub (it has no release API), newest first by the date of each tag.
+    /// A bare clone without file contents gives every tag and its date; the tag's commit is what a release installs.
+    /// </summary>
+    private static async Task<IReadOnlyList<string>> GitTagsAsync(string gitUrl, CancellationToken ct)
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "AmericasLauncher-tags-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var clone = await ProcessRunner.RunAsync(
+                "git", $"clone --bare --filter=blob:none --quiet -- \"{gitUrl}\" \"{folder}\"", null, _ => { }, ct);
+            if (clone != 0) throw new IOException("Could not read the tags of " + gitUrl);
+            var output = await ProcessRunner.RunAndCaptureAsync(
+                "git", "for-each-ref --sort=-creatordate --format=%(refname:short) refs/tags", folder, ct);
+            return output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        }
+        finally
+        {
+            try { Directory.Delete(folder, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        }
+    }
+
     /// <summary>Every published release (pre-releases included), newest first. Drafts are left out.</summary>
     public static async Task<IReadOnlyList<ReleaseTag>> ReleaseTagsAsync(string gitUrl, CancellationToken ct = default)
     {
         var repo = RepoPath(gitUrl);
-        if (repo == null) return Array.Empty<ReleaseTag>();
+        if (repo == null) return (await GitTagsAsync(gitUrl, ct)).Select(t => new ReleaseTag(t, false)).ToList();
         var json = await Http.GetStringAsync($"https://api.github.com/repos/{repo}/releases?per_page=50", ct);
         using var doc = JsonDocument.Parse(json);
         var list = new List<ReleaseTag>();
@@ -76,6 +98,23 @@ public static class VodkaSource
             list.Add(new ReleaseTag(tag, pre));
         }
         return list;
+    }
+
+    /// <summary>
+    /// Saves Vodka's scripts/get-runtimes.ps1 from its latest release into <paramref name="folder"/> and returns its
+    /// path. MiniXS and the CNF runners use the same runtime files, so downloading them must not need Vodka installed.
+    /// The script needs no other file of the repository.
+    /// </summary>
+    public static async Task<string> DownloadRuntimeScriptAsync(string gitUrl, string folder, CancellationToken ct = default)
+    {
+        var repo = RepoPath(gitUrl) ?? throw new IOException("Not a GitHub repository: " + gitUrl);
+        var tag = await LatestReleaseTagAsync(gitUrl, ct) ?? throw new IOException("Vodka has no published release.");
+        var bytes = await Http.GetByteArrayAsync(
+            $"https://raw.githubusercontent.com/{repo}/{Uri.EscapeDataString(tag)}/scripts/get-runtimes.ps1", ct);
+        Directory.CreateDirectory(folder);
+        var script = Path.Combine(folder, "get-runtimes.ps1");
+        await File.WriteAllBytesAsync(script, bytes, ct);
+        return script;
     }
 
     public sealed record State(string Channel, string Tag, string StableSeen, string Head, string Built);

@@ -74,6 +74,8 @@ unchanged = {
     "Català", "Galego", "English", "Español", "FoxHound", "Français", "Italiano", "Polski", "Português (BR)", "ReVIctory",
     "Series S", "Series X", "Xbox Series X", "Deutsch", "Nederlands", "Linux", "Windows-AMD", "Windows-Nvidia", "Larp-CNF", "Larp Based", "Vodka", "Gimzzy", "Windows-Arc", "%LocalAppData%\\larp\\cache",
 }
+# Names of runners, mods and apps.
+unchanged |= {"MiniXS", "Steam", "Kerosene", "Menyoo DX12", "SumoNoir Achievements"}
 for filename in ("MainWindow.xaml", "KeybindsWindow.xaml"):
     for element in ET.parse(ROOT / filename).iter():
         for attribute in ("Text", "Content", "Header", "ToolTip", "Title"):

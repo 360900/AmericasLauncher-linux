@@ -18,38 +18,36 @@ public partial class MainWindow
 {
     private const double ArtFeather = 0.26;   // the share of the picture that fades in from the banner's solid colour
     private bool _keyArtApplied;
+    private ImageSource? _keyArtCover;   // the same key art, reused by the LMB panel
 
     private void ApplyKeyArt(ImageSource cover)
     {
         if (_keyArtApplied) return;
         _keyArtApplied = true;
+        _keyArtCover = cover;
 
         foreach (var view in new FrameworkElement[] { LaunchView, CnfView, NvidiaView })
             view.Resources["Surface.BannerContent"] = Brushes.Transparent;
         AddKeyArt(LaunchBanner, LaunchBannerText, cover);
         AddKeyArt(CnfBanner, CnfBannerText, cover);
         AddKeyArt(NvidiaBanner, NvidiaBannerText, cover);
-        LaunchRail.Background = Solid(0x14, 0x12, 0x1A);
-        CnfRail.Background = Solid(0x14, 0x12, 0x1A);
+        LaunchRail.SetResourceReference(Border.BackgroundProperty, "Surface.CoverRail");
+        CnfRail.SetResourceReference(Border.BackgroundProperty, "Surface.CoverRail");
 
         AddPortrait(CnfCardVodkaIcon, CnfCardVodkaTint, "vodka");
+        AddPortrait(CnfCardVodkaRdnaIcon, CnfCardVodkaRdnaTint, "vodka-rdna");
         AddPortrait(CnfCardCommunityIcon, CnfCardCommunityTint, "cnf-community");
         AddPortrait(CnfCardAmdIcon, CnfCardAmdTint, "cnf-amd");
         AddPortrait(CnfCardGimzzyIcon, CnfCardGimzzyTint, "cnf-gimzzy");
+        AddPortrait(CnfCardLmbIcon, CnfCardLmbTint, "revictory");   // LMB uses the ReVIctory picture
+        AddPortrait(CnfCardBogdyIcon, CnfCardBogdyTint, "foxhound");   // VIctory - Bogdy uses the FoxHound picture
         AddPortrait(CnfCardOriginalIcon, CnfCardOriginalTint, "cnf-original");
         UpdateCnfCards();   // the rows may have been coloured before they had portraits
     }
 
-    private static SolidColorBrush Solid(byte r, byte g, byte b)
-    {
-        var brush = new SolidColorBrush(Color.FromRgb(r, g, b));
-        brush.Freeze();
-        return brush;
-    }
-
     /// <summary>The whole picture at the banner's right, at the banner's height, fading into a solid ground that carries
     /// the text. A banner too narrow for both shows the picture only as a faint background.</summary>
-    private static void AddKeyArt(Border banner, FrameworkElement text, ImageSource cover)
+    internal static void AddKeyArt(Border banner, FrameworkElement text, ImageSource cover)
     {
         var art = new Border
         {
@@ -69,7 +67,7 @@ public partial class MainWindow
         var host = new Grid();
         host.Children.Add(art);
         host.Children.Add(content);
-        banner.Background = Solid(0x18, 0x15, 0x20);
+        banner.SetResourceReference(Border.BackgroundProperty, "Surface.CoverBanner");
         banner.Child = host;
 
         void Place()
@@ -111,7 +109,9 @@ public partial class MainWindow
         tint.Margin = new Thickness(2);
         tint.CornerRadius = new CornerRadius(7);
         tint.Opacity = 0.55;
-        badge.Children.Add(new Border { CornerRadius = new CornerRadius(9), Background = Solid(0x14, 0x12, 0x1A) });
+        var disc = new Border { CornerRadius = new CornerRadius(9) };
+        disc.SetResourceReference(Border.BackgroundProperty, "Surface.PortraitBadge");
+        badge.Children.Add(disc);
         badge.Children.Add(tint);
         badge.Children.Add(icon);
         tile.Children.Add(badge);
@@ -138,7 +138,7 @@ public static class CoverPortraits
     private static readonly Dictionary<string, int> Known = new(StringComparer.OrdinalIgnoreCase)
     {
         ["custom"] = 0, ["custom2"] = 1, ["custom3"] = 9, ["nvidia"] = 2, ["sandbar"] = 3, ["victory-bogdy"] = 7,
-        ["vodka"] = 5, ["foxhound"] = 4, ["revictory"] = 8,
+        ["vodka"] = 5, ["vodka-rdna"] = 9, ["foxhound"] = 4, ["revictory"] = 8,
         ["cnf-community"] = 6, ["cnf-amd"] = 9, ["cnf-gimzzy"] = 10, ["cnf-original"] = 0,
     };
 

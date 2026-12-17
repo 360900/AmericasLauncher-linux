@@ -104,7 +104,7 @@ public partial class MainWindow
     private async void AutoSaveExport_Click(object sender, RoutedEventArgs e)
     {
         AutoSaveExportImportMenu.IsOpen = false;
-        if (_autoSaveBusy) return;
+        if (!CanModifyAutoSaves("Export Save")) return;
         var labels = AutoSaveAllLabels.Where(l => AutoSaveSavesFolder(l) is { } s && Directory.Exists(s)).ToList();
         if (labels.Count == 0)
         {
@@ -136,10 +136,16 @@ public partial class MainWindow
         cancel.Click += (_, _) => win.Close();
         win.Content = DialogLayout(new UIElement[] { stack }, cancel);
         win.ShowDialog();
-        if (chosen == null) return;
+        if (chosen == null || !CanModifyAutoSaves("Export Save")) return;
 
-        var saves = AutoSaveSavesFolder(chosen)!;
-        var stem = chosen + "." + DateTime.Now.ToString("dd.MM.yyyy-HH.mm");
+        var saves = AutoSaveSavesFolder(chosen);
+        if (saves == null || !Directory.Exists(saves))
+        {
+            LocBox.Show("That runner no longer has a saves folder.", "Auto Save", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var origin = SaveJunction.PointsTo(saves, _sharedSaves.Folder) ? "Shared saves" : chosen;
+        var stem = origin + "." + DateTime.Now.ToString("dd.MM.yyyy-HH.mm");
         var zipPath = Path.Combine(LocalSavesRoot, LocalSavePrefix + stem + ".zip");
         for (var n = 2; File.Exists(zipPath); n++)
             zipPath = Path.Combine(LocalSavesRoot, LocalSavePrefix + stem + "-" + n + ".zip");
@@ -172,7 +178,7 @@ public partial class MainWindow
     private async void AutoSaveImport_Click(object sender, RoutedEventArgs e)
     {
         AutoSaveExportImportMenu.IsOpen = false;
-        if (_autoSaveBusy) return;
+        if (!CanModifyAutoSaves("Import Save")) return;
 
         var proceed = false;
         var choose = new Button { Content = "Choose folder", Style = (Style)FindResource("PatriotBlueButton"), Padding = new Thickness(18, 8, 18, 8), IsDefault = true, Margin = new Thickness(0, 0, 8, 0) };
@@ -209,6 +215,7 @@ public partial class MainWindow
             LocBox.Show("A save with this name already exists.", "Auto Save", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
+        if (!CanModifyAutoSaves("Import Save")) return;
 
         _autoSaveBusy = true;
         UpdateAutoSaveButtons();

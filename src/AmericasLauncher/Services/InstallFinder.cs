@@ -58,7 +58,20 @@ public static class InstallFinder
         foreach (var (name, id) in NamedExes)
         {
             var exe = File.Exists(Path.Combine(folder, name)) ? Path.Combine(folder, name) : Path.Combine(release, name);
-            if (File.Exists(exe)) found.Add(new(id, RootOf(exe), exe));
+            if (!File.Exists(exe)) continue;
+            var root = RootOf(exe);
+            var resolved = id;
+            if (id == "vodka")
+            {
+                // Tell Vodka forks (e.g. vodka-rdna) apart from official Vodka when a git checkout is present.
+                var origin = ReadText(Path.Combine(root, ".git", "config"));
+                if (origin != "")
+                {
+                    var fork = gitUrls.FirstOrDefault(g => g.Key is "vodka-rdna" or "vodka" && Matches(origin, g.Value)).Key;
+                    if (fork != null) resolved = fork;
+                }
+            }
+            found.Add(new(resolved, root, exe));
         }
 
         var larp = Path.Combine(folder, "bin", "larp.exe");
@@ -71,7 +84,7 @@ public static class InstallFinder
         {
             var root = RootOf(victory);
             var origin = ReadText(Path.Combine(root, ".git", "config"));
-            var owner = origin == "" ? null : gitUrls.FirstOrDefault(g => g.Key != "vodka" && Matches(origin, g.Value)).Key;
+            var owner = origin == "" ? null : gitUrls.FirstOrDefault(g => g.Key is not ("vodka" or "vodka-rdna" or "kovak") && Matches(origin, g.Value)).Key;
             // One entry, not one per runner it could be: listing all of them claims installs that are not there.
             found.Add(new(owner ?? VictoryOwn, root, victory));
         }
@@ -88,8 +101,12 @@ public static class InstallFinder
         // target\release itself was picked: the checkout is two levels up.
         foreach (var dir in new[] { folder, RootOf(Path.Combine(folder, "x")) }.Concat(Children(folder)))
         {
-            var match = Identify(dir, gitUrls).FirstOrDefault(f => f.RunnerId == runnerId
-                || (f.RunnerId == VictoryOwn && VictorySlots(f).Contains(runnerId)));
+            var identified = Identify(dir, gitUrls);
+            var match = identified.FirstOrDefault(f => f.RunnerId == runnerId)
+                ?? identified.FirstOrDefault(f =>
+                    (f.RunnerId == VictoryOwn && VictorySlots(f).Contains(runnerId))
+                    // Prebuilt Vodka-RDNA releases ship vodka.exe without .git/config; honor the slot the player picked.
+                    || (runnerId is "vodka" or "vodka-rdna" && f.RunnerId is "vodka" or "vodka-rdna"));
             if (match != null) return match with { RunnerId = runnerId };
             // A custom runner's exe can have any runner's name: trust the slot the player is filling.
             if (runnerId.StartsWith("custom", StringComparison.Ordinal) && dir == folder)
@@ -201,7 +218,8 @@ public static class InstallFinder
     {
         var build = ReadText(Path.Combine(folder, "BUILD.txt"));
         if (build.StartsWith("LarpCity", StringComparison.OrdinalIgnoreCase)) return CnfCommunity;
-        if (build.Contains("iceboerg00/larp-amd", StringComparison.OrdinalIgnoreCase)) return CnfAmd;
+        if (build.Contains("iceboerg00/larp-amd", StringComparison.OrdinalIgnoreCase)
+            || build.Contains("iceboerg00--larp-amd", StringComparison.OrdinalIgnoreCase)) return CnfAmd;
         // The launcher keeps the original CNF-Larp in a folder of that name.
         return Path.GetFileName(Path.TrimEndingDirectorySeparator(folder)).Equals("CNF-Larp", StringComparison.OrdinalIgnoreCase)
             ? CnfOriginal

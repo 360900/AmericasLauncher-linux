@@ -10,7 +10,8 @@ namespace AmericasLauncher.Services;
 /// <summary>Reads the English "; Values: ..." annotations emitted by LarpCity's settings/file.rs.</summary>
 internal static class CnfIni
 {
-    internal sealed record Row(string Section, string Key, string Value, CnfSetting? Setting);
+    /// <param name="Comment">The comment lines just above the key, joined with spaces.</param>
+    internal sealed record Row(string Section, string Key, string Value, CnfSetting? Setting, string Comment = "");
 
     private static bool Entry(string line, out string key, out string value)
     {
@@ -36,7 +37,7 @@ internal static class CnfIni
             }
             if (t.StartsWith('[') && t.EndsWith(']')) section = t[1..^1].Trim();
             else if (Entry(t, out var key, out var value))
-                yield return new Row(section, key, value, Definition(key, comments));
+                yield return new Row(section, key, value, Definition(key, comments), string.Join(" ", comments));
             comments.Clear();
         }
     }

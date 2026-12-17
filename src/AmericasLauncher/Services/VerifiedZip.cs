@@ -6,6 +6,46 @@ namespace AmericasLauncher.Services;
 
 internal static class VerifiedZip
 {
+    // Unpack beside the destination so the caller can publish with a rename. No caller
+    // sees a partially extracted save, including when verifying a recovery backup.
+    internal static void WithSaves(string zipPath, string destination, Action<string> use)
+    {
+        var staging = destination + "." + Guid.NewGuid().ToString("N") + ".new";
+        Directory.CreateDirectory(staging);
+        try
+        {
+            var root = Path.GetFullPath(staging) + Path.DirectorySeparatorChar;
+            var files = 0;
+            var buffer = new byte[81920];
+            using (var zip = ZipFile.OpenRead(zipPath))
+            {
+                foreach (var entry in zip.Entries)
+                {
+                    var name = entry.FullName.Replace('\\', '/');
+                    if (!name.StartsWith("saves/", StringComparison.OrdinalIgnoreCase)) continue;
+                    var relative = name["saves/".Length..];
+                    if (relative.Length == 0) continue;
+                    var target = Path.GetFullPath(Path.Combine(staging, relative.Replace('/', Path.DirectorySeparatorChar)));
+                    if (relative.Contains(':') || !target.StartsWith(root, StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidDataException("Unsafe path in the save: " + entry.FullName);
+                    if (name.EndsWith('/'))
+                    {
+                        Directory.CreateDirectory(target);
+                        continue;
+                    }
+                    Extract(entry, target, buffer);
+                    files++;
+                }
+            }
+            if (files == 0) throw new InvalidDataException("The save zip has no saves folder.");
+            use(staging);
+        }
+        finally
+        {
+            if (Directory.Exists(staging)) Directory.Delete(staging, true);
+        }
+    }
+
     // ZipArchive on .NET 8 does not check the checksum when reading a stored entry.
     private static readonly uint[] CrcTable = Enumerable.Range(0, 256).Select(value =>
     {

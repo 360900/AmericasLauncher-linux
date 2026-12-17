@@ -27,6 +27,27 @@ public partial class MainWindow
         _ = RunModAsync("GTA6 Custom Radio", title, status, RadioStatusText, v => _radioBusy = v,
             () => { RefreshRadioPanel(); RefreshModsPage(); }, () => RunRadioAsync(folder, commands));
 
+    private void RadioRunCalls(List<(string Script, string[] Args)> commands, string folder, string title, string status) =>
+        _ = RunModAsync("Vise Mod + Custom Radio", title, status, RadioStatusText, v => _radioBusy = v,
+            () => { RefreshRadioPanel(); RefreshModsPage(); }, () => RunRadioCallsAsync(commands));
+
+    private async Task<string> RunRadioCallsAsync(List<(string Script, string[] Args)> commands)
+    {
+        foreach (var (script, args) in commands)
+        {
+            if (args.Length < 2) continue;
+            if (args[0] != "/uninstall") continue;
+            var folder = args[1];
+            var exeDir = File.Exists(Path.Combine(folder, "bin", "larp.exe")) ? Path.Combine(folder, "bin") : folder;
+            RequireClosed(Path.Combine(exeDir, File.Exists(Path.Combine(exeDir, "larp.exe")) ? "larp.exe" : "vodka.exe"));
+            if (Path.GetFileName(script).Equals(ViseInstaller, StringComparison.OrdinalIgnoreCase))
+                await Task.Run(() => ModInstallers.RemoveVise(exeDir));
+            else
+                await Task.Run(() => ModInstallers.RemoveRadio(exeDir));
+        }
+        return "Vise Mod + Custom Radio was removed. Your music and settings are kept.";
+    }
+
     /// <summary>One install, update or removal: the busy state, the log lines and the result. The action returns what to tell.</summary>
     private async Task RunModAsync(string mod, string title, string status, TextBlock statusText, Action<bool> busy,
         Action refresh, Func<Task<string>> action)

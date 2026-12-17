@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 #if !AVALONIA
-using System.Windows.Threading;
+using ;
 #endif
 
 namespace AmericasLauncher.Services;

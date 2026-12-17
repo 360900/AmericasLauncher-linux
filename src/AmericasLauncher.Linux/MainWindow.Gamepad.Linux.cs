@@ -28,7 +28,7 @@ public partial class MainWindow
     private IEnumerable<RadioButton> NavButtons() => new[]
     {
         HomeNavButton, ReleaseNotesNavButton, LaunchNavButton, CnfNavButton, NvidiaNavButton,
-        SaveNavButton, SaveBackupNavButton, ModsNavButton, PortStatusNavButton, SettingsNavButton,
+        SaveNavButton, ModsNavButton, PortStatusNavButton, SettingsNavButton,
     };
 
     private static Control? Focused(TopLevel top) => top.FocusManager?.GetFocusedElement() as Control;

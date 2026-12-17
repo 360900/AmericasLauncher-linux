@@ -3,7 +3,7 @@ using System.IO;
 #if !AVALONIA
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
+using Primitives;
 using System.Windows.Media;
 #endif
 using AmericasLauncher.Models;
@@ -25,7 +25,7 @@ public partial class MainWindow
         _profiles.Where(p => !string.IsNullOrWhiteSpace(p.GitUrl)).ToDictionary(p => p.Id, p => p.GitUrl);
 
     private bool InstallsBusy =>
-        _launchCts != null || Progress.IsIndeterminate || _cnfRunning || _nvidiaRunning || _nvidiaBusy
+        _switchingSaves || _launchCts != null || Progress.IsIndeterminate || _cnfRunning || _nvidiaRunning || _nvidiaBusy
         || _reviRunning || _reviBusy || _mxRunning || _foxBusy || _vodkaMoving;
 
     private bool CanChangeInstall()
@@ -51,8 +51,19 @@ public partial class MainWindow
     }
 
     /// <summary>Folders the player brought: every delete and clean-up tool has to leave them alone.</summary>
-    private static IEnumerable<string> LinkedFolders() =>
-        RunnerService.Linked.Values.Select(InstallFinder.RootOf).Append(MiniXsService.LinkedDir).Where(f => !string.IsNullOrEmpty(f));
+    private IEnumerable<string> LinkedFolders() =>
+        RunnerService.Linked.Values.Select(InstallFinder.RootOf)
+            .Concat([MiniXsService.LinkedDir, FoxHoundFolderOverride, CnfFolderOverride, CnfCommunityFolderOverride,
+                CnfAmdFolderOverride, _config.CnfTag == "manual" ? CnfDefaultFolder : "",
+                _config.CnfCommunityTag == "manual" ? CnfCommunityDefaultFolder : "",
+                _config.CnfAmdTag == "manual" ? CnfAmdDefaultFolder : ""])
+            .Concat(_config.PlayerRunnerFolders).Where(f => !string.IsNullOrWhiteSpace(f));
+
+    private void RememberPlayerRunnerFolder(string folder)
+    {
+        if (!_config.PlayerRunnerFolders.Contains(folder, StringComparer.OrdinalIgnoreCase))
+            _config.PlayerRunnerFolders.Add(folder);
+    }
 
     // ---- The location bar -----------------------------------------------------------------------------------------
 
@@ -88,7 +99,14 @@ public partial class MainWindow
         if (IsReVIctory(p))
             return FolderSpot("revictory", "ReVIctory", _config.ReVIctoryFolder, ReVIctoryInstalled,
                 () => Pick("revictory", "ReVIctory", _config.ReVIctoryFolder),
-                () => MoveRunnerExe(_config.ReVIctoryFolder, "victory.exe", f => _config.ReVIctoryFolder = f));
+                () => MoveRunnerExe(_config.ReVIctoryFolder, "victory.exe", (folder, moved) =>
+                {
+                    var owned = moved && OwnsRunnerExecutable(ReVIctoryExe, _config.LauncherInstalledReVIctoryExe);
+                var playerCopy = IsPlayerRunnerPath(_config.ReVIctoryFolder);
+                    _config.ReVIctoryFolder = folder;
+                    _config.LauncherInstalledReVIctoryExe = owned ? ReVIctoryExe : "";
+                    if (moved && playerCopy) RememberPlayerRunnerFolder(folder);
+                }));
         if (IsMiniXs(p))
         {
             var linked = MiniXsService.LinkedDir != "";
@@ -98,6 +116,11 @@ public partial class MainWindow
                 linked ? () => UseMiniXsFolder("") : null,
                 linked || !MiniXsService.IsInstalled ? [] : [("Move folder…", MoveMiniXsFolder)]);
         }
+
+        // VIctory - Bogdy is a package in its own folder: nothing is built from source.
+        if (IsBogdy(p))
+            return new Spot(p.Id, p.Name, BogdyPackage.Root,
+                File.Exists(BogdyPackage.ExePath) ? SpotState.Installed : SpotState.NotInstalled, null, null, []);
 
         // Runners built from source. The player's own copy is only run: never built, updated or deleted.
         var link = RunnerService.LinkedExe(p);
@@ -109,7 +132,7 @@ public partial class MainWindow
                 : RunnerService.HasSource(p) ? SpotState.SourceOnly : SpotState.NotInstalled,
             () => Pick(p.Id, p.Name, link ?? ""),
             link != null ? () => SetLinkedRunner(p, null) : null,
-            IsVodka(p) ? VodkaDataActions() : []);
+            IsVodka(p) ? VodkaDataActions(p) : []);
         return spot;
     }
 
@@ -122,7 +145,14 @@ public partial class MainWindow
     {
         var spot = FolderSpot("nvidia", "Darner", _config.NvidiaFolder, NvidiaInstalled,
             () => Pick("nvidia", "Darner", _config.NvidiaFolder),
-            () => MoveRunnerExe(_config.NvidiaFolder, "darner.exe", f => _config.NvidiaFolder = f));
+            () => MoveRunnerExe(_config.NvidiaFolder, "darner.exe", (folder, moved) =>
+            {
+                var owned = moved && OwnsRunnerExecutable(NvidiaExe, _config.LauncherInstalledDarnerExe);
+                var playerCopy = IsPlayerRunnerPath(_config.NvidiaFolder);
+                _config.NvidiaFolder = folder;
+                _config.LauncherInstalledDarnerExe = owned ? NvidiaExe : "";
+                if (moved && playerCopy) RememberPlayerRunnerFolder(folder);
+            }));
         var home = VictoryHome();
         var more = spot.More.ToList();
         if (DarnerDataHome() is { } data && Directory.Exists(data)) more.Add(("Open saves folder", () => Reveal(data)));
@@ -148,8 +178,11 @@ public partial class MainWindow
     }
 
     /// <summary>Vodka keeps saves, cache and mods apart from the runner: that folder has its own entries.</summary>
-    private List<(string, Action)> VodkaDataActions()
+    private List<(string, Action)> VodkaDataActions(RunnerProfile profile)
     {
+        // Vodka-RDNA keeps its saves in its own folder (not the one the Vodka folder buttons change).
+        var root = RunnerService.VodkaRootFor(profile);
+        if (profile.Id is "vodka-rdna" or "kovak") return [("Open saves and mods folder", () => Reveal(root))];
         var more = new List<(string, Action)>
         {
             ("Open saves and mods folder", () => Reveal(RunnerService.VodkaRootDirectory)),
@@ -179,34 +212,31 @@ public partial class MainWindow
             _ => ("", "Accent.Light", "Already have it?", "Use the copy on your PC instead of downloading it again.")
         };
 
-        var icon = new Border
+        var iconGlyph = ThemeBrushes.Bind(new TextBlock
         {
-            Width = 36, Height = 36, CornerRadius = new CornerRadius(10), Background = Themed("Surface.Elevated"),
+            Text = glyph, FontFamily = (FontFamily)FindResource("Font.Icon"), FontSize = 16,
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
+        }, TextBlock.ForegroundProperty, tint);
+        var icon = ThemeBrushes.Bind(new Border
+        {
+            Width = 36, Height = 36, CornerRadius = new CornerRadius(10),
             Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center,
-            Child = new TextBlock
-            {
-                Text = glyph, FontFamily = (FontFamily)FindResource("Font.Icon"), FontSize = 16, Foreground = Themed(tint),
-                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
-            }
-        };
+            Child = iconGlyph
+        }, Border.BackgroundProperty, "Surface.Elevated");
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
-        text.Children.Add(Label(Localizer.T(caption), 12, "Text.Tertiary"));
-        var path = spot.State != SpotState.NotInstalled;
-        var line = Label(path ? detail : Localizer.T(detail), 13, "Text.Primary");
-        if (path)
-        {
-            line.FlowDirection = FlowDirection.LeftToRight;
-            line.TextWrapping = TextWrapping.NoWrap;
-            line.TextTrimming = TextTrimming.CharacterEllipsis;
-        }
-        line.ToolTip = detail;
-        text.Children.Add(line);
+        text.Children.Add(ThemeBrushes.Bind(Label(Localizer.T(caption), 12, "Text.Tertiary"), TextBlock.ForegroundProperty, "Text.Tertiary"));
+        if (spot.State == SpotState.NotInstalled) text.Children.Add(ThemeBrushes.Bind(Label(Localizer.T(detail), 13, "Text.Primary"), TextBlock.ForegroundProperty, "Text.Primary"));
+        else text.Children.Add(new Controls.PathChip { Text = detail, Margin = new Thickness(0, 4, 0, 0) });
 
         var actions = new WrapPanel { VerticalAlignment = VerticalAlignment.Center };
         Button Action(string label, string icon16, Action run, bool accent = false)
         {
             var b = new Button { Content = Localizer.T(label), Tag = icon16, Style = (Style)FindResource("DockButton") };
-            if (accent) { b.Background = Themed("Accent.Blue"); b.Foreground = Themed("Text.OnAccent"); }
+            if (accent)
+            {
+                b.SetResourceReference(Control.BackgroundProperty, "Accent.Blue");
+                b.SetResourceReference(Control.ForegroundProperty, "Text.OnAccent");
+            }
             b.Click += (_, _) => run();
             actions.Children.Add(b);
             return b;
@@ -319,16 +349,21 @@ public partial class MainWindow
                 if (CnfActive != runner || !await AdoptCnfFolder(found.Folder)) return false;
                 break;
             case "nvidia":
+                RememberPlayerRunnerFolder(found.Folder);
+                _config.LauncherInstalledDarnerExe = "";
                 _config.NvidiaFolder = found.Folder;
                 _configService.Save(_config);
                 UpdateNvidiaState();
                 break;
             case "foxhound":
+                RememberPlayerRunnerFolder(found.Folder);
                 FoxHoundFolderOverride = _config.FoxHoundFolder = found.Folder;
                 _configService.Save(_config);
                 UpdateFoxHoundState();
                 break;
             case "revictory":
+                RememberPlayerRunnerFolder(found.Folder);
+                _config.LauncherInstalledReVIctoryExe = "";
                 _config.ReVIctoryFolder = found.Folder;
                 _configService.Save(_config);
                 UpdateReVIctoryState();

@@ -36,7 +36,7 @@ public partial class MainWindow
     private string FoxHoundStatus =>
         _foxBusy ? _foxProgress
         : _foxNote ?? (FoxHoundInstalled
-            ? $"Installed in {FoxHoundRoot}" + (string.IsNullOrEmpty(_config.FoxHoundTag) ? "" : $" (release {_config.FoxHoundTag})")
+            ? (string.IsNullOrEmpty(_config.FoxHoundTag) ? "Installed" : $"Installed: release {_config.FoxHoundTag}")
             : "Not installed yet. Click Install.");
 
     /// <summary>Its card and panel on the Launch page follow its state (installed, busy, the status line).</summary>

@@ -10,7 +10,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
-using System.Windows.Threading;
+using ;
 #endif
 using AmericasLauncher.Services;
 
@@ -32,6 +32,9 @@ public partial class MainWindow
     private List<MenyooRunner> MenyooRunners() =>
     [
         new("Vodka", () => { var p = RuntimeVodkaProfile(); return p == null ? null : VodkaOutputDir(p); }, "vodka.exe"),
+        new("Vodka-RDNA", () => { var p = RuntimeRdnaProfile(); return p == null ? null : VodkaOutputDir(p); }, "vodka.exe"),
+        new("Project-Kovak", () => { var p = RuntimeKovakProfile(); return p == null ? null : VodkaOutputDir(p); }, "kovak.exe"),
+        new("VIctory - Bogdy", () => BogdyPackage.Root, "victory-amd.exe"),
         new("Larpcity (Community)", () => CnfCommunityFolder is { Length: > 0 } f ? Path.Combine(f, "bin") : null, "larp.exe"),
         new("Larp-AMD", () => CnfAmdFolder is { Length: > 0 } f ? Path.Combine(f, "bin") : null, "larp.exe"),
         new("Original CNF", () => CnfOriginalFolder is { Length: > 0 } f ? Path.Combine(f, "bin") : null, "larp.exe"),
@@ -55,9 +58,12 @@ public partial class MainWindow
     }
 
     /// <summary>Asks which runner to use. Null when cancelled or when no runner qualifies (the user is told why).</summary>
-    private (MenyooRunner Runner, string Dir)? MenyooAskRunner(string title, Func<MenyooRunner, string, bool> usable, string noneText)
+    private (MenyooRunner Runner, string Dir)? MenyooAskRunner(string title, Func<MenyooRunner, string, bool> usable, string noneText) =>
+        AskRunnerFromRows(title, "Which runner is Menyoo for?", MenyooWhere(usable), noneText);
+
+    private (MenyooRunner Runner, string Dir)? AskRunnerFromRows(string title, string prompt,
+        List<(MenyooRunner Runner, string Dir)> rows, string noneText)
     {
-        var rows = MenyooWhere(usable);
         if (rows.Count == 0)
         {
             LocBox.Show(noneText, title, MessageBoxButton.OK, MessageBoxImage.Information);
@@ -82,7 +88,7 @@ public partial class MainWindow
             if (idx >= 0) chosen = rows[idx];
             win.Close();
         };
-        var body = new List<UIElement> { Txt("Which runner is Menyoo for?", 14, "Text.Heading") };
+        var body = new List<UIElement> { Txt(prompt, 14, "Text.Heading") };
         body.AddRange(radios);
         win.Content = DialogLayout(body, ok, cancel);
         win.ShowDialog();
@@ -233,19 +239,22 @@ public partial class MainWindow
             catch (IOException) { box.Text = header; }   // the transcript is created a moment after the console starts
         }
 
+        // Closing the window doesn't end the job: the console keeps running, so keep watching it until it exits.
+        var closed = false;
         var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
         timer.Tick += (_, _) =>
         {
-            Refresh();
+            if (!closed) Refresh();
             if (!proc.HasExited) return;
             timer.Stop();
+            if (closed) { MenyooFinished(proc); return; }
             Refresh();
             box.Text += $"\r\n[Launcher] The Menyoo window was closed (exit code {SafeExitCode(proc)}).\r\n";
             box.CaretIndex = box.Text?.Length ?? 0;
             MenyooFinished(proc);
             win.Close();
         };
-        win.Closed += (_, _) => timer.Stop();
+        win.Closed += (_, _) => closed = true;
         Refresh();
         timer.Start();
         win.Show();

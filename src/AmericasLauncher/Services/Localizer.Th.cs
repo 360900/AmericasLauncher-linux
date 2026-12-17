@@ -553,7 +553,7 @@ Custom Runner ||| Runner แบบกำหนดเอง
 Auto Update failed: ||| อัปเดตอัตโนมัติไม่สำเร็จ:
 Could not check for updates: ||| ไม่สามารถตรวจสอบอัปเดต:
 Failed to load: ||| โหลดไม่สำเร็จ:
-Install failed: ||| ติดตั้งไม่สำเร็จ:
+Install failed:  ||| ติดตั้งไม่สำเร็จ: 
 Loaded from ||| โหลดจาก
 Update failed: ||| อัปเดตไม่สำเร็จ:
 Custom Runner 1 ||| Runner แบบกำหนดเอง 1
@@ -582,7 +582,7 @@ AMD ||| AMD
 •  Darner ||| •  Darner
 •  Foxhound ||| •  Foxhound
 •  ReVIctory ||| •  ReVIctory
-Auto Mod Installer ||| ติดตั้งม็อดอัตโนมัติ
+Mods Installer ||| ติดตั้งม็อด
 ViceX-Darner ||| ViceX-Darner
 GitHub ||| GitHub
 Clear all mods ||| ล้างม็อดทั้งหมด
@@ -1021,7 +1021,7 @@ Highest texture quality of weapons. Takes effect at once. ||| คุณภาพ
 Imposter quality ||| คุณภาพ Imposter
 Input: {0} ||| อินพุต: {0}
 Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install ดาวน์โหลดเวอร์ชัน nvidia-FULL หรือ amd-FULL จาก github.com/larpcity/larp แล้วรัน configure.cmd ในล็อกด้านล่าง Play รัน series-s.cmd หรือ series-x.cmd
-Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install ดาวน์โหลดเวอร์ชัน zip จาก github.com/iceboerg00/larp-amd แล้วรัน configure.cmd ในล็อกด้านล่าง Play รัน series-s.cmd หรือ series-x.cmd
+Install downloads the zip release from git.gtahub.st/github/iceboerg00--larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| Install ดาวน์โหลดเวอร์ชัน zip จาก git.gtahub.st/github/iceboerg00--larp-amd แล้วรัน configure.cmd ในล็อกด้านล่าง Play รัน series-s.cmd หรือ series-x.cmd
 Installed for: {0} ||| ติดตั้งสำหรับ: {0}
 Installed: {0} (up to date). ||| ติดตั้งแล้ว: {0} (เป็นเวอร์ชันล่าสุด)
 Installed: {0}. Update available: {1}. ||| ติดตั้งแล้ว: {0} มีอัปเดตใหม่: {1}
@@ -1305,6 +1305,40 @@ Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The tit
 Install failed:  ||| การติดตั้งล้มเหลว: 
 Launch Options ||| ตัวเลือกการเปิดเกม
 Move folder ||| ย้ายโฟลเดอร์
+Shared saves ||| เซฟที่ใช้ร่วมกัน
+Share progress across runners and keep each runner’s original saves. ||| ใช้ความคืบหน้าร่วมกันระหว่างตัวรันและเก็บเซฟเดิมของแต่ละตัวรันไว้
+Sharing with {0} ||| ใช้ร่วมกับ {0}
+Shared progress is kept. Turn on to resume or change runners. ||| เก็บความคืบหน้าที่ใช้ร่วมกันไว้แล้ว เปิดเพื่อเล่นต่อหรือเปลี่ยนตัวรัน
+Shared save folder ||| โฟลเดอร์เซฟที่ใช้ร่วมกัน
+View saves ||| ดูเซฟ
+Choose runners ||| เลือกตัวรัน
+Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| เลือกตัวรันอย่างน้อยสองตัวสำหรับเกมเดียวกัน ระบบจะคัดลอกเซฟทั้งหมดจากตัวรันที่เลือกเป็นจุดเริ่มต้น
+Use compatible save versions. The launcher does not merge or convert saves. ||| ใช้เซฟเวอร์ชันที่เข้ากันได้ ตัวเปิดเกมจะไม่รวมหรือแปลงเซฟ
+Start here ||| เริ่มที่นี่
+Turn on ||| เปิด
+Resume shared saves ||| เล่นต่อจากเซฟที่ใช้ร่วมกัน
+Choose at least two runners. Progress made while sharing was off stays separate. ||| เลือกตัวรันอย่างน้อยสองตัว ความคืบหน้าขณะปิดการใช้เซฟร่วมกันจะเก็บแยกไว้
+Resume ||| เล่นต่อ
+No readable saves ||| ไม่มีเซฟที่อ่านได้
+Different game title. ||| เป็นคนละเกม
+Start two runners for the same game and save in at least one of them. ||| เริ่มเกมเดียวกันด้วยตัวรันสองตัว แล้วบันทึกเกมในตัวรันอย่างน้อยหนึ่งตัว
+Last saved by {0} ||| บันทึกล่าสุดด้วย {0}
+Unknown runner ||| ไม่ทราบตัวรัน
+Restore each runner’s original saves? Shared progress will stay in this folder. ||| คืนค่าเซฟเดิมของแต่ละตัวรันหรือไม่ ความคืบหน้าที่ใช้ร่วมกันจะยังอยู่ในโฟลเดอร์นี้
+Could not read shared saves. Check the folder and refresh. ||| อ่านเซฟที่ใช้ร่วมกันไม่ได้ ตรวจสอบโฟลเดอร์แล้วรีเฟรช
+Finish the interrupted move or restore before playing. ||| ดำเนินการย้ายหรือคืนค่าที่ถูกขัดจังหวะให้เสร็จก่อนเล่น
+Turn off sharing to finish restoring the original saves. ||| ปิดการใช้เซฟร่วมกันเพื่อคืนค่าเซฟเดิมให้เสร็จ
+Windows could not switch save folders for {0}. Close File Explorer tabs and apps using the save folders or their subfolders, then try again. ||| Windows เปลี่ยนโฟลเดอร์เซฟของ {0} ไม่ได้ ปิดแท็บ File Explorer และแอปที่ใช้โฟลเดอร์เซฟหรือโฟลเดอร์ย่อย แล้วลองอีกครั้ง
+Close the game and wait for save or folder operations to finish first. ||| ปิดเกมและรอให้การดำเนินการกับเซฟหรือโฟลเดอร์เสร็จสิ้นก่อน
+The selected runner folder or its shared link changed. ||| โฟลเดอร์ของตัวรันที่เลือกหรือลิงก์ไปยังเซฟที่ใช้ร่วมกันเปลี่ยนไป
+A saved original already exists. ||| มีสำเนาของเซฟเดิมอยู่แล้ว
+Shared save backups ||| ข้อมูลสำรองของเซฟที่ใช้ร่วมกัน
+Move back to the default folder ||| ย้ายกลับไปยังโฟลเดอร์เริ่มต้น
+Move shared saves to this folder? ||| ย้ายเซฟที่ใช้ร่วมกันไปยังโฟลเดอร์นี้หรือไม่
+Private saves and backup history will stay where they are. ||| เซฟส่วนตัวและประวัติการสำรองข้อมูลจะยังอยู่ที่เดิม
+Restore the shared backup from {0}? ||| คืนค่าข้อมูลสำรองที่ใช้ร่วมกันจาก {0} หรือไม่
+This replaces shared progress for every participating runner. The launcher will verify a backup first. Private saves stay unchanged. ||| การดำเนินการนี้จะแทนที่ความคืบหน้าที่ใช้ร่วมกันของตัวรันทุกตัวที่เข้าร่วม ตัวเปิดเกมจะตรวจสอบข้อมูลสำรองก่อน เซฟส่วนตัวจะไม่เปลี่ยนแปลง
+Shared saves and the best independent save each get {0} backup slots. ||| เซฟที่ใช้ร่วมกันและเซฟแยกที่ดีที่สุดมีช่องสำรองข้อมูลอย่างละ {0} ช่อง
 New ||| ใหม่
 Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| ยังไม่พบ เปิด CNF หนึ่งครั้งเพื่อให้สร้างโฟลเดอร์ data\\TITLE_ID\\saves แล้วกดรีเฟรช
 Open this runner's GitHub page in your browser. ||| เปิดหน้า GitHub ของ runner นี้ในเบราว์เซอร์ของคุณ
@@ -1443,5 +1477,216 @@ The download does not match GitHub’s SHA-256. No files were installed. ||| ค
 GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub กำลังจำกัดคำขอ โปรดลองใหม่ภายหลังหรือเปิดหน้าผู้สร้าง
 This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| ตัวรันนี้ไม่มีโฟลเดอร์ม็อดเฉพาะ โปรดตรวจสอบการตั้งค่าหรือดูคำแนะนำของผู้สร้าง
 Wait for the current operation or game to finish. ||| รอให้การทำงานปัจจุบันหรือเกมสิ้นสุดก่อน
+Adds one shortcut to Steam that opens the launcher. Steam must be closed while it is added. ||| เพิ่มทางลัด Steam หนึ่งรายการที่เปิด Launcher ต้องปิด Steam ไว้ระหว่างการเพิ่ม
+Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music and settings. VISE is removed too when no other mod uses it. ||| เพิ่มสถานีของคุณเองลงในวงล้อวิทยุ: เพลงในเครื่อง, YouTube, Plex หรือ Spotify การติดตั้งจะรันตัวติดตั้งของผู้พัฒนาสำหรับ runner ที่เลือกแต่ละตัว (ติดตั้ง VISE ด้วยหากยังไม่มี) การลบจะเก็บเพลงและการตั้งค่าของคุณไว้ VISE จะถูกลบด้วยเมื่อไม่มี mod อื่นใช้งาน
+Allow Co-Op ||| อนุญาต Co-Op
+Before you start the game, press Runtime and download the required files. ||| ก่อนเริ่มเกม กด Runtime แล้วดาวน์โหลดไฟล์ที่จำเป็น
+Direct3D Agility SDK is missing. Download it in Runtime to enable Play. ||| ไม่พบ Direct3D Agility SDK ดาวน์โหลดได้ใน Runtime เพื่อเปิดใช้ Play
+Download a ready-made build from the repository's GitHub releases. Nothing is built. ||| ดาวน์โหลดบิลด์สำเร็จรูปจาก GitHub releases ของ repository ไม่มีการคอมไพล์ใดๆ
+Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe. ||| ดาวน์โหลดไฟล์ runtime (DLSS, Streamline, FSR, ...) ไปไว้ข้าง vodka.exe
+Download the runtime files MiniXS uses, into its folder. ||| ดาวน์โหลดไฟล์ runtime ที่ MiniXS ใช้ ลงในโฟลเดอร์ของมัน
+Downloads the newest release and runs its installer. ||| ดาวน์โหลด release ล่าสุดและรันตัวติดตั้งของมัน
+Downloads the newest stable MiniXS.exe. ||| ดาวน์โหลด MiniXS.exe เวอร์ชันเสถียรล่าสุด
+Drop a runner folder to use it ||| ลากโฟลเดอร์ runner มาวางเพื่อใช้งาน
+For Darner, enable mods when asked during install. You can also change Load mods under Game Settings → Other settings → Tools. Restart the game, then press F8. ||| สำหรับ Darner ให้เปิดใช้ mods เมื่อถูกถามระหว่างการติดตั้ง คุณยังเปลี่ยน Load mods ได้ที่ การตั้งค่าเกม → การตั้งค่าอื่นๆ → Tools เริ่มเกมใหม่แล้วกด F8
+Found automatically: %LOCALAPPDATA%\larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| พบอัตโนมัติ: %LOCALAPPDATA%\larp\data\<TITLE_ID>\saves ค่า title ID ต่างกันในแต่ละคอมพิวเตอร์ Launcher จึงค้นหาให้อัตโนมัติ ไม่สามารถเปลี่ยนโฟลเดอร์นี้ที่นี่ได้
+Game settings: to change the game's settings, press F10 in the game. ||| การตั้งค่าเกม: หากต้องการเปลี่ยนการตั้งค่าของเกม กด F10 ในเกม
+Gameplay mod for VIctory, darner and the larp runners. Install asks which runner it is for. ||| mod เกมเพลย์สำหรับ VIctory, darner และ runner ของ larp การติดตั้งจะถามว่าใช้กับ runner ตัวใด
+Install Stable ||| ติดตั้งเวอร์ชันเสถียร
+Install latest release ||| ติดตั้ง release ล่าสุด
+Keyboard and mouse controls for Vodka, through the release's own installer. Install downloads the newest release and checks it. ||| การควบคุมด้วยคีย์บอร์ดและเมาส์สำหรับ Vodka ผ่านตัวติดตั้งของ release นั้นเอง การติดตั้งจะดาวน์โหลด release ล่าสุดและตรวจสอบ
+More runners will be added in the future. ||| จะมี runner เพิ่มเติมในอนาคต
+Music folder ||| โฟลเดอร์เพลง
+New Mods ||| Mod ใหม่
+Nothing is copied, moved or downloaded. ||| ไม่มีการคัดลอก ย้าย หรือดาวน์โหลดสิ่งใด
+Open the LarpCity error guide ||| เปิดคู่มือข้อผิดพลาดของ LarpCity
+Pick any release, pre-releases included. ||| เลือก release ใดก็ได้ รวมถึง pre-release
+Remove truekeys from Vodka ||| ลบ truekeys ออกจาก Vodka
+Steam shows this name for the Americas Launcher shortcut. Click Add your runner to steam again after changing it. ||| Steam จะแสดงชื่อนี้สำหรับทางลัดของ Americas Launcher หลังจากเปลี่ยนแล้ว ให้กดปุ่มเพิ่ม runner ของคุณไปยัง Steam อีกครั้ง
+The commit of the latest GitHub release (recommended). ||| commit ของ GitHub release ล่าสุด (แนะนำ)
+The newest release with a Windows zip or exe. ||| release ล่าสุดที่มีไฟล์ zip หรือ exe สำหรับ Windows
+Unlock notifications, a progress list and the 100% checklist. Installs Achievements.dll into the runners you choose: Vodka, Community CNF-Larp, Larp-AMD and MiniXS. Press F11 in the game to see the list. ||| เปิดการแจ้งเตือนความสำเร็จ รายการความคืบหน้า และเช็กลิสต์ 100% ติดตั้ง Achievements.dll ลงใน runner ที่คุณเลือก ได้แก่ Vodka, Community CNF-Larp, Larp-AMD และ MiniXS กด F11 ในเกมเพื่อดูรายการ
+custom3 ||| custom3
+dlaa ||| dlaa
+dlss ||| dlss
+fsr ||| fsr
+fsr4 ||| fsr4
+gimzzy ||| gimzzy
+https://buymeacoffee.com/americaslauncher ||| https://buymeacoffee.com/americaslauncher
+https://git.gtahub.st/recklessfish/CNF-Larp/ ||| https://git.gtahub.st/recklessfish/CNF-Larp/
+minixs ||| minixs
+new:game ||| new:game
+new:gimzzy ||| new:gimzzy
+new:larp ||| new:larp
+new:launch ||| new:launch
+new:mods ||| new:mods
+new:runtime ||| new:runtime
+new:savebackup ||| new:savebackup
+new:vodka ||| new:vodka
+original ||| ต้นฉบับ
+portwatch-vi.xyz ||| portwatch-vi.xyz
+runnerNew ||| runnerNew
+series-s ||| series-s
+series-x ||| series-x
+ultraperformance ||| ultraperformance
+vodka ||| vodka
+zh-Hans ||| zh-Hans
+zh-Hant ||| zh-Hant
+Changes are saved at once. The game reads most of them while it runs. ||| การเปลี่ยนแปลงจะถูกบันทึกทันที เกมอ่านค่าส่วนใหญ่ขณะที่กำลังทำงาน
+Choose a SumoNoir Achievements version to download: ||| เลือกเวอร์ชัน SumoNoir Achievements ที่จะดาวน์โหลด:
+Choose a Vise Mod + Custom Radio version to download: ||| เลือกเวอร์ชัน Vise Mod + Custom Radio ที่จะดาวน์โหลด:
+Choose the folder that has {0} ||| เลือกโฟลเดอร์ที่มี {0}
+Choose the parent folder of Vodka's data, cache or mods folder. ||| เลือกโฟลเดอร์แม่ของโฟลเดอร์ data, cache หรือ mods ของ Vodka
+Close Steam first, then try again. Steam rewrites its shortcut file while it runs, so the change would be lost. ||| ปิด Steam ก่อนแล้วลองใหม่ Steam จะเขียนไฟล์ทางลัดใหม่ขณะที่ทำงาน ทำให้การเปลี่ยนแปลงจะหายไป
+Close the game first, then install or remove truekeys. ||| ปิดเกมก่อน แล้วจึงติดตั้งหรือลบ truekeys
+Close the game first. A save cannot be restored while a game is running. ||| ปิดเกมก่อน ไม่สามารถกู้คืนเซฟได้ขณะที่เกมกำลังทำงาน
+Continue? ||| ดำเนินการต่อ?
+Contributions ||| ผู้มีส่วนร่วม
+Cool Start ||| Cool Start
+Cool Start finished. Your save exports, data, mods and custom folders were kept. ||| Cool Start เสร็จสิ้น ไฟล์ส่งออกเซฟ ข้อมูล โฟลเดอร์ mods และโฟลเดอร์ที่กำหนดเองของคุณยังคงอยู่
+Could not download Kerosene:  ||| ไม่สามารถดาวน์โหลด Kerosene ได้: 
+Could not download Menyoo DX12:  ||| ไม่สามารถดาวน์โหลด Menyoo DX12 ได้: 
+Could not download Vise Mod + Custom Radio:  ||| ไม่สามารถดาวน์โหลด Vise Mod + Custom Radio ได้: 
+Could not get the Vise Mod + Custom Radio installer to remove it:  ||| ไม่สามารถดึงตัวติดตั้ง Vise Mod + Custom Radio เพื่อลบได้: 
+Could not install SumoNoir Achievements:  ||| ไม่สามารถติดตั้ง SumoNoir Achievements ได้: 
+Could not move the MiniXS folder:  ||| ไม่สามารถย้ายโฟลเดอร์ MiniXS ได้: 
+Could not move the Vodka folder:  ||| ไม่สามารถย้ายโฟลเดอร์ Vodka ได้: 
+Could not open the music folder:  ||| ไม่สามารถเปิดโฟลเดอร์เพลงได้: 
+Could not open truekeys.ini:  ||| ไม่สามารถเปิด truekeys.ini ได้: 
+Could not read the SumoNoir Achievements release page:  ||| ไม่สามารถอ่านหน้า release ของ SumoNoir Achievements ได้: 
+Could not read the SumoNoir Achievements releases:  ||| ไม่สามารถอ่าน release ของ SumoNoir Achievements ได้: 
+Could not read the Vise Mod + Custom Radio release page:  ||| ไม่สามารถอ่านหน้า release ของ Vise Mod + Custom Radio ได้: 
+Could not read the Vise Mod + Custom Radio releases:  ||| ไม่สามารถอ่าน release ของ Vise Mod + Custom Radio ได้: 
+Could not start the Kerosene script:  ||| ไม่สามารถเริ่มสคริปต์ Kerosene ได้: 
+Could not start the Menyoo installer:  ||| ไม่สามารถเริ่มตัวติดตั้ง Menyoo ได้: 
+Could not start the Vise Mod + Custom Radio installer:  ||| ไม่สามารถเริ่มตัวติดตั้ง Vise Mod + Custom Radio ได้: 
+Delete Achievements.dll from:  ||| ลบ Achievements.dll จาก: 
+Download the runtime files that Vodka uses. "Download all" puts every file next to vodka.exe. ||| ดาวน์โหลดไฟล์ runtime ที่ Vodka ใช้ "ดาวน์โหลดทั้งหมด" จะวางทุกไฟล์ไว้ข้าง vodka.exe
+Enable mods for Darner? Darner will load every DLL in its mods folder the next time it starts. ||| เปิดใช้ mods สำหรับ Darner ไหม Darner จะโหลดทุกไฟล์ DLL ในโฟลเดอร์ mods ตอนเริ่มครั้งถัดไป
+Install Achievements.dll into: ||| ติดตั้ง Achievements.dll ลงใน:
+Install an older SumoNoir Achievements ||| ติดตั้ง SumoNoir Achievements เวอร์ชันเก่า
+Install an older Vise Mod + Custom Radio ||| ติดตั้ง Vise Mod + Custom Radio เวอร์ชันเก่า
+Install into the plugins folder of: ||| ติดตั้งลงในโฟลเดอร์ plugins ของ:
+Installs on this PC ||| ติดตั้งบนพีซีเครื่องนี้
+Kerosene is not installed for any runner. ||| ยังไม่ได้ติดตั้ง Kerosene ให้กับ runner ใดเลย
+Larp build (not recognised) ||| บิลด์ Larp (ไม่รู้จัก)
+LarpCity ·  ||| LarpCity · 
+Move Vodka folder ||| ย้ายโฟลเดอร์ Vodka
+No SumoNoir Achievements release with an Achievements.dll was found. ||| ไม่พบ release ของ SumoNoir Achievements ที่มี Achievements.dll
+No Vise Mod + Custom Radio release with  ||| ไม่พบ release ของ Vise Mod + Custom Radio ที่มี 
+No default builds or caches to remove. Custom folders are kept. ||| ไม่มีบิลด์เริ่มต้นหรือแคชให้ลบ โฟลเดอร์ที่กำหนดเองจะถูกเก็บไว้
+No larp or Vodka runner with its game exe was found. Set the runner's folder first (under its Play button). ||| ไม่พบ runner ของ larp หรือ Vodka ที่มีไฟล์ exe ของเกม ตั้งค่าโฟลเดอร์ของ runner ก่อน (ใต้ปุ่ม Play ของ runner นั้น)
+No releases with a Windows zip or exe were found. ||| ไม่พบ release ที่มีไฟล์ zip หรือ exe สำหรับ Windows
+No runner has a saves folder yet. Start a runner once so its saves folder (data\TITLE_ID\saves) is created. ||| ยังไม่มี runner ใดที่มีโฟลเดอร์ saves เริ่ม runner หนึ่งครั้งเพื่อให้สร้างโฟลเดอร์ saves (data\TITLE_ID\saves)
+No runner was found in that folder. Drop the folder that holds the runner's .exe. ||| ไม่พบ runner ในโฟลเดอร์นั้น ลากโฟลเดอร์ที่มีไฟล์ .exe ของ runner มาวาง
+No runner with its game exe was found. Install the runner first, then try again. ||| ไม่พบ runner ที่มีไฟล์ exe ของเกม ติดตั้ง runner ก่อนแล้วลองใหม่
+No runner with its game exe was found. Set the runner's folder first (under its Play button). ||| ไม่พบ runner ที่มีไฟล์ exe ของเกม ตั้งค่าโฟลเดอร์ของ runner ก่อน (ใต้ปุ่ม Play ของ runner นั้น)
+No saves were found in that folder. Choose a saves folder, the data folder that holds TITLE_ID\saves, or the runner folder that holds data. ||| ไม่พบเซฟในโฟลเดอร์นั้น เลือกโฟลเดอร์ saves โฟลเดอร์ data ที่มี TITLE_ID\saves หรือโฟลเดอร์ runner ที่มีโฟลเดอร์ data
+Nothing found. Drag the runner's folder onto the launcher instead. ||| ไม่พบอะไร ลากโฟลเดอร์ของ runner มาวางที่ Launcher แทน
+Pick a place outside the Vodka folder. ||| เลือกตำแหน่งที่อยู่นอกโฟลเดอร์ Vodka
+Portable mode needs a writable folder. Move the launcher to a folder you can write to. ||| โหมดพกพาต้องใช้โฟลเดอร์ที่เขียนข้อมูลได้ ย้าย Launcher ไปยังโฟลเดอร์ที่คุณเขียนข้อมูลได้
+Remove truekeys from the game folder? Its truekeys.ini (your key bindings) is deleted too. Copy that file first if you want to keep it. ||| ลบ truekeys ออกจากโฟลเดอร์เกมไหม truekeys.ini (การกำหนดปุ่มของคุณ) จะถูกลบไปด้วย หากต้องการเก็บไว้ ให้คัดลอกไฟล์นั้นก่อน
+Restore this save into  ||| กู้คืนเซฟนี้ไปยัง 
+Search finished. ||| การค้นหาเสร็จสิ้น
+Set the game first (its folder and game.exe). truekeys goes into the game's folder. ||| ตั้งค่าเกมก่อน (โฟลเดอร์และ game.exe) truekeys จะถูกวางไว้ในโฟลเดอร์ของเกม
+Several runners use this folder. Check the folder shown under each runner's Play button before deleting it. ||| มีหลาย runner ใช้โฟลเดอร์นี้ ตรวจสอบโฟลเดอร์ที่แสดงใต้ปุ่ม Play ของแต่ละ runner ก่อนลบ
+Something went wrong. The launcher stays open; restart it if it does not behave as expected. The details are also in crash.log. ||| เกิดข้อผิดพลาดบางอย่าง Launcher จะยังเปิดอยู่ หากทำงานไม่ถูกต้องให้เริ่มใหม่ รายละเอียดยังอยู่ใน crash.log ด้วย
+That folder is gone. ||| ไม่พบโฟลเดอร์นั้นแล้ว
+The Vodka folder was moved to:  ||| ย้ายโฟลเดอร์ Vodka ไปยัง: 
+The current save there is backed up first, then replaced. The replaced folder is also kept as saves.replaced until the next restore or install. ||| เซฟปัจจุบันที่นั่นจะถูกสำรองไว้ก่อน แล้วจึงแทนที่ โฟลเดอร์ที่ถูกแทนที่จะถูกเก็บไว้เป็น saves.replaced จนกว่าจะมีการกู้คืนหรือติดตั้งครั้งถัดไป
+The game has not created its settings file yet. Start the game once (Launch Game), then open Game Settings again. ||| เกมยังไม่ได้สร้างไฟล์การตั้งค่า เริ่มเกมหนึ่งครั้ง (Launch Game) แล้วเปิด Game Settings อีกครั้ง
+The game is in more than one folder. Choose the one to play; you can change it in Settings. ||| เกมอยู่ในมากกว่าหนึ่งโฟลเดอร์ เลือกโฟลเดอร์ที่จะเล่น คุณเปลี่ยนได้ในการตั้งค่า
+The game was not found. Choose the Game Folder and Game Executable yourself. ||| ไม่พบเกม เลือกโฟลเดอร์เกมและไฟล์ที่รันได้ของเกมด้วยตนเอง
+The launcher does not know this build. Choose the page that should run it. Install or Update on that page would replace its files, and the launcher asks before it does. ||| Launcher ไม่รู้จักบิลด์นี้ เลือกหน้าที่ควรใช้รันบิลด์นี้ การกด Install หรือ Update ในหน้านั้นจะแทนที่ไฟล์ และ Launcher จะถามก่อนดำเนินการ
+The minixs folder in that location is not empty. Pick another folder. ||| โฟลเดอร์ minixs ในตำแหน่งนั้นไม่ว่างเปล่า เลือกโฟลเดอร์อื่น
+The save folder is gone. Start Vodka once, then press Refresh. ||| ไม่พบโฟลเดอร์ saves แล้ว เริ่ม Vodka หนึ่งครั้ง แล้วกดรีเฟรช
+The save folder is gone. Start a Victory based runner once, then press Refresh. ||| ไม่พบโฟลเดอร์ saves แล้ว เริ่ม runner ที่อิงจาก Victory หนึ่งครั้ง แล้วกดรีเฟรช
+The save folder is gone. Start the runner once, then press Refresh. ||| ไม่พบโฟลเดอร์ saves แล้ว เริ่ม runner หนึ่งครั้ง แล้วกดรีเฟรช
+The setup was not completed: configure did not finish. Check the log, then choose this CNF version in Quick Play again to run configure again. ||| การตั้งค่าไม่เสร็จสมบูรณ์: configure ไม่ได้ทำงานจนเสร็จ ตรวจสอบ log แล้วเลือกเวอร์ชัน CNF นี้ใน Quick Play อีกครั้งเพื่อรัน configure ใหม่
+This backup is locked. ||| สำรองข้อมูลนี้ถูกล็อก
+This replaces the runner files in a folder you chose yourself: ||| การดำเนินการนี้จะแทนที่ไฟล์ runner ในโฟลเดอร์ที่คุณเลือกเอง:
+This runs the program below with nvprofile. It changes the NVIDIA driver profile for vodka.exe and any other applications sharing it. The setting stays after uninstalling Vodka. ||| การดำเนินการนี้จะรันโปรแกรมด้านล่างด้วย nvprofile โดยจะเปลี่ยนโปรไฟล์ไดรเวอร์ NVIDIA สำหรับ vodka.exe และแอปพลิเคชันอื่นที่ใช้ร่วมกัน การตั้งค่านี้จะคงอยู่แม้ถอนการติดตั้ง Vodka แล้ว
+This truekeys release has no SHA-256 list, so its download cannot be checked. Install it anyway? ||| release ของ truekeys นี้ไม่มีรายการ SHA-256 จึงตรวจสอบการดาวน์โหลดไม่ได้ ยังจะติดตั้งต่อไหม?
+This victory.exe does not say which runner it is. Choose the runner that should use it. ||| victory.exe นี้ไม่ได้ระบุว่าเป็น runner ตัวใด เลือก runner ที่ควรใช้งานไฟล์นี้
+To add a CNF folder you downloaded yourself, click Choose folder under the Play button, or drop the folder onto the launcher. ||| หากต้องการเพิ่มโฟลเดอร์ CNF ที่คุณดาวน์โหลดเอง ให้กด Choose folder ใต้ปุ่ม Play หรือลากโฟลเดอร์มาวางที่ Launcher
+Use this folder for {0}? ||| ใช้โฟลเดอร์นี้สำหรับ {0} ไหม?
+VISE was not removed, because its installer could not be downloaded:  ||| ไม่ได้ลบ VISE เนื่องจากไม่สามารถดาวน์โหลดตัวติดตั้งได้: 
+VIctory build (not recognised) ||| บิลด์ VIctory (ไม่รู้จัก)
+Vodka now uses  ||| Vodka ตอนนี้ใช้ 
+Wait for the current operation or game to finish before changing a Custom Runner. ||| รอให้การดำเนินการปัจจุบันหรือเกมเสร็จก่อน แล้วจึงเปลี่ยน Custom Runner
+Wait for the current operation or game to finish before changing the folder. ||| รอให้การดำเนินการปัจจุบันหรือเกมเสร็จก่อน แล้วจึงเปลี่ยนโฟลเดอร์
+Wait for the current operation or game to finish before deleting files. ||| รอให้การดำเนินการปัจจุบันหรือเกมเสร็จก่อน แล้วจึงลบไฟล์
+Wait for the current operation or game to finish before resetting storage. ||| รอให้การดำเนินการปัจจุบันหรือเกมเสร็จก่อน แล้วจึงรีเซ็ตพื้นที่จัดเก็บ
+Which CNF version should Quick Play use? ||| Quick Play ควรใช้เวอร์ชัน CNF ใด?
+Which copy of the game? ||| เกมชุดไหน?
+Which runner is Kerosene for? ||| Kerosene ใช้กับ runner ตัวใด?
+Which runner is Menyoo for? ||| Menyoo ใช้กับ runner ตัวใด?
+Which runner is this? ||| นี่คือ runner ตัวใด?
+You can change it in Settings. ||| คุณสามารถเปลี่ยนได้ในการตั้งค่า
+You have ||| คุณมี
+Your game was found and selected: ||| พบเกมของคุณและเลือกแล้ว:
+is ready to install ||| พร้อมติดตั้งแล้ว
+truekeys is not installed in the game folder yet. ||| ยังไม่ได้ติดตั้ง truekeys ในโฟลเดอร์เกม
+{0} is not in that folder. Pick the folder that holds its .exe. ||| ไม่พบ {0} ในโฟลเดอร์นั้น เลือกโฟลเดอร์ที่มีไฟล์ .exe ของมัน
+Select your language ||| เลือกภาษาของคุณ
+Welcome to Americas Launcher. This launcher automatically sets up, updates, builds, and launches Xbox Series X|S (GDK) compatibility layers. This project is intended only for games you legally own, unpacked on your own PC. Americas Launcher does not include, download, or distribute games, keys, or console SDK files. ||| ยินดีต้อนรับสู่ Americas Launcher ตัวเรียกใช้นี้จะตั้งค่า อัปเดต คอมไพล์ และเปิดใช้ชั้นความเข้ากันได้ของ Xbox Series X|S (GDK) โดยอัตโนมัติ โปรเจกต์นี้มีไว้สำหรับเกมที่คุณเป็นเจ้าของอย่างถูกกฎหมายและแตกไฟล์บนพีซีของคุณเองเท่านั้น Americas Launcher ไม่ได้รวม ดาวน์โหลด หรือแจกจ่ายเกม คีย์ หรือไฟล์ SDK ของคอนโซล
+Lets Start: ||| มาเริ่มกันเลย:
+Select Game folder and exe: ||| เลือกโฟลเดอร์เกมและไฟล์ exe:
+We recommend selecting the game folder and exe. ||| แนะนำให้เลือกโฟลเดอร์เกมและไฟล์ exe
+The game exe must be directly inside the game folder. If it is not, first move the game exe into the game folder. ||| ไฟล์ exe ของเกมต้องอยู่ในโฟลเดอร์เกมโดยตรง หากไม่ได้อยู่ ให้ย้ายไฟล์ exe ของเกมไปไว้ในโฟลเดอร์เกมก่อน
+Let's begin ||| มาเริ่มกันเลย
+Welcome to ||| ยินดีต้อนรับสู่
+Press Play to start the game with your runner. If you skipped the runner, press Start setup here first. ||| กด เล่น เพื่อเริ่มเกมด้วยรันเนอร์ของคุณ หากคุณข้ามรันเนอร์ไป ให้กด เริ่มตั้งค่า ที่นี่ก่อน
+Install, update and start the other runners. ||| ติดตั้ง อัปเดต และเปิดรันเนอร์อื่น ๆ
+Add mods to your runners and open their mod folders. ||| เพิ่มม็อดให้รันเนอร์ของคุณและเปิดโฟลเดอร์ม็อด
+Change the game folder, the exe, the language and more. ||| เปลี่ยนโฟลเดอร์เกม ไฟล์ exe ภาษา และอื่น ๆ
+You can choose them on the first page of this setup. ||| คุณเลือกได้ที่หน้าแรกของการตั้งค่านี้
+Set folder and exe ||| โฟลเดอร์และ exe
+How to use ||| วิธีใช้งาน
+empty ||| ว่าง
+Back ||| ย้อนกลับ
+Skip ||| ข้าม
+Finish ||| เสร็จสิ้น
+Welcome ||| ยินดีต้อนรับ
+to ||| สู่
+Setup your Runner ||| ตั้งค่า runner ของคุณ
+Xbox console ||| คอนโซล Xbox
+Resolution ||| ความละเอียด
+Installing ||| กำลังติดตั้ง
+Install Done ||| ติดตั้งเสร็จแล้ว
+Building ||| กำลังบิลด์
+Build Done ||| บิลด์เสร็จแล้ว
+The install did not finish. Check the log. ||| การติดตั้งยังไม่เสร็จ ตรวจสอบบันทึก
+The build did not finish. Check the log. ||| การบิลด์ยังไม่เสร็จ ตรวจสอบบันทึก
+Building can take 5 to 10 minutes. Please wait. ||| การบิลด์อาจใช้เวลา 5 ถึง 10 นาที โปรดรอ
+MiniXS installs its latest stable release. Nothing needs to be built. ||| MiniXS ติดตั้งเวอร์ชันเสถียรล่าสุด ไม่ต้องบิลด์อะไรเพิ่ม
+Click one of the runners below to set up your runner, or click Other runners to install other runners. ||| คลิกที่ runner ด้านล่างเพื่อตั้งค่า runner ของคุณ หรือคลิก runner อื่น เพื่อติดตั้ง runner อื่น
+Other runners ||| runner อื่น
+Some files in this runner's source were changed on this PC, and the update changes them too: ||| ไฟล์บางไฟล์ในซอร์สของรันเนอร์นี้ถูกแก้ไขบนพีซีเครื่องนี้ และการอัปเดตก็เปลี่ยนไฟล์เหล่านี้ด้วย:
+Replace them with the new version? A copy of your files is saved first. ||| แทนที่ด้วยเวอร์ชันใหม่หรือไม่ ระบบจะบันทึกสำเนาไฟล์ของคุณไว้ก่อน
+Uninstall ||| ถอนการติดตั้ง
+Uninstall this recomp from your device. ||| ถอนการติดตั้ง recomp นี้จากอุปกรณ์ของคุณ
+Uninstall Darner from your device. ||| ถอนการติดตั้ง Darner จากอุปกรณ์ของคุณ
+Uninstall this CNF runner from your device. ||| ถอนการติดตั้งรันเนอร์ CNF นี้จากอุปกรณ์ของคุณ
+Delete FoxHound's installed files? ||| ลบไฟล์ที่ติดตั้งไว้ของ FoxHound หรือไม่
+The launcher did not download this copy, so it does not delete it. ||| ตัวเรียกใช้ไม่ได้ดาวน์โหลดสำเนานี้ จึงไม่ลบ
+VarIable Weather Everywhere ||| VarIable Weather Everywhere
+SixM ||| SixM
+More varied weather ||| สภาพอากาศที่หลากหลายขึ้น
+When this mod runs, Vodka's own Weather fix setting is turned off. ||| เมื่อมอดนี้ทำงาน การตั้งค่า Weather fix ของ Vodka จะถูกปิด
+Weather Settings ||| การตั้งค่าสภาพอากาศ
+Opens VarIableWeather.ini in the mods folder. ||| เปิด VarIableWeather.ini ในโฟลเดอร์มอด
+Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| สภาพอากาศมาเป็นช่วง: เริ่มด้วยสภาพอากาศของเกม แล้วตามด้วยสภาพอากาศไม่แน่นอนที่มีเมฆ ฝน ฟ้าร้อง และพายุ การติดตั้งจะถามว่าใช้กับรันเนอร์ใด การตั้งค่าสภาพอากาศแก้ไข VarIableWeather.ini (ความยาวของช่วง ความแปรปรวน เฮอริเคน)
+Press F8 in the game to open the SixM menu. Choose a server to join and play together. ||| กด F8 ในเกมเพื่อเปิดเมนู SixM เลือกเซิร์ฟเวอร์เพื่อเล่นด้วยกัน
+Host server ||| โฮสต์เซิร์ฟเวอร์
+Opens the hosting guide. ||| เปิดคู่มือการโฮสต์
+Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| มัลติเพลเยอร์สำหรับ Larp: เห็นกัน ขับ สู้ และคุยด้วยกัน การติดตั้งจะถามว่าใช้กับรันเนอร์ใด โฮสต์เซิร์ฟเวอร์อธิบายวิธีเปิดเซิร์ฟเวอร์
+Vodka-RDNA ||| Vodka-RDNA
+Vodka - AMD Radeon ||| Vodka - AMD Radeon
+Theme ||| ธีม
+Dark ||| มืด
+Light ||| สว่าง
+System ||| ตามระบบ
+Off by default. Turn it on to share one save folder between runners of the same game. Each runner keeps its own settings. ||| ปิดไว้เป็นค่าเริ่มต้น เปิดเพื่อใช้โฟลเดอร์เซฟร่วมกันระหว่างรันเนอร์ของเกมเดียวกัน แต่ละรันเนอร์ยังคงการตั้งค่าของตัวเอง
 """;
 }

@@ -90,15 +90,7 @@
             </Grid.RowDefinitions>
 
             <!-- Flag accent, as under the launcher's title bar -->
-            <Border Grid.Row="0">
-                <Border.Background>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                        <GradientStop Color="{StaticResource Color.StripeRed}" Offset="0.0"/>
-                        <GradientStop Color="{StaticResource Color.StripeWhite}" Offset="0.5"/>
-                        <GradientStop Color="{StaticResource Color.StripeBlue}" Offset="1.0"/>
-                    </LinearGradientBrush>
-                </Border.Background>
-            </Border>
+            <Border Grid.Row="0" Background="{DynamicResource Surface.TopStripe}"/>
 
             <!-- Title bar (drag to move) -->
             <Border Grid.Row="1" Background="{DynamicResource Surface.Sidebar}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="0,0,0,1" MouseLeftButtonDown="Title_MouseLeftButtonDown">

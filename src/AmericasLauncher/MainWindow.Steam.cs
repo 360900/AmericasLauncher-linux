@@ -41,6 +41,12 @@ public partial class MainWindow
         }
 
         var exe = SteamExe();
+        if (string.IsNullOrWhiteSpace(exe))
+        {
+            LocBox.Show("Could not determine the launcher executable path.",
+                "Add to Steam", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
         var dir = Path.GetDirectoryName(exe) ?? "";
         var name = SteamShortcutName();
         // No launch options: the launcher opens as usual, and the runner is picked or started inside it.
@@ -51,7 +57,7 @@ public partial class MainWindow
         if (result.Updated > 0) lines.Add($"Updated \"{name}\" in {result.Updated} Steam account(s).");
         if (result.Added == 0 && result.Updated == 0 && result.Errors.Count == 0) lines.Add("No Steam account folder was found.");
         lines.AddRange(result.Errors);
-        lines.Add("Start Steam again to see it in your library.");
+        if (result.Added > 0 || result.Updated > 0) lines.Add("Start Steam again to see it in your library.");
         MessageBox.Show(string.Join(Environment.NewLine, lines), "Add to Steam",
             MessageBoxButton.OK, result.Errors.Count > 0 ? MessageBoxImage.Warning : MessageBoxImage.Information);
     }

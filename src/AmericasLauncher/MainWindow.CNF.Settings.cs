@@ -48,6 +48,8 @@ public partial class MainWindow
         CnfRunnerSettings.Items.Clear();
         CnfRunnerSettings.Visibility = Visibility.Collapsed;
         CnfOtherExpander.Visibility = Visibility.Collapsed;
+        CnfLaunchPanel.Children.Clear();
+        CnfLaunchExpander.Visibility = Visibility.Collapsed;
         try
         {
             var title = CnfTitleFolder();
@@ -66,6 +68,7 @@ public partial class MainWindow
                 packageSetsRate = AddLarpCityPackageSettings(tabs, title);
                 if (canEdit) AddLarpCityInputAndMenu(title!, tabs);
             }
+            AddLaunchOptions(tabs);
             if (canEdit) AddTitleSettings(file!, tabs, packageSetsRate);
             if (tabs != null)
             {
@@ -73,6 +76,7 @@ public partial class MainWindow
                 CnfRunnerSettings.Visibility = Visibility.Visible;
             }
             CnfOtherExpander.Visibility = CnfOtherPanel.Children.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            CnfLaunchExpander.Visibility = CnfLaunchPanel.Children.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -81,6 +85,29 @@ public partial class MainWindow
         Localizer.Apply(CnfPicturePanel);
         Localizer.Apply(CnfRunnerSettings);
         Localizer.Apply(CnfOtherPanel);
+        Localizer.Apply(CnfLaunchPanel);
+    }
+
+    /// <summary>
+    /// Every key of the package's options.ini (what series-x.cmd and series-s.cmd start the game with), with the values its
+    /// comment names. Larpcity's frame rate and streaming budget keep their own controls in the tabs; its other keys and all of
+    /// Larp-AMD's and Gimzzy's are added here, so a key a new package adds is shown without a launcher update.
+    /// </summary>
+    private void AddLaunchOptions(LarpCitySettingsTabs? tabs)
+    {
+        var file = Path.Combine(CnfFolderPath, "options.ini");
+        if (!File.Exists(file)) return;
+        foreach (var option in CnfLaunchOptions.Read(File.ReadAllText(file)))
+        {
+            if (tabs != null && option.Key.ToLowerInvariant() is "frame_rate" or "stream_budget") continue;
+            var panel = tabs?.For(option.Key) ?? CnfLaunchPanel;
+            var hint = "options.ini, read at each launch. " + option.Hint;
+            var save = CnfWriter(file, "", option.Key, option.Value, StringComparison.OrdinalIgnoreCase);
+            if (option.FreeForm)
+                AddField(panel, option.Label, hint, option.Value, v => save(v.Length == 0 ? option.Choices.FirstOrDefault() ?? v : v), option.Choices);
+            else
+                AddChoice(panel, LarpCitySettings.Choice(option.Key, option.Label, hint, option.Choices), option.Value, save);
+        }
     }
 
     private void AddTitleSettings(string file, LarpCitySettingsTabs? tabs, bool packageSetsRate)
@@ -157,8 +184,9 @@ public partial class MainWindow
         LabelCnfInput(picker, monitorLabel);
         if (TryFindResource("ModernComboBox") is Style pickerStyle) picker.Style = pickerStyle;
         pickerRow.Children.Add(picker);
-        var monitorNotice = new TextBlock { Foreground = Brushes.White, TextWrapping = TextWrapping.Wrap,
+        var monitorNotice = new TextBlock { TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 4, 0, 0), Visibility = Visibility.Collapsed };
+        monitorNotice.SetResourceReference(TextBlock.ForegroundProperty, "Text.Heading");
         pickerRow.Children.Add(monitorNotice);
         var updating = false;
         var peakField = NitsField("Peak luminance (nits)", 200, 10000, () => hdr.PeakNits, n => Save(hdr with { PeakNits = n }));
@@ -351,7 +379,16 @@ public partial class MainWindow
             var assigned = packageVariable == null ? null : System.Text.RegularExpressions.Regex.Match(packageSettings,
                 $"""(?im)^[ \t]*\$env:LARP_{packageVariable}\s*=\s*['"](?<value>[^'"\r\n]+)['"][ \t]*(?:\#.*)?\r?$""");
             var forced = assigned is { Success: true } ? assigned.Groups["value"].Value : null;
-            var picker = AddChoice(tabs.For(setting.Key), setting, forced ?? stored, CnfWriter(file, "", setting.Key, stored));
+            var write = CnfWriter(file, "", setting.Key, stored);
+            Action<string> save = setting.Key != "console" ? write : value =>
+            {
+                write(value);
+                // The S/X switch on the page is the same choice: move it too (series-x.cmd keeps the F10 console, series-s.cmd sets S).
+                _config.OneClickCnfConsole = value == "series-s" ? "s" : "x";
+                try { _configService.Save(_config); } catch { }
+                ApplyCnfConsoleThumb(animate: false);
+            };
+            var picker = AddChoice(tabs.For(setting.Key), setting, forced ?? stored, save);
             if (forced != null)
             {
                 picker.IsEnabled = false;

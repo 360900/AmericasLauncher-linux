@@ -11,7 +11,7 @@ namespace AmericasLauncher;
 
 /// <summary>
 /// Vodka's Game Settings window: the output resolution (passed to vodka.exe) and the game's own graphics settings,
-/// which the game keeps in %LOCALAPPDATA%\larp\data\7952987A\settings.ini. The game creates that file when it first runs.
+/// which the game keeps in 7952987A\settings.ini under its active data folder.
 /// </summary>
 public partial class MainWindow
 {
@@ -19,6 +19,9 @@ public partial class MainWindow
     [
         ("default", "Default"),
         ("ultrawide", "Ultrawide (native)"),
+        ("2560x1080", "2560x1080"),
+        ("3440x1440", "3440x1440"),
+        ("3840x1600", "3840x1600"),
         ("3840x2160", "3840x2160"),
         ("2560x1440", "2560x1440"),
         ("1920x1080", "1920x1080"),
@@ -51,13 +54,30 @@ public partial class MainWindow
         new("motion_blur", "Motion blur", ["default", "off", "on"]),
         new("depth_of_field", "Depth of field", ["default", "off", "on"]),
         new("vignette", "Vignette", ["default", "off", "on"]),
+        new("upscaler_sharpening", "Upscaler sharpening", ["default", "off", "0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "1"]),
+        new("upscaler_sharpener", "DLSS sharpener", ["default", "rcas", "cas"]),
+        new("ray_reconstruction", "Ray Reconstruction", ["default", "off", "on"]),
+        new("neural_rendering", "Neural Rendering (DLSS 5)", ["default", "off", "on"]),
+        new("neural_rendering_scale", "Neural Rendering resolution", ["default", "100%", "75%", "50%", "25%"]),
+        new("frame_warp", "Reflex 2 Frame Warp", ["default", "off", "on"]),
+        new("frame_warp_reach", "Frame Warp reach", ["default", "1.0", "1.5", "1.9", "2.5", "3.0", "4.0"]),
+        new("first_person", "First-person view", ["default", "off", "on"]),
+        new("first_person_fov", "First-person FOV", ["default", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120"]),
+        new("aim_vignette", "Aim and speed vignette", ["default", "off", "on"]),
+        new("dark_edges", "Dark screen edges", ["default", "off", "on"]),
+        new("heat_haze", "Heat haze", ["default", "off", "on"]),
+        new("scaling_mode", "Render scale (title's)", ["default", "1/1", "1/2", "2/3", "3/4", "4/5", "5/6", "7/8", "9/10", "11/12", "14/15", "29/30"]),
+        new("taa", "Temporal anti-aliasing", ["default", "0", "1", "2"]),
+        new("motion_blur_limit", "Motion blur limit", ["default", "4", "8", "12", "16", "24", "32"]),
+        new("motion_blur_scale", "Motion blur scale", ["default", "0.25", "0.5", "0.75", "1", "1.5", "2"]),
+        new("gamma", "Gamma", ["default", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30"]),
+        new("sync_interval", "Sync interval", ["default", "1", "2", "3", "4"]),
+        new("panel_scale", "Performance overlay size", ["default", "75%", "100%", "125%", "150%", "200%"]),
     ];
 
-    // On Linux the game's data is in the Proton prefix, or wherever Vodka's data folder was moved (VodkaDataHome).
-    private string VodkaGameSettingsPath => Path.Combine(
-        (OperatingSystem.IsLinux() ? VodkaDataHome() : null) ??
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "larp", "data"),
-        "7952987A", "settings.ini");
+    // Do not fall back to a stale settings file if the selected data folder has no settings yet.
+    private string? VodkaGameSettingsPath => VodkaDataHome(Selected is { } s && IsVodka(s) ? s : null) is { } data
+        ? Path.Combine(data, "7952987A", "settings.ini") : null;
 
     private static string? ReadGameValue(string text, string key)
     {
@@ -78,7 +98,14 @@ public partial class MainWindow
 
     private void VodkaGameSettings_Click(object sender, RoutedEventArgs e)
     {
+        Opened("vodkasettings");   // the New badge beside the button goes away once it is opened
         var path = VodkaGameSettingsPath;
+        if (path == null)
+        {
+            LocBox.Show("Could not determine the Vodka data folder. Check LARP_DATA_DIR in Launch Options.",
+                "Game Settings", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
         if (!File.Exists(path))
         {
             LocBox.Show(
@@ -93,21 +120,24 @@ public partial class MainWindow
         stack.Children.Add(Txt("Graphics (settings.ini)", 13, "Text.Heading"));
         stack.Children.Add(Txt("Changes are saved at once. The game reads most of them while it runs.", 12, "Text.Secondary"));
 
+        if (Selected is { } vodkaProfile && IsVodka(vodkaProfile))
+            AddVodkaToggles(stack, vodkaProfile);
+
         // The resolution sits right after Window mode.
         void AddResolution()
         {
             stack.Children.Add(Txt("Resolution", 13, "Text.Body"));
             var resolution = new ComboBox { Style = (Style)FindResource("ModernComboBox"), Margin = new Thickness(0, 4, 0, 10) };
             foreach (var (tag, label) in VodkaResolutions) resolution.Items.Add(new ComboBoxItem { Content = label, Tag = tag });
-            var savedResolution = _config.Resolution.GetValueOrDefault("vodka", "default");
+            var savedResolution = _config.Resolution.GetValueOrDefault(VodkaKey(Selected), "default");
             resolution.SelectedItem = resolution.Items.Cast<ComboBoxItem>()
                 .FirstOrDefault(i => string.Equals(i.Tag as string, savedResolution, StringComparison.OrdinalIgnoreCase))
                 ?? resolution.Items[0];
             resolution.SelectionChanged += (_, _) =>
             {
                 if (!ready || resolution.SelectedItem is not ComboBoxItem item || item.Tag is not string value) return;
-                if (_config.Resolution.GetValueOrDefault("vodka", "default") == value) return;
-                _config.Resolution["vodka"] = value;
+                if (_config.Resolution.GetValueOrDefault(VodkaKey(Selected), "default") == value) return;
+                _config.Resolution[VodkaKey(Selected)] = value;
                 _configService.Save(_config);
                 Log($"Vodka resolution: {(value == "default" ? "the game's saved setting" : value)}. It applies from the next launch.");
             };

@@ -518,7 +518,7 @@ Custom Runner ||| Runner personalizat
 Auto Update failed: ||| Actualizarea automată a eșuat:
 Could not check for updates: ||| Nu s-au putut verifica actualizările:
 Failed to load: ||| Nu s-a putut încărca:
-Install failed: ||| Instalarea a eșuat:
+Install failed:  ||| Instalarea a eșuat: 
 Loaded from ||| Încărcat din
 Update failed: ||| Actualizarea a eșuat:
 Custom Runner 1 ||| Runner personalizat 1
@@ -547,7 +547,7 @@ AMD ||| AMD
 •  Darner ||| •  Darner
 •  Foxhound ||| •  Foxhound
 •  ReVIctory ||| •  ReVIctory
-Auto Mod Installer ||| Instalator automat de moduri
+Mods Installer ||| Instalator de moduri
 ViceX-Darner ||| ViceX-Darner
 GitHub ||| GitHub
 Clear all mods ||| Golește toate modurile
@@ -1153,7 +1153,7 @@ Choose data folder ||| Alege folderul de date
 Larp-AMD save folder ||| Folderul de salvări Larp-AMD
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Găsit automat în folderul CNF-Larp-Community: data\<TITLE_ID>\saves. ID-ul titlului este diferit pe fiecare computer, așa că launcherul îl caută pentru dumneavoastră. Folderul nu poate fi modificat aici.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Găsit automat în folderul CNF-Larp-AMD: data\<TITLE_ID>\saves. ID-ul titlului este diferit pe fiecare computer, așa că launcherul îl caută pentru dumneavoastră. Folderul nu poate fi modificat aici.
-Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| „Instalează” descarcă versiunea zip de pe github.com/iceboerg00/larp-amd, apoi rulează configure.cmd în jurnalul de mai jos. „Joacă” rulează series-s.cmd sau series-x.cmd.
+Install downloads the zip release from git.gtahub.st/github/iceboerg00--larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd. ||| „Instalează” descarcă versiunea zip de pe git.gtahub.st/github/iceboerg00--larp-amd, apoi rulează configure.cmd în jurnalul de mai jos. „Joacă” rulează series-s.cmd sau series-x.cmd.
 Original CNF ||| Original CNF
 original CNF build ||| versiune originală CNF
 Community CNF-Larp ||| Community CNF-Larp
@@ -1245,6 +1245,40 @@ Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The tit
 Install failed:  ||| Instalarea a eșuat: 
 Launcher Language ||| Limba launcherului
 Move folder ||| Mută folderul
+Shared saves ||| Salvări partajate
+Share progress across runners and keep each runner’s original saves. ||| Partajează progresul între runnere și păstrează salvările originale ale fiecăruia.
+Sharing with {0} ||| Progres partajat cu {0}
+Shared progress is kept. Turn on to resume or change runners. ||| Progresul partajat este păstrat. Activează partajarea pentru a continua sau a schimba runnerele.
+Shared save folder ||| Dosarul salvărilor partajate
+View saves ||| Vezi salvările
+Choose runners ||| Alege runnerele
+Choose at least two runners for the same game. All saves from the starting runner will be copied. ||| Alege cel puțin două runnere pentru același joc. Toate salvările din runnerul de pornire vor fi copiate.
+Use compatible save versions. The launcher does not merge or convert saves. ||| Folosește versiuni de salvări compatibile. Launcherul nu combină și nu convertește salvările.
+Start here ||| Începe aici
+Turn on ||| Activează
+Resume shared saves ||| Reia salvările partajate
+Choose at least two runners. Progress made while sharing was off stays separate. ||| Alege cel puțin două runnere. Progresul făcut când partajarea era dezactivată rămâne separat.
+Resume ||| Reia
+No readable saves ||| Nu există salvări care pot fi citite
+Different game title. ||| Alt joc.
+Start two runners for the same game and save in at least one of them. ||| Pornește două runnere pentru același joc și salvează în cel puțin unul dintre ele.
+Last saved by {0} ||| Ultima salvare cu {0}
+Unknown runner ||| Runner necunoscut
+Restore each runner’s original saves? Shared progress will stay in this folder. ||| Restabilești salvările originale ale fiecărui runner? Progresul partajat va rămâne în acest dosar.
+Could not read shared saves. Check the folder and refresh. ||| Nu s-au putut citi salvările partajate. Verifică dosarul și reîmprospătează lista.
+Finish the interrupted move or restore before playing. ||| Înainte de a juca, finalizează mutarea sau restaurarea întreruptă.
+Turn off sharing to finish restoring the original saves. ||| Dezactivează partajarea pentru a termina restaurarea salvărilor originale.
+Windows could not switch save folders for {0}. Close File Explorer tabs and apps using the save folders or their subfolders, then try again. ||| Windows nu a putut schimba folderul de salvări pentru {0}. Închide filele din Explorer și aplicațiile care folosesc folderele de salvări sau subfolderele acestora, apoi încearcă din nou.
+Close the game and wait for save or folder operations to finish first. ||| Închide jocul și așteaptă finalizarea operațiilor cu salvări sau dosare.
+The selected runner folder or its shared link changed. ||| Dosarul runnerului selectat sau legătura sa către salvările partajate s-a schimbat.
+A saved original already exists. ||| Există deja o copie a salvărilor originale.
+Shared save backups ||| Copii ale salvărilor partajate
+Move back to the default folder ||| Mută înapoi în folderul implicit
+Move shared saves to this folder? ||| Muți salvările partajate în acest folder?
+Private saves and backup history will stay where they are. ||| Salvările private și istoricul copiilor de siguranță vor rămâne la locul lor.
+Restore the shared backup from {0}? ||| Restaurezi copia partajată din {0}?
+This replaces shared progress for every participating runner. The launcher will verify a backup first. Private saves stay unchanged. ||| Progresul partajat va fi înlocuit pentru toți executanții participanți. Lansatorul va verifica mai întâi o copie de siguranță. Salvările private rămân neschimbate.
+Shared saves and the best independent save each get {0} backup slots. ||| Salvările partajate și cea mai bună salvare independentă au fiecare câte {0} locuri pentru copii de siguranță.
 Move through the launcher with an Xbox (XInput) controller: D-pad or left stick to move, A to select, B to go back, LB/RB to switch pages. Paused while a game is running. PlayStation pads work through Steam Input or DS4Windows. ||| Navigați prin launcher cu un controler Xbox (XInput): crucea sau joystickul stâng pentru deplasare, A pentru selectare, B pentru înapoi, LB/RB pentru schimbarea paginilor. Se suspendă cât timp rulează un joc. Gamepadurile PlayStation funcționează prin Steam Input sau DS4Windows.
 New ||| Nou
 Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| Nu a fost găsit încă. Porniți CNF o dată, ca să se creeze folderul data\\TITLE_ID\\saves, apoi apăsați „Reîmprospătează”.
@@ -1689,5 +1723,208 @@ The download does not match GitHub’s SHA-256. No files were installed. ||| SHA
 GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub limitează solicitările. Încearcă mai târziu sau deschide pagina creatorului.
 This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| Acest runner nu are un folder dedicat modurilor. Verifică setările sau instrucțiunile creatorului.
 Wait for the current operation or game to finish. ||| Așteaptă încheierea operației curente sau a jocului.
+Adds one shortcut to Steam that opens the launcher. Steam must be closed while it is added. ||| Adaugă o scurtătură în Steam care deschide launcher-ul. Steam trebuie să fie închis în timpul adăugării.
+Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music and settings. VISE is removed too when no other mod uses it. ||| Adaugă propria ta stație în roata radio: muzică locală, YouTube, Plex sau Spotify. Instalează rulează programul de instalare al autorului pentru fiecare runner ales (VISE se instalează și el dacă lipsește). Șterge păstrează muzica și setările tale. VISE se șterge și el atunci când niciun alt mod nu îl folosește.
+Allow Co-Op ||| Permite Co-Op
+Direct3D Agility SDK is missing. Download it in Runtime to enable Play. ||| Lipsește Direct3D Agility SDK. Descarc-o în Runtime pentru a activa Play.
+Download a ready-made build from the repository's GitHub releases. Nothing is built. ||| Descarcă o versiune gata făcută din versiunile de pe GitHub ale repository-ului. Nimic nu este compilat.
+Download the runtime files MiniXS uses, into its folder. ||| Descarcă fișierele de runtime pe care le folosește MiniXS, în folderul său.
+Downloads the newest release and runs its installer. ||| Descarcă cea mai nouă versiune și rulează programul ei de instalare.
+Downloads the newest stable MiniXS.exe. ||| Descarcă cel mai nou MiniXS.exe stabil.
+Drop a runner folder to use it ||| Trage un folder de runner pentru a-l folosi
+Gameplay mod for VIctory, darner and the larp runners. Install asks which runner it is for. ||| Mod de gameplay pentru VIctory, darner și runnerele larp. Instalarea întreabă pentru ce runner este.
+Install latest release ||| Instalează ultima versiune
+Keyboard and mouse controls for Vodka, through the release's own installer. Install downloads the newest release and checks it. ||| Controale de tastatură și mouse pentru Vodka, prin programul de instalare al versiunii. Instalează descarcă cea mai nouă versiune și o verifică.
+More runners will be added in the future. ||| Mai mulți runneri vor fi adăugați în viitor.
+Music folder ||| Folderul de muzică
+New Mods ||| Mod-uri noi
+Nothing is copied, moved or downloaded. ||| Nimic nu este copiat, mutat sau descărcat.
+Pick any release, pre-releases included. ||| Alege orice versiune, inclusiv pre-lansările.
+Remove truekeys from Vodka ||| Elimină truekeys din Vodka
+Steam shows this name for the Americas Launcher shortcut. Click Add your runner to steam again after changing it. ||| Steam afișează acest nume pentru scurtătura Americas Launcher. Apasă din nou pe Add your runner to steam după ce îl schimbi.
+The newest release with a Windows zip or exe. ||| Cea mai nouă versiune cu un zip sau exe pentru Windows.
+Unlock notifications, a progress list and the 100% checklist. Installs Achievements.dll into the runners you choose: Vodka, Community CNF-Larp, Larp-AMD and MiniXS. Press F11 in the game to see the list. ||| Notificări de deblocare, o listă de progres și lista de verificare 100%. Instalează Achievements.dll în runnerele alese: Vodka, Community CNF-Larp, Larp-AMD și MiniXS. Apasă F11 în joc pentru a vedea lista.
+custom3 ||| custom3
+dlaa ||| dlaa
+dlss ||| dlss
+fsr ||| fsr
+fsr4 ||| fsr4
+gimzzy ||| gimzzy
+https://buymeacoffee.com/americaslauncher ||| https://buymeacoffee.com/americaslauncher
+https://git.gtahub.st/recklessfish/CNF-Larp/ ||| https://git.gtahub.st/recklessfish/CNF-Larp/
+minixs ||| minixs
+new:game ||| new:game
+new:gimzzy ||| new:gimzzy
+new:larp ||| new:larp
+new:launch ||| new:launch
+new:mods ||| new:mods
+new:runtime ||| new:runtime
+new:savebackup ||| new:savebackup
+new:vodka ||| new:vodka
+original ||| original
+portwatch-vi.xyz ||| portwatch-vi.xyz
+runnerNew ||| runnerNew
+series-s ||| series-s
+series-x ||| series-x
+ultraperformance ||| ultraperformance
+vodka ||| vodka
+zh-Hans ||| zh-Hans
+zh-Hant ||| zh-Hant
+Changes are saved at once. The game reads most of them while it runs. ||| Modificările sunt salvate imediat. Jocul citește majoritatea în timp ce rulează.
+Choose a SumoNoir Achievements version to download: ||| Alege o versiune SumoNoir Achievements de descărcat:
+Choose a Vise Mod + Custom Radio version to download: ||| Alege o versiune Vise Mod + Custom Radio de descărcat:
+Choose the folder that has {0} ||| Alege folderul care are {0}
+Choose the parent folder of Vodka's data, cache or mods folder. ||| Alege folderul părinte al folderului de date, cache sau mod-uri al Vodka.
+Close Steam first, then try again. Steam rewrites its shortcut file while it runs, so the change would be lost. ||| Închide mai întâi Steam, apoi încearcă din nou. Steam rescrie fișierul său de scurtătură cât timp rulează, deci modificarea s-ar pierde.
+Close the game first, then install or remove truekeys. ||| Închide mai întâi jocul, apoi instalează sau elimină truekeys.
+Close the game first. A save cannot be restored while a game is running. ||| Închide mai întâi jocul. Un salvat nu poate fi restaurat cât timp rulează un joc.
+Continue? ||| Continui?
+Contributions ||| Contribuții
+Cool Start ||| Cool Start
+Cool Start finished. Your save exports, data, mods and custom folders were kept. ||| Cool Start s-a terminat. Exporturile salvărilor, datele, mod-urile și folderele personalizate au fost păstrate.
+Could not download Kerosene:  ||| Nu s-a putut descărca Kerosene: 
+Could not download Menyoo DX12:  ||| Nu s-a putut descărca Menyoo DX12: 
+Could not download Vise Mod + Custom Radio:  ||| Nu s-a putut descărca Vise Mod + Custom Radio: 
+Could not get the Vise Mod + Custom Radio installer to remove it:  ||| Nu s-a putut obține programul de instalare Vise Mod + Custom Radio pentru a-l elimina: 
+Could not install SumoNoir Achievements:  ||| Nu s-a putut instala SumoNoir Achievements: 
+Could not move the MiniXS folder:  ||| Nu s-a putut muta folderul MiniXS: 
+Could not move the Vodka folder:  ||| Nu s-a putut muta folderul Vodka: 
+Could not open the music folder:  ||| Nu s-a putut deschide folderul de muzică: 
+Could not open truekeys.ini:  ||| Nu s-a putut deschide truekeys.ini: 
+Could not read the SumoNoir Achievements release page:  ||| Nu s-a putut citi pagina de versiuni SumoNoir Achievements: 
+Could not read the SumoNoir Achievements releases:  ||| Nu s-au putut citi versiunile SumoNoir Achievements: 
+Could not read the Vise Mod + Custom Radio release page:  ||| Nu s-a putut citi pagina de versiuni Vise Mod + Custom Radio: 
+Could not read the Vise Mod + Custom Radio releases:  ||| Nu s-au putut citi versiunile Vise Mod + Custom Radio: 
+Could not start the Kerosene script:  ||| Nu s-a putut porni scriptul Kerosene: 
+Could not start the Menyoo installer:  ||| Nu s-a putut porni programul de instalare Menyoo: 
+Could not start the Vise Mod + Custom Radio installer:  ||| Nu s-a putut porni programul de instalare Vise Mod + Custom Radio: 
+Delete Achievements.dll from:  ||| Șterge Achievements.dll din: 
+Download the runtime files that Vodka uses. "Download all" puts every file next to vodka.exe. ||| Descarcă fișierele de runtime pe care le folosește Vodka. "Descarcă tot" pune fiecare fișier lângă vodka.exe.
+Enable mods for Darner? Darner will load every DLL in its mods folder the next time it starts. ||| Activezi modurile pentru Darner? Darner va încărca fiecare DLL din folderul său de mod-uri la următoarea pornire.
+Install Achievements.dll into: ||| Instalează Achievements.dll în:
+Install an older SumoNoir Achievements ||| Instalează o versiune mai veche SumoNoir Achievements
+Install an older Vise Mod + Custom Radio ||| Instalează o versiune mai veche Vise Mod + Custom Radio
+Install into the plugins folder of: ||| Instalează în folderul de plugin-uri al:
+Installs on this PC ||| Se instalează pe acest PC
+Kerosene is not installed for any runner. ||| Kerosene nu este instalat pentru niciun runner.
+Larp build (not recognised) ||| Build larp (nerecunoscut)
+LarpCity ·  ||| LarpCity · 
+Move Vodka folder ||| Mută folderul Vodka
+No SumoNoir Achievements release with an Achievements.dll was found. ||| Nu a fost găsită nicio versiune SumoNoir Achievements cu un Achievements.dll.
+No Vise Mod + Custom Radio release with  ||| Nu a fost găsită nicio versiune Vise Mod + Custom Radio cu 
+No default builds or caches to remove. Custom folders are kept. ||| Nu există build-uri implicite sau cache-uri de șters. Folderele personalizate sunt păstrate.
+No larp or Vodka runner with its game exe was found. Set the runner's folder first (under its Play button). ||| Nu a fost găsit niciun runner larp sau Vodka cu exe-ul jocului. Setează mai întâi folderul runnerului (sub butonul lui Play).
+No releases with a Windows zip or exe were found. ||| Nu a fost găsită nicio versiune cu un zip sau exe pentru Windows.
+No runner has a saves folder yet. Start a runner once so its saves folder (data\TITLE_ID\saves) is created. ||| Niciun runner nu are încă un folder de salvări. Pornește un runner o dată, ca să se creeze folderul lui de salvări (data\TITLE_ID\saves).
+No runner was found in that folder. Drop the folder that holds the runner's .exe. ||| Nu a fost găsit niciun runner în acel folder. Trage folderul care conține fișierul .exe al runnerului.
+No runner with its game exe was found. Install the runner first, then try again. ||| Nu a fost găsit niciun runner cu exe-ul jocului. Instalează mai întâi runnerul, apoi încearcă din nou.
+No runner with its game exe was found. Set the runner's folder first (under its Play button). ||| Nu a fost găsit niciun runner cu exe-ul jocului. Setează mai întâi folderul runnerului (sub butonul lui Play).
+No saves were found in that folder. Choose a saves folder, the data folder that holds TITLE_ID\saves, or the runner folder that holds data. ||| Nu au fost găsite salvări în acel folder. Alege un folder de salvări, folderul data care conține TITLE_ID\saves sau folderul runnerului care conține data.
+Nothing found. Drag the runner's folder onto the launcher instead. ||| Nimic găsit. Trage folderul runnerului pe launcher în schimb.
+Pick a place outside the Vodka folder. ||| Alege un loc în afara folderului Vodka.
+Portable mode needs a writable folder. Move the launcher to a folder you can write to. ||| Modul portabil are nevoie de un folder în care se poate scrie. Mută launcher-ul într-un folder în care poți scrie.
+Remove truekeys from the game folder? Its truekeys.ini (your key bindings) is deleted too. Copy that file first if you want to keep it. ||| Elimini truekeys din folderul jocului? Fișierul său truekeys.ini (legăturile tale de taste) se șterge și el. Copiază mai întâi acest fișier dacă vrei să-l păstrezi.
+Restore this save into  ||| Restaurează această salvare în 
+Search finished. ||| Căutarea s-a terminat.
+Set the game first (its folder and game.exe). truekeys goes into the game's folder. ||| Setează mai întâi jocul (folderul și game.exe). truekeys merge în folderul jocului.
+Several runners use this folder. Check the folder shown under each runner's Play button before deleting it. ||| Mai mulți runneri folosesc acest folder. Verifică folderul afișat sub butonul Play al fiecărui runner înainte de a-l șterge.
+Something went wrong. The launcher stays open; restart it if it does not behave as expected. The details are also in crash.log. ||| A apărut o problemă. Launcher-ul rămâne deschis; repornește-l dacă nu se comportă cum te aștepți. Detaliile sunt și în crash.log.
+That folder is gone. ||| Folderul acela nu mai există.
+The Vodka folder was moved to:  ||| Folderul Vodka a fost mutat în: 
+The current save there is backed up first, then replaced. The replaced folder is also kept as saves.replaced until the next restore or install. ||| Salvarea curentă de acolo este mai întâi copiată într-un backup, apoi înlocuită. Folderul înlocuit este păstrat și ca saves.replaced până la următoarea restaurare sau instalare.
+The game has not created its settings file yet. Start the game once (Launch Game), then open Game Settings again. ||| Jocul nu și-a creat încă fișierul de setări. Pornește jocul o dată (Launch Game), apoi deschide din nou Game Settings.
+The game is in more than one folder. Choose the one to play; you can change it in Settings. ||| Jocul se află în mai multe foldere. Alege-l pe cel pe care vrei să-l joci; îl poți schimba în Settings.
+The game was not found. Choose the Game Folder and Game Executable yourself. ||| Jocul nu a fost găsit. Alege singur Game Folder și Game Executable.
+The launcher does not know this build. Choose the page that should run it. Install or Update on that page would replace its files, and the launcher asks before it does. ||| Launcher-ul nu cunoaște acest build. Alege pagina care ar trebui să-l ruleze. Install sau Update de pe acea pagină ar înlocui fișierele sale, iar launcher-ul întreabă înainte.
+The minixs folder in that location is not empty. Pick another folder. ||| Folderul minixs din acel loc nu este gol. Alege alt folder.
+The save folder is gone. Start Vodka once, then press Refresh. ||| Folderul de salvări nu mai există. Pornește Vodka o dată, apoi apasă Refresh.
+The save folder is gone. Start a Victory based runner once, then press Refresh. ||| Folderul de salvări nu mai există. Pornește o dată un runner bazat pe Victory, apoi apasă Refresh.
+The save folder is gone. Start the runner once, then press Refresh. ||| Folderul de salvări nu mai există. Pornește runnerul o dată, apoi apasă Refresh.
+The setup was not completed: configure did not finish. Check the log, then choose this CNF version in Quick Play again to run configure again. ||| Configurarea nu s-a încheiat: configure nu a terminat. Verifică jurnalul, apoi alege din nou această versiune CNF din Quick Play pentru a rula configure din nou.
+This backup is locked. ||| Această copie de rezervă este blocată.
+This replaces the runner files in a folder you chose yourself: ||| Aceasta înlocuiește fișierele runnerului dintr-un folder pe care l-ai ales singur:
+This runs the program below with nvprofile. It changes the NVIDIA driver profile for vodka.exe and any other applications sharing it. The setting stays after uninstalling Vodka. ||| Aceasta rulează programul de mai jos cu nvprofile. Schimbă profilul driverului NVIDIA pentru vodka.exe și pentru orice alte aplicații care îl folosesc. Setarea rămâne și după dezinstalarea Vodka.
+This truekeys release has no SHA-256 list, so its download cannot be checked. Install it anyway? ||| Această versiune truekeys nu are o listă SHA-256, deci descărcarea nu poate fi verificată. O instalez oricum?
+This victory.exe does not say which runner it is. Choose the runner that should use it. ||| Acest victory.exe nu spune ce runner este. Alege runnerul care ar trebui să-l folosească.
+To add a CNF folder you downloaded yourself, click Choose folder under the Play button, or drop the folder onto the launcher. ||| Pentru a adăuga un folder CNF descărcat de tine, apasă Choose folder sub butonul Play sau trage folderul pe launcher.
+Use this folder for {0}? ||| Folosești acest folder pentru {0}?
+VISE was not removed, because its installer could not be downloaded:  ||| VISE nu a fost eliminat, deoarece programul său de instalare nu a putut fi descărcat: 
+VIctory build (not recognised) ||| Build VIctory (nerecunoscut)
+Vodka now uses  ||| Vodka folosește acum 
+Wait for the current operation or game to finish before changing a Custom Runner. ||| Așteaptă ca operația curentă sau jocul să se termine înainte de a schimba un Custom Runner.
+Wait for the current operation or game to finish before changing the folder. ||| Așteaptă ca operația curentă sau jocul să se termine înainte de a schimba folderul.
+Wait for the current operation or game to finish before deleting files. ||| Așteaptă ca operația curentă sau jocul să se termine înainte de a șterge fișiere.
+Wait for the current operation or game to finish before resetting storage. ||| Așteaptă ca operația curentă sau jocul să se termine înainte de a reseta stocarea.
+Which CNF version should Quick Play use? ||| Ce versiune CNF ar trebui să folosească Quick Play?
+Which copy of the game? ||| Ce copie a jocului?
+Which runner is Kerosene for? ||| Pentru ce runner este Kerosene?
+Which runner is Menyoo for? ||| Pentru ce runner este Menyoo?
+Which runner is this? ||| Ce runner este acesta?
+You can change it in Settings. ||| O poți schimba în Settings.
+You have ||| Ai
+Your game was found and selected: ||| Jocul tău a fost găsit și selectat:
+is ready to install ||| este gata de instalare
+truekeys is not installed in the game folder yet. ||| truekeys nu este încă instalat în folderul jocului.
+{0} is not in that folder. Pick the folder that holds its .exe. ||| {0} nu se află în acel folder. Alege folderul care conține exe-ul său.
+Select your language ||| Selectează limba
+Welcome to Americas Launcher. This launcher automatically sets up, updates, builds, and launches Xbox Series X|S (GDK) compatibility layers. This project is intended only for games you legally own, unpacked on your own PC. Americas Launcher does not include, download, or distribute games, keys, or console SDK files. ||| Bun venit în Americas Launcher. Acest launcher configurează, actualizează, compilează și pornește automat straturile de compatibilitate Xbox Series X|S (GDK). Acest proiect este destinat doar jocurilor pe care le deții legal, dezarhivate pe propriul PC. Americas Launcher nu include, nu descarcă și nu distribuie jocuri, chei sau fișiere SDK ale consolelor.
+Lets Start: ||| Să începem:
+Select Game folder and exe: ||| Selectează folderul jocului și exe-ul:
+We recommend selecting the game folder and exe. ||| Îți recomandăm să selectezi folderul jocului și exe-ul.
+The game exe must be directly inside the game folder. If it is not, first move the game exe into the game folder. ||| Exe-ul jocului trebuie să fie direct în folderul jocului. Dacă nu este, mută mai întâi exe-ul jocului în folderul jocului.
+Let's begin ||| Să începem
+Welcome to ||| Bun venit la
+Press Play to start the game with your runner. If you skipped the runner, press Start setup here first. ||| Apasă Joacă pentru a porni jocul cu runnerul tău. Dacă ai omis runnerul, apasă mai întâi aici Începe configurarea.
+Install, update and start the other runners. ||| Instalează, actualizează și pornește celelalte runnere.
+Add mods to your runners and open their mod folders. ||| Adaugă moduri la runnerele tale și deschide dosarele lor de moduri.
+Change the game folder, the exe, the language and more. ||| Schimbă dosarul jocului, fișierul exe, limba și altele.
+You can choose them on the first page of this setup. ||| Le poți alege pe prima pagină a acestei configurări.
+Set folder and exe ||| Folder și exe
+How to use ||| Cum se folosește
+empty ||| gol
+Back ||| Înapoi
+Skip ||| Omite
+Finish ||| Finalizează
+Welcome ||| Bun venit
+to ||| în
+Setup your Runner ||| Configurează runner-ul tău
+Xbox console ||| Consola Xbox
+Resolution ||| Rezoluție
+Installing ||| Se instalează
+Install Done ||| Instalare finalizată
+Building ||| Se compilează
+Build Done ||| Compilare finalizată
+The install did not finish. Check the log. ||| Instalarea nu s-a încheiat. Verifică jurnalul.
+The build did not finish. Check the log. ||| Compilarea nu s-a încheiat. Verifică jurnalul.
+Building can take 5 to 10 minutes. Please wait. ||| Compilarea poate dura între 5 și 10 minute. Te rugăm să aștepți.
+MiniXS installs its latest stable release. Nothing needs to be built. ||| MiniXS instalează ultima versiune stabilă. Nu este nevoie de compilare.
+Click one of the runners below to set up your runner, or click Other runners to install other runners. ||| Apasă pe unul dintre runnerele de mai jos pentru a-ți configura runnerul sau pe Alte runnere pentru a instala alte runnere.
+Other runners ||| Alte runnere
+Some files in this runner's source were changed on this PC, and the update changes them too: ||| Unele fișiere din sursa acestui runner au fost modificate pe acest PC, iar actualizarea le modifică și ea:
+Replace them with the new version? A copy of your files is saved first. ||| Le înlocuiești cu versiunea nouă? Mai întâi se salvează o copie a fișierelor tale.
+Uninstall ||| Dezinstalează
+Uninstall this recomp from your device. ||| Dezinstalează acest recomp de pe dispozitiv.
+Uninstall Darner from your device. ||| Dezinstalează Darner de pe dispozitiv.
+Uninstall this CNF runner from your device. ||| Dezinstalează acest runner CNF de pe dispozitiv.
+Delete FoxHound's installed files? ||| Ștergi fișierele instalate ale FoxHound?
+The launcher did not download this copy, so it does not delete it. ||| Lansatorul nu a descărcat această copie, așa că nu o șterge.
+VarIable Weather Everywhere ||| VarIable Weather Everywhere
+SixM ||| SixM
+More varied weather ||| Vreme mai variată
+When this mod runs, Vodka's own Weather fix setting is turned off. ||| Când rulează acest mod, setarea proprie Weather fix a Vodka este dezactivată.
+Weather Settings ||| Setări vreme
+Opens VarIableWeather.ini in the mods folder. ||| Deschide VarIableWeather.ini din folderul de moduri.
+Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| Vremea vine în perioade: întâi vremea jocului, apoi vreme instabilă, cu nori, ploaie, tunete și furtuni. Instalarea întreabă pentru ce runner este. Setări vreme editează VarIableWeather.ini (durata perioadelor, variație, uragane).
+Press F8 in the game to open the SixM menu. Choose a server to join and play together. ||| Apasă F8 în joc ca să deschizi meniul SixM. Alege un server și jucați împreună.
+Host server ||| Găzduiește un server
+Opens the hosting guide. ||| Deschide ghidul de găzduire.
+Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Multiplayer pentru Larp: vă vedeți, conduceți, luptați și vorbiți împreună. Instalarea întreabă pentru ce runner este. Găzduiește un server explică cum rulezi unul.
+Vodka-RDNA ||| Vodka-RDNA
+Vodka - AMD Radeon ||| Vodka - AMD Radeon
+Theme ||| Temă
+Dark ||| Întunecat
+Light ||| Luminos
+System ||| Sistem
+Off by default. Turn it on to share one save folder between runners of the same game. Each runner keeps its own settings. ||| Dezactivat implicit. Activează-l pentru a partaja un singur dosar de salvări între runnerele aceluiași joc. Fiecare runner își păstrează setările.
 """;
 }

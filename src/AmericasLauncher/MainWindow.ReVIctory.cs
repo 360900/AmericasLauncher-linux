@@ -42,7 +42,7 @@ public partial class MainWindow
         _reviNote ?? (_reviBusy ? "Working..."
             : _reviRunning ? "Running..."
             : ReVIctoryInstalled
-                ? $"Installed: {ReVIctoryExe}" + (string.IsNullOrEmpty(_config.ReVIctoryTag) ? "" : $" (release {_config.ReVIctoryTag})")
+                ? (string.IsNullOrEmpty(_config.ReVIctoryTag) ? "Installed" : $"Installed: release {_config.ReVIctoryTag}")
                 : "Not installed yet. Click Install.");
 
     /// <summary>Its card and panel on the Launch page follow its state (installed, busy, running, the status line).</summary>
@@ -166,7 +166,7 @@ public partial class MainWindow
 
         var folder = _config.GameFolder;
         var target = Path.Combine(folder, ReVIctoryExeName);
-        var previous = (_config.ReVIctoryFolder, _config.ReVIctoryTag);
+        var previous = (_config.ReVIctoryFolder, _config.ReVIctoryTag, _config.LauncherInstalledReVIctoryExe);
         _reviBusy = true;
         _reviNote = "Downloading victory.exe...";
         UpdateReVIctoryState();
@@ -177,15 +177,15 @@ public partial class MainWindow
             else (tag, url) = (releaseTag, downloadUrl);
 
             await RunnerExecutable.InstallAsync(NvidiaHttp, url, target,
-                () => folder == _config.GameFolder && previous == (_config.ReVIctoryFolder, _config.ReVIctoryTag)
+                () => folder == _config.GameFolder && previous == (_config.ReVIctoryFolder, _config.ReVIctoryTag, _config.LauncherInstalledReVIctoryExe)
                     && !_reviRunning && IsRunnerDestination(target),
                 () =>
                 {
-                    (_config.ReVIctoryFolder, _config.ReVIctoryTag) = (folder, tag);
+                    (_config.ReVIctoryFolder, _config.ReVIctoryTag, _config.LauncherInstalledReVIctoryExe) = (folder, tag, target);
                     try { _configService.SaveOrThrow(_config); }
                     catch
                     {
-                        (_config.ReVIctoryFolder, _config.ReVIctoryTag) = previous;
+                        (_config.ReVIctoryFolder, _config.ReVIctoryTag, _config.LauncherInstalledReVIctoryExe) = previous;
                         throw;
                     }
                 }, verify: file => DownloadCheck.EnsureAsync(NvidiaHttp, url, file));
@@ -232,7 +232,8 @@ public partial class MainWindow
     /// <summary>Play: starts victory.exe in the game folder it was downloaded to.</summary>
     private async void ReVIctoryPlay_Click(object sender, RoutedEventArgs e)
     {
-        if (!ReVIctoryInstalled || _reviRunning || _reviBusy) return;
+        if (!ReVIctoryInstalled || _reviRunning || _reviBusy || BlockedByRunningGame()) return;
+        if (!BeginSharedPlay("revictory", "ReVIctory")) return;
         var exe = ReVIctoryExe;
         var cts = new CancellationTokenSource();
         _reviCts = cts;
@@ -320,6 +321,8 @@ public partial class MainWindow
         }
 
         _config.ReVIctoryFolder = Path.GetDirectoryName(path)!;
+        RememberPlayerRunnerFolder(_config.ReVIctoryFolder);
+        _config.LauncherInstalledReVIctoryExe = "";
         _config.ReVIctoryTag = tag;
         _configService.Save(_config);
         _reviNote = null;
@@ -354,12 +357,14 @@ public partial class MainWindow
         if (_reviBusy || _reviRunning) { LocBox.Show("Stop the game before deleting victory.exe.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information); return; }
         var exe = ReVIctoryExe;
         if (exe == "" || !File.Exists(exe)) { LocBox.Show("There is no victory.exe to delete yet. Install the runner first.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information); return; }
-        if (!StorageIdle() || !ConfirmRemoval("Delete only victory.exe? Other files are kept.", exe)
+        if (RefusePlayerCopy(exe, "ReVIctory") || !StorageIdle()
+            || !ConfirmRemoval("Delete only victory.exe? Other files are kept.", exe)
             || !StorageIdle() || exe != ReVIctoryExe || !CanDeleteRunnerExe(exe)) return;
         try
         {
             File.Delete(exe);
             _config.ReVIctoryTag = "";
+            _config.LauncherInstalledReVIctoryExe = "";
             _configService.Save(_config);
         }
         catch (Exception ex) { LocBox.Show("Could not delete victory.exe: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
@@ -376,12 +381,15 @@ public partial class MainWindow
         if (exe == "" && !Directory.Exists(local)) { LocBox.Show("There is nothing to delete yet. Install the runner first.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information); return; }
         try
         {
-            if (!ConfirmRunnerRemoval("ReVIctory", exe, local, out var preserve) || exe != ReVIctoryExe) return;
+            bool MayDelete() => exe.Length == 0 || !IsPlayerRunnerPath(exe);
+            if (RefusePlayerCopy(exe, "ReVIctory") || !ConfirmRunnerRemoval("ReVIctory", exe, local, out var preserve)
+                || exe != ReVIctoryExe || !MayDelete()) return;
             if (exe != "" && File.Exists(exe)) File.Delete(exe);
             if (preserve && Directory.Exists(local)) DeleteKeepingSavesAndMods(local);
             else RunnerService.DeleteDirectorySafe(local);
             _config.ReVIctoryTag = "";
             _config.ReVIctoryFolder = "";
+            _config.LauncherInstalledReVIctoryExe = "";
             _configService.Save(_config);
         }
         catch (Exception ex) { LocBox.Show("Could not delete everything about ReVIctory: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }

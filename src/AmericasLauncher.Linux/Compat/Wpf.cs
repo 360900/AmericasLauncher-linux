@@ -382,3 +382,10 @@ public class WpfWindow : Avalonia.Controls.Window
     /// <summary>Runs after the StateChanged handlers.</summary>
     protected virtual void OnStateChanged() { }
 }
+
+/// <summary>WPF ToolTipService members the shared code calls.</summary>
+public static class ToolTipService
+{
+    public static void SetShowOnDisabled(Avalonia.Controls.Control element, bool value) { }
+    public static void SetToolTip(Avalonia.Controls.Control element, object? value) => Avalonia.Controls.ToolTip.SetTip(element, value);
+}

@@ -58,7 +58,6 @@ public partial class MainWindow
             case "World Smith": WorldSmithInstallLatest_Click(sender, e); break;
             case "SumoNoir Achievements": AchievementsInstallLatest_Click(sender, e); break;
             case "Custom Radio": RadioInstallLatest_Click(sender, e); break;
-            case "MFG Unlocker": MfgInstallLatest_Click(sender, e); break;
         }
 
         PortwatchRunner? CheckRunner(string build)

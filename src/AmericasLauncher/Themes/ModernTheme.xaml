@@ -51,237 +51,58 @@
     <!-- Icon font: Segoe Fluent Icons on Windows 11, MDL2 Assets (same code points) on Windows 10 -->
     <FontFamily x:Key="Font.Icon">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
-    <!-- ============================== Colour tokens ============================== -->
-
-    <!-- Surfaces (Fluent / Mica-like layering, v3 bolder) -->
-    <LinearGradientBrush x:Key="Surface.Window" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#101014" Offset="0"/>
-        <GradientStop Color="#101014" Offset="1"/>
-    </LinearGradientBrush>
-    <LinearGradientBrush x:Key="Surface.Sidebar" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#121216" Offset="0"/>
-        <GradientStop Color="#121216" Offset="1"/>
-    </LinearGradientBrush>
-    <SolidColorBrush x:Key="Surface.Card" Color="#1C1C21"/>
-    <SolidColorBrush x:Key="Surface.CardAlt" Color="#202026"/>
-    <SolidColorBrush x:Key="Surface.Elevated" Color="#2A2A30"/>
-    <SolidColorBrush x:Key="Surface.Inset" Color="#16161A"/>
-    <SolidColorBrush x:Key="Surface.Input" Color="#141418"/>
-    <SolidColorBrush x:Key="Surface.InputAlt" Color="#18181D"/>
-    <SolidColorBrush x:Key="Surface.Log" Color="#0C0C0F"/>
-    <SolidColorBrush x:Key="Surface.Hover" Color="#2E2E35"/>
-    <SolidColorBrush x:Key="Surface.Selected" Color="#34343C"/>
-    <SolidColorBrush x:Key="Surface.Pressed" Color="#121215"/>
-
-    <!-- Borders -->
-    <SolidColorBrush x:Key="Border.Subtle" Color="#2A2A30"/>
-    <SolidColorBrush x:Key="Border.Strong" Color="#34343B"/>
-    <SolidColorBrush x:Key="Border.Input" Color="#34343B"/>
-    <SolidColorBrush x:Key="Border.InputHover" Color="#46464F"/>
-    <SolidColorBrush x:Key="Border.Selected" Color="#26BBFF"/>
-
-    <!-- Text -->
-    <SolidColorBrush x:Key="Text.Primary" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="Text.Secondary" Color="#C7C7CF"/>
-    <SolidColorBrush x:Key="Text.Tertiary" Color="#9C9CA6"/>
-    <SolidColorBrush x:Key="Text.OnAccent" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="Text.Link" Color="#26BBFF"/>
-
-    <!-- Accents: launcher blue (keys keep their old names so existing styles need no change); Accent.Red stays Windows close-button red -->
-    <SolidColorBrush x:Key="Accent.Blue" Color="#0F7BD8"/>
-    <SolidColorBrush x:Key="Accent.BlueHover" Color="#1A88E6"/>
-    <SolidColorBrush x:Key="Accent.BluePressed" Color="#0B6ABD"/>
-    <SolidColorBrush x:Key="Accent.BlueSoft" Color="#12324A"/>
-    <LinearGradientBrush x:Key="Accent.BlueFill" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Color="#1A88E6" Offset="0"/>
-        <GradientStop Color="#0F7BD8" Offset="1"/>
-    </LinearGradientBrush>
-    <SolidColorBrush x:Key="Accent.Light" Color="#26BBFF"/>
-    <LinearGradientBrush x:Key="Accent.ProgressFill" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Color="#26BBFF" Offset="0"/>
-        <GradientStop Color="#0F7BD8" Offset="1"/>
-    </LinearGradientBrush>
-    <SolidColorBrush x:Key="Accent.Red" Color="#C42B1C"/>
-    <SolidColorBrush x:Key="Accent.RedHover" Color="#D4382A"/>
-    <SolidColorBrush x:Key="Accent.RedPressed" Color="#A02216"/>
-    <!-- Home banner scrim: rises from the bottom edge under the Quick Play strip, leaving the art's centre clear -->
-    <LinearGradientBrush x:Key="Surface.HeroScrimBottom" StartPoint="0,1" EndPoint="0,0">
-        <GradientStop Color="#F2101014" Offset="0"/>
-        <GradientStop Color="#B3101014" Offset="0.3"/>
-        <GradientStop Color="#00101014" Offset="0.62"/>
-    </LinearGradientBrush>
-    <!-- Banner edges: the art keeps a fixed size, so wide windows fade it into the ground at the sides -->
-    <LinearGradientBrush x:Key="Surface.BannerEdges" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Color="#FF101014" Offset="0"/>
-        <GradientStop Color="#00101014" Offset="0.1"/>
-        <GradientStop Color="#00101014" Offset="0.9"/>
-        <GradientStop Color="#FF101014" Offset="1"/>
-    </LinearGradientBrush>
-    <!-- Launch and CNF banners: the text column on the left sits on a dark wash that clears before the art's logo (eased falloff, no hard step) -->
-    <LinearGradientBrush x:Key="Surface.BannerContent" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Color="#F2101014" Offset="0.000"/>
-        <GradientStop Color="#E8101014" Offset="0.113"/>
-        <GradientStop Color="#CC101014" Offset="0.225"/>
-        <GradientStop Color="#A5101014" Offset="0.338"/>
-        <GradientStop Color="#79101014" Offset="0.450"/>
-        <GradientStop Color="#4D101014" Offset="0.562"/>
-        <GradientStop Color="#26101014" Offset="0.675"/>
-        <GradientStop Color="#0A101014" Offset="0.787"/>
-        <GradientStop Color="#00101014" Offset="0.900"/>
-    </LinearGradientBrush>
-    <!-- Home banner scrim: darkens toward the bottom-left where the text and Play sit (Epic-style banner) -->
-    <LinearGradientBrush x:Key="Surface.HeroScrim" StartPoint="0,1" EndPoint="0.9,0.1">
-        <GradientStop Color="#F2101014" Offset="0"/>
-        <GradientStop Color="#99101014" Offset="0.35"/>
-        <GradientStop Color="#00101014" Offset="1"/>
-    </LinearGradientBrush>
-    <SolidColorBrush x:Key="Border.Hero" Color="#00FFFFFF"/>
-    <!-- Glass: translucent controls that sit on imagery -->
-    <SolidColorBrush x:Key="Surface.Glass" Color="#99101014"/>
-    <!-- Action dock: the glass tray that holds a card's secondary actions (banner: over the art; card: on Surface.Card) -->
-    <SolidColorBrush x:Key="Surface.Dock" Color="#E8141418"/>
-    <SolidColorBrush x:Key="Surface.DockCard" Color="#16161A"/>
-    <SolidColorBrush x:Key="Border.Dock" Color="#1FFFFFFF"/>
-    <SolidColorBrush x:Key="Surface.DockHover" Color="#1AFFFFFF"/>
-    <SolidColorBrush x:Key="Surface.DockPressed" Color="#29FFFFFF"/>
-    <SolidColorBrush x:Key="Surface.BannerButton" Color="#D9303037"/>
-    <SolidColorBrush x:Key="Border.Glass" Color="#00FFFFFF"/>
-    <!-- GPU vendor tags on Home (text >= 7:1 on its tag) -->
-    <SolidColorBrush x:Key="Badge.NvidiaSurface" Color="#1F3317"/>
-    <SolidColorBrush x:Key="Badge.NvidiaText" Color="#76B900"/>
-    <SolidColorBrush x:Key="Badge.AmdSurface" Color="#3A1717"/>
-    <SolidColorBrush x:Key="Badge.AmdText" Color="#ED1C24"/>
-    <!-- Hero: the single primary action per screen (Play / Launch). Dark text: >= 5.8:1 on both ends. -->
-    <LinearGradientBrush x:Key="Accent.Hero" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Color="#26BBFF" Offset="0"/>
-        <GradientStop Color="#26BBFF" Offset="1"/>
-    </LinearGradientBrush>
-    <SolidColorBrush x:Key="Text.OnHero" Color="#0B0B0E"/>
-    <!-- Tonal: important-but-not-primary actions (Install, Check Update, Select folder). -->
-    <SolidColorBrush x:Key="Accent.Tonal" Color="#2A2A30"/>
-    <SolidColorBrush x:Key="Accent.TonalBorder" Color="#2A2A30"/>
-    <SolidColorBrush x:Key="Accent.TonalText" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="Accent.Gold" Color="#F0C850"/>
-
-    <!-- Status palette: ONE colour per meaning, used everywhere (text, icons, dots, borders, tints).
-         Every Status.* / Text.Status* brush below is built from these, so the app never shows two greens.
-         All pass 4.5:1 on Surface.Card. -->
-    <Color x:Key="Color.Success">#4ADE80</Color>
-    <!-- GTA gold: the warm, slightly muted yellow of the series' HUD and title cards -->
-    <Color x:Key="Color.Warning">#F0C850</Color>
-    <Color x:Key="Color.Danger">#F87171</Color>
-    <Color x:Key="Color.Info">#71D6FF</Color>
-    <Color x:Key="Color.Idle">#9C9CA6</Color>
-
-    <!-- Status -->
-    <SolidColorBrush x:Key="Status.Success" Color="{StaticResource Color.Success}"/>
-    <SolidColorBrush x:Key="Status.Warning" Color="{StaticResource Color.Warning}"/>
-    <SolidColorBrush x:Key="Status.Danger" Color="{StaticResource Color.Danger}"/>
-    <SolidColorBrush x:Key="Status.Info" Color="{StaticResource Color.Info}"/>
-
-    <!-- Interaction -->
-    <SolidColorBrush x:Key="Focus.Brush" Color="#26BBFF"/>
-    <SolidColorBrush x:Key="Button.HoverOverlay" Color="#14FFFFFF"/>
-    <SolidColorBrush x:Key="Button.PressedOverlay" Color="#29000000"/>
-    <SolidColorBrush x:Key="Nav.Hover" Color="#1F1F25"/>
-    <SolidColorBrush x:Key="Nav.Checked" Color="#2A2A31"/>
-    <SolidColorBrush x:Key="Item.Hover" Color="#2A2A30"/>
-    <SolidColorBrush x:Key="Item.Selected" Color="#33333B"/>
-    <SolidColorBrush x:Key="Scrollbar.Thumb" Color="#3A3A42"/>
-    <SolidColorBrush x:Key="Scrollbar.ThumbHover" Color="#62626C"/>
-    <SolidColorBrush x:Key="Toggle.TrackOff" Color="#3A3A42"/>
-    <SolidColorBrush x:Key="Selection.Brush" Color="#0F7BD8"/>
-
-    <!-- ===================== Window palette (MainWindow + dialogs) ===================== -->
-    <!--
-        These tokens hold the colours MainWindow.xaml, KeybindsWindow.xaml and the
-        code-built dialogs used to hard-code (Tailwind slate/navy). They now carry the
-        launcher palette; restyling the window is a change to this file only.
-        Use these keys (or the tokens above) instead of hex.
-    -->
-
-    <!-- Window text -->
-    <SolidColorBrush x:Key="Text.Heading" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="Text.Body" Color="#E6E6EA"/>
-    <SolidColorBrush x:Key="Text.BodyMuted" Color="#C7C7CF"/>
-    <SolidColorBrush x:Key="Text.Muted" Color="#A3A3AD"/>
-    <SolidColorBrush x:Key="Text.LinkSoft" Color="#26BBFF"/>
-    <SolidColorBrush x:Key="Text.StatusNeutral" Color="{StaticResource Color.Idle}"/>
-    <SolidColorBrush x:Key="Text.StatusIdle" Color="{StaticResource Color.Idle}"/>
-    <SolidColorBrush x:Key="Text.StatusNone" Color="{StaticResource Color.Idle}"/>
-
-    <!-- Window surfaces -->
-    <SolidColorBrush x:Key="Surface.CardGlass" Color="#1C1C21"/>
-    <SolidColorBrush x:Key="Surface.Panel" Color="#1C1C21"/>
-    <SolidColorBrush x:Key="Surface.Tile" Color="#202026"/>
-    <SolidColorBrush x:Key="Surface.InfoBox" Color="#1C1C21"/>
-    <SolidColorBrush x:Key="Surface.Field" Color="#141418"/>
-    <SolidColorBrush x:Key="Surface.FieldAlt" Color="#16161A"/>
-    <SolidColorBrush x:Key="Surface.Console" Color="#0C0C0F"/>
-    <SolidColorBrush x:Key="Surface.Toast" Color="#26262C"/>
-    <SolidColorBrush x:Key="Surface.Dialog" Color="#18181D"/>
-
-    <!-- Window borders -->
-    <SolidColorBrush x:Key="Border.Card" Color="#26262C"/>
-    <SolidColorBrush x:Key="Border.InfoBox" Color="#2A2A30"/>
-    <SolidColorBrush x:Key="Border.Console" Color="#222227"/>
-    <SolidColorBrush x:Key="Border.Divider" Color="#222227"/>
-    <SolidColorBrush x:Key="Border.Toast" Color="#26BBFF"/>
-
-    <!-- Window accents -->
-    <SolidColorBrush x:Key="Accent.Strong" Color="#12324A"/>
-    <SolidColorBrush x:Key="Accent.GoldSoft" Color="#33F0C850"/>
-    <SolidColorBrush x:Key="Badge.AttentionSurface" Color="#3A3115"/>
-
-    <!-- Window status -->
-    <SolidColorBrush x:Key="Status.Attention" Color="{StaticResource Color.Warning}"/>
-    <SolidColorBrush x:Key="Status.AttentionStrong" Color="{StaticResource Color.Warning}"/>
-    <SolidColorBrush x:Key="Status.SuccessText" Color="{StaticResource Color.Success}"/>
-    <SolidColorBrush x:Key="Status.SuccessTextSoft" Color="{StaticResource Color.Success}"/>
-    <SolidColorBrush x:Key="Status.SuccessVivid" Color="{StaticResource Color.Success}"/>
-    <SolidColorBrush x:Key="Status.SuccessSurface" Color="{StaticResource Color.Success}" Opacity="0.12"/>
-    <SolidColorBrush x:Key="Status.SuccessBorder" Color="{StaticResource Color.Success}" Opacity="0.4"/>
-    <SolidColorBrush x:Key="Status.WarningVivid" Color="{StaticResource Color.Warning}"/>
-    <SolidColorBrush x:Key="Status.DangerStrong" Color="{StaticResource Color.Danger}"/>
-    <SolidColorBrush x:Key="Status.DangerText" Color="{StaticResource Color.Danger}"/>
-    <SolidColorBrush x:Key="Status.DangerMuted" Color="{StaticResource Color.Danger}"/>
-    <SolidColorBrush x:Key="Status.DangerSurface" Color="{StaticResource Color.Danger}" Opacity="0.16"/>
-    <SolidColorBrush x:Key="Status.DangerSurfaceDeep" Color="{StaticResource Color.Danger}" Opacity="0.2"/>
-    <SolidColorBrush x:Key="Status.DangerBorder" Color="{StaticResource Color.Danger}" Opacity="0.4"/>
-    <SolidColorBrush x:Key="Status.InfoSoft" Color="{StaticResource Color.Info}"/>
-
-    <!-- Release note tags (MainWindow.ReleaseNotes.cs); the New surface is also behind the update banner's icon -->
-    <SolidColorBrush x:Key="Tag.New.Surface" Color="#12324A"/>
-    <SolidColorBrush x:Key="Tag.New.Text" Color="#7CD4FF"/>
-    <SolidColorBrush x:Key="Tag.Security.Text" Color="#F5CD5C"/>
-    <SolidColorBrush x:Key="Tag.Improved.Text" Color="#C3B1FF"/>
-    <SolidColorBrush x:Key="Tag.Updated.Text" Color="#6FE0D2"/>
-    <SolidColorBrush x:Key="Tag.Changed.Text" Color="#C9C9D1"/>
-    <SolidColorBrush x:Key="Tag.Refactored.Text" Color="#C9C9D1"/>
-    <SolidColorBrush x:Key="Tag.Fixed.Text" Color="#6FDC8C"/>
-    <SolidColorBrush x:Key="Tag.Removed.Text" Color="#FF9B9B"/>
-    <!-- Badges (Port Status milestones) -->
-    <SolidColorBrush x:Key="Badge.InfoSurface" Color="#12324A"/>
-    <SolidColorBrush x:Key="Badge.InfoText" Color="#CDEEFF"/>
-    <SolidColorBrush x:Key="Badge.DangerSurface" Color="#3B1D1D"/>
-
-    <!-- Raw colours (for GradientStop / DropShadowEffect, which take a Color, not a Brush) -->
-    <Color x:Key="Color.StripeRed">#101014</Color>
-    <Color x:Key="Color.StripeWhite">#101014</Color>
-    <Color x:Key="Color.StripeBlue">#101014</Color>
-    <Color x:Key="Color.Shadow">#000000</Color>
+    <!-- Colour tokens live in Themes/DarkColors.xaml and Themes/LightColors.xaml (swapped at runtime by ThemeService). -->
 
     <!-- ============================ Focus visual ring ============================ -->
-    <!-- Shown only for keyboard focus (WPF focus visuals), never on mouse click. -->
+    <!-- Shown only for keyboard focus (WPF focus visuals), never on mouse click.
+         Inset by 1 px so the ring never spills into ScrollViewer / WindowChrome clip bounds. -->
     <Style x:Key="ModernFocusVisual">
         <Setter Property="Control.Template">
             <Setter.Value>
                 <ControlTemplate>
-                    <Border Margin="-2"
+                    <Border Margin="1"
                             BorderBrush="{DynamicResource Focus.Brush}"
                             BorderThickness="2"
                             CornerRadius="8"
                             SnapsToDevicePixels="True"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="RunnerCardFocusVisual">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border Margin="1"
+                            BorderBrush="{DynamicResource Focus.Brush}"
+                            BorderThickness="2"
+                            CornerRadius="11"
+                            SnapsToDevicePixels="True"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="NavSubFocusVisual">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border BorderBrush="{DynamicResource Focus.Brush}"
+                            BorderThickness="2"
+                            CornerRadius="7"
+                            SnapsToDevicePixels="True">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Margin" Value="32,1,1,1"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding AdornedElement.Tag, RelativeSource={RelativeSource AncestorType=Adorner}}" Value="Rail">
+                                        <Setter Property="Margin" Value="1"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                    </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -658,7 +479,7 @@
         <Setter Property="ItemContainerStyle">
             <Setter.Value>
                 <Style TargetType="TabItem">
-                    <Setter Property="Foreground" Value="{StaticResource Text.Secondary}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
                     <Setter Property="Padding" Value="12,6"/>
                     <Setter Property="Margin" Value="2"/>
                     <Setter Property="Template">
@@ -670,15 +491,15 @@
                                 </Border>
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter TargetName="Segment" Property="Background" Value="{StaticResource Surface.Hover}"/>
+                                        <Setter TargetName="Segment" Property="Background" Value="{DynamicResource Surface.Hover}"/>
                                     </Trigger>
                                     <Trigger Property="IsSelected" Value="True">
-                                        <Setter TargetName="Segment" Property="Background" Value="{StaticResource Accent.BlueSoft}"/>
-                                        <Setter Property="Foreground" Value="{StaticResource Accent.Light}"/>
+                                        <Setter TargetName="Segment" Property="Background" Value="{DynamicResource Accent.BlueSoft}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource Accent.Light}"/>
                                         <Setter Property="FontWeight" Value="SemiBold"/>
                                     </Trigger>
                                     <Trigger Property="IsKeyboardFocused" Value="True">
-                                        <Setter TargetName="Segment" Property="BorderBrush" Value="{StaticResource Focus.Brush}"/>
+                                        <Setter TargetName="Segment" Property="BorderBrush" Value="{DynamicResource Focus.Brush}"/>
                                     </Trigger>
                                 </ControlTemplate.Triggers>
                             </ControlTemplate>
@@ -691,7 +512,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="TabControl">
                     <StackPanel>
-                        <Border Background="{StaticResource Surface.Inset}" BorderBrush="{StaticResource Border.Subtle}"
+                        <Border Background="{DynamicResource Surface.Inset}" BorderBrush="{DynamicResource Border.Subtle}"
                                 BorderThickness="1" CornerRadius="8" Padding="2" HorizontalAlignment="Left">
                             <WrapPanel IsItemsHost="True" KeyboardNavigation.TabNavigation="Once"
                                        KeyboardNavigation.DirectionalNavigation="Cycle"/>
@@ -1343,7 +1164,8 @@
                             CornerRadius="8"
                             BorderThickness="1"
                             BorderBrush="Transparent"
-                            Padding="6,0">
+                            Padding="12,0,0,0"
+                            ClipToBounds="True">
                         <Grid>
                             <ContentPresenter x:Name="NavContent" VerticalAlignment="Center"
                                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
@@ -1355,13 +1177,10 @@
                                     Background="Transparent"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
-                                    Margin="-6,0,0,0"/>
+                                    Margin="-12,0,0,0"/>
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="Tag" Value="Rail">
-                            <Setter TargetName="NavContent" Property="HorizontalAlignment" Value="Center"/>
-                        </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Root" Property="Background" Value="{DynamicResource Nav.Hover}"/>
                             <Setter Property="Foreground" Value="{DynamicResource Text.Primary}"/>
@@ -1374,6 +1193,10 @@
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Root" Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                        <Trigger Property="Tag" Value="Rail">
+                            <Setter TargetName="Root" Property="Padding" Value="0"/>
+                            <Setter TargetName="NavContent" Property="HorizontalAlignment" Value="Center"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -1906,7 +1729,7 @@
         <Setter Property="Margin" Value="0,0,0,4"/>
         <Setter Property="Padding" Value="0"/>
         <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="FocusVisualStyle" Value="{StaticResource ModernFocusVisual}"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource RunnerCardFocusVisual}"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="VerticalContentAlignment" Value="Stretch"/>
         <Setter Property="Template">
@@ -1966,11 +1789,6 @@
         <Setter Property="TextAlignment" Value="Center"/>
         <Setter Property="Margin" Value="0,0,12,0"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
-        <Style.Triggers>
-            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=RadioButton}}" Value="Rail">
-                <Setter Property="Margin" Value="0"/>
-            </DataTrigger>
-        </Style.Triggers>
     </Style>
 
     <!-- Home page pieces -->
@@ -2017,8 +1835,8 @@
         <Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/>
         <Setter Property="Background" Value="{DynamicResource Surface.Elevated}"/>
         <Setter Property="FontSize" Value="{StaticResource Type.Body}"/>
-        <Setter Property="Padding" Value="12,7"/>
-        <Setter Property="Margin" Value="0,0,8,8"/>
+        <Setter Property="Padding" Value="10,5"/>
+        <Setter Property="Margin" Value="0,0,6,6"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -2364,7 +2182,7 @@
     <!-- Save and Mods: the main task on the left, a compact always-open folder list on the right -->
     <Style x:Key="PageTitle" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource Font.Display}"/>
-        <Setter Property="FontSize" Value="{StaticResource Type.TitleLarge}"/>
+        <Setter Property="FontSize" Value="{StaticResource Type.Display}"/>
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/>
     </Style>
@@ -2421,6 +2239,29 @@
         <Setter Property="Background" Value="{DynamicResource Surface.Inset}"/>
         <Setter Property="CornerRadius" Value="10"/>
     </Style>
+    <!-- One mod in the list on the Mods page -->
+    <Style x:Key="ModPickCard" TargetType="RadioButton">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,0,0,4"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource ModernFocusVisual}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Face" Background="Transparent" CornerRadius="10" Padding="10">
+                        <ContentPresenter/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Face" Property="Background" Value="{DynamicResource Surface.Card}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Face" Property="Background" Value="{DynamicResource Surface.Elevated}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
     <Style x:Key="FolderRow" TargetType="Border">
         <Setter Property="Padding" Value="20,14,14,14"/>
         <Setter Property="BorderBrush" Value="{DynamicResource Border.Divider}"/>
@@ -2468,29 +2309,6 @@
         </Style.Triggers>
     </Style>
     <!-- The folder path: mono, selectable for copying, no box around it -->
-    <Style x:Key="FolderPathBox" TargetType="TextBox">
-        <Setter Property="IsReadOnly" Value="True"/>
-        <Setter Property="IsReadOnlyCaretVisible" Value="False"/>
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="Padding" Value="0"/>
-        <Setter Property="FontFamily" Value="Cascadia Mono, Consolas"/>
-        <Setter Property="FontSize" Value="11.5"/>
-        <Setter Property="Foreground" Value="{DynamicResource Text.Tertiary}"/>
-        <Setter Property="SelectionBrush" Value="{DynamicResource Accent.Light}"/>
-        <Setter Property="CaretBrush" Value="{DynamicResource Text.Primary}"/>
-        <Setter Property="TextWrapping" Value="Wrap"/>
-        <Setter Property="Margin" Value="20,4,0,0"/>
-        <Setter Property="Cursor" Value="IBeam"/>
-        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="TextBox">
-                    <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
     <!-- Small icon actions on a folder row (glyph in Tag, name in ToolTip) -->
     <Style x:Key="FolderRowButton" TargetType="Button">
         <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
@@ -2587,6 +2405,13 @@
         <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
     <!-- Settings: one grouped list of collapsible sections, a hairline under each -->
+    <!-- One runner's folder on Save and Mods: every row the same size, with or without a folder -->
+    <Style x:Key="FolderListRow" TargetType="Border">
+        <Setter Property="Padding" Value="18,18,16,18"/>
+        <Setter Property="MinHeight" Value="98"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Border.Divider}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    </Style>
     <Style x:Key="SettingsGroupRow" TargetType="Border">
         <Setter Property="Padding" Value="20,16"/>
         <Setter Property="BorderBrush" Value="{DynamicResource Border.Divider}"/>
@@ -2599,12 +2424,7 @@
     </Style>
     <!-- The rounded glyph tile that leads a settings row -->
     <Style x:Key="SettingsIconTile" TargetType="Border">
-        <Setter Property="Width" Value="36"/>
-        <Setter Property="Height" Value="36"/>
-        <Setter Property="CornerRadius" Value="10"/>
-        <Setter Property="Background" Value="{DynamicResource Surface.Elevated}"/>
-        <Setter Property="Margin" Value="0,0,14,0"/>
-        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Visibility" Value="Collapsed"/>
     </Style>
     <Style x:Key="SettingsIconGlyph" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource Font.Icon}"/>
@@ -2824,4 +2644,162 @@
             </Setter.Value>
         </Setter>
     </Style>
+    <!-- The tabs at the top right of a page (Save, Mods) -->
+    <Style x:Key="PageTabBar" TargetType="Border">
+        <Setter Property="BorderBrush" Value="{DynamicResource Border.Divider}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        <Setter Property="Margin" Value="0,14,0,20"/>
+    </Style>
+    <Style x:Key="PageTab" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource Text.Muted}"/>
+        <Setter Property="FontSize" Value="{StaticResource Type.BodyStrong}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,0,28,0"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource ModernFocusVisual}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid Background="Transparent">
+                        <ContentPresenter Margin="0,8,0,12" HorizontalAlignment="Center"/>
+                        <Border x:Name="Line" Height="2" CornerRadius="1" VerticalAlignment="Bottom" Background="Transparent"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Line" Property="Background" Value="{DynamicResource Accent.Light}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!-- A path shown as a short trail; a click shows all of it (Controls/PathChip.cs) -->
+    <Style x:Key="PathChip" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource Surface.Inset}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Text.Body}"/>
+        <Setter Property="FontSize" Value="{StaticResource Type.Small}"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Face" Background="{TemplateBinding Background}" CornerRadius="8" BorderThickness="1" BorderBrush="Transparent" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Face" Property="Background" Value="{DynamicResource Surface.Elevated}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource Accent.Light}"/>
+                        </Trigger>
+                        <Trigger Property="IsHitTestVisible" Value="False">
+                            <Setter TargetName="Face" Property="Background" Value="Transparent"/>
+                            <Setter TargetName="Face" Property="Padding" Value="0,2"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="PathSegment" TargetType="Button" BasedOn="{StaticResource PathChip}">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource Text.Primary}"/>
+        <Setter Property="Padding" Value="5,3"/>
+    </Style>
+
+    <!-- A section that is a whole Settings category: always open, no header to repeat the title above it -->
+    <Style x:Key="OpenSection" TargetType="Expander">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Expander">
+                    <ContentPresenter/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Settings: the category rail -->
+    <Style x:Key="RailItem" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
+        <Setter Property="FontSize" Value="{StaticResource Type.BodyStrong}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,0,0,2"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource ModernFocusVisual}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Face" Background="Transparent" CornerRadius="10" Padding="12,10">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{TemplateBinding Tag}" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" FontSize="15" Width="28" VerticalAlignment="Center"/>
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Face" Property="Background" Value="{DynamicResource Surface.Card}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Face" Property="Background" Value="{DynamicResource Surface.Elevated}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- A small label over a value: status strips and the running screen -->
+    <Style x:Key="StatLabel" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource Type.Small}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Text.Muted}"/>
+    </Style>
+    <Style x:Key="StatValue" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Display}"/>
+        <Setter Property="FontSize" Value="{StaticResource Type.Title}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/>
+        <Setter Property="Margin" Value="0,4,0,0"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+    <Style x:Key="CardHeading" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource Type.Subtitle}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/>
+    </Style>
+
+    <!-- The tile that stands for a mod -->
+    <Style x:Key="ModTile" TargetType="Border">
+        <Setter Property="Width" Value="40"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Margin" Value="0,0,12,0"/>
+    </Style>
+    <Style x:Key="ModTileGlyph" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource Font.Icon}"/>
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <LinearGradientBrush x:Key="Mod.WorldSmith" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#1E7BC4" Offset="0"/><GradientStop Color="#0D3F66" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.Leonida" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#6A9A2E" Offset="0"/><GradientStop Color="#2F4F14" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.TrueKeys" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#1F9A8A" Offset="0"/><GradientStop Color="#0E4A43" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.Menyoo" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#4E9A3A" Offset="0"/><GradientStop Color="#244A1B" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.Radio" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#D0496B" Offset="0"/><GradientStop Color="#661F33" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.Modmee" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#7C6BD6" Offset="0"/><GradientStop Color="#352A73" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.Achievements" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#C79225" Offset="0"/><GradientStop Color="#5F430C" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.VarIable" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#2F6DB5" Offset="0"/><GradientStop Color="#15315C" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.Sixm" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#3FA37A" Offset="0"/><GradientStop Color="#1B4D3A" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.Kerosene" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#D2622A" Offset="0"/><GradientStop Color="#672B0E" Offset="1"/></LinearGradientBrush>
 </ResourceDictionary>

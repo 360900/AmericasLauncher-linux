@@ -293,6 +293,33 @@ public sealed class LauncherUpdateService
     /// <summary>Compares major.minor.build only (assembly versions carry a 4th part, tags don't).</summary>
     private static Version Norm(Version v) => new(v.Major, Math.Max(0, v.Minor), Math.Max(0, v.Build));
 
+    /// <summary>
+    /// Creates an isolated staging directory under <c>%TEMP%\AmericasLauncherUpdate</c> so concurrent
+    /// or retried downloads never collide on a shared <c>update.zip</c>, and sweeps older unlocked runs.
+    /// </summary>
+    internal static string CreateWorkDir(string? tempRoot = null)
+    {
+        var baseDir = Path.Combine(tempRoot ?? Path.GetTempPath(), "AmericasLauncherUpdate");
+        Directory.CreateDirectory(baseDir);
+
+        // Best-effort cleanup of legacy root files and previous staging subfolders. Any entry currently
+        // held open by another process or antivirus is skipped instead of aborting this download.
+        foreach (var file in Directory.EnumerateFiles(baseDir))
+        {
+            try { File.Delete(file); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+        foreach (var dir in Directory.EnumerateDirectories(baseDir))
+        {
+            try { Directory.Delete(dir, recursive: true); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+
+        var work = Path.Combine(baseDir, Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(work);
+        return work;
+    }
+
     /// <summary>Writes an update problem to %LocalAppData%\AmericasLauncher\update.log. Never throws.</summary>
     public static void LogProblem(string text)
     {

@@ -202,7 +202,7 @@ public partial class MainWindow
         if (!profile.IsCustom || !RunnerService.UsesRelease(profile) || RunnerService.ReadRelease(profile) is not { } rel)
             return false;
         VersionText.Text = $"Release: {rel.Tag}" + (rel.Prerelease ? " (pre-release)" : "");
-        SetStatus("Checking for updates...", ThemeBrushes.Get("Text.StatusIdle"));
+        SetStatus("Checking for updates...", "Text.StatusIdle");
         var status = await _runners.CheckForUpdateAsync(profile);
         if (ticket != _refreshCounter) return true;
         SyncCardInstallState(profile, installed: true,
@@ -211,13 +211,13 @@ public partial class MainWindow
         switch (status)
         {
             case UpdateStatus.UpToDate:
-                SetStatus("Up to date", ThemeBrushes.Get("Status.SuccessVivid"));
+                SetStatus("Up to date", "Status.SuccessVivid");
                 break;
             case UpdateStatus.UpdateAvailable:
-                SetStatus("New release available", ThemeBrushes.Get("Status.WarningVivid"));
+                SetStatus("New release available", "Status.WarningVivid");
                 break;
             default:
-                SetStatus("Could not check for updates", ThemeBrushes.Get("Text.StatusIdle"));
+                SetStatus("Could not check for updates", "Text.StatusIdle");
                 break;
         }
         return true;

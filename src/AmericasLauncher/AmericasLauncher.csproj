@@ -8,7 +8,7 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>AmericasLauncher</AssemblyName>
     <RootNamespace>AmericasLauncher</RootNamespace>
-    <Version>2.5.3</Version>
+    <Version>3.4.7</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ApplicationIcon>assets\americas-logo.ico</ApplicationIcon>
   </PropertyGroup>
@@ -19,9 +19,19 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="RunnerListChecks" />
+    <InternalsVisibleTo Include="LauncherUpdateChecks" />
+    <InternalsVisibleTo Include="VodkaBuildChecks" />
+    <InternalsVisibleTo Include="PortwatchModsChecks" />
+    <InternalsVisibleTo Include="FolderTransferChecks" />
+    <InternalsVisibleTo Include="SharedSavesChecks" />
+    <InternalsVisibleTo Include="DownloadCheckChecks" />
     <Content Include="Data\runners.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <None Include="assets\lmb\get-runtimes.ps1">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <!-- A built-in copy of the runner list: used (and written back to Data) when Data\runners.json is missing or broken. -->
     <EmbeddedResource Include="Data\runners.json" LogicalName="Data/runners.json" />
     <!-- Every release note is shown in Home > Release Notes. -->

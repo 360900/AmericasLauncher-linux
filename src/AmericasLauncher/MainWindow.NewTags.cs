@@ -1,9 +1,9 @@
 #if !AVALONIA
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
+using Primitives;
 using System.Windows.Media;
-using System.Windows.Threading;
+using ;
 #endif
 using AmericasLauncher.Models;
 
@@ -63,7 +63,7 @@ public partial class MainWindow
     private bool IsStillNew(string key) => key switch
     {
         "launch" => IsStillNew("larp") || _launchProfiles.Any(p => p.IsNew && !IsVodka(p)),   // Vodka is counted under Larp Based
-        "larp" => IsStillNew("vodka") || IsStillNew("gimzzy"),
+        "larp" => IsStillNew("vodka") || IsStillNew("vodkardna") || IsStillNew("gimzzy"),
         _ => !_config.SeenNewTags.Contains(key),
     };
 
@@ -90,7 +90,7 @@ public partial class MainWindow
     private void VersionOpened() => Dispatcher.BeginInvoke(() =>
     {
         if (CnfNavButton.IsChecked != true) return;
-        if (_vodkaOnCnf) Opened("vodka");
+        if (_vodkaOnCnf) Opened(_vodkaFamilyId == "vodka-rdna" ? "vodkardna" : "vodka");
         else if (_cnfExpanded && CnfActive == CnfRunner.Gimzzy) Opened("gimzzy");
     }, DispatcherPriority.Background);
 

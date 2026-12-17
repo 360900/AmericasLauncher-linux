@@ -252,4 +252,16 @@ public static class ModInstallers
         File.Delete(asi);
         return true;
     }
+
+    /// <summary>Removes VISE's own files from a runner's exe folder.</summary>
+    public static void RemoveVise(string exeDir)
+    {
+        foreach (var name in new[] { "vise_core.dll", "ViceHook.dll", "vise.ini", "vise-bundle.json", "xinput1_4.dll" })
+            if (File.Exists(Under(exeDir, name))) File.Delete(Under(exeDir, name));
+        foreach (var dir in new[] { "plugins/vise-menu", "plugins/vise-mnk", "profiles", "scripts", "tools" })
+        {
+            var path = Under(exeDir, dir);
+            if (Directory.Exists(path)) Directory.Delete(path, true);
+        }
+    }
 }

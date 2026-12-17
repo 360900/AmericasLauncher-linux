@@ -33,6 +33,8 @@ public partial class MainWindow
         new("amd", "Larp-AMD", () => CnfAmdFolder, Path.Combine("bin", "larp.exe"), "bin"),
         new("gimzzy", "Gimzzy", () => CnfGimzzyFolder, Path.Combine("bin", "launch.ps1"), "bin"),
         new("vodka", "Vodka", () => { var p = RuntimeVodkaProfile(); return p == null ? null : VodkaOutputDir(p); }, "vodka.exe", ""),
+        new("vodka-rdna", "Vodka-RDNA", () => { var p = RuntimeRdnaProfile(); return p == null ? null : VodkaOutputDir(p); }, "vodka.exe", ""),
+        new("victory-bogdy", "VIctory - Bogdy", () => { var p = RuntimeBogdyProfile(); return p == null ? null : VodkaOutputDir(p); }, "victory-amd.exe", ""),
         new("minixs", "MiniXS", () => MiniXsService.Dir, "MiniXS.exe", ""),
     ];
 
@@ -42,7 +44,7 @@ public partial class MainWindow
         var manifest = RuntimeCheck.Manifest();
         RuntimePanel.Children.Clear();
         if (_runtimeNotice != null)
-            RuntimePanel.Children.Add(new TextBlock { Text = _runtimeNotice, FontSize = 12, Foreground = ThemeBrushes.Get("Text.Secondary"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(18, 14, 18, 0) });
+            RuntimePanel.Children.Add(ThemeBrushes.Bind(new TextBlock { Text = _runtimeNotice, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(18, 14, 18, 0) }, TextBlock.ForegroundProperty, "Text.Secondary"));
 
         var runners = RuntimeRunners();
         for (int i = 0; i < runners.Count; i++)
@@ -66,7 +68,7 @@ public partial class MainWindow
             {
                 var root = string.IsNullOrEmpty(runner.RootInFolder) ? folder! : Path.Combine(folder!, runner.RootInFolder);
                 // Vodka: every file is checked against its SHA-256. The other runners: only that the file is there.
-                result = runner.Id == "vodka" ? await RuntimeCheck.VerifyAsync(set, root) : PresenceResult(set, root);
+                result = IsVodkaId(runner.Id) ? await RuntimeCheck.VerifyAsync(set, root) : PresenceResult(set, root);
                 var complete = result.Components.Count(c => c.Ok == c.Total);
                 (state, badge) = complete == result.Components.Count && complete > 0 ? ("green", $"All {complete} components")
                     : complete == 0 ? ("yellow", "No runtime")
@@ -75,7 +77,7 @@ public partial class MainWindow
 
             RuntimePanel.Children.Add(RuntimeRow(runner, folder, exists, state, badge, result));
             if (i < runners.Count - 1)
-                RuntimePanel.Children.Add(new Border { Height = 1, Background = ThemeBrushes.Get("Surface.Elevated"), Margin = new Thickness(18, 0, 18, 0) });
+                RuntimePanel.Children.Add(ThemeBrushes.Bind(new Border { Height = 1, Margin = new Thickness(18, 0, 18, 0) }, Border.BackgroundProperty, "Surface.Elevated"));
         }
     }
 
@@ -99,33 +101,32 @@ public partial class MainWindow
         grid.Children.Add(dotHost);
 
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        text.Children.Add(new TextBlock { Text = runner.Name, FontSize = 14, FontWeight = FontWeights.SemiBold, Foreground = ThemeBrushes.Get("Text.Heading") });
+        text.Children.Add(ThemeBrushes.Bind(new TextBlock { Text = runner.Name, FontSize = 14, FontWeight = FontWeights.SemiBold }, TextBlock.ForegroundProperty, "Text.Heading"));
         if (!exists || folder == null)
-            text.Children.Add(new TextBlock { Text = "Folder not found", FontSize = 12, Foreground = ThemeBrushes.Get("Status.Attention"), Margin = new Thickness(0, 4, 0, 0) });
+            text.Children.Add(ThemeBrushes.Bind(new TextBlock { Text = "Folder not found", FontSize = 12, Margin = new Thickness(0, 4, 0, 0) }, TextBlock.ForegroundProperty, "Status.Attention"));
         else
-            text.Children.Add(new TextBlock { Text = folder, FontSize = 12, FontFamily = new FontFamily("Consolas"), Foreground = ThemeBrushes.Get("Text.Muted"), Margin = new Thickness(0, 4, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis });
+            text.Children.Add(ThemeBrushes.Bind(new TextBlock { Text = folder, FontSize = 12, FontFamily = new FontFamily("Consolas"), Margin = new Thickness(0, 4, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis }, TextBlock.ForegroundProperty, "Text.Muted"));
         Grid.SetColumn(text, 1);
         grid.Children.Add(text);
 
-        var pill = new Border
+        var pill = ThemeBrushes.Bind(new Border
         {
-            Background = ThemeBrushes.Get("Surface.Elevated"),
             CornerRadius = new CornerRadius(6),
             Padding = new Thickness(8, 2, 8, 3),
             Margin = new Thickness(14, 0, 0, 0),
             VerticalAlignment = VerticalAlignment.Center,
-            Child = new TextBlock { Text = badge, FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = ThemeBrushes.Get("Text.Secondary") },
-        };
+            Child = ThemeBrushes.Bind(new TextBlock { Text = badge, FontSize = 11, FontWeight = FontWeights.SemiBold }, TextBlock.ForegroundProperty, "Text.Secondary"),
+        }, Border.BackgroundProperty, "Surface.Elevated");
         Grid.SetColumn(pill, 2);
         grid.Children.Add(pill);
 
-        var chevron = new TextBlock { Text = "\u25B8", FontSize = 13, Foreground = ThemeBrushes.Get("Text.Muted"), Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        var chevron = ThemeBrushes.Bind(new TextBlock { Text = "\u25B8", FontSize = 13, Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center }, TextBlock.ForegroundProperty, "Text.Muted");
         Grid.SetColumn(chevron, 3);
         grid.Children.Add(chevron);
         column.Children.Add(grid);
 
         var list = new StackPanel { Margin = new Thickness(42, 0, 18, 14), Visibility = Visibility.Collapsed };
-        var status = new TextBlock { FontSize = 12, Foreground = ThemeBrushes.Get("Text.Muted"), Margin = new Thickness(0, 6, 0, 0), TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed };
+        var status = ThemeBrushes.Bind(new TextBlock { FontSize = 12, Margin = new Thickness(0, 6, 0, 0), TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed }, TextBlock.ForegroundProperty, "Text.Muted");
 #if AVALONIA
         grid.PointerReleased += (_, _) =>
 #else
@@ -146,16 +147,16 @@ public partial class MainWindow
                 line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                 line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
                 bool done = c.Ok == c.Total;
-                var mark = new TextBlock { Text = done ? "✓" : "✗", FontSize = 13, FontWeight = FontWeights.Bold, Foreground = ThemeBrushes.Get(done ? "Status.Success" : "Status.Attention") };
+                var mark = ThemeBrushes.Bind(new TextBlock { Text = done ? "✓" : "✗", FontSize = 13, FontWeight = FontWeights.Bold }, TextBlock.ForegroundProperty, done ? "Status.Success" : "Status.Attention");
                 line.Children.Add(mark);
-                var label = runner.Id == "vodka" || !RuntimeLabels.TryGetValue(c.Name, out var l) ? c.Name : l;
-                var name = new TextBlock { Text = $"{label}  ({c.Ok}/{c.Total} files)", FontSize = 13, Foreground = ThemeBrushes.Get("Text.Body"), VerticalAlignment = VerticalAlignment.Center };
+                var label = IsVodkaId(runner.Id) || !RuntimeLabels.TryGetValue(c.Name, out var l) ? c.Name : l;
+                var name = ThemeBrushes.Bind(new TextBlock { Text = $"{label}  ({c.Ok}/{c.Total} files)", FontSize = 13, VerticalAlignment = VerticalAlignment.Center }, TextBlock.ForegroundProperty, "Text.Body");
                 Grid.SetColumn(name, 1);
                 line.Children.Add(name);
                 if (!done)
                 {
                     var install = new Button { Content = "Install", Style = (Style)FindResource("SecondaryButton"), Padding = new Thickness(12, 3, 12, 4), FontSize = 12 };
-                    install.ToolTip = "Download " + c.Name + " with the Vodka runtime script and put it in " + (runner.Id == "vodka" ? "the Vodka folder" : "the bin folder");
+                    install.ToolTip = "Download " + c.Name + " with the Vodka runtime script and put it in " + (IsVodkaId(runner.Id) ? "the Vodka folder" : "the bin folder");
                     var component = c.Name;
                     install.Click += async (_, _) =>
                     {
@@ -197,7 +198,13 @@ public partial class MainWindow
     /// </summary>
     private async Task<bool> InstallRuntimeComponentAsync(RuntimeRunner runner, string component, Action<string> show)
     {
-        var profile = RuntimeVodkaProfile();
+        var profile = runner.Id switch
+        {
+            "vodka-rdna" => RuntimeRdnaProfile(),
+            "kovak" => RuntimeKovakProfile(),
+            "victory-bogdy" => RuntimeBogdyProfile(),
+            _ => RuntimeVodkaProfile()
+        };
         if (profile == null) { show("Vodka profile not found; its source supplies the runtime script."); return false; }
         if (runner.Id == "minixs")
         {
@@ -208,7 +215,7 @@ public partial class MainWindow
         var folder = runner.Folder();
         if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder)) { show("The runner folder was not found."); return false; }
 
-        if (runner.Id == "vodka")
+        if (IsVodkaId(runner.Id))
             return await DownloadVodkaRuntimesAsync(profile, new[] { component }, show);
 
         if (!TryRuntimeSet(runner.Id, RuntimeCheck.Manifest(), out var set)) { show("No runtime list for this runner."); return false; }
@@ -259,7 +266,9 @@ public partial class MainWindow
     /// </summary>
     private static bool TryRuntimeSet(string runnerId, Dictionary<string, RuntimeCheck.RuntimeSet> manifest, out RuntimeCheck.RuntimeSet set)
     {
-        if (runnerId == "vodka") return manifest.TryGetValue("vodka", out set!);
+        // Project-Kovak and VIctory-Bogdy need the same runtime files as Vodka.
+        if (runnerId is "vodka" or "vodka-rdna" or "kovak" or "victory-bogdy")
+            return manifest.TryGetValue(runnerId is "kovak" or "victory-bogdy" ? "vodka" : runnerId, out set!);
         if (runnerId == "minixs")
         {
             // MiniXS: the components of its own list (the same files as the MiniXS runtime dialog).
@@ -283,7 +292,7 @@ public partial class MainWindow
     }
 
     // The components of the other runners, in the order and with the names of the user's list.
-    private static readonly string[] RuntimeOrder = { "D3D12", "DLSS", "DLSSRR", "DLSSINT8", "Streamline", "MFG", "FSR", "XeSS" };
+    private static readonly string[] RuntimeOrder = { "D3D12", "DLSS", "DLSSRR", "DLSSINT8", "Streamline", "MFG", "FSR", "XeSS", "DLSSLATEWARP", "DLSSNR" };
     private static readonly Dictionary<string, string> RuntimeLabels = new()
     {
         ["D3D12"] = "Direct3D 12 Agility SDK",
@@ -294,6 +303,8 @@ public partial class MainWindow
         ["MFG"] = "Universal MFG Unlocker",
         ["FSR"] = "AMD Fidelity SDK",
         ["XeSS"] = "Intel XeSS SDK",
+        ["DLSSLATEWARP"] = "NVIDIA Reflex 2 Frame Warp",
+        ["DLSSNR"] = "NVIDIA DLSS 5 Neural Rendering",
     };
 
     private static RuntimeCheck.RuntimeResult PresenceResult(RuntimeCheck.RuntimeSet set, string root)
@@ -330,7 +341,21 @@ public partial class MainWindow
 
     // Vodka sits in _launchProfiles when it is not in the runner list (same fallback as MainWindow.CNF.cs).
     private RunnerProfile? RuntimeVodkaProfile() =>
-        _profiles.FirstOrDefault(IsVodka) ?? _launchProfiles.FirstOrDefault(IsVodka);
+        _profiles.FirstOrDefault(IsVodkaOnly) ?? _launchProfiles.FirstOrDefault(IsVodkaOnly);
+
+    /// <summary>Vodka-RDNA: its own source supplies its runtime script and build output.</summary>
+    private RunnerProfile? RuntimeRdnaProfile() =>
+        _profiles.FirstOrDefault(p => p.Id == "vodka-rdna") ?? _launchProfiles.FirstOrDefault(p => p.Id == "vodka-rdna");
+
+    /// <summary>True for the Vodka family runner ids (Vodka, Vodka-RDNA, Kovak, VIctory-Bogdy).</summary>
+    private static bool IsVodkaId(string? id) => id is "vodka" or "vodka-rdna" or "kovak" or "victory-bogdy";
+
+    private RunnerProfile? RuntimeBogdyProfile() =>
+        _profiles.FirstOrDefault(p => p.Id == "victory-bogdy") ?? _launchProfiles.FirstOrDefault(p => p.Id == "victory-bogdy");
+
+    /// <summary>Project-Kovak: its own source supplies its runtime script and build output.</summary>
+    private RunnerProfile? RuntimeKovakProfile() =>
+        _profiles.FirstOrDefault(p => p.Id == "kovak") ?? _launchProfiles.FirstOrDefault(p => p.Id == "kovak");
 
     private static string RuntimeSummary(int ok, int total) => $"{ok} of {total}";
 

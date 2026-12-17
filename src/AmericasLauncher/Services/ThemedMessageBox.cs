@@ -139,6 +139,7 @@ internal static class ThemedMessageBox
         };
         card.MouseLeftButtonDown += (_, e) => { if (e.ButtonState == MouseButtonState.Pressed) dialog.DragMove(); };
         dialog.Content = card;
+        ThemeService.ApplyWindowTheme(dialog);
         dialog.ShowDialog();
         return result;
     }

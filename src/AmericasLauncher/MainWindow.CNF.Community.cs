@@ -13,14 +13,14 @@ namespace AmericasLauncher;
 /// The community runners. Community CNF-Larp (larpcity/larp) installs the FULL builds:
 /// Windows NVIDIA builds use -windows-nvidia-FULL.zip or, since v1.2.0, -windows-FULL.zip.
 /// Install of the newest release over an installed folder downloads the matching -UPDATE.zip instead.
-/// Larp-AMD (iceboerg00/larp-amd) downloads its release zip, skipping update zips.
+/// Larp-AMD (github/iceboerg00--larp-amd on git.gtahub.st) downloads its release zip, skipping update zips.
 /// </summary>
 public partial class MainWindow
 {
-    private const string CommunityApi = "https://api.github.com/repos/larpcity/larp";
-    private const string CommunityPage = "https://github.com/larpcity/larp";
-    private const string AmdApi = "https://api.github.com/repos/iceboerg00/larp-amd";
-    private const string AmdPage = "https://github.com/iceboerg00/larp-amd";
+    private const string CommunityApi = "https://git.larpcity.xyz/api/v1/repos/larpcity/larp";
+    private const string CommunityPage = "https://git.larpcity.xyz/larpcity/larp";
+    private const string AmdApi = "https://git.gtahub.st/api/v1/repos/github/iceboerg00--larp-amd";
+    private const string AmdPage = "https://git.gtahub.st/github/iceboerg00--larp-amd";
     private const string GimzzyApi = "https://git.gtahub.st/api/v1/repos/gimzzy/GimzzyLarp";
     private const string GimzzyPage = "https://git.gtahub.st/gimzzy/GimzzyLarp";
 

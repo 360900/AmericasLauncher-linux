@@ -6,27 +6,29 @@ using System.Windows.Controls;
 
 namespace AmericasLauncher;
 
-/// <summary>Settings: the jump links under the title scroll to a group, and follow the group in view while scrolling.</summary>
+/// <summary>Settings: the rail on the left picks the one category shown on the right.</summary>
 public partial class MainWindow
 {
-    private void SettingsJump_Click(object sender, RoutedEventArgs e)
+    private void SettingsRail_Checked(object sender, RoutedEventArgs e)
     {
-        if (sender is not FrameworkElement { Tag: string name } || FindName(name) is not FrameworkElement heading) return;
-        var top = heading.TransformToAncestor(SettingsScroller).Transform(new Point(0, 0)).Y;
-        SettingsScroller.ScrollToVerticalOffset(SettingsScroller.VerticalOffset + top);
+        if (SettingsScroller == null || SettingsGeneralPanel == null) return;   // still loading
+        foreach (var (rail, panel) in SettingsCategories())
+            panel.Visibility = ReferenceEquals(rail, sender) ? Visibility.Visible : Visibility.Collapsed;
+        SettingsScroller.ScrollToTop();
+        if (Services.Localizer.Translating) Services.Localizer.ApplyAll();
     }
 
-    private void SettingsScroller_ScrollChanged(object sender, ScrollChangedEventArgs e)
+    private (RadioButton Rail, FrameworkElement Panel)[] SettingsCategories() =>
+    [
+        (SettingsUpdatesRail, SettingsUpdatesPanel),
+        (SettingsStorageRail, SettingsStoragePanel), (SettingsSteamRail, SettingsSteamPanel), (SettingsGeneralRail, SettingsGeneralPanel),
+    ];
+
+    /// <summary>For links into Settings: shows the category that holds <paramref name="element"/>.</summary>
+    private void ShowSettingsCategory(DependencyObject element)
     {
-        if (SettingsJumpBar == null || !SettingsScroller.IsVisible) return;
-        RadioButton? current = null;
-        var atEnd = SettingsScroller.VerticalOffset >= SettingsScroller.ScrollableHeight - 1 && SettingsScroller.ScrollableHeight > 0;
-        foreach (var child in SettingsJumpBar.Children)
-        {
-            if (child is not RadioButton { Tag: string name } link || FindName(name) is not FrameworkElement heading || !heading.IsVisible) continue;
-            var top = heading.TransformToAncestor(SettingsScroller).Transform(new Point(0, 0)).Y;
-            if (current == null || top <= 24 || atEnd) current = link;
-        }
-        if (current != null && current.IsChecked != true) current.IsChecked = true;
+        for (var at = element; at != null; at = LogicalTreeHelper.GetParent(at))
+            foreach (var (rail, panel) in SettingsCategories())
+                if (ReferenceEquals(at, panel)) { rail.IsChecked = true; return; }
     }
 }

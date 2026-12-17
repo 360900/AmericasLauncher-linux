@@ -39,9 +39,9 @@
   <ItemGroup>
     <Compile Include="..\AmericasLauncher\Models\**\*.cs" LinkBase="Shared\Models" />
     <Compile Include="..\AmericasLauncher\Services\**\*.cs" LinkBase="Shared\Services"
-             Exclude="..\AmericasLauncher\Services\Localizer.Screen.cs;..\AmericasLauncher\Services\PersianMessageBox.cs;..\AmericasLauncher\Services\LarpCityDisplay.cs;..\AmericasLauncher\Services\ThemedMessageBox.cs;..\AmericasLauncher\Services\TooltipTemplateSelector.cs" />
+             Exclude="..\AmericasLauncher\Services\Localizer.Screen.cs;..\AmericasLauncher\Services\PersianMessageBox.cs;..\AmericasLauncher\Services\LarpCityDisplay.cs;..\AmericasLauncher\Services\ThemedMessageBox.cs;..\AmericasLauncher\Services\TooltipTemplateSelector.cs;..\AmericasLauncher\Services\RunningProcess.cs;..\AmericasLauncher\Services\SaveJunction.cs;..\AmericasLauncher\Services\ThemeService.cs" />
     <Compile Include="..\AmericasLauncher\Controls\LarpCitySettingsTabs.cs;..\AmericasLauncher\Controls\ActionLabelConverter.cs;..\AmericasLauncher\Controls\LaunchContentConverter.cs;..\AmericasLauncher\Controls\RunnerTemplateSelector.cs;..\AmericasLauncher\Controls\PortwatchBrowser.xaml.cs" LinkBase="Shared\Controls" />
-    <Compile Include="..\AmericasLauncher\MainWindow*.cs;..\AmericasLauncher\KeybindsWindow.xaml.cs" LinkBase="Shared" />
+    <Compile Include="..\AmericasLauncher\MainWindow*.cs;..\AmericasLauncher\KeybindsWindow.xaml.cs;..\AmericasLauncher\LmbPanel.xaml.cs;..\AmericasLauncher\WelcomeSetupWindow.xaml.cs" LinkBase="Shared" />
     <Content Include="..\AmericasLauncher\Data\runners.json" Link="Data\runners.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

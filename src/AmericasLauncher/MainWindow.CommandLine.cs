@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #if !AVALONIA
 using System.Windows;
-using System.Windows.Threading;
+using ;
 #endif
 using AmericasLauncher.Models;
 using AmericasLauncher.Services;

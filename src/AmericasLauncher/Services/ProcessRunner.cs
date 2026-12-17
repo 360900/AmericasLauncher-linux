@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.Diagnostics;
 using System.IO;
+using System.Security.AccessControl;
+using System.Security.Principal;
 using System.Text;
 
 namespace AmericasLauncher.Services;
@@ -8,12 +10,42 @@ namespace AmericasLauncher.Services;
 public static class ProcessRunner
 {
     /// <summary>
+    /// A checkout the launcher made while it ran as administrator belongs to the Administrators group, and Git then
+    /// refuses to work in it ("detected dubious ownership"). Returns the path to allow for this one process when
+    /// <paramref name="directory"/> is a checkout owned by this user or by Administrators; null otherwise, so a
+    /// folder another user made stays refused.
+    /// </summary>
+    private static string? OwnRepository(string? directory)
+    {
+        if (string.IsNullOrEmpty(directory)) return null;
+        try
+        {
+            var folder = new DirectoryInfo(Path.GetFullPath(directory));
+            var git = new DirectoryInfo(Path.Combine(folder.FullName, ".git"));
+            if (!git.Exists) return null;
+            using var identity = WindowsIdentity.GetCurrent();
+            foreach (var part in new[] { folder, git })
+            {
+                if (part.GetAccessControl(AccessControlSections.Owner).GetOwner(typeof(SecurityIdentifier))
+                        is not SecurityIdentifier owner
+                    || !(owner.IsWellKnown(WellKnownSidType.BuiltinAdministratorsSid) || owner == identity.User))
+                    return null;
+            }
+            return folder.FullName.TrimEnd('\\').Replace('\\', '/');
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
     /// Git must never ask for a login. GIT_TERMINAL_PROMPT=0 only stops the console prompt: Git Credential Manager
     /// (installed with Git for Windows) still opened a GitHub sign-in window when a repository was not found or
     /// private (for example a deleted runner or a mistyped Custom Runner URL), and signing in did nothing.
     /// Every runner here is a public repository, so no credentials are used at all.
     /// </summary>
-    public static void NoGitPrompts(IDictionary<string, string?> env)
+    public static void NoGitPrompts(IDictionary<string, string?> env, string? workingDirectory = null)
     {
         env["GIT_TERMINAL_PROMPT"] = "0";        // no console prompt
         env["GCM_INTERACTIVE"] = "never";        // Git Credential Manager: no sign-in window
@@ -35,7 +67,15 @@ public static class ProcessRunner
         }
         env[$"GIT_CONFIG_KEY_{keep}"] = "credential.helper";
         env[$"GIT_CONFIG_VALUE_{keep}"] = "";
-        env["GIT_CONFIG_COUNT"] = (keep + 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        keep++;
+        // The settings below are the only ones Git reads here, so the user's own safe.directory never applies.
+        if (OwnRepository(workingDirectory) is { } repository)
+        {
+            env[$"GIT_CONFIG_KEY_{keep}"] = "safe.directory";
+            env[$"GIT_CONFIG_VALUE_{keep}"] = repository;
+            keep++;
+        }
+        env["GIT_CONFIG_COUNT"] = keep.ToString(System.Globalization.CultureInfo.InvariantCulture);
         env["GIT_CONFIG_NOSYSTEM"] = "1";   // skips etc/gitconfig, where credential.helper=manager lives
         env["GIT_CONFIG_GLOBAL"] = EmptyGitConfigFile();   // in place of the user's ~/.gitconfig (git 2.32+)
     }
@@ -122,7 +162,7 @@ public static class ProcessRunner
         };
         if (!string.IsNullOrEmpty(workingDirectory)) psi.WorkingDirectory = workingDirectory;
         if (environment != null) LaunchOptionsService.Apply(psi.Environment, environment);
-        NoGitPrompts(psi.Environment);
+        NoGitPrompts(psi.Environment, workingDirectory);
         CleanPath(psi.Environment);   // last, so a PATH passed in or set by launch options is cleaned too
 
         using var process = new Process { StartInfo = psi };
@@ -168,7 +208,7 @@ public static class ProcessRunner
             CreateNoWindow = true
         };
         if (!string.IsNullOrEmpty(workingDirectory)) psi.WorkingDirectory = workingDirectory;
-        NoGitPrompts(psi.Environment);
+        NoGitPrompts(psi.Environment, workingDirectory);
         CleanPath(psi.Environment);
 
         try
@@ -221,7 +261,7 @@ public static class ProcessRunner
         if (!string.IsNullOrEmpty(workingDirectory)) psi.WorkingDirectory = workingDirectory;
         foreach (var a in argumentList ?? []) psi.ArgumentList.Add(a);
         if (environment != null) LaunchOptionsService.Apply(psi.Environment, environment);
-        NoGitPrompts(psi.Environment);
+        NoGitPrompts(psi.Environment, workingDirectory);
         if (fileName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) await Proton.EnsureAsync(log, ct);
         else if (limitMemory && OperatingSystem.IsLinux()) Proton.LimitMemory(psi, log);
         CleanPath(psi.Environment);   // last, so a PATH passed in or set by launch options is cleaned too

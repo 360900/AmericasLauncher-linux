@@ -136,8 +136,9 @@ public static class CoverPortraits
 
     private static readonly Dictionary<string, int> Known = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["custom"] = 0, ["custom2"] = 1, ["custom3"] = 9, ["nvidia"] = 2, ["sandbar"] = 3, ["victory-bogdy"] = 7,
-        ["vodka"] = 5, ["foxhound"] = 4, ["revictory"] = 8,
+        ["custom"] = 0, ["custom2"] = 1, ["custom3"] = 9, ["nvidia"] = 2, ["darner"] = 2, ["sandbar"] = 3, ["victory-bogdy"] = 7,
+        ["vodka"] = 5, ["vodka-rdna"] = 5, ["vodka-continued"] = 5, ["foxhound"] = 4, ["revictory"] = 8,
+        ["coroq"] = 8, ["tequila"] = 3, ["lmb"] = 6, ["xmem"] = 9, ["bazzite"] = 0,
         ["cnf-community"] = 6, ["cnf-amd"] = 9, ["cnf-gimzzy"] = 10, ["cnf-original"] = 0,
     };
 
@@ -163,8 +164,12 @@ public static class CoverPortraits
 
     private sealed class RunnerPortraitConverter : IValueConverter
     {
-        public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-            value is RunnerProfile runner ? Brush(runner.Id) : null;
+        public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => value switch
+        {
+            RunnerCard card => Brush(card.Definition.Id),
+            RunnerProfile runner => Brush(runner.Id),
+            _ => null,
+        };
 
         public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
             Avalonia.Data.BindingOperations.DoNothing;

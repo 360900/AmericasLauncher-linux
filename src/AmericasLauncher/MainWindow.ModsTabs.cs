@@ -11,7 +11,16 @@ public partial class MainWindow
     private void ModsTab_Checked(object sender, RoutedEventArgs e)
     {
 #if AVALONIA
-        if (sender is RadioButton { IsChecked: false }) return;
+        if (sender is not RadioButton { IsChecked: true } b) return;
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (b.IsChecked != true) return;
+            ApplyModsTab(b);
+        }, DispatcherPriority.Send);
+    }
+
+    private void ApplyModsTab(object sender)
+    {
 #endif
         if (ModsInstallerPanel == null || ModsFoldersPanel == null || ModsServersPanel == null) return;   // still loading
         ModsInstallerPanel.Visibility = ModsInstallerTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
@@ -24,7 +33,16 @@ public partial class MainWindow
     private void ModPick_Checked(object sender, RoutedEventArgs e)
     {
 #if AVALONIA
-        if (sender is RadioButton { IsChecked: false }) return;
+        if (sender is not RadioButton { IsChecked: true } b) return;
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (b.IsChecked != true) return;
+            ApplyModPick(b);
+        }, DispatcherPriority.Send);
+    }
+
+    private void ApplyModPick(object sender)
+    {
 #endif
         if (ModDetailKerosene == null) return;   // still loading
         (FrameworkElement Pick, FrameworkElement Detail)[] mods =

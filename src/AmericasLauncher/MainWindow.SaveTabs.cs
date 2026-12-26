@@ -16,7 +16,16 @@ public partial class MainWindow
     private void SaveTab_Checked(object sender, RoutedEventArgs e)
     {
 #if AVALONIA
-        if (sender is RadioButton { IsChecked: false }) return;
+        if (sender is not RadioButton { IsChecked: true } b) return;
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (b.IsChecked != true) return;
+            ApplySaveTab();
+        }, DispatcherPriority.Send);
+    }
+
+    private void ApplySaveTab()
+    {
 #endif
         if (SaveLibraryPanel == null || SaveBackupView == null || SaveFoldersPanel == null) return;   // still loading
         SaveLibraryPanel.Visibility = SaveLibraryTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;

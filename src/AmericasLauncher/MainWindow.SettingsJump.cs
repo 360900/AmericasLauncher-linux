@@ -12,7 +12,16 @@ public partial class MainWindow
     private void SettingsRail_Checked(object sender, RoutedEventArgs e)
     {
 #if AVALONIA
-        if (sender is RadioButton { IsChecked: false }) return;
+        if (sender is not RadioButton { IsChecked: true } b) return;
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (b.IsChecked != true) return;
+            ApplySettingsRail(b);
+        }, DispatcherPriority.Send);
+    }
+
+    private void ApplySettingsRail(object sender)
+    {
 #endif
         if (SettingsScroller == null || SettingsGeneralPanel == null) return;   // still loading
         foreach (var (rail, panel) in SettingsCategories())

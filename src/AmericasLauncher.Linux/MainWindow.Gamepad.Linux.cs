@@ -32,13 +32,47 @@ public partial class MainWindow
     // The navigation method makes the theme draw its focus ring, as it does for the keyboard.
     private static void FocusByController(InputElement? element) => element?.Focus(NavigationMethod.Directional);
 
-    private static void Move(Control from, GamepadService.Nav nav)
+    private static void Move(Control from, GamepadService.Nav nav, TopLevel top)
     {
-        var direction = nav is GamepadService.Nav.Up or GamepadService.Nav.Left ? NavigationDirection.Previous : NavigationDirection.Next;
-        if (TopLevel.GetTopLevel(from)?.FocusManager?.FindNextElement(direction) is InputElement next)
+        // Spatial 2D focus movement: pick the nearest visible, enabled, focusable control in the requested direction.
+        var origin = from.TranslatePoint(new Point(from.Bounds.Width / 2, from.Bounds.Height / 2), top);
+        if (origin is not { } p0) return;
+
+        InputElement? best = null;
+        double bestScore = double.MaxValue;
+        foreach (var candidate in top.GetVisualDescendants().OfType<Control>())
         {
-            FocusByController(next);
-            (next as Control)?.BringIntoView();
+            if (ReferenceEquals(candidate, from) || !candidate.Focusable || !candidate.IsEffectivelyVisible || !candidate.IsEffectivelyEnabled)
+                continue;
+            if (candidate is ScrollViewer or ListBox) continue;
+            if (candidate.Bounds.Width <= 0 || candidate.Bounds.Height <= 0) continue;
+            if (candidate.TranslatePoint(new Point(candidate.Bounds.Width / 2, candidate.Bounds.Height / 2), top) is not { } p1)
+                continue;
+
+            var dx = p1.X - p0.X;
+            var dy = p1.Y - p0.Y;
+            var primary = nav switch
+            {
+                GamepadService.Nav.Up => -dy,
+                GamepadService.Nav.Down => dy,
+                GamepadService.Nav.Left => -dx,
+                _ => dx
+            };
+            if (primary <= 4) continue;
+
+            var cross = nav is GamepadService.Nav.Up or GamepadService.Nav.Down ? Math.Abs(dx) : Math.Abs(dy);
+            var score = primary + cross * 2.5;
+            if (score < bestScore)
+            {
+                bestScore = score;
+                best = candidate;
+            }
+        }
+
+        if (best != null)
+        {
+            FocusByController(best);
+            (best as Control)?.BringIntoView();
         }
     }
 
@@ -67,7 +101,7 @@ public partial class MainWindow
             open.SelectedIndex = Math.Clamp(open.SelectedIndex + step, 0, Math.Max(open.ItemCount - 1, 0));
             return;
         }
-        Move(focused, nav);
+        Move(focused, nav, top);
     }
 
     private static void FocusFirst(Visual root) =>
@@ -81,6 +115,7 @@ public partial class MainWindow
         {
             case ComboBox combo: combo.IsDropDownOpen = !combo.IsDropDownOpen; break;
             case TabItem tab: tab.IsSelected = true; break;
+            case ListBoxItem row: row.IsSelected = true; break;
             case Button { IsEffectivelyEnabled: true } button: ClickControl(button); break;
             case null when !ReferenceEquals(top, this): FocusFirst(top); break;
         }
@@ -88,8 +123,16 @@ public partial class MainWindow
 
     private static void ClickControl(Button button)
     {
-        if (button is RadioButton radio) radio.IsChecked = true;
-        else if (button is ToggleButton toggle) toggle.IsChecked = toggle.IsChecked != true;
+        if (button is RadioButton radio)
+        {
+            radio.IsChecked = true;
+            return;
+        }
+        if (button is ToggleButton toggle)
+        {
+            toggle.IsChecked = toggle.IsChecked != true;
+            return;
+        }
         button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         if (button.Command?.CanExecute(button.CommandParameter) == true) button.Command.Execute(button.CommandParameter);
     }

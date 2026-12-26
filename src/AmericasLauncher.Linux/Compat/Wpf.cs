@@ -325,9 +325,16 @@ public static class SystemParameters
     {
         get
         {
-            var w = WpfWindow.Latest;
-            var screen = w == null ? null : w.Screens.ScreenFromWindow(w) ?? w.Screens.Primary;
-            return screen == null ? new Rect(0, 0, 1e5, 1e5) : screen.WorkingArea.ToRect(screen.Scaling);
+            var w = WpfWindow.Latest is { IsVisible: true } latest ? latest : WpfCompat.MainWindowOrNull;
+            try
+            {
+                var screen = w == null ? null : w.Screens.ScreenFromWindow(w) ?? w.Screens.Primary;
+                return screen == null ? new Rect(0, 0, 1e5, 1e5) : screen.WorkingArea.ToRect(screen.Scaling);
+            }
+            catch (ObjectDisposedException)
+            {
+                return new Rect(0, 0, 1e5, 1e5);
+            }
         }
     }
 }
@@ -405,6 +412,12 @@ public class WpfWindow : Avalonia.Controls.Window
     {
         base.OnPropertyChanged(change);
         if (change.Property == WindowStateProperty) { StateChanged?.Invoke(this, EventArgs.Empty); OnStateChanged(); }
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        base.OnClosed(e);
+        if (ReferenceEquals(Latest, this)) Latest = WpfCompat.MainWindowOrNull as WpfWindow;
     }
 
     /// <summary>Runs after the StateChanged handlers.</summary>

@@ -30,9 +30,9 @@ public partial class MainWindow
 
         if (string.IsNullOrWhiteSpace(RunnerService.CustomRunnersRoot))
         {
-            foreach (var profile in _profiles.Where(p => !p.IsPageRunner))
+            foreach (var profile in _runnerRegistry.ProfilesWithSourceFolders)
             {
-                if (string.IsNullOrWhiteSpace(profile.Id) || profile.Id is "." or ".."
+                if (RunnerService.LinkedExe(profile) != null || string.IsNullOrWhiteSpace(profile.Id) || profile.Id is "." or ".."
                     || profile.Id.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) continue;
                 Add(RunnerService.SourceDir(profile), () => _config.InstalledVersions.Remove(profile.Id));
             }
@@ -57,9 +57,8 @@ public partial class MainWindow
     private bool CanResetDirectory(string path)
     {
         if (!Directory.Exists(path) || !AtOrUnder(path, Paths.DataHome) || ProtectedStoragePath(path)) return false;
-        foreach (var other in new[] { _config.GameFolder, _config.GameExe, _config.NvidiaFolder, _config.ReVIctoryFolder,
-                     RunnerService.CustomCacheRoot, RunnerService.CustomRunnersRoot, RunnerService.VodkaRoot, FoxHoundFolderOverride,
-                     CnfFolderOverride, CnfCommunityFolderOverride, CnfAmdFolderOverride }.Concat(LinkedFolders()))
+        foreach (var other in new[] { _config.GameFolder, _config.GameExe, _config.DarnerFolder, _config.ReVIctoryFolder,
+                     RunnerService.CustomCacheRoot, RunnerService.CustomRunnersRoot, RunnerService.VodkaRoot })
         {
             if (AtOrUnder(path, other) || AtOrUnder(other, path)) return false;
         }

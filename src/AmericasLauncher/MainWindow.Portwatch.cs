@@ -6,6 +6,7 @@ using System.Windows;
 #endif
 using AmericasLauncher.Controls;
 using AmericasLauncher.Services;
+using AmericasLauncher.Models;
 
 namespace AmericasLauncher;
 
@@ -58,7 +59,6 @@ public partial class MainWindow
             case "World Smith": WorldSmithInstallLatest_Click(sender, e); break;
             case "SumoNoir Achievements": AchievementsInstallLatest_Click(sender, e); break;
             case "Custom Radio": RadioInstallLatest_Click(sender, e); break;
-            case "MFG Unlocker": MfgInstallLatest_Click(sender, e); break;
         }
 
         PortwatchRunner? CheckRunner(string build)
@@ -92,7 +92,7 @@ public partial class MainWindow
             bool Protected(string target)
             {
                 foreach (var path in new[] { _config.GameFolder, Path.GetDirectoryName(_config.GameExe),
-                    LocalSavesRoot, VodkaDataHome(), Environment.GetFolderPath(Environment.SpecialFolder.Windows),
+                    LocalSavesRoot, VodkaDataHome(), RedirectedVodkaRoot(RuntimeVodkaProfile()), Environment.GetFolderPath(Environment.SpecialFolder.Windows),
                     Environment.GetEnvironmentVariable("VICTORY_DATA_DIR"), Environment.GetEnvironmentVariable("DARNER_DATA_DIR"),
                     Environment.GetEnvironmentVariable("LARP_DATA_DIR") })
                     if (!string.IsNullOrWhiteSpace(path) && (AtOrUnder(target, path) || AtOrUnder(path, target))) return true;
@@ -110,13 +110,14 @@ public partial class MainWindow
         {
             string exe = RunnerService.ExePath(profile);
             // User-editable runner entries and build markers can contain absolute or parent-relative paths.
-            if (AtOrUnder(exe, RunnerService.SourceDir(profile))) Add(build, profile.Name, exe, folder);
+            if (AtOrUnder(exe, RunnerService.SourceDir(profile)) || AtOrUnder(exe, RunnerService.ReleaseDir(profile))) Add(build, profile.DisplayName, exe, folder);
         }
 
         // Portwatch calls LarpCity "cnf". Its "larp" entry is Smoothlarp, not Original CNF.
-        Add("cnf", "LarpCity (Community)", Path.Combine(CnfCommunityFolder, "bin", "larp.exe"), CnfCommunityModsPath);
-        Add("larp-amd", "Larp-AMD", Path.Combine(CnfAmdFolder, "bin", "larp.exe"), CnfAmdModsPath);
-        Add("minixs", "MiniXS", MiniXsService.Exe, Path.Combine(MiniXsService.Dir, "mods"));
+        Add("cnf", BuiltInRunners.CnfCommunity.Title, Path.Combine(CnfCommunityFolder, "bin", "larp.exe"), CnfCommunityModsPath);
+        Add("lmb", BuiltInRunners.Lmb.Title, Path.Combine(LmbService.BinDir, "larp.exe"), LmbModsPath);
+        Add("larp-amd", BuiltInRunners.CnfAmd.Title, Path.Combine(CnfAmdFolder, "bin", "larp.exe"), CnfAmdModsPath);
+        Add("minixs", BuiltInRunners.MiniXs.Title, MiniXsService.Exe, Path.Combine(MiniXsService.Dir, "mods"));
         if (RuntimeVodkaProfile() is { } vodka)
         {
             // Do not silently write to the default folder when Launch Options point elsewhere.
@@ -126,15 +127,17 @@ public partial class MainWindow
                 folder = null;
             AddProfile(vodka, "vodka", folder);
         }
-        Add("darner", "Darner", NvidiaExe, Path.Combine(VictoryHome(), "mods"));
+        if (RuntimeVodkaContinuedProfile() is { } continued)
+            AddProfile(continued, "vodka-continued", RunnerService.VodkaModsFor(continued));
+        Add("darner", BuiltInRunners.Darner.Title, DarnerExe, Path.Combine(VictoryHome(), "mods"));
         string shared = Path.Combine(VictoryBasedHome(), "mods");
-        Add("revictory", "ReVIctory", ReVIctoryExe, shared);
-        foreach (var p in _profiles.Where(p => p.Id is "sandbar" or "victory-bogdy"))
-            AddProfile(p, p.Id == "sandbar" ? "victory-sandbar" : p.Id, shared);
+        Add("revictory", BuiltInRunners.ReVictory.Title, ReVIctoryExe, shared);
+        foreach (var profile in _profiles.Where(profile => profile.Id is RunnerIds.Sandbar or RunnerIds.Bogdy))
+            AddProfile(profile, profile.Id == RunnerIds.Sandbar ? "victory-sandbar" : profile.Id, shared);
 
         // Original CNF and Gimzzy do not load a generic mods folder. Require a working plugin loader.
-        Add("cnf-original", "Original CNF", Path.Combine(CnfOriginalFolder, "bin", "larp.exe"), null);
-        Add("gimmzy", "Gimzzy", Path.Combine(CnfGimzzyFolder, "bin", "larp.exe"), null);
+        Add("cnf-original", BuiltInRunners.CnfOriginal.Title, Path.Combine(CnfOriginalFolder, "bin", "larp.exe"), null);
+        Add("gimmzy", BuiltInRunners.CnfGimzzy.Title, Path.Combine(CnfGimzzyFolder, "bin", "larp.exe"), null);
         // A shared executable or plugin directory cannot be targeted independently.
         return runners.Where(r => runners.Count(x => x.Build == r.Build ||
                 string.Equals(x.Exe, r.Exe, StringComparison.OrdinalIgnoreCase)) == 1)

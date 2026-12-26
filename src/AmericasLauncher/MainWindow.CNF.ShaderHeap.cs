@@ -19,10 +19,9 @@ public partial class MainWindow
 
     private void AddShaderHeap(LarpCitySettingsTabs tabs)
     {
-        var bin = Path.Combine(CnfFolderPath, "bin");
+        var bin = Path.Combine(CnfCommunityFolder, "bin");
         var exe = Path.Combine(bin, "larp.exe");
-        // The NVIDIA driver profile is Windows-only: larp.exe reads it through Windows.
-        if (OperatingSystem.IsLinux() || !File.Exists(exe)) return;
+        if (!File.Exists(exe)) return;
         var (row, caption) = CnfLabel(tabs.For("shader_heap"), "NVIDIA shader heap",
             "Changes the NVIDIA driver profile for larp.exe. Windows asks for administrator access when you apply a change.");
         var status = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4) };

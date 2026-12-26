@@ -15,6 +15,8 @@ namespace AmericasLauncher;
 /// </summary>
 public partial class MainWindow
 {
+    private static readonly HttpClient ModsHttp = new() { Timeout = TimeSpan.FromMinutes(10) };
+
     private void KeroseneRun(string folder, string script, string[] scriptArgs, string title, string status) =>
         _ = RunModAsync("Kerosene", title, status, KeroseneStatusText, v => _keroseneBusy = v, RefreshKerosenePanel,
             script == "update.bat" ? () => UpdateKeroseneAsync(folder) : () => InstallKeroseneAsync(folder, scriptArgs[0]));
@@ -34,7 +36,7 @@ public partial class MainWindow
         busy(true);
         refresh();
         statusText.Text = status;
-        Log($"[{mod}] {title}");
+        _runnerLogs.WriterFor(mod)($"[{mod}] {title}");
         string result;
         var failed = false;
         try { result = await action(); }
@@ -42,7 +44,7 @@ public partial class MainWindow
         busy(false);
         refresh();
         statusText.Text = failed ? "Failed." : "Finished.";
-        Log($"[{mod}] {result}");
+        _runnerLogs.WriterFor(mod)($"[{mod}] {result}");
         LocBox.Show(result, mod, MessageBoxButton.OK, failed ? MessageBoxImage.Warning : MessageBoxImage.Information);
     }
 
@@ -97,8 +99,8 @@ public partial class MainWindow
                 return "Nothing was changed.";
         }
         await Task.Run(() => ModInstallers.Kerosene(package, new(modsDir, loaderDir)));
-        RecordKerosene(target.Name, target.Kind == KeroseneService.Kind.Victory ? "victory" : "larp", folderArgument, modsDir);
-        return $"Kerosene is installed for {target.Name}. Start the game as usual.";
+        RecordKerosene(target.Runner.Title, target.Kind == KeroseneService.Kind.Victory ? "victory" : "larp", folderArgument, modsDir);
+        return $"Kerosene is installed for {target.Runner.Title}. Start the game as usual.";
     }
 
     /// <summary>Puts the newest release into every folder Kerosene was installed in.</summary>
@@ -111,7 +113,7 @@ public partial class MainWindow
             var victory = entry[1] == "victory";
             if (victory && victoryPackage == null)
                 victoryPackage = await KeroseneService.PrepareAsync(await KeroseneService.FetchLatestAsync(), KeroseneService.Kind.Victory);
-            var target = KeroseneTargets().FirstOrDefault(t => t.Name == entry[0]);
+            var target = KeroseneTargets().FirstOrDefault(t => t.Runner.Title == entry[0]);
             if (target?.Folder() is { Length: > 0 } folder) RequireClosed(Path.Combine(folder, target.Exe));
             var loaderDir = !victory && target is { ByName: false } && target.Folder() is { Length: > 0 } f
                 ? Path.GetDirectoryName(Path.Combine(f, target.Exe)) : null;
@@ -129,7 +131,7 @@ public partial class MainWindow
 
         var install = script == "Install-Menyoo.cmd";
         var dir = install ? args[1] : folder;   // Update and Delete are run from the runner's own folder
-        var runner = MenyooRunners().FirstOrDefault(r => r.ExeDir() == dir);
+        var runner = MenyooTargets().FirstOrDefault(r => r.ExeDir() == dir);
         if (runner != null) RequireClosed(Path.Combine(dir, runner.ExeName));
         var markers = new[] { Path.Combine(dir, "Update-Menyoo.cmd"), Path.Combine(dir, "Uninstall-Menyoo.cmd") };
 
@@ -213,11 +215,11 @@ public partial class MainWindow
         if (Directory.Exists(root)) Directory.Delete(root, true);
         Directory.CreateDirectory(root);
         var zip = Path.Combine(root, "vise.zip");
-        var expected = (await NvidiaHttp.GetStringAsync(sums.Url)).Split('\n')
+        var expected = (await ModsHttp.GetStringAsync(sums.Url)).Split('\n')
             .Select(l => l.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
             .FirstOrDefault(p => p.Length >= 2 && p[^1].TrimStart('*') == bundle.Name)?[0]
             ?? throw new IOException($"{bundle.Name} is not in VISE's SHA256SUMS.txt.");
-        using (var response = await NvidiaHttp.GetAsync(bundle.Url, HttpCompletionOption.ResponseHeadersRead))
+        using (var response = await ModsHttp.GetAsync(bundle.Url, HttpCompletionOption.ResponseHeadersRead))
         {
             response.EnsureSuccessStatusCode();
             await using var file = File.Create(zip);

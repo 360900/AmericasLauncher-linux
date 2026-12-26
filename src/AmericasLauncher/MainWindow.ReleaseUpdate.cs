@@ -17,10 +17,7 @@ public partial class MainWindow
     private static Version RunningVersion =>
         Version.TryParse(LauncherUpdateService.CurrentVersionString.TrimStart('v', 'V'), out var v) ? v : new Version(0, 0);
 
-    // Not above the release that was found: the Linux launcher also lists Windows releases with higher numbers.
-    private bool CanUpdateTo(ReleaseNote note) =>
-        _latestUpdate?.LatestVersion is { } tag && Version.TryParse(tag.TrimStart('v', 'V'), out var latest)
-        && note.Version > RunningVersion && note.Version <= latest;
+    private bool CanUpdateTo(ReleaseNote note) => _latestUpdate != null && note.Version > RunningVersion;
 
     /// <summary>Called when the update check has an answer.</summary>
     private void ShowAvailableRelease()
@@ -32,7 +29,7 @@ public partial class MainWindow
         if (_releaseNotes.All(n => n.Version != version))
         {
             _releaseNotes.Add(ParseReleaseNote("v" + tag.TrimStart('v', 'V'), version, update.ReleaseNotes ?? ""));
-            _releaseNotes = NewestFirst(_releaseNotes);
+            _releaseNotes = _releaseNotes.OrderByDescending(n => n.Version).ToList();
         }
         FillReleaseList();
     }

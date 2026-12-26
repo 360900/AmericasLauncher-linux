@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 #endif
+using AmericasLauncher.Models;
 using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
@@ -26,7 +27,7 @@ public partial class MainWindow
 
     /// <summary>Gimzzy's saves, settings, logs and its last-choice.txt live in %LOCALAPPDATA%\gimzzylarp, not Roaming.</summary>
     internal static string GimzzyDataRoot =>
-        Path.Combine(Paths.GameLocalAppData, "gimzzylarp");
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "gimzzylarp");
 
     /// <summary>
     /// The Gimzzy scripts write their data to %APPDATA%\GimzzyLarp. After the package is extracted, point those
@@ -74,7 +75,7 @@ public partial class MainWindow
         }
         catch (Exception ex)
         {
-            CnfLog("Could not save the Gimzzy start settings: " + ex.Message);
+            _runnerLogs.Get(RunnerRegistry.CnfId(CnfRunner.Gimzzy)).Write("Could not save the start settings: " + ex.Message);
         }
     }
 
@@ -109,9 +110,8 @@ public partial class MainWindow
         var name = CnfActive switch
         {
             CnfRunner.Community => "Larpcity",
-            CnfRunner.Amd => "Larp-AMD",
-            CnfRunner.Gimzzy => "Gimzzy",
-            _ => "CNF",
+            CnfRunner.Original => "CNF",
+            _ => CnfDisplayName(CnfActive),
         };
         CnfFirstLaunchText.Text = ((string)CnfFirstLaunchText.Tag).Replace("CNF compiles", name + " compiles");
     }
@@ -120,9 +120,10 @@ public partial class MainWindow
     {
         var folder = CnfFolderPath;
         var launch = Path.Combine(folder, "bin", "launch.ps1");
+        var log = _runnerLogs.WriterFor(RunnerRegistry.CnfId(CnfRunner.Gimzzy));
         if (!File.Exists(launch))
         {
-            CnfLog("bin\\launch.ps1 is not in the Gimzzy folder, so the shader cache was not set.");
+            log("bin\\launch.ps1 is not in the install folder, so the shader cache was not set.");
             return;
         }
 
@@ -139,16 +140,16 @@ public partial class MainWindow
             "& $LaunchPath -ChooseCache\r\n" +
             "if (-not $?) { exit 1 }\r\n");
         var args = $"-NoProfile -ExecutionPolicy Bypass -File \"{wrapper}\" -LaunchPath \"{launch}\"";
-        CnfLog("> shader cache: answer 1 (the cache folder inside the Gimzzy folder)");
+        log("> shader cache: answer 1 (the cache folder inside the install folder)");
         try
         {
-            var code = await ProcessRunner.RunInteractiveAsync("powershell.exe", args, folder, CnfLog,
+            var code = await ProcessRunner.RunInteractiveAsync("powershell.exe", args, folder, log,
                 _ => { }, CancellationToken.None, closeInput: true);
-            CnfLog($"shader cache step finished with code {code}.");
+            log($"shader cache step finished with code {code}.");
         }
         catch (Exception ex)
         {
-            CnfLog("ERROR: " + ex.Message);
+            log("ERROR: " + ex.Message);
         }
     }
 }

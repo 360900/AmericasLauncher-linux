@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 #endif
+using AmericasLauncher.Models;
 using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
@@ -13,27 +14,13 @@ namespace AmericasLauncher;
 /// The community runners. Community CNF-Larp (larpcity/larp) installs the FULL builds:
 /// Windows NVIDIA builds use -windows-nvidia-FULL.zip or, since v1.2.0, -windows-FULL.zip.
 /// Install of the newest release over an installed folder downloads the matching -UPDATE.zip instead.
-/// Larp-AMD (iceboerg00/larp-amd) downloads its release zip, skipping update zips.
+/// Larp-AMD (github/iceboerg00--larp-amd on git.gtahub.st) downloads its release zip, skipping update zips.
 /// </summary>
 public partial class MainWindow
 {
-    private const string CommunityApi = "https://api.github.com/repos/larpcity/larp";
-    private const string CommunityPage = "https://github.com/larpcity/larp";
-    private const string AmdApi = "https://api.github.com/repos/iceboerg00/larp-amd";
-    private const string AmdPage = "https://github.com/iceboerg00/larp-amd";
-    private const string GimzzyApi = "https://git.gtahub.st/api/v1/repos/gimzzy/GimzzyLarp";
-    private const string GimzzyPage = "https://git.gtahub.st/gimzzy/GimzzyLarp";
-
-    private static string CommunityPageFor(CnfRunner runner) => runner switch
-    {
-        CnfRunner.Amd => AmdPage,
-        CnfRunner.Gimzzy => GimzzyPage,
-        _ => CommunityPage,
-    };
-
     private static async Task<JsonElement> GetCommunityApiAsync(CnfRunner runner, string path)
     {
-        var api = runner switch { CnfRunner.Amd => AmdApi, CnfRunner.Gimzzy => GimzzyApi, _ => CommunityApi };
+        var api = CnfApiUrl(runner);
         using var resp = await ApiHttp.GetAsync($"{api}/{path}");
         resp.EnsureSuccessStatusCode();
         using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
@@ -195,58 +182,36 @@ public partial class MainWindow
         return builds;
     }
 
-    /// <summary>
-    /// Finds the newest stable release that has a downloadable zip and keeps its tag and download.
-    /// Prereleases (release candidates, test builds) are skipped, so Install last and the update dot never offer one;
-    /// Install old still lists them. Only when no stable release has a zip is the newest prerelease used.
-    /// </summary>
-    private async Task<bool> CommunityFetchLatestAsync()
+    /// <summary>Finds a compatible release and pairs its full download with the matching update archive when available.</summary>
+    private static async Task<CnfRelease> ReadCommunityReleaseAsync(CnfRunner runner, string platform)
     {
-        try
-        {
-            var releases = await GetCommunityApiAsync(CnfActive, "releases?per_page=30");
-            if (releases.ValueKind == JsonValueKind.Array)
-            {
-                JsonElement? chosen = null;
-                var chosenUrl = "";
-                foreach (var release in releases.EnumerateArray())
-                {
-                    var url = CnfLinuxBuild ? CommunityLinuxUrl(release) : CommunityDownloadUrl(CnfActive, release, SelectedCommunityPlatform);
-                    if (url.Length == 0) continue;
-                    var pre = release.TryGetProperty("prerelease", out var p) && p.ValueKind == JsonValueKind.True;
-                    if (!pre)
-                    {
-                        chosen = release;
-                        chosenUrl = url;
-                        break;
-                    }
-                    if (chosen == null)
-                    {
-                        chosen = release;
-                        chosenUrl = url;
-                    }
-                }
-                if (chosen is { } found)
-                {
-                    _cnfLatestTag = JsonText(found, "tag_name");
-                    _cnfLatestUrl = chosenUrl;
-                    _cnfLatestUpdateUrl = CnfActive == CnfRunner.Community ? CommunityUpdateUrl(found, chosenUrl) : null;
-                    _cnfUnreachable = false;
-                    return true;
-                }
-            }
+        var releases = await GetCommunityApiAsync(runner, "releases?per_page=30");
+        var (release, url) = SelectCommunityRelease(releases, runner, platform);
+        var tag = JsonText(release, "tag_name");
+        if (tag.Length == 0) throw new InvalidOperationException("the latest release has no tag.");
+
+        var updateUrl = runner == CnfRunner.Community ? CommunityUpdateUrl(release, url) : null;
+        return new CnfRelease(tag, url, updateUrl);
+    }
+
+    /// <summary>Releases arrive newest first. Use a prerelease only if no stable build matches the platform.</summary>
+    internal static (JsonElement Release, string Url) SelectCommunityRelease(JsonElement releases, CnfRunner runner, string platform)
+    {
+        if (releases.ValueKind != JsonValueKind.Array)
             throw new InvalidOperationException("no release has a downloadable zip.");
-        }
-        catch (Exception ex)
+
+        (JsonElement Release, string Url)? fallback = null;
+        foreach (var release in releases.EnumerateArray())
         {
-            _cnfLatestTag = null;
-            _cnfLatestUrl = null;
-            _cnfLatestUpdateUrl = null;
-            _cnfUnreachable = IsNetworkError(ex);
-            _cnfNote = CnfReadError("Could not read the community releases", ex,
-                CnfActive == CnfRunner.Amd ? AmdApi : CnfActive == CnfRunner.Gimzzy ? GimzzyApi : CommunityApi);
-            return false;
+            var url = CommunityDownloadUrl(runner, release, platform);
+            if (url.Length == 0) continue;
+
+            var prerelease = release.TryGetProperty("prerelease", out var flag) && flag.ValueKind == JsonValueKind.True;
+            if (!prerelease) return (release, url);
+            fallback ??= (release, url);
         }
+
+        return fallback ?? throw new InvalidOperationException("no release has a downloadable zip.");
     }
 
     /// <summary>Use the release file name to match each FULL asset to its UPDATE asset.</summary>

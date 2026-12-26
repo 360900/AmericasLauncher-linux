@@ -31,7 +31,15 @@ public partial class App : Application
                 box.Closed += (_, _) => desktop.Shutdown(1);
                 desktop.MainWindow = box;
             }
-            else desktop.MainWindow = new MainWindow();
+            else
+            {
+                var args = desktop.Args ?? [];
+                var profiles = Services.ConfigService.LoadProfiles();
+                var startup = Services.RunnerIdMigration.Run(Services.Paths.Root, profiles, args);
+                Services.ThemeService.Apply(startup.Config.Theme);
+                desktop.Exit += (_, _) => Services.ThemeService.Shutdown();
+                desktop.MainWindow = new MainWindow(startup, profiles, args);
+            }
         }
         base.OnFrameworkInitializationCompleted();
     }

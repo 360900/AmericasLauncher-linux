@@ -12,33 +12,30 @@ public partial class MainWindow
 {
     private const double ArtFeather = 0.26;   // the share of the picture that fades in from the banner's solid colour
     private bool _keyArtApplied;
+    private Bitmap? _keyArtCover;   // the same key art, reused by the LMB panel
 
     private void ApplyKeyArt(Bitmap cover)
     {
         if (_keyArtApplied) return;
         _keyArtApplied = true;
+        _keyArtCover = cover;
 
-        foreach (var view in new Control[] { LaunchView, CnfView, NvidiaView })
+        foreach (var view in new Control[] { RunnerView, DarnerView })
             view.Resources["Surface.BannerContent"] = Brushes.Transparent;
         AddKeyArt(LaunchBanner, LaunchBannerText, cover);
         AddKeyArt(CnfBanner, CnfBannerText, cover);
-        AddKeyArt(NvidiaBanner, NvidiaBannerText, cover);
-        LaunchRail.Background = Solid(0x14, 0x12, 0x1A);
-        CnfRail.Background = Solid(0x14, 0x12, 0x1A);
+        AddKeyArt(DarnerBanner, DarnerBannerText, cover);
+        RunnerRail.SetResourceReference(Border.BackgroundProperty, "Surface.CoverRail");
 
-        AddPortrait(CnfCardVodkaIcon, CnfCardVodkaTint, "vodka");
-        AddPortrait(CnfCardCommunityIcon, CnfCardCommunityTint, "cnf-community");
-        AddPortrait(CnfCardAmdIcon, CnfCardAmdTint, "cnf-amd");
-        AddPortrait(CnfCardGimzzyIcon, CnfCardGimzzyTint, "cnf-gimzzy");
-        AddPortrait(CnfCardOriginalIcon, CnfCardOriginalTint, "cnf-original");
-        UpdateCnfCards();   // the states were set before the portraits were there
+        foreach (var card in _launchGameCards.Values) card.ApplyCoverArt();
+        RefreshRunnerCards(); // Apply the installed state to the newly visible portraits.
     }
 
     private static SolidColorBrush Solid(byte r, byte g, byte b) => new(Color.FromRgb(r, g, b));
 
     /// <summary>The whole picture at the banner's right, at the banner's height, fading into a solid ground that carries
     /// the text. A banner too narrow for both shows the picture only as a faint background.</summary>
-    private static void AddKeyArt(Border banner, Control text, Bitmap cover)
+    internal static void AddKeyArt(Border banner, Control text, Bitmap cover)
     {
         var art = new Border
         {
@@ -148,6 +145,8 @@ public static class CoverPortraits
 
     public static bool HasArt => MainWindow.LoadCoverArt() != null;
     public static bool Plain => !HasArt;
+    public static Visibility PlainVisibility => Plain ? Visibility.Visible : Visibility.Collapsed;
+    public static Visibility ArtVisibility => HasArt ? Visibility.Visible : Visibility.Collapsed;
     public static IValueConverter Converter { get; } = new RunnerPortraitConverter();
 
     public static ImageBrush? Brush(string key)

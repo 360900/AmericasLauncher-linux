@@ -16,7 +16,7 @@ public partial class MainWindow
 
     /// <summary>First start: looks only while nothing has been chosen yet, and says nothing when it finds nothing.</summary>
     private Task FindGameOnFirstStartAsync() =>
-        _config.GameSearchDone || StartedToPlay || !NoGameChosen ? Task.CompletedTask : FindGameAsync(askedByPlayer: false);
+        _config.GameSearchDone || StartedToPlay || !NoGameChosen || WelcomePending ? Task.CompletedTask : FindGameAsync(askedByPlayer: false);
 
     private bool NoGameChosen => string.IsNullOrWhiteSpace(_config.GameFolder) && string.IsNullOrWhiteSpace(_config.GameExe);
 

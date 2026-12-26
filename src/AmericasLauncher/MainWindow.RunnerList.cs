@@ -1,34 +1,45 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.Diagnostics;
+using System.IO;
+#if AVALONIA
 #if !AVALONIA
+using Shape = Avalonia.Controls.Shapes.Shape;
+#endif
+#else
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
+using Shape = System.Windows.Shapes.Shape;
 #endif
 using AmericasLauncher.Models;
 using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
 
-// The Launch page runner list: Custom Runners that were added, favourites, and the "Add Custom Runner" card.
+// The list shows the same cards used by Home and Launch Game. Only the final
+// "Add Custom Runner" button sits outside the selection and update models.
 public partial class MainWindow
 {
-    /// <summary>True while RebuildLaunchList swaps the list: selection changes then have no side effects.</summary>
-    private bool _rebuildingLaunchList;
-
-    private void LaunchDetailPanel_SizeChanged(object sender, SizeChangedEventArgs e)
+    private void ShowSkippedRunnerProfiles(object sender, RoutedEventArgs e)
     {
-        // Keep the input and at least two log lines visible, even on Larp Based with the first-launch notice.
-        LaunchSummary.MaxHeight = Math.Max(0, e.NewSize.Height - 116);
+        Loaded -= ShowSkippedRunnerProfiles;
+        var problems = _runnerRegistry.SkippedProfiles.Select(profile =>
+        {
+            var name = string.IsNullOrWhiteSpace(profile.Name) ? "" : $" ({profile.Name})";
+            return $"• {profile.Id}{name} — {Localizer.T(profile.Reason)}";
+        });
+        var message = Localizer.T("The launcher skipped these profiles because their IDs are reserved.")
+            + "\n\n" + string.Join("\n", problems)
+            + "\n\n" + Localizer.T("Give each profile a unique ID in the file below, then restart the launcher.")
+            + "\n" + ConfigService.RunnerListPath;
+        LocBox.Show(this, message, "Reserved runner IDs", MessageBoxButton.OK, MessageBoxImage.Warning);
     }
 
-    /// <summary>Custom runner id -> the name from Data\runners.json, restored when a Custom Runner is removed.</summary>
-    private readonly Dictionary<string, string> _defaultCustomNames = new(StringComparer.OrdinalIgnoreCase);
-
-    /// <summary>The last entry of the list. It is not a runner and is never selected.</summary>
-    private readonly RunnerProfile _addCustomItem = new() { Id = RunnerProfile.AddCustomItemId, Name = "Add Custom Runner" };
+    // Display order, excluding the "Add Custom Runner" placeholder.
+    private readonly List<RunnerCard> _otherRunners = new();
+    private bool _rebuildingOtherRunnersList;
 
     private static bool SameId(string? a, string? b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 
@@ -36,9 +47,9 @@ public partial class MainWindow
     private void MigrateAddedCustomRunners()
     {
         var before = string.Join(",", _config.AddedCustomRunners);
-        var added = _config.AddedCustomRunners.Where(IsCustomId).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        var added = _config.AddedCustomRunners.Where(RunnerIds.IsCustomSlot).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         var migrateNames = added.Count == 0;
-        foreach (var id in CustomIds)
+        foreach (var id in RunnerIds.CustomSlots)
         {
             if (added.Any(slot => SameId(slot, id))) continue;
             var named = migrateNames && _config.CustomRunnerNames.TryGetValue(id, out var n) && !string.IsNullOrWhiteSpace(n);
@@ -48,74 +59,91 @@ public partial class MainWindow
         if (before != string.Join(",", added)) _configService.Save(_config);
     }
 
-    /// <summary>The runners of the Launch list before favourites are applied: the built-in ones, the page runners, then the added Custom Runners.</summary>
-    private IEnumerable<RunnerProfile> LaunchRunnerCandidates()
-    {
-        foreach (var p in _profiles.Where(p => !p.IsCustom && !p.IsPageRunner && (!IsVodka(p) || _vodkaOnCnf)))
-            yield return p;
-        foreach (var p in PageRunners())
-            yield return p;
-        foreach (var id in _config.AddedCustomRunners)
-            if (_profiles.FirstOrDefault(p => SameId(p.Id, id)) is { } custom)
-                yield return custom;
-    }
-
     /// <summary>
-    /// Builds what the Launch list shows: favourites first, then the other runners (each group in its original order), then
-    /// the "Add Custom Runner" card while fewer than 3 are added. The previous selection is restored by id without any
-    /// side effects; callers that change the selection run <see cref="OnRunnerSelectionChangedAsync"/> themselves.
+    /// Put favourites first, preserving the original order in each group. Keep Add Custom Runner
+    /// last while a slot is free. Only real runners participate in selection and launch actions.
+    /// At startup and after a star click the first row becomes the selection. Adding a custom
+    /// runner can instead request a specific row. Callers save the resulting selection.
     /// </summary>
-    private void RebuildLaunchList(string? select = null, bool selectFirst = false)
+    private void RebuildOtherRunnersList(string? preferredId = null, bool selectFirst = false)
     {
-        var wanted = selectFirst ? null : select ?? Selected?.Id ?? _config.SelectedRunnerId;
-        _rebuildingLaunchList = true;
+        if (!selectFirst) preferredId ??= _selection.OtherRunnersCard?.RunnerId ?? _config.SelectedRunnerId;
+
+        var cards = _runnerRegistry.OtherRunnerCards(_config.AddedCustomRunners);
+        _otherRunners.Clear();
+        _otherRunners.AddRange(cards.OrderByDescending(card => card.IsFavorite));
+
+        var items = new List<object>(_otherRunners);
+        if (_config.AddedCustomRunners.Count < RunnerIds.CustomSlots.Count)
+            items.Add(Controls.RunnerTemplateSelector.AddItem);
+
+        // Replacing ItemsSource raises SelectionChanged with an empty selection first.
+        _rebuildingOtherRunnersList = true;
         try
         {
-            var runners = LaunchRunnerCandidates().ToList();
-            foreach (var r in runners) r.IsFavorite = _config.FavoriteRunnerIds.Contains(r.Id, StringComparer.OrdinalIgnoreCase);
-            var ordered = runners.Where(r => r.IsFavorite).Concat(runners.Where(r => !r.IsFavorite)).ToList();
-
-            _launchProfiles.Clear();
-            _launchProfiles.AddRange(ordered);
-            var items = new List<RunnerProfile>(ordered);
-            if (_config.AddedCustomRunners.Count < CustomIds.Length) items.Add(_addCustomItem);
-
-            ForgetSeenRunnerTags(items.OfType<RunnerProfile>());
-            RunnerBox.ItemsSource = items;
-            RunnerBox.SelectedItem = ordered.FirstOrDefault(p => SameId(p.Id, wanted)) ?? ordered.FirstOrDefault();
-            UpdateCustomRunnerBlocks();
-            SyncPageRunnerStates();
+            OtherRunnersBox.ItemsSource = items;
+            RestoreOtherRunner(preferredId);
+            OtherRunnersBox.SelectedItem = _selection.OtherRunnersCard;
         }
-        finally { _rebuildingLaunchList = false; }
-        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () => Localizer.Apply(RunnerBox));   // the new cards' tooltips and label
+        finally { _rebuildingOtherRunnersList = false; }
+
+        UpdateCustomRunnerBlocks();
+        SyncPageRunnerStates();
+        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () => Localizer.Apply(OtherRunnersBox));   // the new cards' tooltips and label
     }
 
-    private async Task OnRunnerSelectionChangedAsync()
+    // Clicking Add Custom Runner can briefly select the placeholder. Restore the previous card
+    // until the add button has created a real profile for the settings dialog.
+    private void OtherRunnersSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_rebuildingLaunchList) return;
-        if (RunnerBox.SelectedItem is RunnerProfile { IsAddItem: true })
+        if (_rebuildingOtherRunnersList) return;
+        if (OtherRunnersBox.SelectedItem is RunnerCard card)
+            SelectOtherRunner(card);
+        else
+            OtherRunnersBox.SelectedItem = _selection.OtherRunnersCard;
+    }
+
+    private void RestoreOtherRunner(string? preferredId)
+    {
+        var choices = CnfHoldsPage ? _otherRunners.Where(CanRestoreCard).ToList() : _otherRunners;
+        if (_selection.OtherRunnersCard is { } current && choices.Contains(current)
+            && ((CnfHoldsPage && current.Cnf == CnfActive) || (current.IsLmb && _lmbPanel?.IsBusy == true)))
+            preferredId = current.RunnerId;
+        _selection.RestoreOtherRunner(choices, preferredId);
+    }
+
+    private void SelectOtherRunner(RunnerCard card)
+    {
+        if (_selection.OtherRunnersCard == card) return;
+        if (CnfHoldsPage && card.Cnf != CnfActive)
         {
-            // Not a runner: put the selection back (the card's own button adds a Custom Runner).
-            _rebuildingLaunchList = true;
-            try { RunnerBox.SelectedItem = _launchProfiles.FirstOrDefault(p => SameId(p.Id, _config.SelectedRunnerId)) ?? _launchProfiles.FirstOrDefault(); }
-            finally { _rebuildingLaunchList = false; }
+            OtherRunnersBox.SelectedItem = _selection.OtherRunnersCard;
+            LocBox.Show("Wait until CNF has finished.", "CNF", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
-        if (Selected is { } profile)
+        if (_selection.Current?.IsLmb == true && !card.IsLmb && !HideLmbPanel())
         {
-            _config.SelectedRunnerId = profile.Id;
-            _configService.Save(_config);
+            OtherRunnersBox.SelectedItem = _selection.OtherRunnersCard;
+            return;
         }
-        UpdateRunnerLegendAndButtons(Selected);
-        await RefreshVersionAsync();
+        _selection.SelectOtherRunner(card);
+        OtherRunnersBox.SelectedItem = card;
+        SaveOtherRunnerSelection();
+    }
+
+    private void SaveOtherRunnerSelection()
+    {
+        if (_selection.OtherRunnersCard is not { } card || _config.SelectedRunnerId == card.RunnerId) return;
+        _config.SelectedRunnerId = card.RunnerId;
+        _configService.Save(_config);
     }
 
     // ---- Add / remove Custom Runners ------------------------------------------------------------------------------
 
     private StackPanel CustomBlock(string id) => id.ToLowerInvariant() switch
     {
-        "custom2" => CustomRunnerBlock2,
-        "custom3" => CustomRunnerBlock3,
+        RunnerIds.Custom2 => CustomRunnerBlock2,
+        RunnerIds.Custom3 => CustomRunnerBlock3,
         _ => CustomRunnerBlock1
     };
 
@@ -126,7 +154,7 @@ public partial class MainWindow
     {
         only ??= _customPopupSlot;
         var first = true;
-        foreach (var id in CustomIds)
+        foreach (var id in RunnerIds.CustomSlots)
         {
             var show = only != null ? SameId(id, only) : _config.AddedCustomRunners.Contains(id, StringComparer.OrdinalIgnoreCase);
             var block = CustomBlock(id);
@@ -141,14 +169,14 @@ public partial class MainWindow
     private void AddCustomRunner_Click(object sender, RoutedEventArgs e)
     {
         e.Handled = true;
-        var free = CustomIds.FirstOrDefault(id => !_config.AddedCustomRunners.Contains(id, StringComparer.OrdinalIgnoreCase));
-        if (free == null || _profiles.FirstOrDefault(p => SameId(p.Id, free)) is not { } profile) return;
+        var free = RunnerIds.CustomSlots.FirstOrDefault(id => !_config.AddedCustomRunners.Contains(id, StringComparer.OrdinalIgnoreCase));
+        if (free == null || _runnerRegistry.FindProfile(free) is not { } profile) return;
 
-        var previousId = Selected?.Id ?? _config.SelectedRunnerId;
+        var previousId = _selection.OtherRunnersCard?.RunnerId;
         _config.AddedCustomRunners.Add(free);
         _configService.Save(_config);
-        RebuildLaunchList(free);
-        _ = OnRunnerSelectionChangedAsync();   // the rebuild is silent; the new runner is now the selected one
+        RebuildOtherRunnersList(free);
+        SaveOtherRunnerSelection();
         var kept = ShowRunnerSettingsPopup(profile, finishSetup: false, isNew: true);   // name and GitHub URL
         if (kept || !string.IsNullOrWhiteSpace(profile.GitUrl)) return;
 
@@ -157,138 +185,160 @@ public partial class MainWindow
         if (box != null) box.Text = "";
         if (status != null) status.Text = "";
         _config.AddedCustomRunners.RemoveAll(x => SameId(x, free));
+        _runnerLogs.Remove(free);
         _configService.Save(_config);
-        RebuildLaunchList(previousId);
-        _ = OnRunnerSelectionChangedAsync();
+        RebuildOtherRunnersList(previousId);
+        SaveOtherRunnerSelection();
     }
 
     /// <summary>Takes a Custom Runner off the list: clears its URL and name. Nothing on disk is deleted.</summary>
     private void RemoveCustomRunner(RunnerProfile profile)
     {
         var id = profile.Id;
+        _runnerLogs.Remove(id);
         SetCustomUrl(id, "");
         _config.InstalledVersions.Remove(id);
+        _customReleases.Invalidate(profile.Id);
         profile.GitUrl = "";
         var (box, status) = CustomUi(id);
         if (box != null) box.Text = "";
         if (status != null) status.Text = "";
 
         _config.CustomRunnerNames.Remove(id);
-        if (_defaultCustomNames.TryGetValue(id, out var defaultName)) profile.Name = defaultName;
+        profile.SetCustomName(null);
         _config.AddedCustomRunners.RemoveAll(x => SameId(x, id));
         _config.FavoriteRunnerIds.RemoveAll(x => SameId(x, id));
-        profile.IsFavorite = false;
+        if (_runnerRegistry.FindCard(id) is { } card) card.IsFavorite = false;
         profile.HealthState = RunnerHealthState.NotInstalled;
         if (SameId(_config.OneClickRunnerId, id))
         {
             _config.OneClickRunnerId = "";
-            _oneClickUpdateReady = false;
+            _quickPlayUpdateReady = false;
         }
         _configService.Save(_config);
 
-        RebuildLaunchList(selectFirst: true);
+        RebuildOtherRunnersList(selectFirst: true);
         UpdateOneClickState();
-        _ = OnRunnerSelectionChangedAsync();
+        SaveOtherRunnerSelection();
     }
 
-    // ---- Page runners: Darner, FoxHound, ReVIctory -----------------------------------------------------------------
-    // Runners that come as a release (no git, no build). Darner is also a page in the sidebar: that page installs,
-    // starts and sets it up, and the Launch panel only shows its state and calls the page's handlers. FoxHound and
-    // ReVIctory have no page: their install menu, update check, settings, options and console are all on the Launch
-    // panel, shown while their card is selected. CNF stays on its own page and is not listed.
+    // Removed custom slots still have profiles in runners.json. Only active slots
+    // should appear in launch options or have their files checked in the background.
+    private IEnumerable<RunnerProfile> ActiveExecutableProfiles => _runnerRegistry.ExecutableProfiles
+        .Where(profile => !profile.IsCustom || _config.AddedCustomRunners.Contains(profile.Id, StringComparer.OrdinalIgnoreCase));
 
-    private readonly RunnerProfile _foxHoundItem = new()
+    private void RefreshRunnerCards()
     {
-        Id = "foxhound", Name = "FoxHound", Author = "  by readmet3xt-lab",
-        Notes = "Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings)."
+        foreach (var runner in Enum.GetValues<CnfRunner>()) UpdateCnfCard(runner);
+        RefreshLmbCard();
+
+        // A build can finish after the user has selected another card.
+        foreach (var profile in ActiveExecutableProfiles)
+            RunnerService.RefreshLocalHealth(profile, RunnerInstalled(profile));
+
+        foreach (var card in _launchGameCards.Values)
+            card.RefreshStatus(_selection.Current == card.Runner);
+    }
+
+    private static bool IsMiniXs(RunnerProfile? profile) => profile?.Definition.Id == RunnerIds.MiniXs;
+    private static bool IsFoxHound(RunnerProfile? profile) => profile?.Definition.Id == RunnerIds.FoxHound;
+    private static bool IsReVIctory(RunnerProfile? profile) => profile?.Definition.Id == RunnerIds.ReVictory;
+
+    private bool CardInstalled(RunnerCard card) => card switch
+    {
+        { IsLmb: true } => LmbService.IsInstalled,
+        { Cnf: { } runner } => CnfFilesPresentIn(CnfFolderFor(runner)),
+        { Profile: { } profile } => RunnerInstalled(profile),
+        _ => false
     };
-    private readonly RunnerProfile _reVIctoryItem = new()
-    {
-        Id = "revictory", Name = "ReVIctory", Author = "  by ReTerryDavis",
-        Notes = "Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it."
-    };
 
-    private readonly RunnerProfile _miniXsItem = new()
+    private bool RunnerInstalled(RunnerProfile profile)
     {
-        Id = "minixs", Name = "MiniXS", Author = "  by Androtim", IsNew = true,
-        Notes = "Runs MiniXS.exe from " + (OperatingSystem.IsLinux() ? "~/.local/share/minixs" : "%LocalAppData%\\minixs") + ". Install downloads a MiniXS release; Play starts the Game Executable from Settings in Series S or Series X mode. Runtime downloads the files it needs."
-    };
+        if (profile.Definition.Cnf is { } runner) return CnfFilesPresentIn(CnfFolderFor(runner));
+        return DedicatedActionsFor(profile)?.IsInstalled() ?? _runners.IsInstalled(profile);
+    }
 
-    private static bool IsMiniXs(RunnerProfile? p) => SameId(p?.Id, "minixs");
-    private static bool IsFoxHound(RunnerProfile? p) => SameId(p?.Id, "foxhound");
-    private static bool IsReVIctory(RunnerProfile? p) => SameId(p?.Id, "revictory");
-
-    /// <summary>Darner (its entry in Data\runners.json), FoxHound and ReVIctory.</summary>
-    private IEnumerable<RunnerProfile> PageRunners()
+    /// <summary>Returns the executable path and installed tag used to detect a changed installation during a check.</summary>
+    private (string Exe, string Tag) PageRunnerFiles(RunnerProfile profile)
     {
-        if (_profiles?.FirstOrDefault(IsNvidiaProfile) is { } darner)
+        var actions = GetPageRunnerActions(profile);
+        return (actions.GetExecutablePath(), actions.GetVersionTag());
+    }
+
+    // Keep an update badge only while the same executable and version are installed.
+    private readonly Dictionary<RunnerProfile, (string Exe, string Tag)> _pageUpdates = new();
+
+    /// <summary>Reflects a single runner's release check on its card using the same tag comparison as the batch.</summary>
+    private void UpdatePageRelease(RunnerProfile profile, string latestTag)
+    {
+        var status = RunnerUpdateCheck.CompareTags(PageRunnerFiles(profile).Tag, latestTag);
+        SetPageUpdate(profile, status == UpdateStatus.UpdateAvailable);
+    }
+
+    /// <summary>Records or clears the pending update for this installation and refreshes the badge immediately.</summary>
+    private void SetPageUpdate(RunnerProfile profile, bool available)
+    {
+        if (available) _pageUpdates[profile] = PageRunnerFiles(profile);
+        else _pageUpdates.Remove(profile);
+        RefreshPageCardState(profile);
+    }
+
+    /// <summary>Keeps the update badge across redraws until the installation disappears or its path or tag changes.</summary>
+    private void RefreshPageCardState(RunnerProfile profile)
+    {
+        if (!RunnerInstalled(profile))
         {
-            darner.Author = "  by TrustNo1-Coder";   // as on its page
-            yield return darner;
+            _pageUpdates.Remove(profile);
+            profile.HealthState = RunnerHealthState.NotInstalled;
+            return;
         }
-        yield return _foxHoundItem;
-        yield return _reVIctoryItem;
-        yield return _miniXsItem;
+
+        if (_pageUpdates.TryGetValue(profile, out var files) && files == PageRunnerFiles(profile))
+        {
+            profile.HealthState = RunnerHealthState.UpdateAvailable;
+            return;
+        }
+
+        _pageUpdates.Remove(profile);
+        profile.HealthState = RunnerHealthState.UpToDate;
     }
-
-    /// <summary>Installed: Darner / FoxHound / ReVIctory by their own check (the file is there), every other runner by the git check.</summary>
-    private bool RunnerInstalled(RunnerProfile p) =>
-        p.IsPageRunner ? PageRunnerInstalled(p) : _runners.IsInstalled(p);
-
-    private bool PageRunnerInstalled(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? NvidiaInstalled : IsFoxHound(p) ? FoxHoundInstalled : IsMiniXs(p) ? MiniXsService.IsInstalled : ReVIctoryInstalled;
-
-    /// <summary>Downloading, checking or unpacking.</summary>
-    private bool PageRunnerBusy(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? _nvidiaBusy : IsFoxHound(p) ? _foxBusy : IsMiniXs(p) ? (_mxBusy || _mxRunning) : _reviBusy;
-
-    /// <summary>Darner and ReVIctory run inside the launcher (with a log and an input line); FoxHound runs in its own window.</summary>
-    private bool PageRunnerRunning(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? _nvidiaRunning : IsMiniXs(p) ? false : !IsFoxHound(p) && _reviRunning;   // MiniXS has no Stop
-
-    private (string Exe, string Tag) PageRunnerFiles(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? (NvidiaExe, _config.NvidiaTag)
-        : IsFoxHound(p) ? (FoxHoundExe, _config.FoxHoundTag)
-        : IsMiniXs(p) ? (MiniXsService.Exe, MiniXsService.LoadState().Tag ?? "")
-        : (ReVIctoryExe, _config.ReVIctoryTag);
 
     /// <summary>
-    /// The page runners' cards follow their own installed check (green = installed, dark = not). Called when the list is
-    /// built, when the Launch page is shown, and whenever one of them changes state (after an install, a delete, a
-    /// start or a stop).
+    /// Refreshes page runner badges after navigation or a change to an installation.
+    /// A pending update stays visible when the list is rebuilt or the selected card changes.
     /// </summary>
     private void SyncPageRunnerStates()
     {
         if (_config == null || _profiles == null) return;   // a page updated its state before the list exists
         _ = RefreshMiniXsPageAsync();   // MiniXS: its runtime check (the card's Play and yellow dot) is read again
-        foreach (var p in PageRunners())
-            p.HealthState = PageRunnerInstalled(p) ? RunnerHealthState.UpToDate : RunnerHealthState.NotInstalled;
-        if (Selected is { IsPageRunner: true }) UpdatePageRunnerUi();
+        foreach (var profile in _runnerRegistry.DedicatedProfiles)
+            RefreshPageCardState(profile);
+        if (DedicatedActionsFor(SelectedProfile) != null) UpdatePageRunnerUi();
     }
 
     /// <summary>
-    /// Sets the panel's actions for the selected runner. A page runner gets Launch Game (or Install when it is not
-    /// installed), Install and Check for updates; Update Source, Build and GitHub belong to the git runners and are
-    /// hidden. Darner also gets Open page; FoxHound its Settings and its tip; ReVIctory its options (the gear) and
-    /// its console. Called after every other button update, so it has the last word.
+    /// Restore the shared controls when leaving a dedicated download. On a
+    /// dedicated card, Play becomes Install until an executable is available.
     /// </summary>
     private void UpdatePageRunnerUi()
     {
         ApplyPageRunnerUi();
-        // A game that was started from another card is still running (the panel went to Larp Based and back, or a
-        // list rebuild selected another card): whichever card is shown, the primary button stops that game.
+        // Even after navigation or a list rebuild selects another card, the primary button stops the running game.
         if (_launchCts != null && LaunchButton != null)
         {
-            LaunchButton.Content = "■  Stop Game";
+            SetLaunchButtonAction(RunnerPrimaryAction.Stop);
             LaunchButton.IsEnabled = !_stopRequested;   // clickable until it was clicked once (LaunchButtonEnabled)
         }
     }
 
     private void ApplyPageRunnerUi()
     {
-        if (PageRunnerOpenButton == null) return;
-        // Vodka and other source runners return early, so clear MiniXS controls before choosing the new layout.
-        if (!IsMiniXs(Selected))
+        if (PageRunnerOpenButton == null || UninstallButton == null) return;
+        // Before any early return below: the Tequila rows must not stay visible from a previous Tequila selection.
+        if (SelectedProfile?.Definition.Id != RunnerIds.Tequila) HideTequilaCardRows();
+        UninstallButton.Visibility = Visibility.Collapsed;
+        // Profiles with shared install controls return early, so clear MiniXS controls before choosing the new layout.
+        if (!IsMiniXs(SelectedProfile))
         {
             MiniXsInstallMenu.IsOpen = false;
             MiniXsCardRows.Visibility = Visibility.Collapsed;
@@ -296,215 +346,276 @@ public partial class MainWindow
             MiniXsConsoleSwitch.Visibility = Visibility.Collapsed;
         }
 
-        var review = _config.ReviewBeforeBuild;
-        var fox = IsFoxHound(Selected);
+        var profile = SelectedProfile;
+        var actions = DedicatedActionsFor(profile);
+        var isFoxHound = IsFoxHound(profile);
         CustomReleaseButton.Visibility = Visibility.Collapsed;   // Custom Runners with releases only (set below)
         // The gear on the banner is the gear on the card: the runner's settings or options.
-        RunnerGearButton.Visibility = Selected != null ? Visibility.Visible : Visibility.Collapsed;
-        RunnerGearButton.ToolTip = fox ? "Settings"
-            : IsReVIctory(Selected) ? "More options"
-            : Selected is { IsPageRunner: true } ? "Open its page: settings, updates and the log."
+        RunnerGearButton.Visibility = profile != null ? Visibility.Visible : Visibility.Collapsed;
+        RunnerGearButton.ToolTip = isFoxHound ? "Settings"
+            : IsReVIctory(profile) ? "More options"
+            : actions != null ? "Open its page: settings, updates and the log."
             : "Launch options for this runner";
-        LaunchButton.ToolTip = fox && FoxHoundInstalled
+        LaunchButton.ToolTip = isFoxHound && FoxHoundInstalled
             ? "Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window." : null;
-        // Vodka and VIctory-Bogdy turn the primary button grey until they are built: every other runner gets it back.
-        LaunchButton.Style = (Style)FindResource("PatriotRedButton");
-        if (Selected is not { IsPageRunner: true } page)
+        LaunchButton.Style = (Style)FindResource("PlayButton");
+        if (actions == null || profile == null)
         {
-            // A page runner that is not installed hides Install and the version line and makes the primary button
-            // "Install": the next card must not inherit that.
+            // Dedicated downloads hide these controls until their first installation.
             InstallButton.Visibility = Visibility.Visible;
             VersionText.Visibility = Visibility.Visible;
-            if (_launchCts == null) LaunchButton.Content = "▶  Launch Game";
-            // Vodka and VIctory-Bogdy: ApplyActionButtons already set their Install / Build / Runtime buttons.
-            // The generic lines below would overwrite them, so they stop here.
-            if (RunnerService.IsChannelRunner(Selected))
-            {
-                PageRunnerOpenButton.Visibility = Visibility.Collapsed;
-                PageRunnerCheckButton.Visibility = Visibility.Collapsed;
-                PageRunnerReleasesButton.Visibility = Visibility.Collapsed;
-                PageRunnerNoteText.Visibility = Visibility.Collapsed;
-                RunnerGithubButton.Visibility = Visibility.Visible;
-                VodkaCheckButton.Visibility = Visibility.Visible;
-                SyncGitCheckButton();
-                // Launch needs a built vodka.exe; until then it is the dark dock style, like Update Source.
-                var built = Selected is { } current && _runners.IsInstalled(current);
-                LaunchButton.IsEnabled = LaunchButtonEnabled(Selected);   // Stop Game stays clickable while the game runs
-                LaunchButton.Style = (Style)FindResource(built ? "PatriotRedButton" : "DockButton");
-                PageRunnerEmptyState.Visibility = Visibility.Collapsed;
-                PlacePageConsoles();
-                SyncActionDock(LaunchActionDock);
-                return;
-            }
-            VodkaCheckButton.Visibility = Visibility.Collapsed;
-            UpdateSourceButton.Visibility = review ? Visibility.Visible : Visibility.Collapsed;
-            InstallButton.Content = review ? "⚙  Build" : "Install / Update";
-            InstallButton.Tag = review ? "\uE90F" : "\uE896";   // wrench for Build, download for Install / Update
-            InstallButton.ToolTip = review ? "Build the source that is already downloaded. The source is not updated." : null;
-            RunnerGithubButton.Visibility = Visibility.Visible;
+            if (_launchCts == null) SetLaunchButtonAction(RunnerPrimaryAction.Play);
             PageRunnerOpenButton.Visibility = Visibility.Collapsed;
-            PageRunnerCheckButton.Visibility = Visibility.Visible;   // every card has it; here it runs the git check again
-            PageRunnerCheckButton.IsEnabled = !Progress.IsIndeterminate && _launchCts == null;
-            PageRunnerReleasesButton.Visibility = Visibility.Collapsed;
+            RunnerCheckButton.Visibility = Visibility.Visible;
+            BindReleasesLink(PageRunnerReleasesButton, null);
             PageRunnerNoteText.Visibility = Visibility.Collapsed;
+            RunnerGithubButton.Visibility = Visibility.Visible;
+            SyncRunnerCheckButton();
 #if AVALONIA
-            _legendBinding?.Dispose();
-            _legendBinding = null;
-            _miniXsLegend?.Dispose();
-            _miniXsLegend = null;
+            _legendBinding?.Dispose(); _legendBinding = null;
 #else
-            BindingOperations.ClearBinding(RunnerColorLegendText, TextBlock.TextProperty);
+    #if AVALONIA
+        _legendBinding?.Dispose(); _legendBinding = null;
+#else
+        System.Windows.Data.BindingOperations.ClearBinding(RunnerColorLegendText, TextBlock.TextProperty);
 #endif
-            PageRunnerEmptyState.Visibility = Visibility.Collapsed;   // the normal runners' log is back
+#endif
             ApplyCustomReleaseButton();
-            PlacePageConsoles();
+            LaunchButton.IsEnabled = LaunchButtonEnabled(profile);
+            if (profile != null && profile.Definition.DefaultInstallationMethod != InstallationKind.GitSource)
+                LaunchButton.Style = (Style)FindResource(RunnerInstalled(profile) ? "PlayButton" : "DockButton");
+            ApplySourceUninstallButton();
             SyncActionDock(LaunchActionDock);
             return;
         }
 
-        var installed = PageRunnerInstalled(page);
-        var busy = PageRunnerBusy(page);
-        var running = PageRunnerRunning(page);
-        var (exe, tag) = PageRunnerFiles(page);
+        var installed = actions.IsInstalled();
+        var busy = actions.IsBusy();
+        var running = actions.IsRunning();
+        var versionTag = actions.GetVersionTag();
         var idle = !busy && !running && _launchCts == null;
-        var darner = IsNvidiaProfile(page);
+        var isDarner = IsDarnerProfile(profile);
 
         UpdateSourceButton.Visibility = Visibility.Collapsed;
         RunnerGithubButton.Visibility = Visibility.Collapsed;
-        PageRunnerOpenButton.Visibility = darner || IsMiniXs(page) ? Visibility.Visible : Visibility.Collapsed;   // Darner and MiniXS have a page
-        PageRunnerCheckButton.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
-        PageRunnerCheckButton.IsEnabled = idle;
-        PageRunnerReleasesButton.Visibility = Visibility.Visible;
+        PageRunnerOpenButton.Visibility = IsMiniXs(profile) ? Visibility.Visible : Visibility.Collapsed;   // Only MiniXS exposes the legacy Open page link.
+        DarnerActionDock.Visibility = isDarner ? Visibility.Visible : Visibility.Collapsed;
+        if (isDarner) UpdateDarnerButtons();
+        RunnerCheckButton.Visibility = installed && !isDarner ? Visibility.Visible : Visibility.Collapsed;
+        SyncRunnerCheckButton();
+        BindReleasesLink(PageRunnerReleasesButton, actions.ReleasesUrl);
         PageRunnerNoteText.Visibility = Visibility.Collapsed;
         // Darner and ReVIctory run inside the launcher: while one runs, the primary button stops it.
-        VodkaCheckButton.Visibility = Visibility.Collapsed;
-        var stoppable = running && !IsFoxHound(page);
-        LaunchButton.Content = stoppable ? "■  Stop Game" : installed ? "▶  Launch Game" : "Install";
-        LaunchButton.IsEnabled = idle || stoppable;
+        var primaryAction = actions.GetPrimaryAction(installed, running);
+        if (_launchCts == null) SetLaunchButtonAction(primaryAction, actions.PlayLabel);
+        LaunchButton.IsEnabled = idle || primaryAction == RunnerPrimaryAction.Stop;
         // Darner's Install goes to its page; FoxHound's and ReVIctory's opens their menu here (Install last / Install old).
-        InstallButton.Content = darner ? "Install / Update" : "Install ▾";
+        InstallButton.Content = isDarner ? "Install / Update" : "Install ▾";
         InstallButton.Tag = "\uE896";
-        InstallButton.ToolTip = darner ? null
-            : IsFoxHound(page) ? "Install last downloads the newest stable FoxHound. Install old lets you pick any release, experimental ones included."
-            : "Install last downloads the newest victory.exe. Install old lets you pick any release.";
-        InstallButton.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;   // not installed: the primary button installs
+        InstallButton.ToolTip = actions.InstallToolTip;
+        InstallButton.Visibility = installed && !isDarner ? Visibility.Visible : Visibility.Collapsed;   // not installed: the primary button installs
         InstallButton.IsEnabled = idle;
+        var canUninstall = actions.CanUninstall?.Invoke() == true;
+        UninstallButton.Visibility = installed && canUninstall && RunnerService.LinkedExe(profile) == null
+            ? Visibility.Visible : Visibility.Collapsed;
+        UninstallButton.IsEnabled = idle;
 
-        // One status line (installed path and release, update checks, downloads), shown live.
-        if (darner)
-        {
-            // Its page fills that line in once the page has been shown; until then a short line of our own stands in.
+        // Darner and MiniXS bind this line to live controls. A different card
+        // must never keep receiving progress from the previous runner.
 #if AVALONIA
-            _legendBinding?.Dispose();
-            _legendBinding = RunnerColorLegendText.Bind(TextBlock.TextProperty, new Avalonia.Data.Binding(nameof(TextBlock.Text))
-            {
-                Source = NvidiaStatusText,
-                Converter = new FallbackText(Localizer.T(installed ? "Installed: {0}" : "Not installed yet. Click Install.").Replace("{0}", exe))
-            });
+        _legendBinding?.Dispose(); _legendBinding = null;
 #else
-            RunnerColorLegendText.SetBinding(TextBlock.TextProperty, new Binding(nameof(TextBlock.Text))
-            {
-                Source = NvidiaStatusText,
-                Converter = new FallbackText(Localizer.T(installed ? "Installed: {0}" : "Not installed yet. Click Install.").Replace("{0}", exe))
-            });
+        System.Windows.Data.BindingOperations.ClearBinding(RunnerColorLegendText, TextBlock.TextProperty);
 #endif
-        }
-        else
-        {
-            RunnerColorLegendText.Text = IsFoxHound(page) ? FoxHoundStatus : ReVIctoryStatus;   // replaces Darner's binding
-        }
+        actions.ShowStatus(installed);
         // Only a real version is worth a line; "not installed" is already said above and "unknown" says nothing.
-        var hasVersion = installed && !string.IsNullOrWhiteSpace(tag);
-        VersionText.Text = hasVersion ? "Emulator version: " + tag : "";
+        var hasVersion = installed && !string.IsNullOrWhiteSpace(versionTag);
+        VersionText.Text = hasVersion ? "Emulator version: " + versionTag : "";
         VersionText.Visibility = hasVersion ? Visibility.Visible : Visibility.Collapsed;
-        PageRunnerEmptyText.Text = Localizer.T("Tip: once you are inside the game, press F1 to open the game's own settings menu (DLSS, frame generation, frame rate cap and more).");
-        PlacePageConsoles();
         SyncActionDock(LaunchActionDock);
-        if (IsMiniXs(page)) MiniXsApplyLaunchUi(installed, idle);
+        if (IsMiniXs(profile)) MiniXsApplyLaunchUi(installed, idle);
         else RuntimeButton.Visibility = Visibility.Collapsed;
-        if (running) SetStatus("Running...", ThemeBrushes.Get("Accent.Light"));
-        else if (busy) SetStatus("Working...", ThemeBrushes.Get("Accent.Light"));
-        else if (installed) SetStatus("Installed", ThemeBrushes.Get("Status.SuccessVivid"));
-        else SetStatus("Not installed", ThemeBrushes.Get("Text.StatusIdle"));
+        if (profile?.Definition.Id == RunnerIds.Tequila) ApplyTequilaCardLayout(installed, idle, versionTag);
+        else HideTequilaCardRows();
+        if (running) SetStatus("Running...", "Accent.Light");
+        else if (busy) SetStatus("Working...", "Accent.Light");
+        else if (installed) SetStatus("Installed", "Status.SuccessVivid");
+        else SetStatus("Not installed", "Text.StatusIdle");
     }
 
-    /// <summary>
-    /// Primary button of a page runner: Install when it is not installed, else start it. FoxHound opens its own
-    /// window; Darner and ReVIctory start here, with their console in the log area, and the same button stops them.
-    /// </summary>
-    private void PageRunnerPrimary(RunnerProfile p)
+    private void ShowDarnerStatus(bool installed)
     {
-        if (!PageRunnerInstalled(p)) { PageRunnerInstall(p); return; }
-        if (IsFoxHound(p)) { FoxHoundOpen_Click(this, new RoutedEventArgs()); return; }
-        if (PageRunnerRunning(p))
+        // Darner fills the status line when its page opens for the first time.
+#if AVALONIA
+        _legendBinding?.Dispose();
+        _legendBinding = RunnerColorLegendText.Bind(TextBlock.TextProperty, new Avalonia.Data.Binding(nameof(TextBlock.Text))
         {
-            if (IsNvidiaProfile(p)) NvidiaStop_Click(this, new RoutedEventArgs());
-            else ReVIctoryStop_Click(this, new RoutedEventArgs());
-            return;
-        }
-        if (IsNvidiaProfile(p)) NvidiaFramegen_Click(this, new RoutedEventArgs());
-        else if (IsMiniXs(p)) MiniXsPlay_Click(this, new RoutedEventArgs());
-        else ReVIctoryPlay_Click(this, new RoutedEventArgs());
-    }
-
-    /// <summary>
-    /// Install of a page runner: the menu with Install last and Install old. Darner's is on its page, which opens
-    /// first. FoxHound's and ReVIctory's opens on Launch, under the button that was clicked: the primary button while
-    /// nothing is installed, else Install in the dock.
-    /// </summary>
-    private void PageRunnerInstall(RunnerProfile p)
-    {
-        if (!RequireGamePaths()) return;   // Darner's page asks the same; checked here so the page does not open for nothing
-        if (IsNvidiaProfile(p)) NvidiaNavButton.IsChecked = true;
-        // The menu opens under a button: wait until the page it is on is laid out.
-        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
-        {
-            if (IsNvidiaProfile(p)) { NvidiaInstall_Click(this, new RoutedEventArgs()); return; }
-            if (!ReferenceEquals(Selected, p)) return;   // another card was picked meanwhile: its buttons are not this runner's
-            var menu = IsFoxHound(p) ? FoxHoundInstallMenu : IsMiniXs(p) ? MiniXsInstallMenu : ReVIctoryInstallMenu;
-            menu.PlacementTarget = IsMiniXs(p) ? MiniXsInstallButton : InstallButton.IsVisible ? InstallButton : LaunchButton;
-            menu.IsOpen = true;
+            Source = DarnerStatusText,
+            Converter = new FallbackText(Localizer.T(installed ? "Installed" : "Not installed yet. Click Install."))
         });
+#else
+        RunnerColorLegendText.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding(nameof(TextBlock.Text))
+        {
+            Source = DarnerStatusText,
+            Converter = new FallbackText(Localizer.T(installed ? "Installed" : "Not installed yet. Click Install."))
+        });
+#endif
     }
 
-    /// <summary>
-    /// The gear on a page runner's card. Darner: its page, where its settings are. FoxHound: its settings pop-up.
-    /// ReVIctory has no settings: its card is selected and its options menu (the gear on the banner) opens.
-    /// </summary>
-    private void OpenPageRunnerSettings(RunnerProfile p)
+    private void ApplySourceUninstallButton()
     {
-        if (IsNvidiaProfile(p)) { NvidiaNavButton.IsChecked = true; return; }
-        if (IsFoxHound(p)) { FoxHoundSettings_Click(this, new RoutedEventArgs()); return; }
-        RunnerBox.SelectedItem = p;   // shows its banner, and the gear the menu opens beside
-        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
-        {
-            if (IsReVIctory(Selected) && RunnerGearButton.IsVisible) ReVIctoryGearMenu.IsOpen = true;
-        });
+        UninstallButton.Visibility = SelectedProfile is { } profile && _runners.IsInstalled(profile) && HasRemovableBuild(profile)
+            ? Visibility.Visible : Visibility.Collapsed;
+        UninstallButton.IsEnabled = !RunnerOperationInProgress;
     }
 
     /// <summary>Shows the bound text, or the fallback while that text is still empty.</summary>
+#if AVALONIA
+    private IDisposable? _legendBinding;
+
     private sealed class FallbackText(string fallback) : IValueConverter
+    {
+        public object Convert(object? value, Type t, object? p, System.Globalization.CultureInfo c) =>
+            value is string s && s.Trim().Length > 0 ? s : fallback;
+        public object ConvertBack(object? value, Type t, object? p, System.Globalization.CultureInfo c) => Avalonia.Data.BindingOperations.DoNothing;
+    }
+#else
+    private sealed class FallbackText(string fallback) : System.Windows.Data.IValueConverter
     {
         public object Convert(object value, Type t, object p, System.Globalization.CultureInfo c) =>
             value is string s && s.Trim().Length > 0 ? s : fallback;
-        public object ConvertBack(object value, Type t, object p, System.Globalization.CultureInfo c) =>
-#if AVALONIA
-            Avalonia.Data.BindingOperations.DoNothing;
-#else
-            Binding.DoNothing;
+        public object ConvertBack(object value, Type t, object p, System.Globalization.CultureInfo c) => System.Windows.Data.Binding.DoNothing;
+    }
 #endif
+
+    private static string? DarnerSettingsIniPath()
+    {
+        static string? Env(string name) => Environment.GetEnvironmentVariable(name) is { Length: > 0 } v ? v : null;
+        var data = Env("DARNER_DATA_DIR")
+            ?? Path.Combine(Env("DARNER_HOME") ?? Env("VICTORY_HOME")
+                ?? Path.Combine(Env("LOCALAPPDATA") ?? "", "darner"), "data");
+        var preferred = Path.Combine(data, "7952987A", "settings.ini");
+        if (File.Exists(preferred)) return preferred;
+        if (!Directory.Exists(data)) return preferred;
+        try
+        {
+            return Directory.EnumerateDirectories(data)
+                .Select(dir => Path.Combine(dir, "settings.ini"))
+                .FirstOrDefault(File.Exists) ?? preferred;
+        }
+        catch { return preferred; }
     }
 
-    private void NvidiaGameSettings_Click(object sender, RoutedEventArgs e)
+    private void DarnerGameSettings_Click(object sender, RoutedEventArgs e)
     {
-        LoadNvidiaSettings();
-        ShowSettingsDialog(NvSettingsExpander, "Darner", "Game Settings");
+        var path = DarnerSettingsIniPath();
+        if (string.IsNullOrEmpty(path) || !File.Exists(path))
+        {
+            LocBox.Show(
+                "Darner has not created its settings.ini file yet. Start the game once (Launch Game), then open Game Settings again.",
+                BuiltInRunners.Darner.Title + " - Game Settings", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var text = File.ReadAllText(path);
+        var rows = CnfIni.Rows(text).Where(r => r.Setting != null)
+            .GroupBy(r => (r.Section, r.Key)).Select(g => g.Last()).ToList();
+        if (rows.Count == 0)
+        {
+            LocBox.Show(
+                "No recognized settings were found in settings.ini.",
+                BuiltInRunners.Darner.Title + " - Game Settings", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        var ready = false;
+        var stack = new StackPanel { Margin = new Thickness(0, 0, 8, 0) };
+        stack.Children.Add(Txt("Graphics (settings.ini)", 13, "Text.Heading"));
+        stack.Children.Add(Txt("Changes are saved at once. The game reads most of them while it runs.", 12, "Text.Secondary"));
+        stack.Children.Add(Txt(path, 11, "Text.Muted"));
+
+        string? heading = null;
+        foreach (var row in rows.OrderBy(r => r.Section == "picture" ? 0 : r.Section == "layer" ? 1 : 2))
+        {
+            if (heading != row.Section)
+            {
+                heading = row.Section;
+                var label = row.Section switch
+                {
+                    "picture" => "Picture",
+                    "layer" => "Layer",
+                    "untested" => "Untested (read by the title, their effect here is not known)",
+                    _ => row.Section
+                };
+                var sectionHeading = Txt(label, 13, "Text.Heading");
+                sectionHeading.Margin = new Thickness(0, 14, 0, 6);
+                stack.Children.Add(sectionHeading);
+            }
+            var setting = row.Setting!;
+            var (section, key, stored) = (row.Section, row.Key, row.Value);
+            bool Save(string value)
+            {
+                try
+                {
+                    CnfIni.Save(path, section, key, value, stored);
+                    stored = value;
+                    return true;
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+                {
+                    DarnerLog($"Game settings: {ex.Message}");
+                    return false;
+                }
+            }
+            var cell = new StackPanel { Margin = new Thickness(0, 0, 12, 0) };
+            cell.Children.Add(Txt(setting.Label, 13, "Text.Body"));
+            if (setting.FreeForm)
+            {
+                var line = new DockPanel { Margin = new Thickness(0, 4, 0, 10), ToolTip = setting.Hint };
+                var apply = new Button { Content = "Apply", Style = (Style)FindResource("SecondaryButton"), Margin = new Thickness(6, 0, 0, 0) };
+                DockPanel.SetDock(apply, Dock.Right);
+                var field = new TextBox { Text = stored, VerticalContentAlignment = VerticalAlignment.Center };
+                apply.Click += (_, _) =>
+                {
+                    var value = field.Text.Trim();
+                    if (value.Length == 0) value = "default";
+                    if (value != stored && !Save(value)) field.Text = stored;
+                };
+                line.Children.Add(apply);
+                line.Children.Add(field);
+                cell.Children.Add(line);
+                stack.Children.Add(cell);
+                continue;
+            }
+            var box = new ComboBox { Style = (Style)FindResource("ModernComboBox"), Margin = new Thickness(0, 4, 0, 10), ToolTip = setting.Hint };
+            foreach (var (value, label) in setting.Values) box.Items.Add(new ComboBoxItem { Content = label, Tag = value });
+            ComboBoxItem Item(string value) => box.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == value)
+                ?? (ComboBoxItem)box.Items[box.Items.Add(new ComboBoxItem { Content = value, Tag = value })]!;
+            box.SelectedItem = Item(stored);
+            box.SelectionChanged += (_, _) =>
+            {
+                if (!ready || box.SelectedItem is not ComboBoxItem { Tag: string value } || value == stored) return;
+                if (!Save(value)) box.SelectedItem = Item(stored);
+            };
+            cell.Children.Add(box);
+            stack.Children.Add(cell);
+        }
+
+        var win = NewDialog(BuiltInRunners.Darner.Title + " - Game Settings", 580, 640);
+        var close = new Button
+        {
+            Content = "Close", Style = (Style)FindResource("SecondaryButton"),
+            Padding = new Thickness(18, 8, 18, 8), IsDefault = true, IsCancel = true
+        };
+        close.Click += (_, _) => win.Close();
+        win.Content = DialogLayout(new ScrollViewer { Content = stack, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }, close);
+        win.Loaded += (_, _) => { ready = true; close.Focus(); };
+        win.ShowDialog();
     }
 
     private void FoxHoundSettings_Click(object sender, RoutedEventArgs e)
     {
         LoadFoxSettings();
-        ShowSettingsDialog(FoxSettingsExpander, "FoxHound", "Settings");
+        ShowSettingsDialog(FoxSettingsExpander, BuiltInRunners.FoxHound.Title, "Settings");
     }
 
     /// <summary>Opens a page's settings in a pop-up, as CNF's Game Settings does: the expander's controls move into the
@@ -546,7 +657,7 @@ public partial class MainWindow
         win.ShowDialog();
     }
 
-    /// <summary>The state pill on a runner page's banner (as on Launch and CNF): a short state, its colour in the dot.</summary>
+    /// <summary>Show a short status and matching dot on the banner.</summary>
     private static void SetPagePill(TextBlock pill, Ellipse dot, Ellipse lineDot,
                                     bool running, bool busy, bool installed)
     {
@@ -555,60 +666,8 @@ public partial class MainWindow
             : installed ? ("Installed", "Status.SuccessVivid")
             : ("Not installed", "Text.StatusIdle");
         pill.Text = text;
-        dot.Fill = lineDot.Fill = ThemeBrushes.Get(key);
-    }
-
-    private bool _checkingChannel;
-
-    /// <summary>A failed check must not clear a pending update or restore the old card's buttons.</summary>
-    private async void VodkaCheck_Click(object sender, RoutedEventArgs e)
-    {
-        if (Selected is not { } profile || !RunnerService.IsChannelRunner(profile)
-            || _checkingChannel || Progress.IsIndeterminate || _launchCts != null) return;
-        _checkingChannel = true;
-        SyncGitCheckButton();
-        try
-        {
-            var dir = RunnerService.SourceDir(profile);
-            if (!RunnerService.HasSource(profile))
-            {
-                Log($"{profile.Name}: install the source before checking for updates.");
-                return;
-            }
-            var state = VodkaSource.ReadState(dir);
-            if (state.Channel != VodkaSource.Stable)
-            {
-                Log($"{profile.Name}: Check for updates looks at the Stable release only. The installed source is not Stable.");
-                return;
-            }
-            var request = ++_refreshCounter;
-            var status = await _runners.CheckForUpdateAsync(profile);
-            if (request != _refreshCounter || Selected != profile || Progress.IsIndeterminate || _launchCts != null
-                || dir != RunnerService.SourceDir(profile) || state != VodkaSource.ReadState(dir)) return;
-            if (status is not (UpdateStatus.UpToDate or UpdateStatus.UpdateAvailable))
-            {
-                if (RunnerInstalled(profile)) SyncCardInstallState(profile, installed: true);
-                SetStatus("Could not check for updates", ThemeBrushes.Get("Text.StatusIdle"));
-                Log($"{profile.Name}: could not check for updates.");
-                return;
-            }
-            var newer = status == UpdateStatus.UpdateAvailable;
-            profile.HealthState = newer || VodkaBuildPending(profile) ? RunnerHealthState.UpdateAvailable
-                : RunnerInstalled(profile) ? RunnerHealthState.UpToDate : RunnerHealthState.NotInstalled;
-            if (newer) SetStatus("New update available", ThemeBrushes.Get("Status.WarningVivid"));
-            else if (VodkaBuildPending(profile)) SetStatus("Source newer than build", ThemeBrushes.Get("Status.WarningVivid"));
-            else SetStatus("Up to date", ThemeBrushes.Get("Status.SuccessVivid"));
-            Log(newer ? $"{profile.Name}: a newer version is available. Use Update Source to update."
-                : $"{profile.Name}: no update.");
-            UpdateRunnerLegendAndButtons(profile);
-            UpdateCnfCards();
-        }
-        catch (Exception ex) { Log("ERROR: " + ex.Message); }
-        finally
-        {
-            _checkingChannel = false;
-            SyncGitCheckButton();
-        }
+        dot.SetResourceReference(Shape.FillProperty, key);
+        lineDot.SetResourceReference(Shape.FillProperty, key);
     }
 
     private static void SyncActionDock(Border dock)
@@ -617,80 +676,22 @@ public partial class MainWindow
         dock.Visibility = any ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    /// <summary>Check for updates on Launch: the runner's own check (the answer shows in the status line under the name).</summary>
-    private void PageRunnerCheck_Click(object sender, RoutedEventArgs e)
+    private static void BindReleasesLink(Button button, string? url)
     {
-        if (Selected is { IsPageRunner: false })
-        {
-            // A git runner: the same check as when its card is selected; the answer shows in the pill.
-            // A Custom Runner also reads its GitHub releases again and compares the installed one with the latest.
-            if (!Progress.IsIndeterminate && _launchCts == null)
-                _ = Selected is { IsCustom: true } custom ? CheckCustomRunnerAsync(custom) : RefreshVersionAsync();
-            return;
-        }
-        if (Selected is not { IsPageRunner: true } p) return;
-        if (IsNvidiaProfile(p)) NvidiaCheck_Click(sender, e);
-        else if (IsFoxHound(p)) FoxHoundCheck_Click(sender, e);
-        else if (IsMiniXs(p)) MiniXsCheck_Click(sender, e);
-        else ReVIctoryCheck_Click(sender, e);
+        button.Tag = url;
+        button.Visibility = string.IsNullOrWhiteSpace(url) ? Visibility.Collapsed : Visibility.Visible;
     }
 
-    /// <summary>Releases page on Launch: where the runner's releases are published.</summary>
-    private void PageRunnerReleases_Click(object sender, RoutedEventArgs e)
+    private void RunnerReleases_Click(object sender, RoutedEventArgs e)
     {
-        if (Selected is not { IsPageRunner: true } p) return;
-        if (IsFoxHound(p)) { FoxHoundReleases_Click(sender, e); return; }
-        if (!IsNvidiaProfile(p)) { ReVIctoryReleases_Click(sender, e); return; }
-        NvidiaReleases_Click(sender, e);
+        if (sender is Button { Tag: string url }) ExternalLink.Open(url);
     }
 
-    /// <summary>Darner's releases page.</summary>
-    private void NvidiaReleases_Click(object sender, RoutedEventArgs e)
-    {
-        try { AmericasLauncher.Services.ExternalLink.Open($"{NvidiaSite}/{NvidiaRepo}/releases"); } catch { }
-    }
+    private void DarnerReleases_Click(object sender, RoutedEventArgs e) => ExternalLink.Open(DarnerReleasesUrl);
 
-    // ---- Page runner consoles on Launch --------------------------------------------------------------------------
-
-    private Border? _nvidiaConsoleHome;
-
-    /// <summary>
-    /// What the log area of Launch shows for a page runner. Darner's console (its log and input line) lives on its
-    /// page: while Darner is selected on Launch, the same control is moved into Launch's log area, and it goes back
-    /// when the page itself is shown, so nothing about the log or the input changes, only where it is drawn.
-    /// ReVIctory's console is part of Launch and shows while ReVIctory is selected. FoxHound runs in its own window
-    /// and has no log: a line says so.
-    /// </summary>
-    private void PlacePageConsoles()
-    {
-        if (PageRunnerConsoleHost == null || NvidiaConsole == null || ReVIctoryConsoleHost == null) return;
-        _nvidiaConsoleHome ??= NvidiaConsole.Parent as Border;
-        if (_nvidiaConsoleHome == null) return;
-
-        var page = Selected is { IsPageRunner: true } sp ? sp : null;
-        var darnerOnLaunch = LaunchView.Visibility == Visibility.Visible && page != null && IsNvidiaProfile(page);
-        var moved = ReferenceEquals(NvidiaConsole.Parent, PageRunnerConsoleHost);
-        if (darnerOnLaunch && !moved)
-        {
-            _nvidiaConsoleHome.Child = null;
-            PageRunnerConsoleHost.Child = NvidiaConsole;
-        }
-        else if (!darnerOnLaunch && moved)
-        {
-            PageRunnerConsoleHost.Child = null;
-            _nvidiaConsoleHome.Child = NvidiaConsole;
-        }
-
-        PageRunnerConsoleHost.Visibility = darnerOnLaunch ? Visibility.Visible : Visibility.Collapsed;
-        ReVIctoryConsoleHost.Visibility = IsReVIctory(page) ? Visibility.Visible : Visibility.Collapsed;
-        PageRunnerEmptyState.Visibility = IsFoxHound(page) ? Visibility.Visible : Visibility.Collapsed;
-    }
-
-    /// <summary>Open page on Launch: Darner's own page.</summary>
     private void PageRunnerOpen_Click(object sender, RoutedEventArgs e)
     {
-        if (Selected is not { } p) return;
-        if (IsNvidiaProfile(p)) NvidiaNavButton.IsChecked = true;
+        // The MiniXS card still exposes Open page in XAML. This handler currently performs no navigation.
     }
 
     // ---- Favourites ----------------------------------------------------------------------------------------------
@@ -698,20 +699,18 @@ public partial class MainWindow
     private void ToggleFavorite_Click(object sender, RoutedEventArgs e)
     {
         e.Handled = true;   // not a click on the card
-        if (sender is not Button { Tag: RunnerProfile profile }) return;
+        if (sender is not Button { Tag: RunnerCard card }) return;
 
-        var nowFavorite = !_config.FavoriteRunnerIds.Contains(profile.Id, StringComparer.OrdinalIgnoreCase);
-        _config.FavoriteRunnerIds.RemoveAll(x => SameId(x, profile.Id));
-        if (nowFavorite) _config.FavoriteRunnerIds.Add(profile.Id);
-        _configService.Save(_config);
+        var nowFavorite = ToggleRunnerFavorite(card);
 
-        RebuildLaunchList();   // keeps the selection
+        RebuildOtherRunnersList(selectFirst: true);
+        SaveOtherRunnerSelection();
         Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
         {
 #if AVALONIA
-            if (RunnerBox.ContainerFromItem(profile) is not { } container) return;
+            if (OtherRunnersBox.ContainerFromItem(card) is not DependencyObject container) return;
 #else
-            if (RunnerBox.ItemContainerGenerator.ContainerFromItem(profile) is not DependencyObject container) return;
+            if (OtherRunnersBox.ItemContainerGenerator.ContainerFromItem(card) is not DependencyObject container) return;
 #endif
             if (FindByName<Button>(container, "StarButton") is not { } star) return;
             star.Focus();   // the card was rebuilt: keep keyboard and controller focus on its star
@@ -719,114 +718,32 @@ public partial class MainWindow
         });
     }
 
-#if AVALONIA
-    private IDisposable? _legendBinding;
-#endif
-
-#if AVALONIA
-    /// <summary>As on Larp Based: a click on a runner's card also looks for updates, also on the one already shown.</summary>
-    private void RunnerBox_CardClicked(object? sender, PointerPressedEventArgs e)
-    {
-        if (e.ClickCount != 1 || !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
-        Dispatcher.UIThread.Post(RunnerOpened, DispatcherPriority.Background);   // also the card already selected
-        for (var d = e.Source as Visual; d != null && d != RunnerBox; d = Avalonia.VisualTree.VisualExtensions.GetVisualParent(d))
-        {
-            if (d is Button) return;   // the star and the card's other buttons
-            if (d is ListBoxItem { DataContext: RunnerProfile { IsAddItem: false } profile })
-            {
-                var shown = profile == Selected;
-                Dispatcher.UIThread.Post(() =>
-                {
-                    // Selecting a runner built from source already checks it; the others are checked here.
-                    if (Selected == profile && (shown || profile.IsPageRunner)) ClickCheckForUpdates();
-                }, DispatcherPriority.Background);
-                return;
-            }
-        }
-    }
-#else
-    /// <summary>As on Larp Based: a click on a runner's card also looks for updates, also on the one already shown.</summary>
-    private void RunnerBox_CardClicked(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    /// <summary>
+    /// Clicking the current card requests an update check even though selection stays the same.
+    /// Wait for the list to process the click before checking which runner owns the buttons.
+    /// </summary>
+    private void OtherRunnersBox_CardClicked(object sender, MouseButtonEventArgs e)
     {
         if (e.ClickCount != 1) return;   // the second click of a double-click is not another request
-        Dispatcher.BeginInvoke(RunnerOpened, System.Windows.Threading.DispatcherPriority.Background);   // also the card already selected
-        for (var d = e.OriginalSource as DependencyObject; d != null && d != RunnerBox;
+        Dispatcher.BeginInvoke(RunnerOpened, DispatcherPriority.Background);   // also the card already selected
+        for (var d = e.OriginalSource as DependencyObject; d != null && d != OtherRunnersBox;
              d = d is Visual ? VisualTreeHelper.GetParent(d) : LogicalTreeHelper.GetParent(d))
         {
-            if (d is System.Windows.Controls.Primitives.ButtonBase) return;   // the star and the card's other buttons
-            if (d is System.Windows.Controls.ListBoxItem { DataContext: RunnerProfile { IsAddItem: false } profile })
+            if (d is ButtonBase) return;   // the star and the card's other buttons
+            if (d is ListBoxItem { DataContext: RunnerCard card })
             {
-                var shown = profile == Selected;
-                Dispatcher.BeginInvoke(() =>
-                {
-                    // Selecting a runner built from source already checks it; the others are checked here.
-                    if (Selected == profile && (shown || profile.IsPageRunner)) ClickCheckForUpdates();
-                }, System.Windows.Threading.DispatcherPriority.Background);
+                var alreadySelected = card == _selection.Current;
+                Dispatcher.BeginInvoke(() => CheckClickedCard(card, alreadySelected), DispatcherPriority.Background);
                 return;
             }
         }
-    }
-#endif
-
-    /// <summary>Presses the shown runner's own "Check for updates", only when the player could press it now.</summary>
-    private void ClickCheckForUpdates()
-    {
-        if (Selected is not { } p) return;
-        // Downloaded runners are looked up whether installed or not, as on Larp Based; never while one is working.
-        if (p.IsPageRunner)
-        {
-            if (!PageRunnerBusy(p)) PageRunnerCheck_Click(this, new RoutedEventArgs());
-            return;
-        }
-        var button = RunnerService.IsChannelRunner(p) ? VodkaCheckButton : PageRunnerCheckButton;
-        if (button is { IsEnabled: true, Visibility: Visibility.Visible })
-#if AVALONIA
-            button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-#else
-            button.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
-#endif
-    }
-
-    private string? _revealedRunnerId;
-
-    /// <summary>The banner's words rise and fade in when another runner is shown, on Launch and on Larp Based alike
-    /// (skipped when Windows animations are off).</summary>
-    private static void RevealBannerText(FrameworkElement text)
-    {
-        if (!SystemParameters.ClientAreaAnimation) return;
-        var shift = new TranslateTransform(0, 10);
-        text.RenderTransform = shift;
-#if AVALONIA
-        Anim.Run(text, OpacityProperty, 0, 1, 220);
-        Anim.Run(shift, TranslateTransform.YProperty, 10, 0, 220);
-#else
-        var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-        var time = TimeSpan.FromMilliseconds(220);
-        text.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, time) { EasingFunction = ease });
-        shift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(10, 0, time) { EasingFunction = ease });
-#endif
     }
 
     /// <summary>A short scale pop on the star that was just filled (skipped when Windows animations are off).</summary>
     private static void PopStar(FrameworkElement star)
     {
+#if !AVALONIA
         if (!SystemParameters.ClientAreaAnimation) return;
-#if AVALONIA
-        var scale = new ScaleTransform(1, 1);
-        star.RenderTransformOrigin = RelativePoint.Center;
-        star.RenderTransform = scale;
-        foreach (var axis in new[] { ScaleTransform.ScaleXProperty, ScaleTransform.ScaleYProperty })
-            scale.SetValue(axis, 1.3);
-        DispatcherTimer.RunOnce(() =>
-        {
-            scale.Transitions =
-            [
-                new Avalonia.Animation.DoubleTransition { Property = ScaleTransform.ScaleXProperty, Duration = TimeSpan.FromMilliseconds(110) },
-                new Avalonia.Animation.DoubleTransition { Property = ScaleTransform.ScaleYProperty, Duration = TimeSpan.FromMilliseconds(110) }
-            ];
-            scale.ScaleX = scale.ScaleY = 1;
-        }, TimeSpan.FromMilliseconds(90));
-#else
         var scale = new ScaleTransform(1, 1);
         star.RenderTransformOrigin = new Point(0.5, 0.5);
         star.RenderTransform = scale;

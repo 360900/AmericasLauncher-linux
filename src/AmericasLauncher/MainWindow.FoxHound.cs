@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.Diagnostics;
 using System.IO;
-using System.IO.Compression;
 #if !AVALONIA
 using System.Windows;
-using System.Windows.Controls;
-using Microsoft.Win32;
 #endif
+using AmericasLauncher.Models;
 using AmericasLauncher.Services;
+#if !AVALONIA
+using System.Windows.Controls;
+#endif
 
 namespace AmericasLauncher;
 
@@ -36,7 +37,7 @@ public partial class MainWindow
     private string FoxHoundStatus =>
         _foxBusy ? _foxProgress
         : _foxNote ?? (FoxHoundInstalled
-            ? $"Installed in {FoxHoundRoot}" + (string.IsNullOrEmpty(_config.FoxHoundTag) ? "" : $" (release {_config.FoxHoundTag})")
+            ? (string.IsNullOrEmpty(_config.FoxHoundTag) ? "Installed" : $"Installed: release {_config.FoxHoundTag}")
             : "Not installed yet. Click Install.");
 
     /// <summary>Its card and panel on the Launch page follow its state (installed, busy, the status line).</summary>
@@ -165,8 +166,8 @@ public partial class MainWindow
             if (url.Length == 0)
                 throw new InvalidOperationException($"the latest release has no {FoxHoundZipName}. Use the Releases page.");
 
-            await ReleaseDownload.DownloadAsync(NvidiaHttp, url, part);
-            await DownloadCheck.EnsureFileAsync(NvidiaHttp, url, part);
+            await ReleaseDownload.DownloadAsync(DownloadHttp, url, part);
+            await DownloadCheck.EnsureFileAsync(DownloadHttp, url, part);
 
             SetFoxHoundProgress("Unpacking...");
             if (target != FoxHoundRoot) throw new IOException("FoxHound's folder changed. Start the install again.");
@@ -190,7 +191,7 @@ public partial class MainWindow
         }
     }
 
-    private async void FoxHoundCheck_Click(object sender, RoutedEventArgs e)
+    private async Task CheckFoxHoundAsync()
     {
         if (_foxBusy) return;
         _foxBusy = true;
@@ -199,6 +200,8 @@ public partial class MainWindow
         try
         {
             var (tag, _) = await GetLatestFoxHoundAsync();
+            if (_runnerRegistry.FindProfile(RunnerIds.FoxHound) is { } profile)
+                UpdatePageRelease(profile, tag);
             _foxNote = tag.Length == 0 ? "Could not read the latest release."
                 : string.Equals(tag, _config.FoxHoundTag, StringComparison.OrdinalIgnoreCase) ? $"Up to date (release {tag})."
                 : string.IsNullOrEmpty(_config.FoxHoundTag) ? $"Latest release: {tag}. Click Install to download it."
@@ -215,13 +218,12 @@ public partial class MainWindow
         }
     }
 
-    private async void FoxHoundOpen_Click(object sender, RoutedEventArgs e)
+    private void FoxHoundOpen_Click(object sender, RoutedEventArgs e)
     {
         if (!FoxHoundInstalled) return;
         try
         {
-            await Proton.EnsureAsync(s => { _foxNote = s; UpdateFoxHoundState(); });
-            Process.Start(Proton.Wrap(new ProcessStartInfo(FoxHoundExe) { WorkingDirectory = FoxHoundRoot, UseShellExecute = true }));
+            Process.Start(new ProcessStartInfo(FoxHoundExe) { WorkingDirectory = FoxHoundRoot, UseShellExecute = true });
         }
         catch (Exception ex)
         {
@@ -229,16 +231,14 @@ public partial class MainWindow
             UpdateFoxHoundState();
         }
     }
-
-    private void FoxHoundReleases_Click(object sender, RoutedEventArgs e) =>
-        AmericasLauncher.Services.ExternalLink.Open(FoxHoundPage);
 }
 
 // ---- FoxHound settings: %LOCALAPPDATA%\foxhound\launcher.ini (the file its own window writes) ----
 // Opened from Settings on Launch, in a pop-up (FoxHoundSettings_Click).
 public partial class MainWindow
 {
-    private static string FoxIniPath => Path.Combine(Paths.GameLocalAppData, "foxhound", "launcher.ini");
+    private static string FoxIniPath => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "foxhound", "launcher.ini");
 
     // Values in this file are paths with doubled backslashes (C:\\Game6\\...).
     private static readonly string[] FoxPathKeys = { "game_exe", "streamline_dir" };
@@ -327,8 +327,8 @@ public partial class MainWindow
         try
         {
             var lines = File.ReadAllLines(FoxIniPath).ToList();
-            FoxSet(lines, "game_exe", (FoxGameExeBox.Text ?? "").Trim());
-            FoxSet(lines, "streamline_dir", (FoxStreamlineBox.Text ?? "").Trim());
+            FoxSet(lines, "game_exe", FoxGameExeBox.Text.Trim());
+            FoxSet(lines, "streamline_dir", FoxStreamlineBox.Text.Trim());
             FoxSet(lines, "resolution", NvSelectedTag(FoxResBox));
             FoxSet(lines, "dlss", NvSelectedTag(FoxDlssBox));
             FoxSet(lines, "framegen", NvSelectedTag(FoxFramegenBox));
@@ -337,10 +337,10 @@ public partial class MainWindow
             FoxSet(lines, "textures", NvSelectedTag(FoxTexBox));
             FoxSet(lines, "priority", NvSelectedTag(FoxPriorityBox));
             FoxSet(lines, "profile", NvSelectedTag(FoxProfileBox));
-            FoxSet(lines, "vram", (FoxVramBox.Text ?? "").Trim());
-            FoxSet(lines, "ambient", (FoxAmbientBox.Text ?? "").Trim());
-            FoxSet(lines, "log", (FoxLogBox.Text ?? "").Trim());
-            if ((FoxWaterBox.Text ?? "").Trim().Length > 0) FoxSet(lines, "water", (FoxWaterBox.Text ?? "").Trim());
+            FoxSet(lines, "vram", FoxVramBox.Text.Trim());
+            FoxSet(lines, "ambient", FoxAmbientBox.Text.Trim());
+            FoxSet(lines, "log", FoxLogBox.Text.Trim());
+            if (FoxWaterBox.Text.Trim().Length > 0) FoxSet(lines, "water", FoxWaterBox.Text.Trim());
             File.WriteAllText(FoxIniPath, string.Join("\r\n", lines) + "\r\n", new System.Text.UTF8Encoding(false));
             FoxSettingsStatus.Text = "Saved. FoxHound uses them the next time it starts.";
         }

@@ -12,8 +12,8 @@ namespace AmericasLauncher.Controls;
 /// <summary>Read-only, selectable log with ANSI colors (the WPF build's RichTextBox log).</summary>
 public sealed class AnsiLogBox : ScrollViewer
 {
-    private const int MaxChars = 200_000;
-    private const int MaxLines = 2_500;
+    private const int MaxChars = 30_000;
+    private const int MaxLines = 300;
     private readonly Queue<LineInfo> _lines = new();
     private sealed class LineInfo(int length, int inlines) { public int Length = length; public int Inlines = inlines; }
     private readonly Dictionary<Color, IBrush> _brushes = new();
@@ -45,7 +45,7 @@ public sealed class AnsiLogBox : ScrollViewer
     {
         if (ReferenceEquals(_source, source) && tailLines == null) return false;
         _source = source;
-        _first = _next = source != null && tailLines is int count ? source.TailStart(count) : 0;
+        _first = _next = source != null ? source.TailStart(tailLines ?? MaxLines) : 0;
         _lines.Clear();
         _text.Inlines!.Clear();
         _charCount = 0;
@@ -93,6 +93,9 @@ public sealed class AnsiLogBox : ScrollViewer
         if (lines.Count == 0) return;
         var atEnd = Offset.Y >= Extent.Height - Viewport.Height - 4;
         var inlines = _text.Inlines!;
+        var batch = new List<Inline>(lines.Count * 2);
+        var dropTotal = 0;
+        var hadLines = _lines.Count > 0;
         foreach (var line in lines)
         {
             var segments = TerminalText.Segments(line).ToArray();
@@ -100,7 +103,7 @@ public sealed class AnsiLogBox : ScrollViewer
             var clipped = Math.Max(0, total - MaxChars / 2 + 1);
             var skip = clipped;
             var added = 0;
-            if (_lines.Count > 0) { inlines.Add(new LineBreak()); added++; }
+            if (hadLines || batch.Count > 0) { batch.Add(new LineBreak()); added++; }
             foreach (var segment in segments)
             {
                 if (skip >= segment.Text.Length)
@@ -108,7 +111,7 @@ public sealed class AnsiLogBox : ScrollViewer
                     skip -= segment.Text.Length;
                     continue;
                 }
-                inlines.Add(CreateRun(segment.Text[skip..], segment.Style));
+                batch.Add(CreateRun(segment.Text[skip..], segment.Style));
                 added++;
                 skip = 0;
             }
@@ -118,18 +121,38 @@ public sealed class AnsiLogBox : ScrollViewer
             _charCount += length;
             if (_charCount > MaxChars || _lines.Count > MaxLines)
             {
-                var drop = 0;
                 while (_charCount > MaxChars / 2 || _lines.Count > MaxLines * 4 / 5)
                 {
                     var gone = _lines.Dequeue();
                     _charCount -= gone.Length;
-                    drop += gone.Inlines;
+                    dropTotal += gone.Inlines;
                 }
-                // The new first line loses its leading break.
-                if (_lines.TryPeek(out var first) && first.Inlines > 0 && inlines[drop] is LineBreak) { drop++; first.Inlines--; }
-                inlines.RemoveRange(0, drop);
             }
         }
+        if (dropTotal > 0)
+        {
+            var existingDrop = Math.Min(dropTotal, inlines.Count);
+            if (existingDrop > 0)
+            {
+                if (existingDrop < inlines.Count && inlines[existingDrop] is LineBreak && _lines.TryPeek(out var first) && first.Inlines > 0)
+                {
+                    existingDrop++;
+                    first.Inlines--;
+                }
+                inlines.RemoveRange(0, existingDrop);
+            }
+            var batchDrop = dropTotal - Math.Min(dropTotal, existingDrop);
+            if (batchDrop > 0 && batchDrop < batch.Count)
+            {
+                if (batch[batchDrop] is LineBreak && _lines.TryPeek(out var first) && first.Inlines > 0)
+                {
+                    batchDrop++;
+                    first.Inlines--;
+                }
+                batch.RemoveRange(0, batchDrop);
+            }
+        }
+        if (batch.Count > 0) inlines.AddRange(batch);
         if (atEnd && _text.SelectionStart == _text.SelectionEnd) ScrollToEnd();
     }
 

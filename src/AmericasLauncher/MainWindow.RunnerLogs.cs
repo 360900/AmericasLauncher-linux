@@ -33,11 +33,7 @@ public partial class MainWindow
         RunnerConsole.SendRequested += SendRunnerInput;
         RunnerConsole.ExportRequested += ExportLog;
 
-#if AVALONIA
-        var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
-#else
         var timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(50) };
-#endif
         timer.Tick += (_, _) =>
         {
             // Each visible view reads independently, even when the session and card share the same log.

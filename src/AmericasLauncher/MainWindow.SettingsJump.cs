@@ -11,6 +11,9 @@ public partial class MainWindow
 {
     private void SettingsRail_Checked(object sender, RoutedEventArgs e)
     {
+#if AVALONIA
+        if (sender is RadioButton { IsChecked: false }) return;
+#endif
         if (SettingsScroller == null || SettingsGeneralPanel == null) return;   // still loading
         foreach (var (rail, panel) in SettingsCategories())
             panel.Visibility = ReferenceEquals(rail, sender) ? Visibility.Visible : Visibility.Collapsed;

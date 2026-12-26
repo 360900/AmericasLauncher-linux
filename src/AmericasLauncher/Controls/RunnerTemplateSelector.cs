@@ -19,7 +19,7 @@ public sealed class RunnerTemplateSelector : IDataTemplate
     public IDataTemplate? RunnerTemplate { get; set; }
     public IDataTemplate? AddTemplate { get; set; }
 
-    public bool Match(object? data) => data is RunnerProfile || ReferenceEquals(data, AddItem);
+    public bool Match(object? data) => data is RunnerCard || data is RunnerProfile || ReferenceEquals(data, AddItem);
 
     public Control? Build(object? item) =>
         (ReferenceEquals(item, AddItem) ? AddTemplate : RunnerTemplate)?.Build(item);

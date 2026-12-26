@@ -165,12 +165,17 @@ public partial class MainWindow
         if (AutoSaveListBox == null) return;
         var selected = AutoSaveListBox.SelectedItem as AutoSaveItem;
         var installed = _config.AutoSaveInstalled;
-        AutoSaveListBox.ItemsSource = _autoSaveSaves.Concat(LocalSaveItems()).OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase).Select(save =>
+        var items = _autoSaveSaves.Concat(LocalSaveItems()).OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase).Select(save =>
         {
             var runners = AutoSaveRunners.Where(r => installed.GetValueOrDefault(r.Id) == save.Name)
                 .Select(r => r.Title).ToList();
             return new AutoSaveItem(save.Name, save.Url, runners.Count == 0 ? "" : "   Installed: " + string.Join(", ", runners));
         }).ToList();
+#if AVALONIA
+        _allSaveItems = items;
+#else
+        AutoSaveListBox.ItemsSource = items;
+#endif
         FilterSaves();
         if (selected != null)
             AutoSaveListBox.SelectedItem = AutoSaveListBox.Items.Cast<AutoSaveItem>()

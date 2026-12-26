@@ -322,7 +322,8 @@
         </Grid.RowDefinitions>
 
         <!-- CUSTOM DARK TITLE BAR -->
-        <Border Grid.Row="0" Background="{DynamicResource Surface.Sidebar}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="0,0,0,1">
+        <Border Grid.Row="0" Background="{DynamicResource Surface.Sidebar}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="0,0,0,1"
+                PointerPressed="TitleBar_PointerPressed" DoubleTapped="TitleBar_DoubleTapped">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="240"/>

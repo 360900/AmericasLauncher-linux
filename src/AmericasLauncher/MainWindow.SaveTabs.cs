@@ -9,8 +9,15 @@ namespace AmericasLauncher;
 // The Save page: its three tabs and the search box of the library.
 public partial class MainWindow
 {
+#if AVALONIA
+    private List<AutoSaveItem> _allSaveItems = new();
+#endif
+
     private void SaveTab_Checked(object sender, RoutedEventArgs e)
     {
+#if AVALONIA
+        if (sender is RadioButton { IsChecked: false }) return;
+#endif
         if (SaveLibraryPanel == null || SaveBackupView == null || SaveFoldersPanel == null) return;   // still loading
         SaveLibraryPanel.Visibility = SaveLibraryTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         SaveBackupView.Visibility = SaveBackupsTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
@@ -27,10 +34,9 @@ public partial class MainWindow
     {
         var text = SaveSearchBox.Text.Trim();
 #if AVALONIA
-        var all = _autoSaveSaves.Concat(LocalSaveItems()).OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase);
         AutoSaveListBox.ItemsSource = (text.Length == 0
-            ? all
-            : all.Where(save => save.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase))).ToList();
+            ? _allSaveItems
+            : _allSaveItems.Where(save => save.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase))).ToList();
 #else
         AutoSaveListBox.Items.Filter = text.Length == 0
             ? null

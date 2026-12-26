@@ -10,6 +10,9 @@ public partial class MainWindow
 {
     private void ModsTab_Checked(object sender, RoutedEventArgs e)
     {
+#if AVALONIA
+        if (sender is RadioButton { IsChecked: false }) return;
+#endif
         if (ModsInstallerPanel == null || ModsFoldersPanel == null || ModsServersPanel == null) return;   // still loading
         ModsInstallerPanel.Visibility = ModsInstallerTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         ModsFoldersPanel.Visibility = ModsFoldersTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
@@ -20,6 +23,9 @@ public partial class MainWindow
 
     private void ModPick_Checked(object sender, RoutedEventArgs e)
     {
+#if AVALONIA
+        if (sender is RadioButton { IsChecked: false }) return;
+#endif
         if (ModDetailKerosene == null) return;   // still loading
         (FrameworkElement Pick, FrameworkElement Detail)[] mods =
         [

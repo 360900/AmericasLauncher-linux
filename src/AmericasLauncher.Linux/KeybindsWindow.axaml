@@ -84,15 +84,7 @@
             </Grid.RowDefinitions>
 
             <!-- Flag accent, as under the launcher's title bar -->
-            <Border Grid.Row="0">
-                <Border.Background>
-                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
-                        <GradientStop Color="#B91C1C" Offset="0.0"/>
-                        <GradientStop Color="#F8FAFC" Offset="0.5"/>
-                        <GradientStop Color="#1D4ED8" Offset="1.0"/>
-                    </LinearGradientBrush>
-                </Border.Background>
-            </Border>
+            <Border Grid.Row="0" Background="{DynamicResource Surface.TopStripe}"/>
 
             <!-- Title bar (drag to move) -->
             <Border Grid.Row="1" Background="{DynamicResource Surface.Sidebar}" BorderBrush="{DynamicResource Border.Subtle}" BorderThickness="0,0,0,1" PointerPressed="Title_MouseLeftButtonDown">
@@ -102,8 +94,8 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel>
-                        <TextBlock Text="Keybinds" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
-                        <TextBlock Text="Mouse and keyboard defaults (Darner)" FontSize="12" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0"/>
+                        <TextBlock Text="Keybinds" FontSize="{StaticResource Type.Title}" FontWeight="Bold" Foreground="{DynamicResource Text.Primary}"/>
+                        <TextBlock Text="Mouse and keyboard defaults (Darner)" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0"/>
                     </StackPanel>
                     <Button Grid.Column="1" Theme="{StaticResource CloseCross}" VerticalAlignment="Top" ToolTip.Tip="Close" Click="Close_Click"/>
                 </Grid>
@@ -119,7 +111,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{Binding Action}" FontSize="13" Foreground="#CBD5E1" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="0" Text="{Binding Action}" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.BodyMuted}" VerticalAlignment="Center"/>
                                     <ItemsControl Grid.Column="1" ItemsSource="{Binding Keys}">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
@@ -129,7 +121,7 @@
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
                                                 <Border Background="{DynamicResource Surface.Input}" BorderBrush="{DynamicResource Border.Strong}" BorderThickness="1" CornerRadius="6" Padding="8,4" Margin="6,0,0,0">
-                                                    <TextBlock Text="{Binding}" FontFamily="{StaticResource MonoFont}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Text.Primary}"/>
+                                                    <TextBlock Text="{Binding}" FontFamily="{StaticResource MonoFont}" FontSize="{StaticResource Type.Small}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Primary}"/>
                                                 </Border>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
@@ -142,7 +134,7 @@
             </ScrollViewer>
 
             <StackPanel Grid.Row="3" Margin="20,8,20,18">
-                <TextBlock x:Name="NoteText" FontSize="12" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                <TextBlock x:Name="NoteText" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Margin="0,0,0,14"/>
                 <Button Content="Close" Theme="{StaticResource PopupButton}" HorizontalAlignment="Right" IsDefault="True" IsCancel="True" Click="Close_Click"/>
             </StackPanel>
         </Grid>

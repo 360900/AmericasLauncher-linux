@@ -43,3 +43,50 @@ public static class Anim
         Dispatcher.UIThread.Post(() => target.SetValue(property, to), DispatcherPriority.Background);
     }
 }
+
+public enum EasingMode { EaseIn, EaseOut, EaseInOut }
+
+public interface IWpfEasing { Easing ToAvalonia(); }
+
+public sealed class QuadraticEase : IWpfEasing
+{
+    public EasingMode EasingMode { get; set; } = EasingMode.EaseOut;
+    public Easing ToAvalonia() => EasingMode switch
+    {
+        EasingMode.EaseIn => new QuadraticEaseIn(),
+        EasingMode.EaseInOut => new QuadraticEaseInOut(),
+        _ => new QuadraticEaseOut()
+    };
+}
+
+public sealed class CubicEase : IWpfEasing
+{
+    public EasingMode EasingMode { get; set; } = EasingMode.EaseOut;
+    public Easing ToAvalonia() => EasingMode switch
+    {
+        EasingMode.EaseIn => new CubicEaseIn(),
+        EasingMode.EaseInOut => new CubicEaseInOut(),
+        _ => new CubicEaseOut()
+    };
+}
+
+public sealed class DoubleAnimation
+{
+    public double? From { get; set; }
+    public double To { get; set; }
+    public TimeSpan Duration { get; set; }
+    public IWpfEasing? EasingFunction { get; set; }
+
+    public DoubleAnimation(double to, TimeSpan duration) { To = to; Duration = duration; }
+    public DoubleAnimation(double from, double to, TimeSpan duration) { From = from; To = to; Duration = duration; }
+}
+
+public static class WpfAnimationCompat
+{
+    extension(Animatable target)
+    {
+        public void BeginAnimation(AvaloniaProperty<double> property, DoubleAnimation animation) =>
+            Anim.Run(target, property, animation.From, animation.To,
+                Math.Max(1, (int)animation.Duration.TotalMilliseconds), animation.EasingFunction?.ToAvalonia());
+    }
+}

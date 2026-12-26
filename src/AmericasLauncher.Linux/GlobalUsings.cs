@@ -23,3 +23,6 @@ global using Ellipse = Avalonia.Controls.Shapes.Ellipse;
 global using ButtonBase = Avalonia.Controls.Button;
 global using Avalonia.Data.Converters;
 global using Avalonia.Automation;
+global using RoutedEventHandler = System.EventHandler<Avalonia.Interactivity.RoutedEventArgs>;
+global using Shape = Avalonia.Controls.Shapes.Shape;
+global using BitmapSource = Avalonia.Media.Imaging.Bitmap;

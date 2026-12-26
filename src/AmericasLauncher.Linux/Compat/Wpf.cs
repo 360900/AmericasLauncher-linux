@@ -21,6 +21,22 @@ public enum MessageBoxImage { None, Error, Question, Warning, Information }
 public enum MessageBoxResult { None, OK, Cancel, Yes, No }
 public enum MouseButtonState { Released, Pressed }
 
+public static class ToolTipService
+{
+    public static void SetShowOnDisabled(Control element, bool value) { }
+    public static void SetToolTip(Control element, object? value) => Avalonia.Controls.ToolTip.SetTip(element, value);
+}
+
+public static class WpfBrushCompat
+{
+    public static void Freeze(this SolidColorBrush _) { }
+}
+
+public static class Cursors
+{
+    public static Cursor Hand => new(StandardCursorType.Hand);
+}
+
 /// <summary>System.Windows.Navigation.RequestNavigateEventArgs look-alike, raised by LinkText.</summary>
 public sealed class RequestNavigateEventArgs(RoutedEvent e, Uri uri) : RoutedEventArgs(e)
 {
@@ -56,6 +72,11 @@ public static class WpfCompat
         /// <summary>A property that follows a theme resource, so a theme or language change reaches it.</summary>
         public IDisposable SetResourceReference(AvaloniaProperty property, string key) =>
             c.Bind(property, c.GetResourceObservable(key));
+
+        public static AvaloniaProperty VisibilityProperty => Visual.IsVisibleProperty;
+
+        public IDisposable SetBinding(AvaloniaProperty property, Avalonia.Data.BindingBase binding) =>
+            c.Bind(property, binding);
     }
 
     extension(RoutedEventArgs e)
@@ -381,4 +402,14 @@ public class WpfWindow : Avalonia.Controls.Window
 
     /// <summary>Runs after the StateChanged handlers.</summary>
     protected virtual void OnStateChanged() { }
+}
+
+/// <summary>WPF BooleanToVisibilityConverter look-alike (targets Visual.IsVisibleProperty, which is bool).</summary>
+public sealed class BooleanToVisibilityConverter : Avalonia.Data.Converters.IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture) =>
+        value is true;
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture) =>
+        value is true;
 }

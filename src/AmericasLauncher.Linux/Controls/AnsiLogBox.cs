@@ -19,6 +19,9 @@ public sealed class AnsiLogBox : ScrollViewer
     private readonly Dictionary<Color, IBrush> _brushes = new();
     private readonly SelectableTextBlock _text = new() { TextWrapping = TextWrapping.Wrap };
     private int _charCount;
+    private RunnerLog? _source;
+    private long _first;
+    private long _next;
 
     protected override Type StyleKeyOverride => typeof(ScrollViewer);
 
@@ -30,10 +33,60 @@ public sealed class AnsiLogBox : ScrollViewer
         HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
         _text.Inlines = new InlineCollection();
         Content = _text;
+        PropertyChanged += (_, e) => { if (e.Property == IsVisibleProperty && IsVisible) RefreshLog(); };
     }
 
     /// <summary>The text on screen, for Copy or save log.</summary>
     internal string PlainText => string.Concat(_text.Inlines!.Select(i => i is Run run ? run.Text : i is LineBreak ? "\n" : ""));
+
+    internal string? RunnerKey => _source?.Key;
+
+    internal bool BindLog(RunnerLog? source, int? tailLines = null)
+    {
+        if (ReferenceEquals(_source, source) && tailLines == null) return false;
+        _source = source;
+        _first = _next = source != null && tailLines is int count ? source.TailStart(count) : 0;
+        _lines.Clear();
+        _text.Inlines!.Clear();
+        _charCount = 0;
+        RefreshLog();
+        return true;
+    }
+
+    internal string Snapshot()
+    {
+        if (_source == null) return PlainText;
+        var lines = _source.Read(_first).Lines;
+        return string.Join(Environment.NewLine, lines.Select(TerminalText.StripControlSequences));
+    }
+
+    internal bool RefreshLog() => IsVisible && RenderNextBatch();
+
+    internal bool RenderNextBatch()
+    {
+        if (_source == null) return false;
+        var (first, start, lines) = _source.Read(_next, 80);
+        if (lines.Length == 0) return false;
+
+        var inlines = _text.Inlines!;
+        while (_first < first && _first < _next && _lines.Count > 0)
+        {
+            var gone = _lines.Dequeue();
+            _charCount -= gone.Length;
+            var drop = gone.Inlines;
+            if (_lines.TryPeek(out var next) && next.Inlines > 0 && drop < inlines.Count && inlines[drop] is LineBreak)
+            {
+                drop++;
+                next.Inlines--;
+            }
+            if (drop > 0) inlines.RemoveRange(0, Math.Min(drop, inlines.Count));
+            _first++;
+        }
+        _first = Math.Max(first, _first);
+        AppendLines(lines);
+        _next = start + lines.Length;
+        return true;
+    }
 
     internal void AppendLines(IReadOnlyList<string> lines)
     {

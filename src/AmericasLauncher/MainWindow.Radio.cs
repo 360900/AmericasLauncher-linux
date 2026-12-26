@@ -161,7 +161,13 @@ public partial class MainWindow
         try
         {
             Directory.CreateDirectory(music);
+#if AVALONIA
+            var psi = new ProcessStartInfo("xdg-open") { UseShellExecute = false };
+            psi.ArgumentList.Add(music);
+            Process.Start(psi);
+#else
             Process.Start(new ProcessStartInfo("explorer.exe", $"\"{music}\"") { UseShellExecute = true });
+#endif
         }
         catch (Exception ex)
         {

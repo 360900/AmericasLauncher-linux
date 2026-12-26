@@ -295,7 +295,13 @@ public partial class LmbPanel : UserControl
         try
         {
             Directory.CreateDirectory(LmbService.Root);
+#if AVALONIA
+            var psi = new ProcessStartInfo("xdg-open") { UseShellExecute = false };
+            psi.ArgumentList.Add(LmbService.Root);
+            Process.Start(psi);
+#else
             Process.Start(new ProcessStartInfo("explorer.exe", $"\"{LmbService.Root}\"") { UseShellExecute = true });
+#endif
         }
         catch (Exception ex) when (ex is IOException or System.ComponentModel.Win32Exception)
         {

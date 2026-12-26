@@ -74,59 +74,63 @@ public sealed class RunnerProfile : INotifyPropertyChanged
         RunnerHealthState.UpdateAvailable => "#F0C850", // Yellow: Color.Warning in the theme
         _ => "#0F172A"                                  // Black (Not Installed)
     };
-    [JsonPropertyName("id")] public string Id { get; set; } = "";
 
-    private string _name = "";
+    private string _id = "";
+    private RunnerDefinition? _definition;
 
-    [JsonPropertyName("name")]
-    public string Name
+    [JsonPropertyName("id")]
+    public string Id
     {
-        get => _name;
+        get => _id;
         set
         {
-            if (_name == value) return;
-            _name = value;
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Name)));
+            _id = value;
+            _definition = null;
         }
     }
 
-    /// <summary>The three Custom Runner slots: their names can be changed on the Launch page.</summary>
-    [JsonIgnore]
-    public bool IsCustom => Id.StartsWith("custom", StringComparison.OrdinalIgnoreCase);
-    /// <summary>Starred on the Launch page (from AppConfig.FavoriteRunnerIds; set when the list is built).</summary>
-    private bool _isFavorite;
+    // The definition is cached until the profile ID changes.
+    internal RunnerDefinition Definition => _definition ??= RunnerRegistry.GetProfileDefinition(this);
+    internal bool Supports(RunnerCapability capability) => Definition.Supports(capability);
+    internal bool UsesSourceChannels => Definition.DefaultInstallationMethod == InstallationKind.ChannelSource;
 
+    // ConfigService compares the entire bundled runners.json with the previous
+    // version. Even a name change can trigger replacement of a hand-edited list.
+    [JsonPropertyName("name")] public string Name { get; set; } = "";
+
+    // The catalog supplies every built-in title. Only custom slots can be
+    // renamed in Settings. Profiles added by hand supply their own JSON name.
     [JsonIgnore]
-    public bool IsFavorite
+    public string DisplayName
     {
-        get => _isFavorite;
-        set
+        get
         {
-            if (_isFavorite == value) return;
-            _isFavorite = value;
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsFavorite)));
+            if (IsCustom && _customName != null) return _customName;
+            if (BuiltInRunners.Find(Id) is { } runner) return runner.Title;
+            return string.IsNullOrWhiteSpace(Name) ? Id : Name;
         }
     }
 
-    /// <summary>The "Add Custom Runner" entry at the end of the Launch list: not a runner, never selected.</summary>
-    public const string AddCustomItemId = "__add_custom";
+    private string? _customName;
 
-    [JsonIgnore] public bool IsAddItem => Id == AddCustomItemId;
+    // Renaming a slot changes config.json only. Clearing the override restores
+    // the slot's catalog title the next time it is added.
+    internal void SetCustomName(string? name)
+    {
+        if (!IsCustom) throw new InvalidOperationException("Only a custom slot can be renamed.");
+        if (string.IsNullOrWhiteSpace(name)) name = null;
+        if (_customName == name) return;
+        _customName = name;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DisplayName)));
+    }
 
-    /// <summary>
-    /// Darner, FoxHound and ReVIctory: they come as a release, so the generic runner code (git, build, launch) skips
-    /// them. Darner is installed, started and set up by its own page (Launch > Darner) and is listed on Launch too;
-    /// FoxHound and ReVIctory have no page and are handled on the Launch page alone.
-    /// </summary>
-    [JsonIgnore] public bool IsPageRunner => Id.Equals("nvidia", StringComparison.OrdinalIgnoreCase)
-        || Id.Equals("foxhound", StringComparison.OrdinalIgnoreCase)
-        || Id.Equals("revictory", StringComparison.OrdinalIgnoreCase)
-        || Id.Equals("minixs", StringComparison.OrdinalIgnoreCase);
-
+    /// <summary>One of the three slots the player can rename in Other Runners.</summary>
+    [JsonIgnore]
+    public bool IsCustom => RunnerIds.IsCustomSlot(Id);
     /// <summary>Who made it, shown after the name on the Launch page ("  by ..."). Empty for most runners.</summary>
     [JsonIgnore] public string Author { get; set; } = "";
 
-    /// <summary>Shows a "New" badge beside the name on the Launch page.</summary>
+    /// <summary>Shows a "New" badge until the player opens this runner.</summary>
     [JsonPropertyName("isNew")] public bool IsNew { get; set; }
     [JsonPropertyName("gitUrl")] public string GitUrl { get; set; } = "";
     [JsonPropertyName("branch")] public string? Branch { get; set; }
@@ -177,5 +181,5 @@ public sealed class RunnerProfile : INotifyPropertyChanged
     /// <summary>Whether this runner can run on the current operating system.</summary>
     [JsonIgnore] public bool RunsHere => Platform.Length == 0 || (IsNativeLinux && OperatingSystem.IsLinux());
 
-    public override string ToString() => Name;
+    public override string ToString() => DisplayName;
 }

@@ -2,7 +2,8 @@
 namespace AmericasLauncher.Models;
 
 /// <summary>One option of the CNF game's F10 menu, written to its settings.ini. Values[0] is "default" (the game's own value).</summary>
-public sealed record CnfSetting(string Key, string Label, string Hint, (string Value, string Text)[] Values)
+/// <param name="FreeForm">The annotation also allows a value of the user's own ("default, a folder's path"): show a text field.</param>
+public sealed record CnfSetting(string Key, string Label, string Hint, (string Value, string Text)[] Values, bool FreeForm = false)
 {
     public string Default => Values[0].Value;
 }

@@ -8,6 +8,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
@@ -337,6 +338,7 @@ public class WpfWindow : Avalonia.Controls.Window
     internal static WpfWindow? Latest { get; private set; }
     private PointerPressedEventArgs? _lastPress;
     private bool? _dialogResult;
+    private readonly HashSet<Button> _cancelWired = new();
 
     public WpfWindow()
     {
@@ -355,6 +357,11 @@ public class WpfWindow : Avalonia.Controls.Window
     protected override void OnOpened(EventArgs e)
     {
         base.OnOpened(e);
+        foreach (var button in this.GetVisualDescendants().OfType<Button>())
+        {
+            if (button.IsCancel && _cancelWired.Add(button))
+                button.Click += (_, _) => { if (!button.IsDefault) DialogResult ??= false; };
+        }
         Avalonia.Threading.Dispatcher.UIThread.Post(() => ContentRendered?.Invoke(this, EventArgs.Empty), Avalonia.Threading.DispatcherPriority.Background);
     }
 

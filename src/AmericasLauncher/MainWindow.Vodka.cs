@@ -46,7 +46,7 @@ public partial class MainWindow
     private static bool RuntimeInstalled(string dir, VodkaRuntime runtime) =>
         runtime.Key == DlssNeuralRendering.Key
             ? DlssNeuralRendering.Installed(dir)
-            : File.Exists(Path.Combine(dir, runtime.Marker));
+            : File.Exists(Path.Combine(dir, runtime.Marker.Replace('\\', Path.DirectorySeparatorChar)));
 
     /// <summary>Files changed on this PC block a source update: ask before they are replaced.</summary>
     private bool AskReplaceLocalChanges(string runner, IReadOnlyList<string> files) => Dispatcher.Invoke(() =>
@@ -1011,7 +1011,7 @@ public partial class MainWindow
     {
         var d3d12 = VodkaRuntimes.First(r => r.Key == "D3D12");
         var dir = VodkaOutputDir(profile);
-        if (dir != null && File.Exists(Path.Combine(dir, d3d12.Marker))) return true;
+        if (dir != null && File.Exists(Path.Combine(dir, d3d12.Marker.Replace('\\', Path.DirectorySeparatorChar)))) return true;
         if (_vodkaD3D12Downloading) return false;   // a second click while it downloads
 
         var log = _runnerLogs.WriterFor(profile.Id);

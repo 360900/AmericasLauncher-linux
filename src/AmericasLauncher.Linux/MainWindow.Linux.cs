@@ -41,7 +41,20 @@ public partial class MainWindow
         var glCache = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "AmericasLauncher", "gl-shader-cache");
-        const string larpCommon = @"C:\users\steamuser\AppData\Local\CNF-Larp-Community";
+        var runnerDir = VodkaOutputDir(_launchOptionsRunner)
+            ?? (Path.GetDirectoryName(RunnerService.ExePath(_launchOptionsRunner)) is { Length: > 0 } d ? d : null);
+        var larpRoot = runnerDir != null ? Proton.WinPath(runnerDir) : @"C:\users\steamuser\AppData\Local\CNF-Larp-Community";
+        var larpVars = new List<(string Key, string Value)>
+        {
+            ("LARP_DLSS_PATH", larpRoot.TrimEnd('\\') + @"\dlss"),
+            ("LARP_STREAMLINE_DIR", larpRoot.TrimEnd('\\') + @"\streamline"),
+            ("LARP_MFG_UNLOADER", larpRoot.TrimEnd('\\') + @"\mfg"),
+            ("LARP_FSR_PATH", larpRoot.TrimEnd('\\') + @"\fsr"),
+            ("LARP_DSTORAGE_WORKERS", "8"),
+            ("LARP_DSTORAGE_CACHE_GB", "64"),
+        };
+        if (runnerDir == null || Directory.Exists(Path.Combine(runnerDir, "shader-replace")))
+            larpVars.Add(("LARP_SHADER_REPLACE", larpRoot.TrimEnd('\\') + @"\shader-replace"));
 
         var presets = new (string Title, string Summary, (string Key, string Value)[] Vars)[]
         {
@@ -74,15 +87,7 @@ public partial class MainWindow
                 ]),
             ("Larp-based universal library paths & DirectStorage",
                 "LARP_DLSS_PATH, LARP_STREAMLINE_DIR, LARP_MFG_UNLOADER, LARP_FSR_PATH, LARP_SHADER_REPLACE, LARP_DSTORAGE_*",
-                [
-                    ("LARP_DLSS_PATH", Path.Combine(larpCommon, "dlss").Replace('/', '\\')),
-                    ("LARP_STREAMLINE_DIR", Path.Combine(larpCommon, "streamline").Replace('/', '\\')),
-                    ("LARP_MFG_UNLOADER", Path.Combine(larpCommon, "mfg").Replace('/', '\\')),
-                    ("LARP_FSR_PATH", Path.Combine(larpCommon, "fsr").Replace('/', '\\')),
-                    ("LARP_SHADER_REPLACE", Path.Combine(larpCommon, "shader-replace").Replace('/', '\\')),
-                    ("LARP_DSTORAGE_WORKERS", "8"),
-                    ("LARP_DSTORAGE_CACHE_GB", "64"),
-                ]),
+                larpVars.ToArray()),
         };
 
         var win = NewDialog("Proton presets", 580, 480);

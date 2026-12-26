@@ -56,6 +56,11 @@ public sealed class LauncherUpdateService
     /// </summary>
     private static readonly string LatestReleasePage = $"https://github.com/{Repo}/releases/latest";
 
+    /// <summary>Mirror of the same repository, used when GitHub cannot be reached or the repository is unavailable (451).</summary>
+    private static readonly string MirrorLatestReleaseApi = OperatingSystem.IsLinux()
+        ? "https://git.gtahub.st/api/v1/repos/github/isaac-btw--AmericasLauncher-linux/releases/latest"
+        : "https://git.gtahub.st/api/v1/repos/github/isaac-btw--AmericasLauncher/releases/latest";
+
     private static readonly string ExeName = OperatingSystem.IsWindows() ? "AmericasLauncher.exe" : "AmericasLauncher";
 
     /// <summary>The AppImage this launcher runs from (Linux), or null.</summary>
@@ -138,6 +143,31 @@ public sealed class LauncherUpdateService
 
     public async Task<LauncherUpdateResult> CheckForUpdateAsync(CancellationToken ct = default)
     {
+        try
+        {
+            return await CheckGitHubApiAsync(ct);
+        }
+        catch (Exception ex) when (UsesMirror(ex) && !ct.IsCancellationRequested)
+        {
+            // GitHub cannot be reached, or the repository is unavailable for legal reasons (HTTP 451).
+            LogProblem("update check: GitHub is not available (" + ex.Message + "), using the mirror");
+            return await CheckMirrorAsync(ct);
+        }
+    }
+
+    /// <summary>
+    /// The mirror is used only when GitHub gives no answer or answers 451. A 403/429 (request limit) and other errors
+    /// keep their own handling.
+    /// </summary>
+    private static bool UsesMirror(Exception ex) => ex switch
+    {
+        TaskCanceledException => true,
+        HttpRequestException h => h.StatusCode is null or HttpStatusCode.UnavailableForLegalReasons,
+        _ => false,
+    };
+
+    private static async Task<LauncherUpdateResult> CheckGitHubApiAsync(CancellationToken ct)
+    {
         using var resp = await Http.GetAsync(LatestReleaseApi, ct);
         if (resp.StatusCode == HttpStatusCode.NotFound) return NoRelease();
 
@@ -159,7 +189,24 @@ public sealed class LauncherUpdateService
 
         resp.EnsureSuccessStatusCode();
         using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
-        var root = doc.RootElement;
+        return ParseLatestRelease(doc.RootElement);
+    }
+
+    /// <summary>
+    /// The latest release from the mirror (Gitea's API, same JSON shape). Gitea sends no "digest", so the download is
+    /// not checked against a SHA-256; the size check still applies.
+    /// </summary>
+    private static async Task<LauncherUpdateResult> CheckMirrorAsync(CancellationToken ct)
+    {
+        using var resp = await Http.GetAsync(MirrorLatestReleaseApi, ct);
+        if (resp.StatusCode == HttpStatusCode.NotFound) return NoRelease();
+        resp.EnsureSuccessStatusCode();
+        using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
+        return ParseLatestRelease(doc.RootElement);
+    }
+
+    private static LauncherUpdateResult ParseLatestRelease(JsonElement root)
+    {
 
         var tag = Str(root, "tag_name")?.Trim() ?? "";
         var url = Str(root, "html_url");
@@ -293,6 +340,31 @@ public sealed class LauncherUpdateService
     /// <summary>Compares major.minor.build only (assembly versions carry a 4th part, tags don't).</summary>
     private static Version Norm(Version v) => new(v.Major, Math.Max(0, v.Minor), Math.Max(0, v.Build));
 
+    /// <summary>
+    /// Creates an isolated staging directory under <c>%TEMP%\AmericasLauncherUpdate</c> so concurrent
+    /// or retried downloads never collide on a shared <c>update.download</c>, and sweeps older unlocked runs.
+    /// </summary>
+    internal static string CreateWorkDir(string? tempRoot = null)
+    {
+        var baseDir = Path.Combine(tempRoot ?? Path.GetTempPath(), "AmericasLauncherUpdate");
+        Directory.CreateDirectory(baseDir);
+
+        foreach (var file in Directory.EnumerateFiles(baseDir))
+        {
+            try { File.Delete(file); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+        foreach (var dir in Directory.EnumerateDirectories(baseDir))
+        {
+            try { Directory.Delete(dir, recursive: true); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+
+        var work = Path.Combine(baseDir, Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(work);
+        return work;
+    }
+
     /// <summary>Writes an update problem to %LocalAppData%\AmericasLauncher\update.log. Never throws.</summary>
     public static void LogProblem(string text)
     {
@@ -318,9 +390,7 @@ public sealed class LauncherUpdateService
         if (string.IsNullOrWhiteSpace(release.DownloadUrl))
             throw new InvalidOperationException("This release has no download yet.");
 
-        var work = Path.Combine(Path.GetTempPath(), "AmericasLauncherUpdate");
-        if (Directory.Exists(work)) Directory.Delete(work, recursive: true);
-        Directory.CreateDirectory(work);
+        var work = CreateWorkDir();
         var zip = Path.Combine(work, "update.download");
 
         onStatus("Downloading update...");

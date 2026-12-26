@@ -28,6 +28,7 @@ public sealed class RunDiagnosis(string? gameExe)
         ("SM 0x65", Sign.AgilitySdk),
         ("0x887A0005", Sign.DeviceLost),
         ("0x887A0006", Sign.DeviceLost),
+        ("0x887A0007", Sign.DeviceLost),
         ("DXGI_ERROR_DEVICE", Sign.DeviceLost),
     };
 
@@ -100,7 +101,7 @@ public sealed class RunDiagnosis(string? gameExe)
 
     private RunProblem? FromExitCode(uint code) => code switch
     {
-        0x887A0005 or 0x887A0006 => DeviceLost(),
+        0x887A0005 or 0x887A0006 or 0x887A0007 => DeviceLost(),
         0x80000003 => Assertion(),
         0xC0000005 when _amdDriver => new("The AMD graphics driver crashed",
             "Update the AMD driver and the runner, then delete the runner's shader cache (Settings, Storage) and " +

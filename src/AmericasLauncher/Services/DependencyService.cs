@@ -63,12 +63,16 @@ public sealed class DependencyService
         {
             var bin = CargoBinDir;
             if (!File.Exists(Path.Combine(bin, command + ".exe"))) return false;
-            var path = Environment.GetEnvironmentVariable("Path", EnvironmentVariableTarget.Process) ?? "";
-            if (!path.Split(';').Any(p => string.Equals(p.TrimEnd('\\'), bin.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)))
-                Environment.SetEnvironmentVariable("Path", bin + ";" + path, EnvironmentVariableTarget.Process);
+            AddToProcessPath(bin);
             return true;
         }
         catch { return false; }
+    }
+
+    private static void AddToProcessPath(string dir)
+    {
+        var path = Environment.GetEnvironmentVariable("Path", EnvironmentVariableTarget.Process) ?? "";
+        Environment.SetEnvironmentVariable("Path", RustupInstallation.WithOnPath(path, dir), EnvironmentVariableTarget.Process);
     }
 
     private static string VsInstallerDir => Path.Combine(
@@ -287,42 +291,35 @@ public sealed class DependencyService
     public async Task<bool> EnsureAsync(Dependency d, Action<string> log, CancellationToken ct = default)
     {
         if (OperatingSystem.IsLinux()) return await Tools.EnsureAsync(d, log, ct);
+        if (d.Check == "command:rustup")
+        {
+            string? Find() => RustupInstallation.Find(CargoBinDir, Environment.GetEnvironmentVariable("PATH"));
+            if (!await RustupInstallation.EnsureAsync(
+                    Find,
+                    () => InstallWithWingetAsync(d, log, ct),
+                    () => InstallRustupDirectAsync(log, ct),
+                    RefreshPath,
+                    exe => ProcessRunner.RunAsync(exe, "--version", null, _ => { }, ct,
+                        new Dictionary<string, string?> { ["RUSTUP_AUTO_INSTALL"] = "0" }), log))
+                return false;
+            // rustc is started by name later (AgilityService): its folder must be on this process's PATH, also when
+            // the player's PATH does not list it.
+            if (Path.GetDirectoryName(Find()) is { Length: > 0 } rustupDir) AddToProcessPath(rustupDir);
+            return true;
+        }
+
         if (await IsInstalledAsync(d, ct))
         {
             log($"[ok] {d.Name} is already installed.");
             return true;
         }
 
-        log($"[..] Installing {d.Name} with winget. A Windows permission prompt may appear and this can take a while.");
-
-        var args = $"install --id {d.WingetId} --exact --accept-package-agreements --accept-source-agreements";
-        args += string.IsNullOrWhiteSpace(d.WingetOverride)
-            ? " --silent"
-            : $" --override \"{d.WingetOverride}\"";
-
-        try
-        {
-            await ProcessRunner.RunAsync("winget", args, null, Filter(log), ct);
-        }
-        catch (Win32Exception)
-        {
-            throw new InvalidOperationException(
-                "winget was not found. Install or update 'App Installer' from the Microsoft Store, then try again.");
-        }
-
+        await InstallWithWingetAsync(d, log, ct);
         RefreshPath();
 
         if (!await IsInstalledAsync(d, ct) && d.Check == "vsbuildtools")
         {
             await AddVcWorkloadAsync(log, ct);
-            RefreshPath();
-        }
-
-        // winget can report the Rustup package as "already installed" while rustup.exe is not on this PC at all
-        // (the package entry exists, its files do not). Then install rustup directly from rust-lang.org.
-        if (!await IsInstalledAsync(d, ct) && d.Check == "command:rustup")
-        {
-            await InstallRustupDirectAsync(log, ct);
             RefreshPath();
         }
 
@@ -338,6 +335,26 @@ public sealed class DependencyService
                 ? "Open the Visual Studio Installer, click Modify on your Build Tools and tick \"Desktop development with C++\"."
                 : ""));
         return false;
+    }
+
+    private static async Task<int> InstallWithWingetAsync(Dependency d, Action<string> log, CancellationToken ct)
+    {
+        log($"[..] Installing {d.Name} with winget. A Windows permission prompt may appear and this can take a while.");
+
+        var args = $"install --id {d.WingetId} --exact --accept-package-agreements --accept-source-agreements";
+        args += string.IsNullOrWhiteSpace(d.WingetOverride)
+            ? " --silent"
+            : $" --override \"{d.WingetOverride}\"";
+
+        try
+        {
+            return await ProcessRunner.RunAsync("winget", args, null, Filter(log), ct);
+        }
+        catch (Win32Exception)
+        {
+            throw new InvalidOperationException(
+                "winget was not found. Install or update 'App Installer' from the Microsoft Store, then try again.");
+        }
     }
 
     /// <summary>
@@ -371,7 +388,7 @@ public sealed class DependencyService
         }
 
         var code = await ProcessRunner.RunAsync(exe, "-y --profile minimal --default-toolchain none", dir, Filter(log), ct);
-        log(code == 0 ? "[ok] rustup installed." : $"[!!] rustup-init finished with exit code {code}.");
+        if (code != 0) log($"[!!] rustup-init finished with exit code {code} (0x{code:X8}).");
     }
 
     // winget prints spinners and progress bars; keep only lines with readable text.

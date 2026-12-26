@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.Text.Json;
+using AmericasLauncher.Models;
 
 namespace AmericasLauncher.Services;
 
 /// <summary>
-/// The releases of a runner's GitHub repository, and which file of a release the launcher can install: a Windows
-/// zip or exe. Used for Custom Runners, so a repository that publishes ready-made builds needs no build.
+/// Lists releases from GitHub and Vodka's Gitea server. Vodka requires a Windows ZIP.
+/// Custom slots also accept standalone executables.
 /// </summary>
 public static class GitHubReleases
 {
@@ -15,15 +16,19 @@ public static class GitHubReleases
     public sealed record Release(string Tag, bool Prerelease, Asset? Usable);
 
     /// <summary>
-    /// Every published release (pre-releases included, drafts left out), newest first. Empty for a URL that is not a
-    /// GitHub repository. Throws on network errors.
+    /// Returns published releases including pre-releases, newest first. Unsupported URLs return an empty list.
+    /// Network errors propagate to the caller.
     /// </summary>
-    public static async Task<IReadOnlyList<Release>> ListAsync(string gitUrl, CancellationToken ct = default)
+    public static async Task<IReadOnlyList<Release>> ListAsync(RunnerProfile profile, CancellationToken ct = default)
     {
-        var repo = VodkaSource.RepoPath(gitUrl);
-        if (repo == null) return Array.Empty<Release>();
-        var repoName = repo[(repo.IndexOf('/') + 1)..];
-        var json = await VodkaSource.Http.GetStringAsync($"https://api.github.com/repos/{repo}/releases?per_page=50", ct);
+        var repo = VodkaSource.RepoPath(profile.GitUrl);
+        var api = repo != null
+            ? $"https://api.github.com/repos/{repo}/releases?per_page=50"
+            : VodkaSource.GiteaReleasesUrl(profile.GitUrl);
+        if (api == null) return Array.Empty<Release>();
+
+        var repoName = (repo ?? profile.GitUrl.TrimEnd('/')).Split('/')[^1];
+        var json = await VodkaSource.Http.GetStringAsync(api, ct);
         using var doc = JsonDocument.Parse(json);
         var list = new List<Release>();
         if (doc.RootElement.ValueKind != JsonValueKind.Array) return list;
@@ -40,7 +45,7 @@ public static class GitHubReleases
                     var size = asset.TryGetProperty("size", out var s) && s.TryGetInt64(out var n) ? n : 0;
                     assets.Add(new Asset(Text(asset, "name"), Text(asset, "browser_download_url"), size));
                 }
-            list.Add(new Release(tag, pre, PickAsset(assets, repoName)));
+            list.Add(new Release(tag, pre, PickAsset(assets, repoName, allowStandaloneExe: profile.IsCustom)));
         }
         return list;
     }
@@ -68,7 +73,7 @@ public static class GitHubReleases
     /// The release file to install: a .zip or .exe for Windows. A full package wins over an update / patch zip, a
     /// Windows / x64 one over others, a zip over a bare exe; the largest of equals. Null when none fits.
     /// </summary>
-    public static Asset? PickAsset(IEnumerable<Asset> assets, string repoName = "")
+    public static Asset? PickAsset(IEnumerable<Asset> assets, string repoName, bool allowStandaloneExe)
     {
         Asset? best = null;
         var bestScore = int.MinValue;
@@ -77,7 +82,9 @@ public static class GitHubReleases
             if (a.Url.Length == 0) continue;
             var name = a.Name.ToLowerInvariant();
             var zip = name.EndsWith(".zip");
-            if (!zip && !name.EndsWith(".exe")) continue;
+            // Filter before scoring. A Windows x64 EXE could otherwise win
+            // over a valid ZIP and hide the entire release from Vodka.
+            if (!zip && !(allowStandaloneExe && name.EndsWith(".exe"))) continue;
             if (Unusable.Any(name.Contains)) continue;
             if (name.Contains("setup") || name.Contains("installer") || name.StartsWith("vc_redist")) continue;
 

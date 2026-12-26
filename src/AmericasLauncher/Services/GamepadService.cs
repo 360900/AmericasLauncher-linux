@@ -7,41 +7,20 @@ using System.Windows.Threading;
 namespace AmericasLauncher.Services;
 
 /// <summary>
-/// Reads the first connected XInput controller (Xbox, and PlayStation pads when Steam Input or
-/// DS4Windows exposes them as XInput) and turns it into launcher navigation events.
+/// Prefer XInput (including virtual pads), falling back to native DualSense reports.
 /// Events are raised on the UI thread.
 /// </summary>
-public sealed class GamepadService : IDisposable
+public sealed partial class GamepadService : IDisposable
 {
-    public enum Nav { Up, Down, Left, Right }
-
-    public event Action<Nav>? Navigate;
-    public event Action? Confirm;   // A
-    public event Action? Back;      // B
-    public event Action? PreviousTab;   // LB
-    public event Action? NextTab;       // RB
-    public event Action? StartPressed;  // Start (Quick Play)
-
-    private const ushort ButtonDpadUp = 0x0001;
-    private const ushort ButtonDpadDown = 0x0002;
-    private const ushort ButtonDpadLeft = 0x0004;
-    private const ushort ButtonDpadRight = 0x0008;
-    private const ushort ButtonLeftShoulder = 0x0100;
-    private const ushort ButtonRightShoulder = 0x0200;
-    private const ushort ButtonA = 0x1000;
-    private const ushort ButtonB = 0x2000;
-    private const ushort ButtonStart = 0x0010;
-
     private const uint ErrorSuccess = 0;
-    private const short StickDeadzone = 7849;   // XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE
-    private const int FirstRepeatMs = 400;
-    private const int RepeatMs = 120;
 
     private readonly DispatcherTimer _timer;
     private readonly Func<bool> _canListen;
+#if !AVALONIA
+    private DualSenseInput? _dualSense;
+    private long _nextScan;
+#endif
     private int _activeIndex = -1;
-    private ushort _lastButtons;
-    private readonly Repeater[] _repeaters = { new(), new(), new(), new() };   // Up, Down, Left, Right
     private bool _disposed;
 
     /// <param name="canListen">Checked every tick. False pauses input (no window focus, a game running, or the setting is off).</param>
@@ -53,7 +32,15 @@ public sealed class GamepadService : IDisposable
         _timer.Tick += OnTick;
     }
 
+#if AVALONIA
     public void Start() => _timer.Start();
+#else
+    public void Start(System.Windows.Interop.HwndSource source)
+    {
+        _dualSense = new DualSenseInput(source, () => PollEvery(ActiveRate));
+        _timer.Start();
+    }
+#endif
 
     // 60 polls a second only while a pad can steer the launcher. Without a pad, or with a game in front, it looks
     // rarely: XInput is slow to answer for an empty slot, and the game needs the processor.
@@ -71,6 +58,9 @@ public sealed class GamepadService : IDisposable
         if (_disposed) return;
         _disposed = true;
         _timer.Stop();
+#if !AVALONIA
+        _dualSense?.Dispose();
+#endif
         _timer.Tick -= OnTick;
     }
 
@@ -78,6 +68,12 @@ public sealed class GamepadService : IDisposable
     {
         try
         {
+#if !AVALONIA
+            // Always drain the native buffer, even while a virtual XInput pad takes priority.
+            ushort taps = _dualSense?.TakePresses() ?? 0;
+#else
+            ushort taps = 0;
+#endif
             if (!TryReadPad(out var pad))
             {
                 PollEvery(NoPadRate);
@@ -87,64 +83,19 @@ public sealed class GamepadService : IDisposable
 
             if (!_canListen())
             {
-                // Keep the last state up to date, so a button held while paused does not fire on resume.
-                _lastButtons = pad.Buttons;
-                ResetInput();
+                // A button held while paused must not fire on resume.
+                ResetInput(pad.Buttons);
                 PollEvery(PausedRate);
                 return;
             }
             PollEvery(ActiveRate);
-
-            var now = DateTime.UtcNow;
-            var buttons = pad.Buttons;
-            var pressed = (buttons & ~_lastButtons);
-            _lastButtons = buttons;
-
-            // Left stick: dominant axis gives the direction; repeats while held.
-            bool stickUp = false, stickDown = false, stickLeft = false, stickRight = false;
-            int x = pad.ThumbLX, y = pad.ThumbLY;
-            if (Math.Abs(x) > StickDeadzone || Math.Abs(y) > StickDeadzone)
-            {
-                if (Math.Abs(x) >= Math.Abs(y))
-                {
-                    stickRight = x > 0;
-                    stickLeft = x < 0;
-                }
-                else
-                {
-                    stickUp = y > 0;
-                    stickDown = y < 0;
-                }
-            }
-
-            FireIfDue(_repeaters[0], (buttons & ButtonDpadUp) != 0 || stickUp, now, GamepadService.Nav.Up);
-            FireIfDue(_repeaters[1], (buttons & ButtonDpadDown) != 0 || stickDown, now, GamepadService.Nav.Down);
-            FireIfDue(_repeaters[2], (buttons & ButtonDpadLeft) != 0 || stickLeft, now, GamepadService.Nav.Left);
-            FireIfDue(_repeaters[3], (buttons & ButtonDpadRight) != 0 || stickRight, now, GamepadService.Nav.Right);
-
-            // Buttons fire once per press.
-            if ((pressed & ButtonA) != 0) Confirm?.Invoke();
-            if ((pressed & ButtonB) != 0) Back?.Invoke();
-            if ((pressed & ButtonLeftShoulder) != 0) PreviousTab?.Invoke();
-            if ((pressed & ButtonRightShoulder) != 0) NextTab?.Invoke();
-            if ((pressed & ButtonStart) != 0) StartPressed?.Invoke();
+            ProcessInput(pad, Environment.TickCount64, _activeIndex < 0 ? taps : (ushort)0);
         }
         catch (Exception ex)
         {
             // A failed poll must never take the launcher down.
             Debug.WriteLine($"Controller input: {ex.Message}");
         }
-    }
-
-    private void FireIfDue(Repeater repeater, bool down, DateTime now, Nav nav)
-    {
-        if (repeater.Update(down, now, FirstRepeatMs, RepeatMs))
-            Navigate?.Invoke(nav);
-    }
-
-    private void ResetInput()
-    {
-        foreach (var r in _repeaters) r.Reset();
     }
 
 #if AVALONIA
@@ -237,6 +188,10 @@ public sealed class GamepadService : IDisposable
             _activeIndex = -1;   // unplugged
         }
 
+        // Avoid probing four empty XInput slots every frame while using a DualSense.
+        if (Environment.TickCount64 < _nextScan)
+            return _dualSense != null && _dualSense.TryRead(out pad);
+
         for (var i = 0; i < 4; i++)
         {
             if (XInputGetState((uint)i, out var state) == ErrorSuccess)
@@ -246,48 +201,10 @@ public sealed class GamepadService : IDisposable
                 return true;
             }
         }
-        return false;
+        _nextScan = Environment.TickCount64 + (long)NoPadRate.TotalMilliseconds;
+        return _dualSense != null && _dualSense.TryRead(out pad);
     }
 #endif
-
-    /// <summary>Edge-triggered with a delay before repeating, for held directions.</summary>
-    private sealed class Repeater
-    {
-        private bool _held;
-        private DateTime _next;
-
-        public bool Update(bool down, DateTime now, int firstMs, int repeatMs)
-        {
-            if (!down)
-            {
-                _held = false;
-                return false;
-            }
-            if (!_held)
-            {
-                _held = true;
-                _next = now.AddMilliseconds(firstMs);
-                return true;
-            }
-            if (now < _next) return false;
-            _next = now.AddMilliseconds(repeatMs);
-            return true;
-        }
-
-        public void Reset() => _held = false;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    public struct XInputGamepad
-    {
-        public ushort Buttons;
-        public byte LeftTrigger;
-        public byte RightTrigger;
-        public short ThumbLX;
-        public short ThumbLY;
-        public short ThumbRX;
-        public short ThumbRY;
-    }
 
 #if !AVALONIA
     [StructLayout(LayoutKind.Sequential)]

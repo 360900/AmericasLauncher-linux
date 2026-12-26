@@ -247,18 +247,20 @@ public partial class MainWindow
         foreach (var divider in new Control[] { NavPlayDivider, NavLibraryDivider, NavMoreDivider })
             divider.IsVisible = collapsed;
 
-        foreach (var child in SidebarToolbar.Children)
-        {
-            var dock = collapsed ? Dock.Top : (ReferenceEquals(child, QuitButton) ? Dock.Right : Dock.Left);
-            DockPanel.SetDock(child, dock);
-            child.HorizontalAlignment = collapsed ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
-        }
+        SidebarToolbar.Height = collapsed ? 148 : 36;
+        GithubPageButton.HorizontalAlignment = collapsed ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+        DiscussionsButton.HorizontalAlignment = collapsed ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+        DiscordButton.HorizontalAlignment = collapsed ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+        QuitButton.HorizontalAlignment = collapsed ? HorizontalAlignment.Center : HorizontalAlignment.Right;
+        GithubPageButton.Margin = new Thickness(0);
+        DiscussionsButton.Margin = collapsed ? new Thickness(0, 36, 0, 0) : new Thickness(36, 0, 0, 0);
+        DiscordButton.Margin = collapsed ? new Thickness(0, 76, 0, 0) : new Thickness(78, 2, 0, 0);
+        QuitButton.Margin = collapsed ? new Thickness(0, 112, 0, 0) : new Thickness(0);
 
         foreach (var item in SidebarNavItems())
             SetNavItemCollapsed(item, collapsed);
 
         DiscordLabelHost.IsVisible = !collapsed;
-        DiscordButton.Margin = collapsed ? new Thickness(0, 4, 0, 4) : new Thickness(6, 0, 0, 0);
 
         CoffeeButton.Tag = collapsed ? "Rail" : null;
         if (CoffeeButton.Content is StackPanel coffee && coffee.Children.Count > 1)
@@ -336,7 +338,15 @@ public partial class MainWindow
         SetHeaderImmediate(NavLibraryHeader, NavLibraryLabel, NavLibraryDivider, collapsed);
         SetHeaderImmediate(NavMoreHeader, NavMoreLabel, NavMoreDivider, collapsed);
 
-        ApplyToolbarImmediate(collapsed);
+        SidebarToolbar.Height = collapsed ? 148 : 36;
+        GithubPageButton.HorizontalAlignment = collapsed ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+        DiscussionsButton.HorizontalAlignment = collapsed ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+        DiscordButton.HorizontalAlignment = collapsed ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+        QuitButton.HorizontalAlignment = collapsed ? HorizontalAlignment.Center : HorizontalAlignment.Right;
+        GithubPageButton.Margin = new Thickness(0);
+        DiscussionsButton.Margin = collapsed ? new Thickness(0, 36, 0, 0) : new Thickness(36, 0, 0, 0);
+        DiscordButton.Margin = collapsed ? new Thickness(0, 76, 0, 0) : new Thickness(78, 2, 0, 0);
+        QuitButton.Margin = collapsed ? new Thickness(0, 112, 0, 0) : new Thickness(0);
 
         foreach (var item in SidebarNavItems())
             SetNavItemState(item, collapsed, animate: false, TimeSpan.Zero, null, _sidebarAnimGeneration);

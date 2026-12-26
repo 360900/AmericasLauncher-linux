@@ -4187,6 +4187,13 @@
                                                         Margin="0,0,8,8"
                                                         ToolTip.Tip="Copy these variables as NAME=value lines"
                                                         Click="CopyEnvList_Click"/>
+                                                <Button x:Name="ProtonPresetsButton"
+                                                        Theme="{StaticResource SecondaryButton}"
+                                                        Content="Proton presets..."
+                                                        Padding="12,8"
+                                                        Margin="0,0,8,8"
+                                                        ToolTip.Tip="Choose Proton, NVIDIA, AMD, or Larp library presets to add"
+                                                        Click="ProtonPresets_Click"/>
                                                 <Button x:Name="RemoveAllEnvRowsButton"
                                                         Theme="{StaticResource DangerButton}"
                                                         Content="Remove all"

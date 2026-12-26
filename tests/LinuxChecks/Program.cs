@@ -103,7 +103,7 @@ try
     var checkout = Path.Combine(root, "checkout");
     var built = Directory.CreateDirectory(Path.Combine(checkout, "target", "x86_64-pc-windows-msvc", "release")).FullName;
     File.WriteAllText(Path.Combine(built, "vodka.exe"), "");
-    Check(InstallFinder.Identify(checkout, new Dictionary<string, string>()) is [{ RunnerId: "vodka" } found] && found.Folder == checkout,
+    Check(new InstallFinder([("vodka", "vodka.exe")]).Identify(checkout, new Dictionary<string, string>()) is [{ RunnerId: "vodka" } found] && found.Folder == checkout,
         "a source build made on Linux is found");
 
     // ---- A log for someone else names no home folder ----

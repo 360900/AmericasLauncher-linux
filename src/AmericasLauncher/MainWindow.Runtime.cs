@@ -206,6 +206,23 @@ public partial class MainWindow
             // LMB's own get-runtimes.ps1 downloads straight into its bin folder, as its runtime dialog does.
             if (!Directory.Exists(LmbService.BinDir)) { show("Install Larp More Better first."); return false; }
             var lmbScript = Path.Combine(AppContext.BaseDirectory, "assets", "lmb", "get-runtimes.ps1");
+#if AVALONIA
+            int lmbCode = 0;
+            try
+            {
+                await VodkaRuntimeDownload.DownloadAsync(lmbScript, new[] { component }, LmbService.BinDir, line =>
+                {
+                    _runnerLogs.Get(runner.Id).Write(line);
+                    show(line);
+                });
+            }
+            catch (Exception ex)
+            {
+                lmbCode = 1;
+                _runnerLogs.Get(runner.Id).Write($"[!!] {ex.Message}");
+                show(ex.Message);
+            }
+#else
             string Q(string v) => "'" + v.Replace("'", "''") + "'";
             var lmbCommand = $"& {Q(lmbScript)} -Destination {Q(LmbService.BinDir)} -Components {Q(component)}";
             var lmbCode = await ProcessRunner.RunAsync("powershell.exe",
@@ -215,6 +232,7 @@ public partial class MainWindow
                     _runnerLogs.Get(runner.Id).Write(line);
                     show(line);
                 });
+#endif
             _runtimeNotice = lmbCode == 0 ? $"{component}: installed into {LmbService.BinDir}." : $"{component}: did not finish (exit code {lmbCode}). Check the log.";
             show(_runtimeNotice);
             return lmbCode == 0;

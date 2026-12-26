@@ -25,6 +25,17 @@ public static class RuntimeScript
 
         log($"=== Runtime: {string.Join(", ", components)} into {destination} ===");
 
+#if AVALONIA
+        try
+        {
+            await VodkaRuntimeDownload.DownloadAsync(script, components, destination, log, ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            log($"[!!] The runtime download did not finish: {ex.Message}");
+            return false;
+        }
+#else
         // -Command gives a real PowerShell array for -Components ('A','B'); -File does not split values.
         static string Quote(string value) => "'" + value.Replace("'", "''") + "'";
         var names = string.Join(",", components.Select(Quote));
@@ -49,6 +60,7 @@ public static class RuntimeScript
             log($"[!!] The runtime download did not finish (exit code {code}). Check the messages above.");
             return false;
         }
+#endif
 
         if (components.Contains("Shaders"))
         {

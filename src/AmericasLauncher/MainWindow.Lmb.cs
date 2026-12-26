@@ -242,6 +242,23 @@ public partial class MainWindow
 
         async System.Threading.Tasks.Task<int> ScriptAsync(string[] components, string destination)
         {
+#if AVALONIA
+            try
+            {
+                await VodkaRuntimeDownload.DownloadAsync(script, components, destination, line =>
+                {
+                    _runnerLogs.Get(RunnerIds.Lmb).Write(line);
+                    win.Dispatcher.BeginInvoke(new Action(() => status.Text = line));
+                });
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                _runnerLogs.Get(RunnerIds.Lmb).Write($"[!!] {ex.Message}");
+                win.Dispatcher.BeginInvoke(new Action(() => status.Text = ex.Message));
+                return 1;
+            }
+#else
             // -Command gives the script a real array for -Components (-File would pass one string)
             string Q(string v) => "'" + v.Replace("'", "''") + "'";
             var list = string.Join(",", components.Select(Q));
@@ -253,6 +270,7 @@ public partial class MainWindow
                     _runnerLogs.Get(RunnerIds.Lmb).Write(line);
                     win.Dispatcher.BeginInvoke(new Action(() => status.Text = line));
                 });
+#endif
         }
 
         // The MFG-Unlocker is fetched by the same script into a staging folder, and only its DLL is kept, in mods.

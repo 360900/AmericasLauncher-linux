@@ -100,6 +100,30 @@ internal sealed class LeonidaService(LeonidaManifestStore manifestStore)
         var backupsRoot = Path.Combine(runnerDir, "Leonida-backups");
         var backupsBefore = Directory.Exists(backupsRoot) ? Directory.GetDirectories(backupsRoot).ToHashSet(StringComparer.OrdinalIgnoreCase) : new HashSet<string>();
 
+        var backupDir = Directory.Exists(backupsRoot)
+            ? Directory.GetDirectories(backupsRoot).Where(d => !backupsBefore.Contains(d)).FirstOrDefault()
+            : null;
+#if AVALONIA
+        int code = 0;
+        var backupStamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
+        var linuxBackup = Path.Combine(backupsRoot, backupStamp);
+        foreach (var rel in candidates)
+        {
+            var src = Path.Combine(packageDir, rel.Replace('\\', Path.DirectorySeparatorChar));
+            if (!File.Exists(src)) continue;
+            var dst = Path.Combine(runnerDir, rel.Replace('\\', Path.DirectorySeparatorChar));
+            if (File.Exists(dst))
+            {
+                var bak = Path.Combine(linuxBackup, rel.Replace('\\', Path.DirectorySeparatorChar));
+                Directory.CreateDirectory(Path.GetDirectoryName(bak)!);
+                File.Copy(dst, bak, overwrite: true);
+            }
+            Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
+            File.Copy(src, dst, overwrite: true);
+            log($"Installed {rel}");
+        }
+        backupDir = Directory.Exists(linuxBackup) ? linuxBackup : null;
+#else
         var script = Path.Combine(packageDir, "Install.ps1");
         var output = new List<string>();
         int code = await ProcessRunner.RunAsync("powershell.exe",
@@ -116,9 +140,10 @@ internal sealed class LeonidaService(LeonidaManifestStore manifestStore)
             return (false, string.IsNullOrWhiteSpace(last) ? $"The installer stopped with exit code {code}." : last);
         }
 
-        var backupDir = Directory.Exists(backupsRoot)
+        backupDir = Directory.Exists(backupsRoot)
             ? Directory.GetDirectories(backupsRoot).Where(d => !backupsBefore.Contains(d)).FirstOrDefault()
             : null;
+#endif
 
         var manifest = existing ?? new LeonidaManifest { RunnerId = runnerId };
         manifest.ExeDir = runnerDir;

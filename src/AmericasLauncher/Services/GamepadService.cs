@@ -123,9 +123,7 @@ public sealed partial class GamepadService : IDisposable
         {
             try
             {
-                var device = Directory.Exists("/dev/input")
-                    ? Directory.GetFiles("/dev/input", "js*").OrderBy(f => f, StringComparer.Ordinal).FirstOrDefault()
-                    : null;
+                var device = FindGamepadDevice();
                 if (device != null)
                 {
                     using var stream = new FileStream(device, FileMode.Open, FileAccess.Read, FileShare.ReadWrite, 1);
@@ -133,7 +131,9 @@ public sealed partial class GamepadService : IDisposable
                     while (!_disposed)
                     {
                         stream.ReadExactly(buffer);
-                        Apply(BitConverter.ToInt16(buffer, 4), (byte)(buffer[6] & 0x7F), buffer[7]);
+                        // Ignore synthetic JS_EVENT_INIT (0x80) events so resting axes/triggers don't trigger navigation on open.
+                        if ((buffer[6] & 0x80) != 0) continue;
+                        Apply(BitConverter.ToInt16(buffer, 4), buffer[6], buffer[7]);
                     }
                 }
             }
@@ -141,6 +141,27 @@ public sealed partial class GamepadService : IDisposable
             lock (_padLock) { _state = default; _connected = false; }
             Thread.Sleep(2000);
         }
+    }
+
+    private static string? FindGamepadDevice()
+    {
+        if (!Directory.Exists("/dev/input")) return null;
+        foreach (var path in Directory.GetFiles("/dev/input", "js*").OrderBy(f => f, StringComparer.Ordinal))
+        {
+            var dev = Path.GetFileName(path);
+            var sys = $"/sys/class/input/{dev}/device";
+            try
+            {
+                var caps = File.ReadAllText(Path.Combine(sys, "capabilities", "key"))
+                    .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                // Linux input_event_codes: BTN_JOYSTICK (0x120 = bit 32) and BTN_GAMEPAD (0x130 = bit 48) live in word[^5].
+                if (caps.Length >= 5 && ulong.TryParse(caps[^5], System.Globalization.NumberStyles.HexNumber, null, out var word)
+                    && (word & ((1UL << 32) | (1UL << 48))) != 0)
+                    return path;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+        return null;
     }
 
     private void Apply(short value, byte type, byte number)
@@ -151,7 +172,7 @@ public sealed partial class GamepadService : IDisposable
             {
                 ushort bit = number switch
                 {
-                    0 => ButtonA, 1 => ButtonB, 4 => ButtonLeftShoulder, 5 => ButtonRightShoulder, 7 => ButtonStart,
+                    0 => ButtonA, 1 => ButtonB, 4 => ButtonLeftShoulder, 5 => ButtonRightShoulder, 7 or 9 => ButtonStart,
                     _ => (ushort)0
                 };
                 _state.Buttons = value != 0 ? (ushort)(_state.Buttons | bit) : (ushort)(_state.Buttons & ~bit);

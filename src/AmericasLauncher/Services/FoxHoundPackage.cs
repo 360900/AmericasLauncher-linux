@@ -24,7 +24,7 @@ internal static class FoxHoundPackage
     {
         if (!Path.IsPathFullyQualified(target))
             throw new IOException("Choose a dedicated FoxHound folder.");
-        target = Path.TrimEndingDirectorySeparator(Path.GetFullPath(target));
+        target = RunnerPackage.ResolveLinks(Path.TrimEndingDirectorySeparator(Path.GetFullPath(target)));
         if (Directory.GetParent(target) == null || protectedPaths.Where(p => !string.IsNullOrWhiteSpace(p))
             .Any(p => (Path.GetFullPath(p).TrimEnd('\\', '/') + Path.DirectorySeparatorChar)
                 .StartsWith(target + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)))

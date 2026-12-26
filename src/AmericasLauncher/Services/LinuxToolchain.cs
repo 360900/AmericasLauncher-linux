@@ -269,8 +269,10 @@ public static partial class Tools
         var cargo = CargoBuildRegex().Match(command);
         if (!cargo.Success) return command;
         var toolchain = cargo.Groups[1].Success ? cargo.Groups[1].Value : null;
+        var rest = cargo.Groups[2].Value;
         var targetAdd = $"rustup target add {Target}" + (toolchain != null ? $" --toolchain {toolchain}" : "");
-        return $"{targetAdd} && cargo {(toolchain != null ? "+" + toolchain + " " : "")}xwin build --target {Target}{cargo.Groups[2].Value}";
+        var targetFlag = rest.Contains("--target", StringComparison.Ordinal) ? "" : $" --target {Target}";
+        return $"{targetAdd} && cargo {(toolchain != null ? "+" + toolchain + " " : "")}xwin build{targetFlag}{rest}";
     }
 
     /// <summary>

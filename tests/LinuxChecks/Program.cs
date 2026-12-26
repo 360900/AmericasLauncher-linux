@@ -90,6 +90,15 @@ try
     Directory.CreateSymbolicLink(Path.Combine(root, "linked"), real2);
     Check(await Refused(() => Task.Run(() => FolderTransfer.Move(Path.Combine(root, "linked"), Path.Combine(root, "elsewhere"),
         new Progress<(long, long)>(), 0))), "a linked folder itself is not moved");
+    var relocatedTarget = Directory.CreateDirectory(Path.Combine(root, "external-drive", "runner")).FullName;
+    var relocatedLink = Path.Combine(root, "runners", "relocated");
+    Directory.CreateDirectory(Path.GetDirectoryName(relocatedLink)!);
+    Directory.CreateSymbolicLink(relocatedLink, relocatedTarget);
+    RunnerPackage.Install(archive, relocatedLink, "bin/larp.exe", _ => false);
+    Check(File.Exists(Path.Combine(relocatedTarget, "bin", "larp.exe")), "installs into a relocated (symlinked) runner folder");
+    var xwinCmd = Tools.BuildCommand("cargo build --release --locked -p kovak --target x86_64-pc-windows-msvc");
+    Check(xwinCmd.Contains("cargo xwin build") && xwinCmd.Split("--target").Length == 2,
+        "cargo-xwin build command does not duplicate --target");
 
     // ---- Finding the game, runners and Steam libraries ----
     var home = Directory.CreateDirectory(Path.Combine(root, "user")).FullName;

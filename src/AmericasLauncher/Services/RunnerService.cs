@@ -944,10 +944,12 @@ public sealed class RunnerService
             log("[!!] Invalid runner source folder. Check the runner ID and the runners folder in Settings.");
             return false;
         }
-        for (var part = new DirectoryInfo(Path.Combine(dir, ".git")); part != null; part = part.Parent)
+        try { dir = RunnerPackage.ResolveLinks(dir); }
+        catch (IOException ex) { log("[!!] " + ex.Message); return false; }
+        var gitDir = new DirectoryInfo(Path.Combine(dir, ".git"));
+        if (gitDir.LinkTarget != null || (gitDir.Exists && (gitDir.Attributes & FileAttributes.ReparsePoint) != 0))
         {
-            if (part.LinkTarget == null && (!part.Exists || (part.Attributes & FileAttributes.ReparsePoint) == 0)) continue;
-            log("[!!] Cannot update a linked source folder: " + part.FullName);
+            log("[!!] Cannot update a linked source folder: " + gitDir.FullName);
             return false;
         }
         if (!File.Exists(dir) && (!Directory.Exists(dir) || Directory.Exists(Path.Combine(dir, ".git"))

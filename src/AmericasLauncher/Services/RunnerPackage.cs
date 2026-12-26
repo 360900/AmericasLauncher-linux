@@ -120,7 +120,7 @@ internal static class RunnerPackage
         Action<string>? prepare = null)
     {
         if (!Path.IsPathFullyQualified(target)) throw new IOException("Choose a dedicated runner folder.");
-        target = Path.TrimEndingDirectorySeparator(Path.GetFullPath(target));
+        target = ResolveLinks(Path.TrimEndingDirectorySeparator(Path.GetFullPath(target)));
         var parent = Directory.GetParent(target) ?? throw new IOException("Choose a dedicated runner folder.");
         RequireRealFolder(target);
         var work = Path.Combine(parent.FullName, ".launcher-" + Guid.NewGuid().ToString("N"));

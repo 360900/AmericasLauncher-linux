@@ -71,7 +71,7 @@
 
 ## Screenshots
 
-Everything is managed from the sidebar: **Home**, **Launch**, **Save**, **Mods**, **Port Status** and **Settings**.
+Everything is managed from the sidebar: **Home**, **Launch Game**, **Other Runners**, **Save**, **Mods**, **Runtime**, **Port Status** and **Settings**.
 
 <p align="center">
   <img src="docs/images/home-view.png" alt="Americas Launcher: Home" width="100%">
@@ -79,8 +79,8 @@ Everything is managed from the sidebar: **Home**, **Launch**, **Save**, **Mods**
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/cnf-view.png" alt="Americas Launcher: CNF"><br><sub><b>CNF</b>: three models, each with its own steps and log</sub></td>
-    <td width="50%"><img src="docs/images/settings-view.png" alt="Americas Launcher: Settings"><br><sub><b>Settings</b>: game folder, updates, Custom Runners and storage</sub></td>
+    <td width="50%"><img src="docs/images/cnf-view.png" alt="Americas Launcher: Launch Game & Runners"><br><sub><b>Launch Game</b>: Vodka, Vodka-RDNA, Vodka Continued, LMB, Coroq, Darner, CNF and more</sub></td>
+    <td width="50%"><img src="docs/images/settings-view.png" alt="Americas Launcher: Settings"><br><sub><b>Settings</b>: launcher settings, game paths, Proton presets, Steam and storage</sub></td>
   </tr>
 </table>
 
@@ -147,20 +147,20 @@ Both builds update themselves like the Windows build.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><b>🏠 Home</b><br>Opens on <b>Quick Play</b> with the <b>Planned / Future Updates</b> list under it, <b>Recommended Runners for now</b> per graphics card, and the <b>Release Notes</b> on the right.</td>
-    <td width="50%" valign="top"><b>🚀 Launch</b><br>Four tabs: <b>Darner</b>, <b>FoxHound</b>, <b>ReVIctory</b> and <b>CNF</b>, each with its own page. See <a href="#the-launch-tabs">The Launch tabs</a>.</td>
+    <td width="50%" valign="top"><b>🏠 Home</b><br>All-in-one front page with <b>Quick Play</b>, <b>Play time</b>, <b>Recommended Runners for now</b> per graphics card and <b>Planned / Future Updates</b>. First-start <b>Welcome Setup</b> guides new installs.</td>
+    <td width="50%" valign="top"><b>🚀 Launch Game & Other Runners</b><br>Dedicated cards for <b>Vodka</b>, <b>Vodka-RDNA</b>, <b>Vodka Continued</b>, <b>Larp More Better (LMB)</b>, <b>Coroq</b>, <b>Tequila</b>, <b>Darner</b>, <b>CNF</b>, <b>FoxHound</b>, <b>ReVIctory</b> and custom VIctory forks.</td>
   </tr>
   <tr>
-    <td valign="top"><b>💾 Save and Mods</b><br>Shows the save and mod folders of each runner. See <a href="#save-and-mods">Save and Mods</a>.</td>
-    <td valign="top"><b>📡 Port Status</b><br>Live progress from <a href="https://portwatch-vi.xyz/">Portwatch VI</a>.</td>
+    <td valign="top"><b>💾 Save & Shared Saves</b><br>Three-tab layout (<b>Backups</b>, <b>Library</b>, <b>Folders</b>) with automatic save backups and <b>Shared Saves</b> across runners using POSIX symlinks.</td>
+    <td valign="top"><b>🧩 Mods & Port Status</b><br>Two-column grouped mod browser (Trainers, Multiplayer, Game Extensions & Fixes, <b>VI:MP Servers</b>, <b>Portwatch</b>) plus live progress from <a href="https://portwatch-vi.xyz/">Portwatch VI</a>.</td>
   </tr>
   <tr>
-    <td valign="top"><b>⚙️ Settings</b><br>Game folder, updates, runner links, Custom Runners, recommended settings, storage and cache. See <a href="#settings">Settings</a>.</td>
-    <td valign="top"><b>🧾 Integrated log</b><br>Runner output shows in the log box inside the launcher. No separate console window pops up.</td>
+    <td valign="top"><b>⚙️ Settings & Proton Presets</b><br>Category-based settings for game paths, <b>Proton presets</b> (Proton, NVIDIA, AMD RADV, universal Larp library paths), Steam shortcuts, MangoHud, themes (Dark/Light) and storage.</td>
+    <td valign="top"><b>🧾 Integrated log & Runtime</b><br>Batched, ANSI-colored embedded console and native C# runtime downloader (SHA-256 verified, no PowerShell required).</td>
   </tr>
   <tr>
     <td valign="top"><b>🔔 Update notice</b><br>On startup the launcher checks for updates and shows "New Update available" next to the title. An optional <b>Auto Update</b> switch installs new versions as soon as the launcher opens.</td>
-    <td valign="top"><b>🌍 Languages</b><br>English, Russian, Spanish, French, Turkish, Polish, Portuguese (BR), Simplified Chinese, Italian, Persian and Thai. Pick it with the box at the bottom of the sidebar. Persian uses a right-to-left layout. Logs and release notes stay in English.</td>
+    <td valign="top"><b>🌍 Languages</b><br>18 languages supported (including RTL layouts for Arabic and Persian). Pick your language in Settings or during Welcome Setup.</td>
   </tr>
 </table>
 
@@ -239,8 +239,8 @@ The Home screen lists the runners recommended for each graphics card:
 
 ### Save and Mods
 
-- **Save** shows the save folder of each runner. Darner and VIctory-based runners have their own cards, and each CNF model has its own card. The cards are closed by default. The folder is found automatically; the **Open save folder** button opens it.
-- **Mods** shows the mods folder of the CNF runner and what is in it.
+- **Save** has three tabs: **Backups** (auto-backup history & restore), **Library** (downloadable saves with search), and **Folders** (runner save folders + **Shared Saves** toggle via POSIX symlinks).
+- **Mods** lists Trainers, Multiplayer (**VI:MP** + **Servers**, **Sixm**, **FasterMP**), and Game Extensions & Fixes (**Menyoo DX12**, **Kerosene**, **TrueKeys**, **ViceX**, **x3GPS**, **JF PC Native Controls**, **Modmee**, **VarIable Weather**, **Leonida**, **PandaMart**, **Ober Driver**, **Custom Radio with VISE**, **Exit Game**, **Skip Player Inputs**, **Achievements**) alongside **Folders** and **Portwatch**.
 
 ### Port Status
 
@@ -254,7 +254,7 @@ The **Port Status** tab fetches live data from **[Portwatch VI](https://portwatc
 | **Game Folder & Game Executable** | Select your game folder and `.exe` file once. The launcher remembers them. |
 | **Custom Runners** | Add up to three runners of your own. Paste a GitHub repository URL (without `.git`). The repository must build like a VIctory fork (`cargo build --release`, `target\release\victory.exe`). |
 | **Runners** | The GitHub addresses of the runners. Click one to open its page in your browser. |
-| **Recommended Settings & Launch Options** | What each runner's project recommends, for the GPU you choose on the Launch page. Your own launch options win over the recommended ones. |
+| **Recommended Settings & Launch Options** | What each runner's project recommends, plus **Proton presets...** (Proton optimizations, NVIDIA, AMD RADV, and universal Larp library paths via `Proton.WinPath`). Your own launch options win over the recommended ones. |
 | **Storage & Cache** | Shows the disk space used by installed runners and the shader cache. **Cool Start (Reset)** removes all installed runners, the pipeline cache, the CNF runner folders and the ReVIctory folder, and clears the saved install state. Your Game Folder and Game Executable settings are kept. |
 | **Review Before Build** | Splits Install / Update into two steps: **Update Source** downloads the runner's code without building it, and **Build** builds the downloaded code. This lets you check the code before it is built. |
 

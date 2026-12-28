@@ -1,5 +1,8 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+#if AVALONIA
+using System.Text;
+#endif
 #if !AVALONIA
 using System.Windows.Threading;
 #endif
@@ -7,7 +10,9 @@ using System.Windows.Threading;
 namespace AmericasLauncher.Services;
 
 /// <summary>
-/// Prefer XInput (including virtual pads), falling back to native DualSense reports.
+/// Reads the connected controller and turns it into launcher navigation events: on Windows the first XInput
+/// slot (Xbox, and PlayStation pads when Steam Input or DS4Windows exposes them as XInput), on Linux the
+/// first /dev/input/js* that works as a pad.
 /// Events are raised on the UI thread.
 /// </summary>
 public sealed partial class GamepadService : IDisposable
@@ -100,11 +105,14 @@ public sealed partial class GamepadService : IDisposable
 
 #if AVALONIA
     // Linux: the kernel's joystick interface (/dev/input/js*), in the layout the xpad and PlayStation drivers use.
-    // A background thread keeps the newest state; the timer above reads it as XInput's would be.
+    // A background thread keeps the newest state; the timer above reads it as XInput's would be. Keys and their
+    // radio dongles offer a joystick too, with the axes parked at an end stop — read as a held stick, which
+    // steered the pages by itself — so the pad is picked among the devices, not taken as the first one.
     private readonly object _padLock = new();
     private XInputGamepad _state;
     private bool _connected;
     private Thread? _reader;
+    private string _told = "";   // the last controller report written to the console; written again only when it changes
 
     private bool TryReadPad(out XInputGamepad pad)
     {
@@ -121,13 +129,15 @@ public sealed partial class GamepadService : IDisposable
         var buffer = new byte[8];   // struct js_event: u32 time, s16 value, u8 type, u8 number
         while (!_disposed)
         {
+            FileStream? stream = null;
             try
             {
-                var device = FindGamepadDevice();
-                if (device != null)
+                var (opened, report) = OpenPad(buffer);
+                stream = opened;
+                Tell(report);
+                if (stream != null)
                 {
-                    using var stream = new FileStream(device, FileMode.Open, FileAccess.Read, FileShare.ReadWrite, 1);
-                    lock (_padLock) { _state = default; _connected = true; }
+                    lock (_padLock) { _connected = true; }
                     while (!_disposed)
                     {
                         stream.ReadExactly(buffer);
@@ -137,31 +147,113 @@ public sealed partial class GamepadService : IDisposable
                     }
                 }
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }   // unplugged, or no access
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)   // the pad went away, or no access
+            {
+                Tell("the pad went away; looking again");
+            }
             lock (_padLock) { _state = default; _connected = false; }
+            stream?.Dispose();
             Thread.Sleep(2000);
         }
     }
 
-    private static string? FindGamepadDevice()
+    /// <summary>
+    /// Opens the first /dev/input/js* that works as the pad this service listens to. A keyboard dongle or a
+    /// virtual pointer offers a joystick too, but parks its axes at an end stop, which read as a held stick
+    /// and steered the pages by themselves (#62). The pad the launcher can steer with has a left stick
+    /// in axes 0 and 1 and the buttons through Start (7), resting inside the deadzone; the state every
+    /// device reports when it is opened tells the resting axes. Returns the opened device and the report
+    /// for the console.
+    /// </summary>
+    private (FileStream?, string) OpenPad(byte[] buffer)
     {
-        if (!Directory.Exists("/dev/input")) return null;
+        if (!Directory.Exists("/dev/input")) return (null, "no pad: there is no /dev/input");
+        var skipped = new List<string>();
         foreach (var path in Directory.GetFiles("/dev/input", "js*").OrderBy(f => f, StringComparer.Ordinal))
         {
-            var dev = Path.GetFileName(path);
-            var sys = $"/sys/class/input/{dev}/device";
+            if (!HasPadButtons(path))
+            {
+                skipped.Add($"{Path.GetFileName(path)}: no joystick or gamepad buttons");
+                continue;
+            }
+            FileStream? stream = null;
             try
             {
-                var caps = File.ReadAllText(Path.Combine(sys, "capabilities", "key"))
-                    .Split(' ', StringSplitOptions.RemoveEmptyEntries);
-                // Linux input_event_codes: BTN_JOYSTICK (0x120 = bit 32) and BTN_GAMEPAD (0x130 = bit 48) live in word[^5].
-                if (caps.Length >= 5 && ulong.TryParse(caps[^5], System.Globalization.NumberStyles.HexNumber, null, out var word)
-                    && (word & ((1UL << 32) | (1UL << 48))) != 0)
-                    return path;
+                stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite, 1);
+                var fd = (int)stream.SafeFileHandle.DangerousGetHandle();
+                if (ioctl(fd, Jsiocgaxes, out var axes) != 0 || ioctl(fd, Jsiocgbuttons, out var buttons) != 0)
+                {
+                    skipped.Add($"{Label(path, fd)} tells no joystick counts");
+                }
+                else
+                {
+                    // The startup burst: one event per axis and button, carrying the resting values. The device
+                    // makes them as they are read, so exactly this many never wait for input.
+                    short leftX = 0, leftY = 0, hatX = 0, hatY = 0;
+                    for (var i = 0; i < axes + buttons; i++)
+                    {
+                        stream.ReadExactly(buffer);
+                        var value = BitConverter.ToInt16(buffer, 4);
+                        var type = (byte)(buffer[6] & 0x7F);
+                        Apply(value, type, buffer[7]);
+                        if (type == 2 && buffer[7] == 0) leftX = value;
+                        else if (type == 2 && buffer[7] == 1) leftY = value;
+                        else if (type == 2 && buffer[7] == 6) hatX = value;
+                        else if (type == 2 && buffer[7] == 7) hatY = value;
+                    }
+                    if (!WorksAsAPad(axes, buttons, leftX, leftY, hatX, hatY))
+                        skipped.Add(axes < 2 || buttons < 8
+                            ? $"{Label(path, fd)}: {axes} axes and {buttons} buttons, not a pad's inputs"
+                            : $"{Label(path, fd)}: the inputs rest parked (left stick {leftX}, {leftY}"
+                              + (axes >= 8 ? $", d-pad {hatX}, {hatY})" : ")"));
+                    else
+                        return (stream, Label(path, fd));
+                }
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                skipped.Add($"{Path.GetFileName(path)}: unreadable");
+            }
+            // Not a pad, or it went away while it was probed: its state must not leak into the next one.
+            stream?.Dispose();
+            lock (_padLock) { _state = default; }
         }
-        return null;
+        return (null, "no pad: " + (skipped.Count > 0 ? string.Join("; ", skipped) : "/dev/input has no js* devices"));
+    }
+
+    private static bool HasPadButtons(string path)
+    {
+        try
+        {
+            var caps = File.ReadAllText($"/sys/class/input/{Path.GetFileName(path)}/device/capabilities/key")
+                .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            // Linux input_event_codes: BTN_JOYSTICK (0x120 = bit 32) and BTN_GAMEPAD (0x130 = bit 48) live in word[^5].
+            return caps.Length >= 5 && ulong.TryParse(caps[^5], System.Globalization.NumberStyles.HexNumber, null, out var word)
+                && (word & ((1UL << 32) | (1UL << 48))) != 0;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
+    }
+
+    /// <summary>Whether the inputs and the resting axes fit the pad this service listens to: a left stick in axes 0 and 1, the buttons through Start (7), the stick resting inside the deadzone, and the d-pad axes, when the device has them, not parked either.</summary>
+    internal static bool WorksAsAPad(int axes, int buttons, int leftX, int leftY, int hatX, int hatY) =>
+        axes >= 2 && buttons >= 8
+        && Math.Abs(leftX) <= StickDeadzone && Math.Abs(leftY) <= StickDeadzone
+        && (axes < 8 || (Math.Abs(hatX) <= DpadRange && Math.Abs(hatY) <= DpadRange));
+
+    /// <summary>The device for the console: js1 '8BitDo Ultimate 2 Wireless Controller', or js1 when it has no name.</summary>
+    private string Label(string path, int fd)
+    {
+        var name = new StringBuilder(128);
+        var told = ioctl(fd, Jsiocgname, name) > 0 ? name.ToString() : "";
+        return told == "" ? Path.GetFileName(path) : $"{Path.GetFileName(path)} '{told}'";
+    }
+
+    /// <summary>Writes a report on the controller to the console, again only when it changes, so the scan every 2 s stays quiet.</summary>
+    private void Tell(string report)
+    {
+        if (report == _told) return;
+        _told = report;
+        Console.Error.WriteLine("controller: " + report);
     }
 
     private void Apply(short value, byte type, byte number)
@@ -190,10 +282,23 @@ public sealed partial class GamepadService : IDisposable
     private void SetPair(ushort negative, ushort positive, short value)
     {
         var buttons = (ushort)(_state.Buttons & ~(negative | positive));
-        if (value < -16000) buttons |= negative;
-        else if (value > 16000) buttons |= positive;
+        if (value < -DpadRange) buttons |= negative;
+        else if (value > DpadRange) buttons |= positive;
         _state.Buttons = buttons;
     }
+
+    // The joystick driver's queries (linux/joystick.h): how many axes and buttons a device has, and its name.
+    private const uint Jsiocgaxes = 0x80016a11;      // _IOR('j', 0x11, __u8)
+    private const uint Jsiocgbuttons = 0x80016a12;   // _IOR('j', 0x12, __u8)
+    private const uint Jsiocgname = 0x80806a13;      // _IOC(_IOC_READ, 'j', 0x13, 128)
+    private const short StickDeadzone = 7849;   // XInput's left stick deadzone
+    private const short DpadRange = 16000;   // where the d-pad's axes read as pressed
+
+    [DllImport("libc", SetLastError = true)]
+    private static extern int ioctl(int fd, uint request, out byte value);
+
+    [DllImport("libc", SetLastError = true, CharSet = CharSet.Ansi)]
+    private static extern int ioctl(int fd, uint request, StringBuilder name);
 #else
     /// <summary>Reads the connected pad. Looks for a controller only when none is known yet.</summary>
     private bool TryReadPad(out XInputGamepad pad)

@@ -199,6 +199,7 @@ internal sealed class RunnerRegistry
         InstallationKind[] methods = profile.IsCustom ? [GitSource, GitHubRelease] : [GitSource];
         return new RunnerDefinition(profile.Id, RunnerPage.OtherRunners, methods,
             launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true),
+            capabilities: profile.SupportsConsole ? ConsolePicker | ConsoleArgument : RunnerCapability.None,
             existingInstallation: new(Executable));
     }
 

@@ -231,6 +231,36 @@ try
     // ---- The runtime list is written with Windows separators ----
     Check(RuntimeCheck.Manifest().Values.SelectMany(set => set.Files).All(f => !f.Path.Contains('\\')), "runtime paths use Linux separators");
 
+    // ---- Vodka's recommended runtime folders are found, and given to Proton as Windows paths ----
+    var runtimes = Directory.CreateDirectory(Path.Combine(root, "vodka build", "release")).FullName;
+    Directory.CreateDirectory(Path.Combine(runtimes, "dlss"));
+    var vodka = new AmericasLauncher.Models.RunnerProfile { Id = "vodka" };
+    Check(LaunchService.ResolvePresetValue(vodka, @"{sourceDir}\dlss", runtimes, runtimes) == Proton.WinPath(Path.Combine(runtimes, "dlss"))
+        && LaunchService.ResolvePresetValue(vodka, @"{sourceDir}\fsr", runtimes, runtimes) == null,
+        "a runtime folder beside the runner is passed on, a missing one is left unset");
+
+    // ---- A custom runner that takes --console has the console picker (issue 68) ----
+    var custom = AmericasLauncher.Models.RunnerRegistry.GetProfileDefinition(new() { Id = "custom", LaunchArgs = "run \"{gameExe}\" --execute" });
+    var plain = AmericasLauncher.Models.RunnerRegistry.GetProfileDefinition(new() { Id = "custom2", LaunchArgs = "\"{gameExe}\"" });
+    Check(custom.Supports(AmericasLauncher.Models.RunnerCapability.ConsolePicker)
+        && !plain.Supports(AmericasLauncher.Models.RunnerCapability.ConsolePicker), "a custom runner that takes --console can choose Series S or X");
+    var customRunner = new AmericasLauncher.Models.RunnerProfile { Id = "custom", LaunchArgs = "run \"{gameExe}\" --execute" };
+    var chosenByHand = LaunchService.CommandLine(customRunner, new() { ExtraArgs = "--console series-s" }, root, "game.exe", "x", out _);
+    Check(chosenByHand.Split("--console").Length == 2 && chosenByHand.EndsWith("--console series-s", StringComparison.Ordinal)
+        && LaunchService.CommandLine(customRunner, new(), root, "game.exe", "x", out _).EndsWith("--console series-x", StringComparison.Ordinal),
+        "a --console in the launch options is not given twice");
+
+    // ---- The controller is a pad, not any joystick device (issue 62) ----
+    // The numbers are real devices: a keyboard's 2.4G receiver, a keyd virtual pointer, an absolute pointer,
+    // and a pad at rest.
+    Check(!GamepadService.WorksAsAPad(4, 82, -32767, -32767, 0, 0), "a keyboard dongle with parked axes is not a pad");
+    Check(!GamepadService.WorksAsAPad(2, 8, -32767, -32767, 0, 0), "a virtual pointer with parked axes is not a pad");
+    Check(!GamepadService.WorksAsAPad(2, 1, 16042, 11588, 0, 0), "an absolute pointer is not a pad");
+    Check(!GamepadService.WorksAsAPad(2, 4, 0, 0, 0, 0), "a device without the pad's buttons is not a pad");
+    Check(GamepadService.WorksAsAPad(6, 16, -120, 90, 0, 0), "a pad at rest passes");
+    Check(GamepadService.WorksAsAPad(8, 16, -120, 90, -1, 1), "a pad with a d-pad at rest passes");
+    Check(!GamepadService.WorksAsAPad(8, 16, 0, 0, -32767, 0), "a parked d-pad axis does not pass");
+
     // ---- Saves chosen in the list ----
     var saves = Directory.CreateDirectory(Path.Combine(root, "saves")).FullName;
     var save = Path.Combine(saves, "saves.test.zip");

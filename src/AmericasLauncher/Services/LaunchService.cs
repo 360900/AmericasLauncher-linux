@@ -26,7 +26,9 @@ public sealed class LaunchService
 
         var path = value.Replace(@"{sourceDir}\target\release", workDir, StringComparison.OrdinalIgnoreCase)
                         .Replace("{sourceDir}", vodka ? workDir : runDir, StringComparison.OrdinalIgnoreCase);
-        return File.Exists(path) || Directory.Exists(path) ? path : null;
+        // The presets are written with Windows separators, and the game under Proton wants a Windows path.
+        var local = OperatingSystem.IsLinux() ? path.Replace('\\', '/') : path;
+        return File.Exists(local) || Directory.Exists(local) ? Proton.WinPath(local) : null;
     }
 
     /// <summary>
@@ -335,6 +337,9 @@ public sealed class LaunchService
     {
         var args = FormatArgs(LaunchOptionsService.ComposeArgs(profile.LaunchArgs, options), gameFolder, gameExe, profile.IsNativeLinux);
         var addConsole = profile.SupportsConsole && !profile.UsesConsoleEnv && !profile.IsNativeLinux && consoleMode != "off";
+        // A --console already in the launch options wins: a runner refuses to start when it gets two.
+        addConsole &= !LaunchWords(args).TakeWhile(word => word != "--")
+            .Any(word => word == "--console" || word.StartsWith("--console=", StringComparison.Ordinal));
         var console = consoleMode == "s" ? "--console series-s" : "--console series-x";
         skipIntro = false;
         if (profile.Definition.LaunchOptions == LaunchOptionFormat.Default)

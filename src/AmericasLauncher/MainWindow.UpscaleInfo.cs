@@ -6,16 +6,16 @@ using System.Windows;
 namespace AmericasLauncher;
 
 /// <summary>
-/// The Upscale box on the Nvidia page: the input (drawn) and output sizes of the picture chosen, following the
+/// The Upscale box on the Darner page: the input (drawn) and output sizes of the picture chosen, following the
 /// rules of Darner's own play code (DLSS mode sets the drawn size; the output is the chosen picture size).
 /// </summary>
 public partial class MainWindow
 {
-    private void NvidiaPreload_Click(object sender, RoutedEventArgs e)
+    private void DarnerPreload_Click(object sender, RoutedEventArgs e)
     {
-        if (!NvidiaInstalled || _nvidiaRunning) return;
-        _preloadOnce = true;   // read by NvidiaFramegen_Click, which then clears it
-        NvidiaFramegen_Click(sender, e);
+        if (!DarnerInstalled || _darnerRunning) return;
+        _preloadOnce = true;   // read by DarnerFramegen_Click, which then clears it
+        DarnerFramegen_Click(sender, e);
     }
 
     /// <summary>Recomputes the Upscale box from the picture, DLSS, frame generation type and console chosen.</summary>

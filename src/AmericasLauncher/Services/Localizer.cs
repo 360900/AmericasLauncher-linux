@@ -93,6 +93,11 @@ public static partial class Localizer
         // message that also includes an update, a version, or a warning.
         if (Language is Persian or Arabic or Thai or Ukrainian or Romanian or TraditionalChinese or Catalan or Galician)
             Patterns.Sort((left, right) => right.Specificity.CompareTo(left.Specificity));
+#if AVALONIA
+        // The Linux pages name fewer runners in their "Works with" lines.
+        foreach (var (key, value) in Exact.Where(e => e.Key.Contains("Works with:")).ToList())
+            Exact.TryAdd(Models.RunnerRegistry.WithoutUnoffered(key), Models.RunnerRegistry.WithoutUnoffered(value));
+#endif
     }
 
     private static void Add(string english, string translation)

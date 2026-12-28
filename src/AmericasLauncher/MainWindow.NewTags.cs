@@ -2,7 +2,6 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
-using System.Windows.Media;
 using System.Windows.Threading;
 #endif
 using AmericasLauncher.Models;
@@ -10,8 +9,8 @@ using AmericasLauncher.Models;
 namespace AmericasLauncher;
 
 /// <summary>
-/// "New" tags: each one shows until the player opens what it marks, then stays away. The tag on a section (Launch,
-/// Larp Based) stays while anything under it is still new. A badge in XAML is marked with Tag="new:key". To tag
+/// "New" tags: each one shows until the player opens what it marks, then stays away. A section keeps its tag while
+/// any runner in it is still new. A badge in XAML is marked with Tag="new:key". To tag
 /// something as new again in a later release, give it a new key (for example "new:mods2").
 /// </summary>
 public partial class MainWindow
@@ -25,18 +24,16 @@ public partial class MainWindow
         foreach (var (key, badge) in _newBadges)
         {
             // A page without anything under it is opened by its own menu entry.
-            if (key is "launch" or "larp") continue;
+            if (key is "otherRunners" or "launchGame") continue;
             DependencyObject? owner = badge;
             while (owner is not null and not ButtonBase) owner = LogicalTreeHelper.GetParent(owner);
             if (owner is RadioButton page)
             {
                 page.Click += (_, _) => Opened(key);
-                WhenChecked(page, () => Opened(key));    // a page opened from code
+                WhenChecked(page, () => Opened(key));   // a page opened from code
             }
         }
-        RunnerBox.SelectionChanged += (_, _) => RunnerOpened();
-        WhenChecked(LaunchNavButton, () => Dispatcher.BeginInvoke(RunnerOpened, DispatcherPriority.Background));
-        WhenChecked(CnfNavButton, VersionOpened);
+        _selection.CurrentChanged += () => Dispatcher.BeginInvoke(RunnerOpened, DispatcherPriority.Background);
         UpdateNewTags();
 
         void Collect(DependencyObject node)
@@ -62,8 +59,8 @@ public partial class MainWindow
 
     private bool IsStillNew(string key) => key switch
     {
-        "launch" => IsStillNew("larp") || _launchProfiles.Any(p => p.IsNew && !IsVodka(p)),   // Vodka is counted under Larp Based
-        "larp" => IsStillNew("vodka") || IsStillNew("gimzzy"),
+        "otherRunners" => _otherRunners.Any(card => card.IsNew),
+        "launchGame" => _runnerRegistry.LaunchGameCards.Any(card => card.IsNew),
         _ => !_config.SeenNewTags.Contains(key),
     };
 
@@ -86,45 +83,14 @@ public partial class MainWindow
         UpdateNewTags();
     }
 
-    /// <summary>A Larp Based version counts as opened once its details are on the screen.</summary>
-    private void VersionOpened() => Dispatcher.BeginInvoke(() =>
-    {
-        if (CnfNavButton.IsChecked != true) return;
-        if (_vodkaOnCnf) Opened("vodka");
-        else if (_cnfExpanded && CnfActive == CnfRunner.Gimzzy) Opened("gimzzy");
-    }, DispatcherPriority.Background);
-
-    /// <summary>A runner tagged "New" in the Launch list loses the tag once it is the one shown there.</summary>
+    /// <summary>
+    /// Mark only the card the user can see. Restoring a saved selection while Home is open
+    /// must leave its New badge intact until the user actually visits the runner page.
+    /// </summary>
     private void RunnerOpened()
     {
-        if (LaunchNavButton.IsChecked != true) return;
-        if (RunnerBox.SelectedItem is not RunnerProfile { IsNew: true } runner || IsVodka(runner)) return;
-        runner.IsNew = false;
-#if AVALONIA
-        if (RunnerBox.ContainerFromItem(runner) is { } row && FindRunnerBadge(row) is { } badge)
-            badge.Visibility = Visibility.Collapsed;
-#else
-        if (RunnerBox.ItemContainerGenerator.ContainerFromItem(runner) is { } row && FindRunnerBadge(row) is { } badge)
-            badge.Visibility = Visibility.Collapsed;
-#endif
-        Opened("runner:" + runner.Id);
-    }
-
-    private static FrameworkElement? FindRunnerBadge(DependencyObject node)
-    {
-        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(node); i++)
-        {
-            var child = VisualTreeHelper.GetChild(node, i);
-            if (child is Border { Tag: "runnerNew" } badge) return badge;
-            if (FindRunnerBadge(child) is { } found) return found;
-        }
-        return null;
-    }
-
-    /// <summary>Takes the tag off runners the player has already opened, before the list is filled.</summary>
-    private void ForgetSeenRunnerTags(IEnumerable<RunnerProfile> runners)
-    {
-        foreach (var runner in runners)
-            if (_config.SeenNewTags.Contains("runner:" + runner.Id)) runner.IsNew = false;
+        if (_selection.Current is not { IsNew: true } card) return;
+        card.MarkSeen();
+        Opened(card.NewTagKey);
     }
 }

@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
-using AmericasLauncher.Models;
 #if AVALONIA
+using AmericasLauncher.Models;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
-using Avalonia.Metadata;
 #else
 using System.Windows;
 using System.Windows.Controls;
@@ -15,21 +14,25 @@ namespace AmericasLauncher.Controls;
 #if AVALONIA
 public sealed class RunnerTemplateSelector : IDataTemplate
 {
+    // The final button is a list item, but never a selectable runner.
+    public static object AddItem { get; } = new();
     public IDataTemplate? RunnerTemplate { get; set; }
     public IDataTemplate? AddTemplate { get; set; }
 
-    public bool Match(object? data) => data is RunnerProfile;
+    public bool Match(object? data) => data is RunnerCard || data is RunnerProfile || ReferenceEquals(data, AddItem);
 
     public Control? Build(object? item) =>
-        (item is RunnerProfile { IsAddItem: true } ? AddTemplate : RunnerTemplate)?.Build(item);
+        (ReferenceEquals(item, AddItem) ? AddTemplate : RunnerTemplate)?.Build(item);
 }
 #else
 public sealed class RunnerTemplateSelector : DataTemplateSelector
 {
+    // The final button is a list item, but never a selectable runner.
+    public static object AddItem { get; } = new();
     public DataTemplate? RunnerTemplate { get; set; }
     public DataTemplate? AddTemplate { get; set; }
 
     public override DataTemplate? SelectTemplate(object? item, DependencyObject container) =>
-        item is RunnerProfile { IsAddItem: true } ? AddTemplate : RunnerTemplate;
+        ReferenceEquals(item, AddItem) ? AddTemplate : RunnerTemplate;
 }
 #endif

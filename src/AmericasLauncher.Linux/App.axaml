@@ -6,7 +6,9 @@
         <ResourceDictionary>
             <FontFamily x:Key="ContentControlThemeFontFamily">Segoe UI, avares://AmericasLauncher/assets/fonts#Selawik</FontFamily>
             <ResourceDictionary.MergedDictionaries>
-                <!-- The launcher's design system: colour tokens + implicit control themes. -->
+                <!-- Active palette tokens (DarkColors.axaml or LightColors.axaml), swapped at runtime by ThemeService. -->
+                <ResourceInclude Source="avares://AmericasLauncher/Themes/DarkColors.axaml"/>
+                <!-- The launcher's design system: type tokens + implicit control themes. -->
                 <ResourceInclude Source="avares://AmericasLauncher/Themes/ModernTheme.axaml"/>
             </ResourceDictionary.MergedDictionaries>
             <!-- WPF stretches these by default, Fluent aligns them left / center -->
@@ -64,7 +66,7 @@
         <Style Selector="ListBoxItem:pointerover Button#StarButton, ListBoxItem:selected Button#StarButton, ListBoxItem:focus-within Button#StarButton">
             <Setter Property="Opacity" Value="1"/>
         </Style>
-        <Style Selector="Button#StarButton.favorite">
+        <Style Selector="Button#StarButton.favorite, Button#Star.favorite">
             <Setter Property="Opacity" Value="1"/>
             <Setter Property="Foreground" Value="{DynamicResource Accent.Gold}"/>
         </Style>

@@ -8,8 +8,11 @@ using System.Windows.Controls;
 #if AVALONIA
 using DataTemplate = Avalonia.Controls.Templates.IDataTemplate;
 #endif
+using AmericasLauncher.Models;
 using AmericasLauncher.Services;
+#if !AVALONIA
 using Microsoft.Win32;
+#endif
 
 namespace AmericasLauncher;
 
@@ -83,6 +86,9 @@ public partial class MainWindow
         {
             Name = "AchievementProgress", ItemTemplate = (DataTemplate)FindResource("AchievementEntry"),
             Background = Themed("Surface.Card"), BorderBrush = Themed("Border.Subtle"),
+#if !AVALONIA
+            HorizontalContentAlignment = HorizontalAlignment.Stretch,
+#endif
             FlowDirection = FlowDirection.LeftToRight
         };
         AutomationProperties.SetName(entries, Localizer.T("Achievements"));

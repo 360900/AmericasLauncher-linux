@@ -19,6 +19,25 @@ public static class ReleaseDownload
     public static async Task DownloadAsync(HttpClient http, string url, string file,
         Action<long, long?>? progress = null, CancellationToken ct = default)
     {
+        // A connection the server or a network device cuts off ("unexpected EOF or 0 bytes from the transport stream")
+        // is tried again from the start, up to three times. Errors that a retry cannot change are thrown at once.
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                await DownloadOnceAsync(http, url, file, progress, ct);
+                return;
+            }
+            catch (Exception ex) when (attempt < 3 && ex is IOException or HttpRequestException && !ct.IsCancellationRequested)
+            {
+                await Task.Delay(TimeSpan.FromSeconds(2 * attempt), ct);
+            }
+        }
+    }
+
+    private static async Task DownloadOnceAsync(HttpClient http, string url, string file,
+        Action<long, long?>? progress, CancellationToken ct)
+    {
         var part = file + ".part";
         try
         {

@@ -55,7 +55,7 @@ public sealed class LaunchOptionsStore
     public static LaunchOptionsStore Load(string path)
     {
         var store = new LaunchOptionsStore();
-        switch (Read(path, out var runners, out var error))
+        switch (Read(path, out var runners, out var error, saveMigration: true))
         {
             case ReadResult.Ok:
                 store._runners = runners;
@@ -148,7 +148,8 @@ public sealed class LaunchOptionsStore
     private enum ReadResult { Ok, CannotOpen, Damaged }
 
     /// <summary>Reads the file leniently, entry by entry (a value of an unexpected type is skipped). Never throws.</summary>
-    private static ReadResult Read(string path, out Dictionary<string, RunnerLaunchOptions> runners, out string? error)
+    private static ReadResult Read(string path, out Dictionary<string, RunnerLaunchOptions> runners,
+        out string? error, bool saveMigration = false)
     {
         runners = new Dictionary<string, RunnerLaunchOptions>(StringComparer.OrdinalIgnoreCase);
         error = null;
@@ -175,12 +176,18 @@ public sealed class LaunchOptionsStore
                 list.ValueKind != JsonValueKind.Object)
                 return ReadResult.Ok;
 
-            foreach (var runner in list.EnumerateObject())
+            // Read old keys even when startup could not replace a locked file.
+            // Save also comes through here before merging edits from another window.
+            var entries = list.Deserialize<Dictionary<string, JsonElement>>()!;
+            if (RunnerIdMigration.NormalizeKeys(entries) && saveMigration)
+                RunnerIdMigration.SaveLaunchOptions(path, text, entries);
+
+            foreach (var (id, runner) in entries)
             {
-                if (string.IsNullOrWhiteSpace(runner.Name) || runner.Value.ValueKind != JsonValueKind.Object) continue;
+                if (string.IsNullOrWhiteSpace(id) || runner.ValueKind != JsonValueKind.Object) continue;
                 var options = new RunnerLaunchOptions();
 
-                if (runner.Value.TryGetProperty("env", out var env) && env.ValueKind == JsonValueKind.Object)
+                if (runner.TryGetProperty("env", out var env) && env.ValueKind == JsonValueKind.Object)
                 {
                     foreach (var variable in env.EnumerateObject())
                     {
@@ -188,9 +195,9 @@ public sealed class LaunchOptionsStore
                         if (variable.Name.Length > 0 && value != null) options.Env[variable.Name] = value;
                     }
                 }
-                if (runner.Value.TryGetProperty("extraArgs", out var args)) options.ExtraArgs = AsText(args) ?? "";
+                if (runner.TryGetProperty("extraArgs", out var args)) options.ExtraArgs = AsText(args) ?? "";
 
-                if (!options.IsEmpty) runners[runner.Name] = options;
+                if (!options.IsEmpty) runners[id] = options;
             }
             return ReadResult.Ok;
         }

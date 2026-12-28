@@ -13,6 +13,10 @@ internal static class GamePaths
         !string.IsNullOrWhiteSpace(exe) && Path.IsPathFullyQualified(exe)
         && Path.GetExtension(exe).Equals(".exe", StringComparison.OrdinalIgnoreCase) && File.Exists(exe);
 
+    // Compare the validated configuration snapshot with the current setting after launch preparation.
+    internal static bool SameExecutableSelection(string configuredExe, string? currentExe) =>
+        string.Equals(configuredExe, currentExe, StringComparison.OrdinalIgnoreCase);
+
     // Players have picked the launcher or a runner as the game; the runner then only says it has no function table.
     private static readonly string[] NotTheGame =
         { "AmericasLauncher.exe", "vodka.exe", "vodka-launcher.exe", "darner.exe", "victory.exe", "larp.exe", "MiniXS.exe", "foxhound.exe" };

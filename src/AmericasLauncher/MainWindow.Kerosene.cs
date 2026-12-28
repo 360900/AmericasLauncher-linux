@@ -1,7 +1,4 @@
 // SPDX-License-Identifier: GPL-2.0-only
-#if !AVALONIA
-using System.Windows.Navigation;
-#endif
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -12,6 +9,8 @@ using System.Windows.Media;
 using System.Windows.Threading;
 #endif
 using AmericasLauncher.Services;
+
+using AmericasLauncher.Models;
 
 namespace AmericasLauncher;
 
@@ -29,19 +28,24 @@ public partial class MainWindow
     /// A runner Kerosene can be installed into. Folder is the folder the installer is given (for larp: the folder that
     /// holds bin, for MiniXS: the mods come from %LOCALAPPDATA%\larp, so the installer is given "minixs").
     /// </summary>
-    private sealed record KeroseneTarget(string Name, Func<string?> Folder, string Exe, KeroseneService.Kind Kind, bool ByName);
+    private sealed record KeroseneTarget(BuiltInRunner Runner, Func<string?> Folder, string Exe, KeroseneService.Kind Kind, bool ByName);
 
     private List<KeroseneTarget> KeroseneTargets() =>
+    Offered<KeroseneTarget>(
     [
-        new("Vodka", () => { var p = RuntimeVodkaProfile(); return p == null ? null : VodkaOutputDir(p); }, "vodka.exe", KeroseneService.Kind.Larp, false),
-        new("Larpcity (Community)", () => CnfCommunityFolder is { Length: > 0 } f ? f : null, Path.Combine("bin", "larp.exe"), KeroseneService.Kind.Larp, false),
-        new("Larp-AMD", () => CnfAmdFolder is { Length: > 0 } f ? f : null, Path.Combine("bin", "larp.exe"), KeroseneService.Kind.Larp, false),
-        new("Original CNF", () => CnfOriginalFolder is { Length: > 0 } f ? f : null, Path.Combine("bin", "larp.exe"), KeroseneService.Kind.Larp, false),
-        new("Gimzzy", () => CnfGimzzyFolder is { Length: > 0 } f ? f : null, Path.Combine("bin", "larp.exe"), KeroseneService.Kind.Larp, false),
-        new("MiniXS", () => MiniXsService.Dir, "MiniXS.exe", KeroseneService.Kind.Larp, true),
-        new("Darner", () => _config.NvidiaFolder, "darner.exe", KeroseneService.Kind.Victory, false),
-        new("ReVIctory", () => _config.ReVIctoryFolder, "victory.exe", KeroseneService.Kind.Victory, false),
-    ];
+        new(BuiltInRunners.Vodka, () => RuntimeVodkaProfile() is { } profile ? VodkaOutputDir(profile) : null,
+            "vodka.exe", KeroseneService.Kind.Larp, false),
+            new(BuiltInRunners.VodkaContinued, () => RuntimeVodkaContinuedProfile() is { } profile ? VodkaOutputDir(profile) : null,
+                "vodka-continued.exe", KeroseneService.Kind.Larp, false),
+        new(BuiltInRunners.CnfCommunity, () => CnfCommunityFolder is { Length: > 0 } f ? f : null, Path.Combine("bin", "larp.exe"), KeroseneService.Kind.Larp, false),
+        new(BuiltInRunners.Lmb, () => LmbService.IsInstalled ? LmbService.Root : null, Path.GetRelativePath(LmbService.Root, LmbService.EngineExe), KeroseneService.Kind.Larp, false),
+        new(BuiltInRunners.CnfAmd, () => CnfAmdFolder is { Length: > 0 } f ? f : null, Path.Combine("bin", "larp.exe"), KeroseneService.Kind.Larp, false),
+        new(BuiltInRunners.CnfOriginal, () => CnfOriginalFolder is { Length: > 0 } f ? f : null, Path.Combine("bin", "larp.exe"), KeroseneService.Kind.Larp, false),
+        new(BuiltInRunners.CnfGimzzy, () => CnfGimzzyFolder is { Length: > 0 } f ? f : null, Path.Combine("bin", "larp.exe"), KeroseneService.Kind.Larp, false),
+        new(BuiltInRunners.MiniXs, () => MiniXsService.Dir, "MiniXS.exe", KeroseneService.Kind.Larp, true),
+        new(BuiltInRunners.Darner, () => _config.DarnerFolder, "darner.exe", KeroseneService.Kind.Victory, false),
+        new(BuiltInRunners.ReVictory, () => _config.ReVIctoryFolder, "victory.exe", KeroseneService.Kind.Victory, false),
+    ], target => target.Runner);
 
     /// <summary>Asks which runner to install Kerosene for. Null when cancelled or when no runner has its game exe.</summary>
     private (KeroseneTarget Target, string Folder)? KeroseneAskTarget()
@@ -62,7 +66,7 @@ public partial class MainWindow
 
         var radios = rows.Select((row, i) => new RadioButton
         {
-            Content = $"{row.T.Name}   ({row.F})",
+            Content = $"{row.T.Runner.Title}   ({row.F})",
             GroupName = "KeroseneRunner",
             IsChecked = i == 0,
             Margin = new Thickness(0, 0, 0, 8),
@@ -108,7 +112,6 @@ public partial class MainWindow
         _keroseneBusy = true;
         KeroseneStatusText.Text = status;
         RefreshKerosenePanel();
-        Log($"[Kerosene] {title} (log: {log})");
         Process proc;
         try { proc = Process.Start(psi)!; }
         catch (Exception ex)
@@ -128,12 +131,12 @@ public partial class MainWindow
             FontFamily = new FontFamily("Consolas"),
             FontSize = 12,
             TextWrapping = TextWrapping.NoWrap,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
             BorderThickness = new Thickness(0),
             Background = Brushes.Transparent,
             Foreground = ThemeBrushes.Get("Text.Body")
         };
-        ScrollViewer.SetVerticalScrollBarVisibility(box, ScrollBarVisibility.Auto);
-        ScrollViewer.SetHorizontalScrollBarVisibility(box, ScrollBarVisibility.Auto);
         var win = NewDialog("Kerosene log", 840, 480);
         win.Content = new Border { Padding = new Thickness(16), Child = box };
 
@@ -145,24 +148,27 @@ public partial class MainWindow
                 using var fs = new FileStream(logPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
                 using var sr = new StreamReader(fs);
                 var text = header + sr.ReadToEnd();
-                if (box.Text != text) { box.Text = text; box.CaretIndex = box.Text?.Length ?? 0; }
+                if (box.Text != text) { box.Text = text; box.ScrollToEnd(); }
             }
             catch (IOException) { box.Text = header; }   // the transcript is created a moment after the console starts
         }
 
+        // Closing the window doesn't end the job: the console keeps running, so keep watching it until it exits.
+        var closed = false;
         var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
         timer.Tick += (_, _) =>
         {
-            Refresh();
+            if (!closed) Refresh();
             if (!proc.HasExited) return;
             timer.Stop();
+            if (closed) { KeroseneFinished(proc); return; }
             Refresh();
-            box.Text += $"\r\n[Launcher] The Kerosene window was closed (exit code {SafeKeroseneExitCode(proc)}).\r\n";
-            box.CaretIndex = box.Text?.Length ?? 0;
+            box.AppendText($"\r\n[Launcher] The Kerosene window was closed (exit code {SafeKeroseneExitCode(proc)}).\r\n");
+            box.ScrollToEnd();
             KeroseneFinished(proc);
             win.Close();
         };
-        win.Closed += (_, _) => timer.Stop();
+        win.Closed += (_, _) => closed = true;
         Refresh();
         timer.Start();
         win.Show();
@@ -190,7 +196,7 @@ public partial class MainWindow
         KeroseneDeleteButton.IsEnabled = !_keroseneBusy && entries.Count > 0;
         KeroseneRunnersText.Text = entries.Count == 0
             ? "Not installed for any runner."
-            : $"Installed in {entries.Count} place(s) (listed in {(OperatingSystem.IsLinux() ? KeroseneService.InstallsFile : "%LOCALAPPDATA%\\Kerosene\\installs.txt")}).";
+            : $"Installed in {entries.Count} place(s) (listed in %LOCALAPPDATA%\\Kerosene\\installs.txt).";
         if (_keroseneBusy) KeroseneStatusText.Text = "Working...";
     }
 
@@ -220,7 +226,7 @@ public partial class MainWindow
         _keroseneBusy = false;   // KeroseneRun sets it again while the console runs
         var arg = target.ByName ? "minixs" : folder;
         KeroseneRun(dir, "install.bat", new[] { arg, "/y", "/nopause" },
-            $"Install Kerosene {release.Tag} for {target.Name} ({folder})", "Running the Kerosene installer...");
+            $"Install Kerosene {release.Tag} for {target.Runner.Title} ({folder})", "Running the Kerosene installer...");
     }
 
     /// <summary>
@@ -249,6 +255,7 @@ public partial class MainWindow
         RefreshKerosenePanel();
 
         // The loader is removed only when it is the release's own file (the larp zip's bin\xinput1_4.dll).
+        string? loaderWarning = null;
         string? loaderHash = null;
         try
         {
@@ -261,7 +268,7 @@ public partial class MainWindow
                 loaderHash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(fs));
             }
         }
-        catch (Exception ex) { Log($"[Kerosene] Could not read the release loader; xinput1_4.dll is kept: {ex.Message}"); }
+        catch (Exception ex) { loaderWarning = $"[Kerosene] Could not read the release loader; xinput1_4.dll is kept: {ex.Message}"; }
 
         var errors = new List<string>();
         var removed = 0;
@@ -305,8 +312,8 @@ public partial class MainWindow
         }
         catch (IOException ex) { errors.Add($"installs.txt: {ex.Message}"); }
 
-        Log($"[Kerosene] Removed {removed} file(s) from {mods.Count} mods folder(s).");
         var summary = $"Removed {removed} file(s). The Kerosene folder (settings, bookmarks, outfits) was kept.";
+        if (loaderWarning != null) summary += Environment.NewLine + loaderWarning;
         if (errors.Count > 0) summary += "\r\n\r\nCould not remove:\r\n" + string.Join("\r\n", errors) + "\r\n\r\nClose the game and try again.";
         _keroseneBusy = false;
         KeroseneStatusText.Text = errors.Count == 0 ? "Removed." : "Some files could not be removed.";
@@ -338,12 +345,14 @@ public partial class MainWindow
             $"Update Kerosene to {release.Tag}", "Running the Kerosene updater...");
     }
 
-    private void KeroseneLink_RequestNavigate(object sender, RequestNavigateEventArgs e)
+#if !AVALONIA
+    private void KeroseneLink_RequestNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
     {
         try { AmericasLauncher.Services.ExternalLink.Open(e.Uri.AbsoluteUri); }
         catch (System.ComponentModel.Win32Exception) { }
         e.Handled = true;
     }
+#endif
 
     private void KeroseneGitHub_Click(object sender, RoutedEventArgs e)
     {

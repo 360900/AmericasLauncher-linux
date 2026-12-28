@@ -4,12 +4,11 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 #if !AVALONIA
-using Microsoft.Win32;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
 #endif
 using AmericasLauncher.Controls;
+using AmericasLauncher.Models;
 using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
@@ -22,6 +21,7 @@ namespace AmericasLauncher;
 public partial class MainWindow
 {
     private const string ReVIctoryRepo = "ReTerryDavis/ReVIctory";
+    private const string ReVIctoryRepositoryUrl = $"https://github.com/{ReVIctoryRepo}";
     private const string ReVIctoryExeName = "victory.exe";
 
     private bool _reviBusy;
@@ -29,20 +29,15 @@ public partial class MainWindow
     private CancellationTokenSource? _reviCts;
     private string? _reviNote;
     private Action<string>? _reviSend;
-    private readonly System.Collections.Concurrent.ConcurrentQueue<string> _reviLogQueue = new();
 
-    private void ReVIctoryLog(string msg) => _reviLogQueue.Enqueue(msg);
-
-    private string ReVIctoryExe => string.IsNullOrWhiteSpace(_config.ReVIctoryFolder) ? "" : Path.Combine(_config.ReVIctoryFolder, ReVIctoryExeName);
-
-    private bool ReVIctoryInstalled => ReVIctoryExe != "" && File.Exists(ReVIctoryExe);
+    private void ReVIctoryLog(string msg) => _runnerLogs.Get(RunnerIds.ReVictory).Write(msg);
 
     /// <summary>The line under its name on Launch: the last result or what it is doing, else where it is installed.</summary>
     private string ReVIctoryStatus =>
         _reviNote ?? (_reviBusy ? "Working..."
             : _reviRunning ? "Running..."
             : ReVIctoryInstalled
-                ? $"Installed: {ReVIctoryExe}" + (string.IsNullOrEmpty(_config.ReVIctoryTag) ? "" : $" (release {_config.ReVIctoryTag})")
+                ? (string.IsNullOrEmpty(_config.ReVIctoryTag) ? "Installed" : $"Installed: release {_config.ReVIctoryTag}")
                 : "Not installed yet. Click Install.");
 
     /// <summary>Its card and panel on the Launch page follow its state (installed, busy, running, the status line).</summary>
@@ -122,7 +117,7 @@ public partial class MainWindow
 
         if (releases.Count == 0)
         {
-            LocBox.Show("No releases with a victory.exe were found.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information);
+            LocBox.Show("No releases with a victory.exe were found.", BuiltInRunners.ReVictory.Title, MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -160,13 +155,13 @@ public partial class MainWindow
         if (_reviBusy || _reviRunning) return;
         if (string.IsNullOrWhiteSpace(_config.GameFolder) || !Directory.Exists(_config.GameFolder))
         {
-            LocBox.Show("Set the Game Folder in Settings first. victory.exe is downloaded into it.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information);
+            LocBox.Show("Set the Game Folder in Settings first. victory.exe is downloaded into it.", BuiltInRunners.ReVictory.Title, MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
         var folder = _config.GameFolder;
         var target = Path.Combine(folder, ReVIctoryExeName);
-        var previous = (_config.ReVIctoryFolder, _config.ReVIctoryTag);
+        var previous = (_config.ReVIctoryFolder, _config.ReVIctoryTag, _config.LauncherInstalledReVIctoryExe);
         _reviBusy = true;
         _reviNote = "Downloading victory.exe...";
         UpdateReVIctoryState();
@@ -176,19 +171,19 @@ public partial class MainWindow
             if (releaseTag == null || downloadUrl == null) (tag, url) = await GetLatestReVIctoryAsync();
             else (tag, url) = (releaseTag, downloadUrl);
 
-            await RunnerExecutable.InstallAsync(NvidiaHttp, url, target,
-                () => folder == _config.GameFolder && previous == (_config.ReVIctoryFolder, _config.ReVIctoryTag)
+            await RunnerExecutable.InstallAsync(DownloadHttp, url, target,
+                () => folder == _config.GameFolder && previous == (_config.ReVIctoryFolder, _config.ReVIctoryTag, _config.LauncherInstalledReVIctoryExe)
                     && !_reviRunning && IsRunnerDestination(target),
                 () =>
                 {
-                    (_config.ReVIctoryFolder, _config.ReVIctoryTag) = (folder, tag);
+                    (_config.ReVIctoryFolder, _config.ReVIctoryTag, _config.LauncherInstalledReVIctoryExe) = (folder, tag, target);
                     try { _configService.SaveOrThrow(_config); }
                     catch
                     {
-                        (_config.ReVIctoryFolder, _config.ReVIctoryTag) = previous;
+                        (_config.ReVIctoryFolder, _config.ReVIctoryTag, _config.LauncherInstalledReVIctoryExe) = previous;
                         throw;
                     }
-                }, verify: file => DownloadCheck.EnsureAsync(NvidiaHttp, url, file));
+                }, verify: file => DownloadCheck.EnsureAsync(DownloadHttp, url, file));
             _reviNote = null;
         }
         catch (Exception ex)
@@ -202,7 +197,7 @@ public partial class MainWindow
         }
     }
 
-    private async void ReVIctoryCheck_Click(object sender, RoutedEventArgs e)
+    private async Task CheckReVIctoryAsync()
     {
         if (_reviBusy || _reviRunning) return;
         _reviBusy = true;
@@ -211,6 +206,8 @@ public partial class MainWindow
         try
         {
             var (tag, _) = await GetLatestReVIctoryAsync();
+            if (_runnerRegistry.FindProfile(RunnerIds.ReVictory) is { } profile)
+                UpdatePageRelease(profile, tag);
             _reviNote = string.IsNullOrEmpty(_config.ReVIctoryTag) ? $"Latest release: {tag}. Click Install to download it."
                 : string.Equals(tag, _config.ReVIctoryTag, StringComparison.OrdinalIgnoreCase) ? $"Up to date (release {tag})."
                 : $"A new release is available ({_config.ReVIctoryTag} -> {tag}). Click Install to update.";
@@ -226,21 +223,19 @@ public partial class MainWindow
         }
     }
 
-    private void ReVIctoryReleases_Click(object sender, RoutedEventArgs e) =>
-        AmericasLauncher.Services.ExternalLink.Open($"https://github.com/{ReVIctoryRepo}/releases");
-
     /// <summary>Play: starts victory.exe in the game folder it was downloaded to.</summary>
     private async void ReVIctoryPlay_Click(object sender, RoutedEventArgs e)
     {
-        if (!ReVIctoryInstalled || _reviRunning || _reviBusy) return;
+        if (!ReVIctoryInstalled || _reviRunning || _reviBusy || BlockedByRunningGame()) return;
+        if (!BeginSharedPlay(BuiltInRunners.ReVictory)) return;
         var exe = ReVIctoryExe;
         var cts = new CancellationTokenSource();
         _reviCts = cts;
         _reviRunning = true;
         _reviNote = null;
         UpdateReVIctoryState();
-        DiscordRpcService.SetBuild("ReVIctory");
-        PlayTimeStart("revictory", "ReVIctory");
+        DiscordRpcService.SetBuild(BuiltInRunners.ReVictory.Title);
+        PlayTimeStart(BuiltInRunners.ReVictory);
         try
         {
             const string args = "";
@@ -273,19 +268,17 @@ public partial class MainWindow
             _reviRunning = false;
             UpdateReVIctoryState();
             DiscordRpcService.ClearBuild();
-            if (PlayTimeStop("revictory") is { } played) ReVIctoryLog(played);
+            if (PlayTimeStop(RunnerIds.ReVictory) is { } played) ReVIctoryLog(played);
         }
     }
 
     private void ReVIctoryStop_Click(object sender, RoutedEventArgs e) => _reviCts?.Cancel();
 
-    private static string ReVIctoryLocalFolder => Path.Combine(Paths.GameLocalAppData, "revictory");
-
     /// <summary>Gear > Check manually added exe: a victory.exe put in place by hand. Its release is found by SHA-256.</summary>
     private async void ReVIctoryCheckManual_Click(object sender, RoutedEventArgs e)
     {
         ReVIctoryGearMenu.IsOpen = false;
-        if (_reviBusy || _reviRunning) { LocBox.Show("Wait until victory.exe has finished.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information); return; }
+        if (_reviBusy || _reviRunning) { LocBox.Show("Wait until victory.exe has finished.", BuiltInRunners.ReVictory.Title, MessageBoxButton.OK, MessageBoxImage.Information); return; }
         var dlg = new OpenFileDialog
         {
             Title = Localizer.T("Choose the victory.exe you added yourself"),
@@ -296,7 +289,7 @@ public partial class MainWindow
         var path = dlg.FileName;
         if (!string.Equals(Path.GetFileName(path), ReVIctoryExeName, StringComparison.OrdinalIgnoreCase))
         {
-            LocBox.Show("The file must be victory.exe.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Warning);
+            LocBox.Show("The file must be victory.exe.", BuiltInRunners.ReVictory.Title, MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -315,11 +308,11 @@ public partial class MainWindow
         finally { _reviBusy = false; }
         if (problem != null)
         {
-            LocBox.Show("Could not check the release page: " + problem, "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Warning);
+            LocBox.Show("Could not check the release page: " + problem, BuiltInRunners.ReVictory.Title, MessageBoxButton.OK, MessageBoxImage.Warning);
             tag = "unknown";
         }
 
-        _config.ReVIctoryFolder = Path.GetDirectoryName(path)!;
+        _storage.UsePlayerFolder(RunnerIds.ReVictory, Path.GetDirectoryName(path)!);
         _config.ReVIctoryTag = tag;
         _configService.Save(_config);
         _reviNote = null;
@@ -345,65 +338,5 @@ public partial class MainWindow
             if (JsonText(release, "body").Contains(sha256, StringComparison.OrdinalIgnoreCase)) return tag;
         }
         return null;
-    }
-
-    /// <summary>Gear > Delete victory.exe in folder: removes only victory.exe from the game folder.</summary>
-    private void ReVIctoryDeleteExe_Click(object sender, RoutedEventArgs e)
-    {
-        ReVIctoryGearMenu.IsOpen = false;
-        if (_reviBusy || _reviRunning) { LocBox.Show("Stop the game before deleting victory.exe.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information); return; }
-        var exe = ReVIctoryExe;
-        if (exe == "" || !File.Exists(exe)) { LocBox.Show("There is no victory.exe to delete yet. Install the runner first.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information); return; }
-        if (!StorageIdle() || !ConfirmRemoval("Delete only victory.exe? Other files are kept.", exe)
-            || !StorageIdle() || exe != ReVIctoryExe || !CanDeleteRunnerExe(exe)) return;
-        try
-        {
-            File.Delete(exe);
-            _config.ReVIctoryTag = "";
-            _configService.Save(_config);
-        }
-        catch (Exception ex) { LocBox.Show("Could not delete victory.exe: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
-        UpdateReVIctoryState();
-    }
-
-    /// <summary>Gear > Uninstall ReVIctory: keep player files by default.</summary>
-    private void ReVIctoryDeleteAll_Click(object sender, RoutedEventArgs e)
-    {
-        ReVIctoryGearMenu.IsOpen = false;
-        if (_reviBusy || _reviRunning) { LocBox.Show("Stop the game before deleting ReVIctory.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information); return; }
-        var local = ReVIctoryLocalFolder;
-        var exe = ReVIctoryExe;
-        if (exe == "" && !Directory.Exists(local)) { LocBox.Show("There is nothing to delete yet. Install the runner first.", "ReVIctory", MessageBoxButton.OK, MessageBoxImage.Information); return; }
-        try
-        {
-            if (!ConfirmRunnerRemoval("ReVIctory", exe, local, out var preserve) || exe != ReVIctoryExe) return;
-            if (exe != "" && File.Exists(exe)) File.Delete(exe);
-            if (preserve && Directory.Exists(local)) DeleteKeepingSavesAndMods(local);
-            else RunnerService.DeleteDirectorySafe(local);
-            _config.ReVIctoryTag = "";
-            _config.ReVIctoryFolder = "";
-            _configService.Save(_config);
-        }
-        catch (Exception ex) { LocBox.Show("Could not delete everything about ReVIctory: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
-        UpdateReVIctoryState();
-    }
-
-    private void ReVIctoryInputBox_KeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.Key != Key.Enter) return;
-        e.Handled = true;
-        SendReVIctoryInput();
-    }
-
-    private void ReVIctorySend_Click(object sender, RoutedEventArgs e) => SendReVIctoryInput();
-
-    /// <summary>The input line works at any time; it reaches victory.exe only while it is running.</summary>
-    private void SendReVIctoryInput()
-    {
-        var text = ReVIctoryInputBox.Text;
-        ReVIctoryInputBox.Clear();
-        ReVIctoryLog($"> {text}");
-        if (_reviSend != null) _reviSend(text);
-        else ReVIctoryLog("(victory.exe is not running, so nothing received this.)");
     }
 }

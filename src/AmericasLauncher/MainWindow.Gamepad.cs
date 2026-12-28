@@ -1,6 +1,5 @@
 // Windows only: src/AmericasLauncher.Linux has its own version.
 #if !AVALONIA
-#if !AVALONIA
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -9,13 +8,13 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Automation.Peers;
 using System.Windows.Automation.Provider;
-#endif
 using AmericasLauncher.Services;
+using Nav = AmericasLauncher.Services.GamepadService.Nav;
 
 namespace AmericasLauncher;
 
-// Controller navigation: D-pad / left stick moves focus, A clicks the focused control,
-// B returns focus to the sidebar, LB/RB switch between sidebar pages.
+// Controller navigation: D-pad / left stick moves focus, A/Cross activates the focused control,
+// B/Circle returns focus to the sidebar, LB/RB or L1/R1 switch between sidebar pages.
 // The same works inside the launcher's dialogs (see the dialog section below).
 // Paused while neither the window nor one of its dialogs is active, a game is running, or the setting is off.
 public partial class MainWindow
@@ -32,68 +31,137 @@ public partial class MainWindow
         _gamepad.PreviousTab += () => { if (ActiveControllerDialog() is { } d) CycleDialogTab(d, -1); else CycleNavPage(-1); };
         _gamepad.NextTab += () => { if (ActiveControllerDialog() is { } d) CycleDialogTab(d, 1); else CycleNavPage(1); };
         _gamepad.StartPressed += ControllerStart;
-        _gamepad.Start();
+        SourceInitialized += (_, _) => _gamepad.Start((System.Windows.Interop.HwndSource)PresentationSource.FromVisual(this));
         Closed += (_, _) => _gamepad?.Dispose();
     }
 
-    // In visual order, top to bottom.
-    private IEnumerable<RadioButton> NavButtons() => new[]
+    private IEnumerable<RadioButton> VisibleNavItems() =>
+        SidebarNavItems().Where(b => b.IsVisible && b.IsEnabled);
+
+    private RadioButton? CurrentPageButton()
     {
-        HomeNavButton, ReleaseNotesNavButton, LaunchNavButton, CnfNavButton, NvidiaNavButton,
-        SaveNavButton, SaveBackupNavButton, ModsNavButton, PortStatusNavButton, SettingsNavButton,
-    };
+        // The selected runner page can be hidden inside a folded Launch group.
+        var items = VisibleNavItems().ToList();
+        return items.FirstOrDefault(b => b.IsChecked == true)
+            ?? items.FirstOrDefault(b => b == LaunchGameNavButton)
+            ?? items.FirstOrDefault();
+    }
 
-    private void MoveControllerFocus(GamepadService.Nav nav)
+    private void MoveControllerFocus(Nav nav)
     {
-        if (ActiveControllerDialog() is { } dialog)
+        var dialog = ActiveControllerDialog();
+        var focused = Keyboard.FocusedElement as UIElement;
+        if (focused != null && OpenComboOf(focused) != null)
         {
-            MoveDialogFocus(dialog, nav);
-            ShowControllerFocus();
-            return;
-        }
-        if (Keyboard.FocusedElement is not UIElement focused)
-        {
-            (NavButtons().FirstOrDefault(b => b.IsChecked == true) ?? HomeNavButton).Focus();
-            ShowControllerFocus();
+            if (nav is Nav.Up or Nav.Down)
+                SendKey(focused, nav == Nav.Up ? Key.Up : Key.Down);
             return;
         }
 
-        // The sidebar is a radio group. WPF's focus traversal skips the other radio buttons of a group, so Up and Down
-        // step through the menu items by their position in the list instead.
-        if (focused is RadioButton focusedNav && NavButtons().Contains(focusedNav) && nav is GamepadService.Nav.Up or GamepadService.Nav.Down)
+        if (focused is null or Window)
         {
-            var items = NavButtons().Where(b => b.IsEnabled && b.IsVisible).ToList();
-            var index = items.IndexOf(focusedNav);
-            if (index < 0) return;
-            var target = nav == GamepadService.Nav.Up ? index - 1 : index + 1;
-            if (target >= 0 && target < items.Count) items[target].Focus();
-            ShowControllerFocus();
-            return;
+            if (dialog != null) FocusFirstInDialog(dialog);
+            else CurrentPageButton()?.Focus();
         }
-
-        // Left/Right and the content follow the visual order of the focusable items.
-        var direction = nav is GamepadService.Nav.Up or GamepadService.Nav.Left
-            ? FocusNavigationDirection.Previous
-            : FocusNavigationDirection.Next;
-        focused.MoveFocus(new TraversalRequest(direction));
+        else if (dialog == null && focused is RadioButton radio && SidebarPanel.IsAncestorOf(radio))
+        {
+            MoveSidebarFocus(radio, nav);
+        }
+        else if (focused is TabItem tab && nav is Nav.Left or Nav.Right
+            && ItemsControl.ItemsControlFromItemContainer(tab) is TabControl tabs)
+        {
+            SelectAdjacentTab(tabs, nav == Nav.Right ? 1 : -1);
+        }
+        else
+        {
+            // Previous/Next follow tab order, which can jump between columns or wrap to the title bar.
+            var direction = nav switch
+            {
+                Nav.Up => FocusNavigationDirection.Up,
+                Nav.Down => FocusNavigationDirection.Down,
+                Nav.Left => FocusNavigationDirection.Left,
+                _ => FocusNavigationDirection.Right
+            };
+            var target = focused.PredictFocus(direction) as UIElement;
+            if (dialog == null && PageArea.IsAncestorOf(focused) && (target == null || !PageArea.IsAncestorOf(target)))
+            {
+                if (nav == TowardSidebar) CurrentPageButton()?.Focus();
+            }
+            else target?.Focus();
+        }
+        BringFocusedIntoView();
         ShowControllerFocus();
+    }
+
+    private Nav TowardSidebar => FlowDirection == FlowDirection.RightToLeft ? Nav.Right : Nav.Left;
+
+    private void MoveSidebarFocus(RadioButton radio, Nav nav)
+    {
+        if (nav is Nav.Up or Nav.Down)
+        {
+            var items = VisibleNavItems().ToList();
+            var index = items.IndexOf(radio);
+            var next = index + (nav == Nav.Up ? -1 : 1);
+            if (index >= 0 && next >= 0 && next < items.Count) items[next].Focus();
+            return;
+        }
+        // The Game link has no page. Only an explicit confirmation should open a browser.
+        if (nav == TowardSidebar || radio.GroupName != "Nav") return;
+        radio.IsChecked = true;
+        PageArea.UpdateLayout();
+        // The update footer precedes the runner lists in the XAML, but is below them on screen.
+        if (OtherRunnersBox.IsVisible && OtherRunnersBox.ItemContainerGenerator.ContainerFromItem(OtherRunnersBox.SelectedItem)
+            is ListBoxItem { IsEnabled: true, Focusable: true } runner && runner.Focus()) return;
+        var area = LaunchGameLibrary.IsVisible ? (FrameworkElement)LaunchGameLibrary : PageArea;
+        FindVisual<Control>(area, c => c.IsEnabled && c.IsVisible && c.Focusable && c.IsTabStop
+            && c is ButtonBase or ListBoxItem or ComboBox or TabItem or TextBox or Slider)?.Focus();
     }
 
     private void ControllerConfirm()
     {
-        if (ActiveControllerDialog() is { } dialog)
+        var focused = Keyboard.FocusedElement as DependencyObject;
+        if (OpenComboOf(focused) is { } open)
         {
-            DialogConfirm(dialog);
-            ShowControllerFocus();
-            return;
+            if (focused is UIElement item) SendKey(item, Key.Enter);
+            open.IsDropDownOpen = false;
+            open.Focus();
         }
-        if (Keyboard.FocusedElement is not ButtonBase { IsEnabled: true, IsVisible: true } button)
-            return;
-        ClickControl(button);
+        else if (focused is null or Window)
+        {
+            if (ActiveControllerDialog() is { } dialog) FocusFirstInDialog(dialog);
+            else CurrentPageButton()?.Focus();
+        }
+        else if (focused is UIElement { IsEnabled: true, IsVisible: true })
+        {
+            switch (focused)
+            {
+                case ButtonBase button:
+                    ClickControl(button);
+                    break;
+                case TabItem tab:
+                    tab.IsSelected = true;
+                    break;
+                case ListBoxItem row when row is not ComboBoxItem:
+                    row.SetCurrentValue(ListBoxItem.IsSelectedProperty, true);
+                    break;
+                default:
+                    if (ComboOf(focused) is { IsEnabled: true } combo) combo.IsDropDownOpen = true;
+                    break;
+            }
+        }
+        ShowControllerFocus();
     }
 
     private static void ClickControl(ButtonBase button)
     {
+        // Radio buttons expose SelectionItem, not Toggle. The page loads on Checked, not Click.
+        if (button is RadioButton radio)
+        {
+            radio.SetCurrentValue(ToggleButton.IsCheckedProperty, true);
+            radio.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+            return;
+        }
+
         // A raw ClickEvent bypasses ButtonBase.OnClick, so toggle state and ICommand execution are skipped.
         // Use the control automation pattern to invoke the same action as a real click.
         var peer = UIElementAutomationPeer.CreatePeerForElement(button);
@@ -114,6 +182,13 @@ public partial class MainWindow
 
     private void ControllerBack()
     {
+        if (OpenComboOf(Keyboard.FocusedElement as DependencyObject) is { } open)
+        {
+            open.IsDropDownOpen = false;
+            open.Focus();
+            ShowControllerFocus();
+            return;
+        }
         if (ActiveControllerDialog() is { } dialog)
         {
             DialogBack(dialog);
@@ -124,19 +199,21 @@ public partial class MainWindow
             browser.GoBack();
             return;
         }
-        if (Keyboard.FocusedElement is RadioButton focusedNav && NavButtons().Contains(focusedNav)) return;
-        (NavButtons().FirstOrDefault(b => b.IsChecked == true) ?? HomeNavButton).Focus();
+        CurrentPageButton()?.Focus();
+        BringFocusedIntoView();
         ShowControllerFocus();
     }
 
     private void CycleNavPage(int step)
     {
-        var items = NavButtons().Where(b => b.IsEnabled && b.IsVisible).ToList();
+        var items = VisibleNavItems().Where(b => b.GroupName == "Nav").ToList();
         if (items.Count == 0) return;
         var current = items.FindIndex(b => b.IsChecked == true);
+        if (current < 0) current = items.IndexOf(LaunchGameNavButton);
         var next = items[(Math.Max(current, 0) + step + items.Count) % items.Count];
         next.IsChecked = true;   // Nav_Checked loads the page
         next.Focus();
+        next.BringIntoView();
         ShowControllerFocus();
     }
 
@@ -158,73 +235,8 @@ public partial class MainWindow
         return null;
     }
 
-    private static void MoveDialogFocus(Window dialog, GamepadService.Nav nav)
-    {
-        var focused = Keyboard.FocusedElement as DependencyObject;
-        if (OpenComboOf(focused) is not null)
-        {
-            // Same as the arrow keys: move the highlight in the list; A picks it.
-            if (focused is UIElement item && nav is GamepadService.Nav.Up or GamepadService.Nav.Down)
-                SendKey(item, nav == GamepadService.Nav.Up ? Key.Up : Key.Down);
-            return;
-        }
-        if (focused is not UIElement element || focused == dialog)
-        {
-            FocusFirstInDialog(dialog);
-            return;
-        }
-        // A tab strip lets only its selected tab take focus, so Left/Right step through the tabs instead.
-        if (focused is TabItem tab && nav is GamepadService.Nav.Left or GamepadService.Nav.Right
-            && ItemsControl.ItemsControlFromItemContainer(tab) is TabControl tabs)
-        {
-            SelectAdjacentTab(tabs, nav == GamepadService.Nav.Right ? 1 : -1);
-            return;
-        }
-        var direction = nav is GamepadService.Nav.Up or GamepadService.Nav.Left
-            ? FocusNavigationDirection.Previous
-            : FocusNavigationDirection.Next;
-        element.MoveFocus(new TraversalRequest(direction));
-        BringFocusedIntoView();
-    }
-
-    private static void DialogConfirm(Window dialog)
-    {
-        var focused = Keyboard.FocusedElement as DependencyObject;
-        if (OpenComboOf(focused) is { } open)
-        {
-            // Enter picks the highlighted item and closes the list, as with the keyboard.
-            if (focused is UIElement item) SendKey(item, Key.Enter);
-            open.IsDropDownOpen = false;
-            open.Focus();
-            return;
-        }
-        switch (focused)
-        {
-            case null:
-            case Window:
-                FocusFirstInDialog(dialog);
-                break;
-            case ButtonBase { IsEnabled: true, IsVisible: true } button:   // Button, CheckBox, ToggleButton, Expander header
-                ClickControl(button);
-                break;
-            case TabItem { IsEnabled: true } tab:
-                tab.IsSelected = true;
-                break;
-            default:
-                if (ComboOf(focused) is { IsEnabled: true } combo) combo.IsDropDownOpen = true;
-                break;   // a TextBox keeps its focus
-        }
-    }
-
     private static void DialogBack(Window dialog)
     {
-        if (OpenComboOf(Keyboard.FocusedElement as DependencyObject) is { } open)
-        {
-            open.IsDropDownOpen = false;   // keeps the old selection, like Esc
-            open.Focus();
-            ShowControllerFocus();
-            return;
-        }
         if (FindVisual<Button>(dialog, b => b.IsCancel && b.IsEnabled && b.IsVisible) is { } cancel)
             ClickControl(cancel);
         else
@@ -289,10 +301,15 @@ public partial class MainWindow
     /// Buttons and ComboBoxes unmarked. Draw the theme's ring on them until they lose focus. Controls that mark focus
     /// in their own template (CheckBox, TabItem, TextBox) need nothing.
     /// </summary>
+    private static bool IsThemedFocusVisual(Style style) =>
+        style == Application.Current.TryFindResource("ModernFocusVisual")
+        || style == Application.Current.TryFindResource("RunnerCardFocusVisual")
+        || style == Application.Current.TryFindResource("NavSubFocusVisual");
+
     private static void ShowControllerFocus()
     {
         if (Keyboard.FocusedElement is not FrameworkElement element || element.FocusVisualStyle is not { } style
-            || style != Application.Current.TryFindResource("ModernFocusVisual")
+            || !IsThemedFocusVisual(style)
             || AdornerLayer.GetAdornerLayer(element) is not { } layer
             || layer.GetAdorners(element)?.OfType<ControllerFocusAdorner>().Any() == true)
             return;

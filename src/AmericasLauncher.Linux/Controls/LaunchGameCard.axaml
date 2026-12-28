@@ -1,0 +1,40 @@
+<Button x:Class="AmericasLauncher.Controls.LaunchGameCard"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Name="RootCard" Theme="{StaticResource CnfVariantCard}">
+    <Button.Styles>
+        <Style Selector="Button#RootCard:pointerover Button#Star, Button#RootCard:focus-within Button#Star, Button#RootCard[Tag=Selected] Button#Star">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+    </Button.Styles>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid x:Name="Tile" Width="36" Height="36" Margin="0,0,12,0" VerticalAlignment="Center">
+            <Border x:Name="TileBackground" CornerRadius="10" Background="{DynamicResource Surface.Elevated}" FlowDirection="LeftToRight"/>
+            <Grid x:Name="StatusBadge">
+                <Border x:Name="BadgeBackground" CornerRadius="9" Background="{DynamicResource Surface.PortraitBadge}" IsVisible="False"/>
+                <Border x:Name="Tint" CornerRadius="10" Opacity="0.28" Background="Transparent"/>
+                <TextBlock x:Name="Icon" Text="&#xE896;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal"
+                           FontSize="16" Foreground="{DynamicResource Text.Muted}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+        </Grid>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="TitleText" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
+                <Border x:Name="NewBadge" IsVisible="False" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
+                </Border>
+            </StackPanel>
+            <TextBlock x:Name="DescriptionText" TextWrapping="Wrap" FontSize="{StaticResource Type.Caption}" Foreground="{DynamicResource Text.Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+        </StackPanel>
+        <Button x:Name="Star" Click="Star_Click" Grid.ColumnSpan="2" Width="24" Height="24" Margin="0,0,6,0"
+                HorizontalAlignment="Right" VerticalAlignment="Center" AutomationProperties.Name="Favourite"
+                Theme="{StaticResource CardStarButton}" Classes.favorite="{Binding}">
+            <TextBlock x:Name="StarGlyph" FontFamily="{DynamicResource Font.Icon}" FontSize="14"/>
+        </Button>
+    </Grid>
+</Button>

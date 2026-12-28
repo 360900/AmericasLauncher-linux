@@ -4,22 +4,24 @@ using System.IO;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
-using System.Windows.Documents;
 using System.Windows.Media;
 #endif
 using AmericasLauncher.Controls;
 using AmericasLauncher.Services;
+#if !AVALONIA
 using Microsoft.Win32;
+#endif
 
 namespace AmericasLauncher;
 
 public partial class MainWindow
 {
-    private void ExportLog_Click(object sender, RoutedEventArgs e)
+    private void ExportLog(AnsiLogBox log)
     {
-        if (sender is not Button { Tag: AnsiLogBox log }) return;
-        // Snapshot the displayed text without changing the current selection, scroll position or timer.
-        var snapshot = log.PlainText;
+        if (log.RunnerKey is not { } key) return;
+        // The session may belong to a different runner than the selected card.
+        var runnerName = _runnerRegistry.DisplayName(key);
+        var snapshot = LogExport.WithHeader(log.Snapshot(), LauncherUpdateService.CurrentVersionString, runnerName);
         var text = LogExport.Preview(snapshot, _config.GameFolder, Paths.Root,
             Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
 
@@ -47,9 +49,14 @@ public partial class MainWindow
             Name = "LogExportPreview", Text = text, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap,
             FlowDirection = FlowDirection.LeftToRight, FontFamily = new FontFamily("Cascadia Mono, Consolas"),
             FontSize = 12, Padding = new Thickness(10), Background = Themed("Surface.Elevated"),
-            Foreground = Themed("Text.Heading"), VerticalContentAlignment = VerticalAlignment.Top
+            Foreground = Themed("Text.Heading"), VerticalContentAlignment = VerticalAlignment.Top,
+#if !AVALONIA
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto
+#endif
         };
+#if AVALONIA
         ScrollViewer.SetVerticalScrollBarVisibility(preview, ScrollBarVisibility.Auto);
+#endif
         AutomationProperties.SetName(preview, Localizer.T("Log"));
         panel.Children.Add(preview);
         Button ActionButton(string name, string label)

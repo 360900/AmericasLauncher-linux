@@ -8,6 +8,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
@@ -20,6 +21,22 @@ public enum MessageBoxButton { OK, OKCancel, YesNoCancel, YesNo }
 public enum MessageBoxImage { None, Error, Question, Warning, Information }
 public enum MessageBoxResult { None, OK, Cancel, Yes, No }
 public enum MouseButtonState { Released, Pressed }
+
+public static class ToolTipService
+{
+    public static void SetShowOnDisabled(Control element, bool value) => Avalonia.Controls.ToolTip.SetShowOnDisabled(element, value);
+    public static void SetToolTip(Control element, object? value) => Avalonia.Controls.ToolTip.SetTip(element, value);
+}
+
+public static class WpfBrushCompat
+{
+    public static void Freeze(this SolidColorBrush _) { }
+}
+
+public static class Cursors
+{
+    public static Cursor Hand => new(StandardCursorType.Hand);
+}
 
 /// <summary>System.Windows.Navigation.RequestNavigateEventArgs look-alike, raised by LinkText.</summary>
 public sealed class RequestNavigateEventArgs(RoutedEvent e, Uri uri) : RoutedEventArgs(e)
@@ -56,6 +73,11 @@ public static class WpfCompat
         /// <summary>A property that follows a theme resource, so a theme or language change reaches it.</summary>
         public IDisposable SetResourceReference(AvaloniaProperty property, string key) =>
             c.Bind(property, c.GetResourceObservable(key));
+
+        public static AvaloniaProperty VisibilityProperty => Visual.IsVisibleProperty;
+
+        public IDisposable SetBinding(AvaloniaProperty property, Avalonia.Data.BindingBase binding) =>
+            c.Bind(property, binding);
     }
 
     extension(RoutedEventArgs e)
@@ -303,9 +325,16 @@ public static class SystemParameters
     {
         get
         {
-            var w = WpfWindow.Latest;
-            var screen = w == null ? null : w.Screens.ScreenFromWindow(w) ?? w.Screens.Primary;
-            return screen == null ? new Rect(0, 0, 1e5, 1e5) : screen.WorkingArea.ToRect(screen.Scaling);
+            var w = WpfWindow.Latest is { IsVisible: true } latest ? latest : WpfCompat.MainWindowOrNull;
+            try
+            {
+                var screen = w == null ? null : w.Screens.ScreenFromWindow(w) ?? w.Screens.Primary;
+                return screen == null ? new Rect(0, 0, 1e5, 1e5) : screen.WorkingArea.ToRect(screen.Scaling);
+            }
+            catch (ObjectDisposedException)
+            {
+                return new Rect(0, 0, 1e5, 1e5);
+            }
         }
     }
 }
@@ -316,6 +345,7 @@ public class WpfWindow : Avalonia.Controls.Window
     internal static WpfWindow? Latest { get; private set; }
     private PointerPressedEventArgs? _lastPress;
     private bool? _dialogResult;
+    private readonly HashSet<Button> _cancelWired = new();
 
     public WpfWindow()
     {
@@ -334,6 +364,13 @@ public class WpfWindow : Avalonia.Controls.Window
     protected override void OnOpened(EventArgs e)
     {
         base.OnOpened(e);
+        foreach (var button in this.GetVisualDescendants().OfType<Button>())
+        {
+            if (button.IsCancel && _cancelWired.Add(button))
+                // As in WPF, a Cancel button closes its dialog even when it is also the default one. Its own handler
+                // runs first and may have closed it already.
+                button.Click += (_, _) => { if (IsVisible) DialogResult ??= false; };
+        }
         Avalonia.Threading.Dispatcher.UIThread.Post(() => ContentRendered?.Invoke(this, EventArgs.Empty), Avalonia.Threading.DispatcherPriority.Background);
     }
 
@@ -379,6 +416,22 @@ public class WpfWindow : Avalonia.Controls.Window
         if (change.Property == WindowStateProperty) { StateChanged?.Invoke(this, EventArgs.Empty); OnStateChanged(); }
     }
 
+    protected override void OnClosed(EventArgs e)
+    {
+        base.OnClosed(e);
+        if (ReferenceEquals(Latest, this)) Latest = WpfCompat.MainWindowOrNull as WpfWindow;
+    }
+
     /// <summary>Runs after the StateChanged handlers.</summary>
     protected virtual void OnStateChanged() { }
+}
+
+/// <summary>WPF BooleanToVisibilityConverter look-alike (targets Visual.IsVisibleProperty, which is bool).</summary>
+public sealed class BooleanToVisibilityConverter : Avalonia.Data.Converters.IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture) =>
+        value is true;
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture) =>
+        value is true;
 }

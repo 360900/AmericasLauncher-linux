@@ -120,7 +120,7 @@ public static class TrueKeysService
         File.Delete(zip);
 
         return FindInstaller(pkg)
-            ?? throw new InvalidOperationException("truekeys-installer.exe was not found in the zip.");
+            ?? throw new InvalidOperationException("truekeys.exe (with truekeys.dll beside it) was not found in the zip.");
     }
 
     /// <summary>
@@ -158,7 +158,10 @@ public static class TrueKeysService
     private static string? FindInstaller(string folder)
     {
         if (!Directory.Exists(folder)) return null;
-        return Directory.EnumerateFiles(folder, OperatingSystem.IsLinux() ? "truekeys-installer" : "truekeys-installer*.exe", SearchOption.AllDirectories).FirstOrDefault();
+        if (OperatingSystem.IsLinux())
+            return Directory.EnumerateFiles(folder, "truekeys-installer", SearchOption.AllDirectories).FirstOrDefault();
+        return Directory.EnumerateFiles(folder, "truekeys.exe", SearchOption.AllDirectories)
+            .FirstOrDefault(exe => File.Exists(Path.Combine(Path.GetDirectoryName(exe)!, "truekeys.dll")));
     }
 
     private static string? ExpectedHash(string sums, string fileName)

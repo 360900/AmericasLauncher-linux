@@ -9,6 +9,22 @@ using AmericasLauncher.Services;
 if (!OperatingSystem.IsLinux()) { Console.WriteLine("These checks are for Linux."); return; }
 
 void Check(bool ok, string what) { if (!ok) throw new Exception("Failed: " + what); Console.WriteLine("PASS " + what); }
+
+{
+    var registry = new AmericasLauncher.Models.RunnerRegistry([new() { Id = "sandbar" }, new() { Id = "vodka" }, new() { Id = "vodka-continued" }, new() { Id = "darner" }]);
+    string[] gone = ["vodka-rdna", "lmb", "coroq", "tequila", "sandbar"];
+    var listed = registry.Cards.Concat(registry.LaunchGameCards).Concat(registry.OtherRunnerCards([]))
+        .Concat(registry.QuickPlayCards).Concat(registry.SteamCards([])).Select(card => card.RunnerId).ToList();
+    Check(!listed.Intersect(gone, StringComparer.OrdinalIgnoreCase).Any() && gone.All(id => registry.FindCard(id) == null),
+        "runners that do not run on Linux are not offered");
+    Check(new[] { "vodka", "vodka-continued", "pengvin", "darner" }.All(id => registry.FindCard(id) != null), "the other runners still are");
+    Check(AmericasLauncher.Models.RunnerRegistry.WithoutUnoffered("Works with: Vodka, Vodka-RDNA, Larp More Better, Larp-AMD, Tequila.")
+        == "Works with: Vodka, Larp-AMD.", "a Works with line leaves them out");
+    AmericasLauncher.Services.Localizer.SetLanguage("de");
+    Check(AmericasLauncher.Services.Localizer.T("Works with: Darner, Larpcity (Community), Larp-AMD, Vodka, VIctory - Bogdy")
+        .StartsWith("Funktioniert mit: Darner", StringComparison.Ordinal), "a shortened Works with line is still translated");
+    AmericasLauncher.Services.Localizer.SetLanguage("en");
+}
 async Task<bool> Refused(Func<Task> action)
 {
     try { await action(); return false; }
@@ -90,6 +106,15 @@ try
     Directory.CreateSymbolicLink(Path.Combine(root, "linked"), real2);
     Check(await Refused(() => Task.Run(() => FolderTransfer.Move(Path.Combine(root, "linked"), Path.Combine(root, "elsewhere"),
         new Progress<(long, long)>(), 0))), "a linked folder itself is not moved");
+    var relocatedTarget = Directory.CreateDirectory(Path.Combine(root, "external-drive", "runner")).FullName;
+    var relocatedLink = Path.Combine(root, "runners", "relocated");
+    Directory.CreateDirectory(Path.GetDirectoryName(relocatedLink)!);
+    Directory.CreateSymbolicLink(relocatedLink, relocatedTarget);
+    RunnerPackage.Install(archive, relocatedLink, "bin/larp.exe", _ => false);
+    Check(File.Exists(Path.Combine(relocatedTarget, "bin", "larp.exe")), "installs into a relocated (symlinked) runner folder");
+    var xwinCmd = Tools.BuildCommand("cargo build --release --locked -p kovak --target x86_64-pc-windows-msvc");
+    Check(xwinCmd.Contains("cargo xwin build") && xwinCmd.Split("--target").Length == 2,
+        "cargo-xwin build command does not duplicate --target");
 
     // ---- Finding the game, runners and Steam libraries ----
     var home = Directory.CreateDirectory(Path.Combine(root, "user")).FullName;
@@ -103,7 +128,7 @@ try
     var checkout = Path.Combine(root, "checkout");
     var built = Directory.CreateDirectory(Path.Combine(checkout, "target", "x86_64-pc-windows-msvc", "release")).FullName;
     File.WriteAllText(Path.Combine(built, "vodka.exe"), "");
-    Check(InstallFinder.Identify(checkout, new Dictionary<string, string>()) is [{ RunnerId: "vodka" } found] && found.Folder == checkout,
+    Check(new InstallFinder([("vodka", "vodka.exe")]).Identify(checkout, new Dictionary<string, string>()) is [{ RunnerId: "vodka" } found] && found.Folder == checkout,
         "a source build made on Linux is found");
 
     // ---- A log for someone else names no home folder ----
@@ -216,6 +241,98 @@ try
     Check(chosen != null && await Refused(() => Task.Run(() => LocalSaveArchive.Delete(saves, url, chosen))), "a changed save is not deleted");
     LocalSaveArchive.Delete(saves, url, LocalSaveArchive.Inspect(saves, url));
     Check(!File.Exists(save), "the chosen save is deleted");
+
+    // ---- PengVIn: the installed build is read from the folder its own installer keeps ----
+    var oldData = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
+    Environment.SetEnvironmentVariable("XDG_DATA_HOME", Path.Combine(root, "data"));
+    try
+    {
+        Check(!PengVInService.IsInstalled && PengVInService.InstalledCommit() == "", "PengVIn is not installed in an empty home");
+        Check(await PengVInService.CheckAsync(refresh: false, _ => { }) == UpdateStatus.NotInstalled, "nothing to check before installing");
+
+        // The source folder holds the installed build's install.sh, which prints the newest release with --check.
+        // A tree stands in for the release commit here: git show reads a file from either.
+        var source = Path.Combine(PengVInService.DataDir, "src");
+        Directory.CreateDirectory(source);
+        var latest = new string('a', 40);
+        File.WriteAllText(Path.Combine(source, "install.sh"), $"[[ $1 == --check ]] && echo {latest}\n");
+        async Task<string> Git(string arguments) =>
+            (await ProcessRunner.RunAndCaptureAsync("git", arguments, source)).Trim();
+        await Git("init -q");
+        await Git("add install.sh");
+        var commit = (await Git("write-tree"))[..12];
+
+        var build = Path.Combine(PengVInService.DataDir, "versions", commit + "-check");
+        Directory.CreateDirectory(build);
+        File.WriteAllText(Path.Combine(build, "pengvin"), "#!/bin/sh\n");
+        File.WriteAllText(Path.Combine(build, "channel"), "main " + latest + "\n");
+        Directory.CreateSymbolicLink(Path.Combine(PengVInService.DataDir, "current"), build);
+
+        Check(PengVInService.IsInstalled && PengVInService.InstalledCommit() == commit && !PengVInService.Unstable,
+            "PengVIn's installed build and channel are read through the current link");
+        Check(await PengVInService.CheckAsync(refresh: false, _ => { }) == UpdateStatus.UpdateAvailable, "a newer PengVIn release is offered");
+
+        var game = Path.Combine(root, "game");
+        Directory.CreateDirectory(game);
+        File.WriteAllText(Path.Combine(game, "game_scarlett_master.exe"), "");
+        Check(PengVInService.GameFolderProblem(game)?.Contains("shaders.rpf") == true, "a game folder without shaders.rpf is explained");
+        File.WriteAllText(Path.Combine(game, "shaders.rpf"), "");
+        Check(PengVInService.GameFolderProblem(game) == null, "a complete game folder is accepted");
+
+        // Uninstall takes the program only: the same folder holds the player's saves and mods.
+        var pengSave = Path.Combine(PengVInService.DataDir, "saves", "slot1");
+        var mod = Path.Combine(PengVInService.DataDir, "mods", "trainer.so");
+        foreach (var file in new[] { pengSave, mod, Path.Combine(LinuxDesktop.MenuFolder, "pengvin.desktop") })
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+            File.WriteAllText(file, "mine");
+        }
+        PengVInService.Uninstall();
+        Check(!PengVInService.IsInstalled && !Directory.Exists(source) && !Directory.Exists(build)
+            && !File.Exists(Path.Combine(LinuxDesktop.MenuFolder, "pengvin.desktop")), "PengVIn's program and menu entry are uninstalled");
+        Check(File.Exists(pengSave) && File.Exists(mod), "uninstalling PengVIn keeps saves and mods");
+
+        // ---- The launcher's own menu entry, shortcuts and uninstall ----
+        var exe = Path.Combine(root, "AmericasLauncher-v9-linux-x64", "AmericasLauncher");
+        Directory.CreateDirectory(Path.GetDirectoryName(exe)!);
+        File.WriteAllText(exe, "");
+        var shipped = Path.Combine(Path.GetDirectoryName(exe)!, "Data", "runners.json");
+        Directory.CreateDirectory(Path.GetDirectoryName(shipped)!);
+        File.WriteAllText(shipped, "{}");
+        Check(LinuxDesktop.Quote("/a b/$x") == "\"/a b/\\\\$x\"", "a program path is quoted as desktop entries require");
+        LinuxDesktop.AddToMenu(exe);
+        Check(LinuxDesktop.InMenu(exe) && !LinuxDesktop.InMenu(exe + "x"), "a menu entry belongs to the launcher it starts");
+        File.Move(exe, exe + "-moved");
+        LinuxDesktop.RepairMenuEntry(exe + "-moved");
+        Check(LinuxDesktop.InMenu(exe + "-moved"), "a moved launcher repairs its menu entry");
+        File.Move(exe + "-moved", exe);
+        LinuxDesktop.RepairMenuEntry(exe);
+
+        var shortcut = Path.Combine(LinuxDesktop.DesktopFolder, "Game - (PengVIn).desktop");
+        LinuxDesktop.Write(shortcut, "Game - (PengVIn)", "test", exe, "--play pengvin", "icon");
+        var foreign = Path.Combine(LinuxDesktop.DesktopFolder, "other.desktop");
+        File.WriteAllText(foreign, "[Desktop Entry]\nTryExec=" + exe + "\n");
+        Check(LinuxDesktop.EntriesFor(exe).Count == 2 && File.ReadAllLines(shortcut).Contains($"Exec=\"{exe}\" --play pengvin"),
+            "the launcher finds the entries it wrote, and only those");
+
+        var data = Path.Combine(root, "launcherdata");
+        var outside = Path.Combine(root, "outside");
+        Directory.CreateDirectory(Path.Combine(data, "prefix", "dosdevices"));
+        Directory.CreateDirectory(outside);
+        File.WriteAllText(Path.Combine(outside, "precious"), "keep");
+        Check(LinuxDesktop.DataProblem(data) != null, "a folder without config.json is not deleted as launcher data");
+        File.WriteAllText(Path.Combine(data, "config.json"), "{}");
+        Check(LinuxDesktop.DataProblem(data, Path.Combine(data, "game"))?.Contains("game") == true, "data holding the game is kept");
+        Check(LinuxDesktop.DataProblem(data, game, null) == null, "ordinary launcher data can be deleted");
+        // A Proton prefix links the whole disk as drive Z:.
+        Directory.CreateSymbolicLink(Path.Combine(data, "prefix", "dosdevices", "z:"), outside);
+
+        LinuxDesktop.Uninstall(exe, exe, data, unpacked: true);
+        Check(!Directory.Exists(data) && File.Exists(Path.Combine(outside, "precious")), "uninstall removes links without following them");
+        Check(!File.Exists(exe) && !Directory.Exists(Path.GetDirectoryName(exe)) && !File.Exists(LinuxDesktop.MenuEntry)
+            && !File.Exists(shortcut) && File.Exists(foreign), "uninstall removes the launcher and its entries, nothing else");
+    }
+    finally { Environment.SetEnvironmentVariable("XDG_DATA_HOME", oldData); }
 }
 finally
 {

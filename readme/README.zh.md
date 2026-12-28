@@ -1,6 +1,9 @@
 <h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>请我喝杯咖啡</b></a></h1>
 <p align="center"><b>您可以请我喝杯咖啡，以支持并推动 Americas Launcher 的开发。请记住，启动器是免费的，并且将永远保持免费！</b></p>
 
+<h3 align="center">🍺 <a href="https://buymeacoffee.com/americaslauncherlinux">请我喝杯啤酒</a></h3>
+<p align="center"><b>游戏在 Linux 上跑起来了？干杯！Linux 版的下一轮你请。</b></p>
+
 [English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | **中文** | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | [Français](README.fr.md)
 
 ## 目录

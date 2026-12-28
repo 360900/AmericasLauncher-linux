@@ -6,11 +6,12 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-#else
-using BitmapSource = Avalonia.Media.Imaging.Bitmap;
 #endif
+using AmericasLauncher.Models;
 using AmericasLauncher.Services;
+#if !AVALONIA
 using Microsoft.Win32;
+#endif
 
 namespace AmericasLauncher;
 
@@ -107,7 +108,11 @@ public partial class MainWindow
                 if (current != generation || token.IsCancellationRequested) return;
                 image.Source = preview;
                 status.FlowDirection = FlowDirection.LeftToRight;
-                status.Text = $"{slots.SelectedIndex + 1} / {slots.Items.Count}   ·   {preview.Size.Width:0} × {preview.Size.Height:0}";
+#if AVALONIA
+                status.Text = $"{slots.SelectedIndex + 1} / {slots.Items.Count}   ·   {preview.PixelSize.Width} × {preview.PixelSize.Height}";
+#else
+                status.Text = $"{slots.SelectedIndex + 1} / {slots.Items.Count}   ·   {preview.PixelWidth} × {preview.PixelHeight}";
+#endif
                 export.IsEnabled = true;
             }
             catch (OperationCanceledException) when (token.IsCancellationRequested) { }

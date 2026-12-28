@@ -90,43 +90,7 @@
     "notes": "Custom GitHub Repository"
   },
   {
-    "id": "xcl",
-    "name": "XCL",
-    "gitUrl": "https://github.com/xcl-dev/xcl.git",
-    "dependencies": [
-      {
-        "name": "Git",
-        "wingetId": "Git.Git",
-        "check": "command:git"
-      },
-      {
-        "name": "Visual Studio Build Tools (C++)",
-        "wingetId": "Microsoft.VisualStudio.2022.BuildTools",
-        "check": "vsbuildtools",
-        "wingetOverride": "--wait --passive --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
-      },
-      {
-        "name": "Rust (rustup)",
-        "wingetId": "Rustlang.Rustup",
-        "check": "command:rustup"
-      }
-    ],
-    "buildCommands": [
-      "rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal",
-      "cargo +stable-x86_64-pc-windows-msvc build --release --workspace"
-    ],
-    "exe": "target\\release\\xcl.exe",
-    "launchArgs": "run \"{gameFolder}\"",
-    "notes": "Best with Both",
-    "recommended": {
-      "both": {
-        "summary": "No special settings are recommended by this project. The Series S/X button sets XCL_DEVICE_TYPE for you.",
-        "env": []
-      }
-    }
-  },
-  {
-    "id": "nvidia",
+    "id": "darner",
     "name": "Darner (Old Nvidia-VIctory)",
     "gitUrl": "https://git.gtahub.st/TrustNo1/Darner.git",
     "dependencies": [
@@ -140,209 +104,6 @@
     "exe": "",
     "launchArgs": "",
     "notes": "Settings on its own page"
-  },
-  {
-    "id": "cgbj",
-    "name": "CGBJ - Victory Based",
-    "gitUrl": "https://github.com/DoubleGhosty/cool_fox.git",
-    "dependencies": [
-      {
-        "name": "Git",
-        "wingetId": "Git.Git",
-        "check": "command:git"
-      },
-      {
-        "name": "Visual Studio Build Tools (C++)",
-        "wingetId": "Microsoft.VisualStudio.2022.BuildTools",
-        "check": "vsbuildtools",
-        "wingetOverride": "--wait --passive --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
-      },
-      {
-        "name": "Rust (rustup)",
-        "wingetId": "Rustlang.Rustup",
-        "check": "command:rustup"
-      }
-    ],
-    "buildCommands": [
-      "rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal",
-      "cargo +stable-x86_64-pc-windows-msvc build --release --workspace"
-    ],
-    "exe": "target\\release\\victory.exe",
-    "launchArgs": "run \"{gameExe}\" --execute",
-    "notes": "Best with Nvidia",
-    "recommended": {
-      "both": {
-        "summary": "The settings from the runner's own Play-VIctory.cmd (pareto residency). The author's launcher uses Series S: use the Series S/X button. Same for AMD and Nvidia.",
-        "env": [
-          {
-            "name": "VICTORY_AMBIENT_AIR",
-            "value": "1.5",
-            "desc": "Strength of the light in the air."
-          },
-          {
-            "name": "VICTORY_TEXTURE_NO_WAIT",
-            "value": "1",
-            "desc": "Textures do not stall the frame."
-          },
-          {
-            "name": "VICTORY_RELAY",
-            "value": "2",
-            "desc": "Command relay."
-          },
-          {
-            "name": "VICTORY_WIDE_BACK",
-            "value": "1",
-            "desc": "Wider write-back path."
-          },
-          {
-            "name": "VICTORY_CARD_REHASH_RUNS",
-            "value": "1",
-            "desc": "GPU-side change tracking."
-          },
-          {
-            "name": "VICTORY_JOIN_COPIES",
-            "value": "1",
-            "desc": "Merges copy commands."
-          },
-          {
-            "name": "VICTORY_INDIRECT_WINDOW",
-            "value": "1",
-            "desc": "Batches indirect draws."
-          },
-          {
-            "name": "VICTORY_RELAY_COPY",
-            "value": "1",
-            "desc": "Command relay for copies."
-          },
-          {
-            "name": "VICTORY_CARD_STEPS",
-            "value": "2",
-            "desc": "GPU-side change tracking."
-          },
-          {
-            "name": "VICTORY_INDIRECT_BATCH",
-            "value": "2",
-            "desc": "Batches indirect draws."
-          },
-          {
-            "name": "VICTORY_MAP_THREADS",
-            "value": "1",
-            "desc": "Memory-mapping thread count."
-          },
-          {
-            "name": "VICTORY_CARD_AWAKE",
-            "value": "1",
-            "desc": "GPU-side change tracking."
-          },
-          {
-            "name": "VICTORY_SHOW_AFTER",
-            "value": "1",
-            "desc": "Presents frames after their work is submitted."
-          },
-          {
-            "name": "VICTORY_AMBIENT",
-            "value": "constant:0.8",
-            "desc": "Even constant light (0.8) instead of a per-frame estimate, which washed the frame out in bright doorways."
-          },
-          {
-            "name": "VICTORY_TEXTURE_GUARD",
-            "value": "0",
-            "desc": "Texture write guard off."
-          },
-          {
-            "name": "VICTORY_THIN",
-            "value": "0",
-            "desc": "Asynchronous submission off on NVIDIA (head skin was not drawn with it)."
-          },
-          {
-            "name": "VICTORY_JOIN_PARTS",
-            "value": "0",
-            "desc": "Off on NVIDIA (repeated frames of the opening video)."
-          },
-          {
-            "name": "VICTORY_PORT_GUARD",
-            "value": "1",
-            "desc": "Renderer port: write-guard lock sharing (saves 2-5 ms per frame)."
-          },
-          {
-            "name": "VICTORY_PORT_JOURNAL",
-            "value": "1",
-            "desc": "Renderer port: journal split (saves 2-5 ms per frame)."
-          },
-          {
-            "name": "VICTORY_PORT_CONSTANTS",
-            "value": "0",
-            "desc": "Renderer port 5 stays off (can raise a C++ exception)."
-          },
-          {
-            "name": "VICTORY_PORT_CBV",
-            "value": "0",
-            "desc": "Renderer port 1 stays off (can drop road surfaces on 8 GB NVIDIA cards)."
-          },
-          {
-            "name": "VICTORY_LIBRARY_STORE_LATER",
-            "value": "1",
-            "desc": "Saves the pipeline library later (no 200 ms hitches)."
-          },
-          {
-            "name": "VICTORY_PIPELINE_WAIT_MS",
-            "value": "0",
-            "desc": "No pipeline wait (removes 500 ms frame stalls)."
-          },
-          {
-            "name": "VICTORY_UPLOAD_AHEAD",
-            "value": "1",
-            "desc": "Uploads data ahead of time."
-          },
-          {
-            "name": "VICTORY_LEVELS_ON_DEMAND",
-            "value": "1",
-            "desc": "Texture levels on demand."
-          },
-          {
-            "name": "VICTORY_CARD_BUFFERS_MIN_KB",
-            "value": "64",
-            "desc": "Smallest buffer the change tracking watches (KB)."
-          },
-          {
-            "name": "VICTORY_LOG",
-            "value": "warn",
-            "desc": "Only warnings in the log (smaller, faster log)."
-          }
-        ]
-      }
-    }
-  },
-  {
-    "id": "xmem",
-    "name": "VIctory xmem (Linux, AMD)",
-    "platform": "linux",
-    "gitUrl": "https://github.com/lobomfz/VIctory-xmem.git",
-    "dependencies": [],
-    "buildCommands": [
-      "bash setup.sh"
-    ],
-    "exe": "target/x86_64-pc-windows-msvc/release/victory.exe",
-    "launch": "run.sh",
-    "launchArgs": "play",
-    "stopCommand": "systemctl --user stop 'um-*.scope'",
-    "notes": "Best with AMD. Linux only: a patched RADV maps the game's memory straight into the GPU, so nothing is copied back every frame. setup.sh builds Mesa, vkd3d-proton and VIctory (tools it needs: see its docs/BUILD.md); the first Play prepares every pipeline (several minutes).",
-    "recommended": {}
-  },
-  {
-    "id": "bazzite",
-    "name": "VIctory-linux (Brayan, Linux, NVIDIA)",
-    "platform": "linux",
-    "gitUrl": "https://github.com/BrayanOfficiel/VIctory-linux.git",
-    "dependencies": [],
-    "buildCommands": [
-      "set -o pipefail; ln -sfn \"$(distrobox enter victory -- \"$PWD/scripts/base.sh\" victory-neo | tail -n1)\" victory-neo.exe"
-    ],
-    "exe": "victory-neo.exe",
-    "launch": "run.sh",
-    "launchArgs": "\"{gameExe}\"",
-    "notes": "Best with NVIDIA. Linux only: BrayanOfficiel/VIctory-linux runs VIctory-Neo under Proton (Series S, AMD frame generation in F1). Needs a distrobox named 'victory' with clang, lld, Rust and cargo-xwin, and Windows 10/11's d3dcompiler_47.dll (10.0.x) in ~/.local/share/victory/ (an older 6.x one gives a black world). The first Play prepares about 1,500 shaders (a few minutes).",
-    "recommended": {}
   },
   {
     "id": "sandbar",
@@ -375,43 +136,21 @@
   },
   {
     "id": "victory-bogdy",
-    "name": "VIctory-bogdy",
-    "gitUrl": "https://github.com/ByBogdy/victory-bogdy.git",
-    "branch": "engine/v1",
-    "dependencies": [
-      {
-        "name": "Git",
-        "wingetId": "Git.Git",
-        "check": "command:git"
-      },
-      {
-        "name": "Visual Studio Build Tools (C++)",
-        "wingetId": "Microsoft.VisualStudio.2022.BuildTools",
-        "check": "vsbuildtools",
-        "wingetOverride": "--wait --passive --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
-      },
-      {
-        "name": "Rust (rustup)",
-        "wingetId": "Rustlang.Rustup",
-        "check": "command:cargo"
-      },
-      {
-        "name": "PowerShell 7",
-        "wingetId": "Microsoft.PowerShell",
-        "check": "command:pwsh"
-      }
-    ],
+    "name": "VIctory - Bogdy",
+    "gitUrl": "https://victorybogdy.xyz/git/victory-bogdy/victory-bogdy",
+    "branch": "main",
+    "dependencies": [],
     "buildCommands": [
       "pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/BUILD_AMD.ps1 -CpuTarget generic"
     ],
     "exe": "target\\release\\victory.exe",
     "launchArgs": "run \"{gameExe}\" --execute",
-    "notes": "Best with AMD (engine/v1)"
+    "notes": "One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition."
   },
   {
     "id": "vodka",
     "name": "Vodka",
-    "gitUrl": "https://github.com/skuza-oss/vodka",
+    "gitUrl": "https://git.gtahub.st/github/git.vodka.build--skuza--vodka",
     "dependencies": [
       {
         "name": "Git",
@@ -432,13 +171,11 @@
     ],
     "buildCommands": [
       "set \"RUSTFLAGS=-C target-cpu=x86-64-v3\"",
-      "cargo build --release --locked -p larp",
-      "if not exist \"target\\release\\shader-replace\" mkdir \"target\\release\\shader-replace\"",
-      "xcopy \"target\\shader-replace\" \"target\\release\\shader-replace\" /E /I /Y >NUL"
+      "cargo build --release --locked -p larp"
     ],
     "exe": "target\\release\\vodka.exe",
     "launchArgs": "run \"{gameExe}\" --execute",
-    "notes": "Download the source and press Build, then you can play the game. First-time downloaders need to download the required files through Runtime after building.",
+    "notes": "Vodka will no longer receive updates because the project has stopped. The last version is 0.9.2 and it will stay that way.",
     "recommended": {
       "both": {
         "summary": "Start environment for Vodka",
@@ -452,6 +189,69 @@
             "name": "LARP_MFG_UNLOCKER",
             "value": "{sourceDir}\\target\\release\\mfg\\MFGUnlocker.dll",
             "desc": "Built-in MFG-Unlocker for DLSS Frame Generation (RTX 20/30/40)."
+          },
+          {
+            "name": "LARP_DLSS_PATH",
+            "value": "{sourceDir}\\dlss",
+            "desc": "NVIDIA DLSS files from the Runtime download."
+          },
+          {
+            "name": "LARP_STREAMLINE_DIR",
+            "value": "{sourceDir}\\streamline",
+            "desc": "NVIDIA Streamline files from the Runtime download."
+          },
+          {
+            "name": "LARP_FSR_PATH",
+            "value": "{sourceDir}\\fsr",
+            "desc": "AMD FidelityFX files from the Runtime download."
+          },
+          {
+            "name": "LARP_XESS_PATH",
+            "value": "{sourceDir}\\xess",
+            "desc": "Intel XeSS files from the Runtime download."
+          }
+        ]
+      }
+    },
+    "isNew": true
+  },
+  {
+    "id": "vodka-rdna",
+    "name": "Vodka-RDNA",
+    "gitUrl": "https://git.gtahub.st/VGLALALA/vodka-rdna",
+    "dependencies": [
+      {
+        "name": "Git",
+        "wingetId": "Git.Git",
+        "check": "command:git"
+      },
+      {
+        "name": "Visual Studio Build Tools (C++)",
+        "wingetId": "Microsoft.VisualStudio.2022.BuildTools",
+        "check": "vsbuildtools",
+        "wingetOverride": "--wait --passive --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+      },
+      {
+        "name": "Rust (rustup)",
+        "wingetId": "Rustlang.Rustup",
+        "check": "command:rustup"
+      }
+    ],
+    "buildCommands": [
+      "set \"RUSTFLAGS=-C target-cpu=x86-64-v3\"",
+      "cargo build --release --locked -p larp"
+    ],
+    "exe": "target\\release\\vodka.exe",
+    "launchArgs": "run \"{gameExe}\" --execute",
+    "notes": "Vodka-RDNA: VODKA for AMD Radeon cards (RDNA 2/3). Download the source and press Build, then you can play the game. First-time downloaders need to download the required files through Runtime after building. Use FSR; the DLSS options need an NVIDIA card.",
+    "recommended": {
+      "both": {
+        "summary": "Start environment for Vodka-RDNA",
+        "env": [
+          {
+            "name": "LARP_NO_MODS",
+            "value": "0",
+            "desc": "Load the .dll and .asi mods (LARP_NO_MODS=1 turns them off)."
           },
           {
             "name": "LARP_DLSS_PATH",
@@ -477,5 +277,97 @@
       }
     },
     "isNew": true
+  },
+  {
+    "id": "vodka-continued",
+    "name": "Vodka Continued",
+    "gitUrl": "https://git.gtahub.st/ClemEsBot1/vodka-continued",
+    "exe": "vodka-continued.exe",
+    "launchArgs": "run \"{gameExe}\" --execute",
+    "notes": "Vodka Continued: the continuation of Vodka 1.0.2 from the last version of the original project. It installs the Windows zip from the releases page into %LOCALAPPDATA%\\vodka-continued.",
+    "recommended": {
+      "both": {
+        "summary": "Start environment for Vodka Continued",
+        "env": [
+          {
+            "name": "LARP_NO_MODS",
+            "value": "0",
+            "desc": "Load the .dll and .asi mods (LARP_NO_MODS=1 turns them off)."
+          },
+          {
+            "name": "LARP_MODS_DIR",
+            "value": "{sourceDir}\\mods",
+            "desc": "The Mods page folder, inside %LOCALAPPDATA%\\vodka-continued."
+          },
+          {
+            "name": "LARP_DATA_DIR",
+            "value": "{sourceDir}\\data",
+            "desc": "Save and settings data, inside %LOCALAPPDATA%\\vodka-continued."
+          },
+          {
+            "name": "LARP_CACHE_DIR",
+            "value": "{sourceDir}\\cache",
+            "desc": "Shader and driver caches, inside %LOCALAPPDATA%\\vodka-continued."
+          },
+          {
+            "name": "LARP_MFG_UNLOCKER",
+            "value": "{sourceDir}\\mfg\\MFGUnlocker.dll",
+            "desc": "Built-in MFG-Unlocker for DLSS Frame Generation (RTX 20/30/40)."
+          },
+          {
+            "name": "LARP_DLSS_PATH",
+            "value": "{sourceDir}\\dlss",
+            "desc": "NVIDIA DLSS files from the Runtime download."
+          },
+          {
+            "name": "LARP_STREAMLINE_DIR",
+            "value": "{sourceDir}\\streamline",
+            "desc": "NVIDIA Streamline files from the Runtime download."
+          },
+          {
+            "name": "LARP_FSR_PATH",
+            "value": "{sourceDir}\\fsr",
+            "desc": "AMD FidelityFX files from the Runtime download."
+          },
+          {
+            "name": "LARP_XESS_PATH",
+            "value": "{sourceDir}\\xess",
+            "desc": "Intel XeSS files from the Runtime download."
+          }
+        ]
+      }
+    },
+    "isNew": true
+  },
+  {
+    "id": "xmem",
+    "name": "VIctory xmem (Linux, AMD)",
+    "platform": "linux",
+    "gitUrl": "https://github.com/lobomfz/VIctory-xmem.git",
+    "dependencies": [],
+    "buildCommands": [
+      "bash setup.sh"
+    ],
+    "exe": "target/x86_64-pc-windows-msvc/release/victory.exe",
+    "launch": "run.sh",
+    "launchArgs": "play",
+    "stopCommand": "systemctl --user stop 'um-*.scope'",
+    "notes": "Best with AMD. Linux only: a patched RADV maps the game's memory straight into the GPU, so nothing is copied back every frame. setup.sh builds Mesa, vkd3d-proton and VIctory (tools it needs: see its docs/BUILD.md); the first Play prepares every pipeline (several minutes).",
+    "recommended": {}
+  },
+  {
+    "id": "bazzite",
+    "name": "VIctory-linux (Brayan, Linux, NVIDIA)",
+    "platform": "linux",
+    "gitUrl": "https://github.com/BrayanOfficiel/VIctory-linux.git",
+    "dependencies": [],
+    "buildCommands": [
+      "set -o pipefail; ln -sfn \"$(distrobox enter victory -- \"$PWD/scripts/base.sh\" victory-neo | tail -n1)\" victory-neo.exe"
+    ],
+    "exe": "victory-neo.exe",
+    "launch": "run.sh",
+    "launchArgs": "\"{gameExe}\"",
+    "notes": "Best with NVIDIA. Linux only: BrayanOfficiel/VIctory-linux runs VIctory-Neo under Proton (Series S, AMD frame generation in F1). Needs a distrobox named 'victory' with clang, lld, Rust and cargo-xwin, and Windows 10/11's d3dcompiler_47.dll (10.0.x) in ~/.local/share/victory/ (an older 6.x one gives a black world). The first Play prepares about 1,500 shaders (a few minutes).",
+    "recommended": {}
   }
 ]

@@ -53,12 +53,26 @@ internal static class DownloadCheck
         }
     }
 
-    /// <summary>Downloads a release file into memory and checks it, for files that are unpacked straight away.</summary>
+    /// <summary>Downloads <paramref name="url"/> into memory, checks its SHA-256 via <see cref="EnsureAsync"/>, and returns the rewound stream.</summary>
     public static async Task<MemoryStream> DownloadAsync(HttpClient http, string url, CancellationToken ct = default)
     {
-        var content = new MemoryStream(await http.GetByteArrayAsync(url, ct));
-        await EnsureAsync(http, url, content, ct);
-        return content;
+        var ms = new MemoryStream();
+        try
+        {
+            using var resp = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct);
+            resp.EnsureSuccessStatusCode();
+            await using var body = await resp.Content.ReadAsStreamAsync(ct);
+            await body.CopyToAsync(ms, ct);
+            ms.Position = 0;
+            await EnsureAsync(http, url, ms, ct);
+            ms.Position = 0;
+            return ms;
+        }
+        catch
+        {
+            ms.Dispose();
+            throw;
+        }
     }
 
     /// <summary>The release behind a ".../owner/repo/releases/download/tag/file" address on GitHub or a Gitea site.</summary>

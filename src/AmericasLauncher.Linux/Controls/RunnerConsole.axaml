@@ -1,0 +1,72 @@
+<UserControl x:Class="AmericasLauncher.Controls.RunnerConsole"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:AmericasLauncher.Controls"
+             Focusable="False">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ControlTheme x:Key="LogExportAction" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                <Setter Property="FontFamily" Value="{DynamicResource Font.Icon}"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Content" Value="&#xE8A5;"/>
+                <Setter Property="Margin" Value="6,0,0,0"/>
+                <Setter Property="Padding" Value="9,5"/>
+                <Setter Property="AutomationProperties.Name" Value="{Binding (ToolTip.Tip), RelativeSource={RelativeSource Self}, TargetNullValue=''}"/>
+            </ControlTheme>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <controls:AnsiLogBox x:Name="LogBox" FlowDirection="LeftToRight"
+                 Grid.Row="0"
+                 Background="Transparent"
+                 Foreground="{DynamicResource Text.BodyMuted}"
+                 BorderThickness="0"
+                 IsReadOnly="True"
+                 VerticalScrollBarVisibility="Auto"
+                 FontFamily="{StaticResource MonoFont}"
+                 FontSize="{StaticResource Type.Small}"
+                 Padding="16,12,12,8"/>
+        <!-- The prompt comes from the script and may contain a command or a path. -->
+        <TextBlock x:Name="Prompt" Grid.Row="1" Tag="ConsolePrompt" FlowDirection="LeftToRight"
+                   FontFamily="{StaticResource MonoFont}"
+                   FontSize="{StaticResource Type.Small}" FontWeight="Bold" Foreground="{DynamicResource Status.Attention}"
+                   TextWrapping="Wrap" Margin="16,2,12,4" IsVisible="False"/>
+        <Border Grid.Row="2" Height="1" Background="{DynamicResource Border.Divider}" Margin="16,0"/>
+        <Grid Grid.Row="3" Margin="16,6,8,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="&#xE76C;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" FontSize="12"
+                       Foreground="{DynamicResource Accent.Light}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBox x:Name="Input" FlowDirection="LeftToRight"
+                     Grid.Column="1"
+                     Background="Transparent"
+                     Foreground="{DynamicResource Text.Heading}"
+                     CaretBrush="{DynamicResource Accent.Light}"
+                     BorderThickness="0"
+                     FontFamily="{StaticResource MonoFont}"
+                     FontSize="{StaticResource Type.Small}"
+                     VerticalContentAlignment="Center"
+                     Padding="0,6"
+                     KeyDown="Input_KeyDown"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                <Button x:Name="SendButton" Content="Send"
+                        Theme="{StaticResource SecondaryButton}"
+                        FontSize="{StaticResource Type.Small}"
+                        Padding="14,6"
+                        Margin="8,0,0,0"
+                        Click="Send_Click"/>
+                <Button x:Name="ExportButton" Theme="{StaticResource LogExportAction}"
+                        ToolTip.Tip="Copy or save log" Click="Export_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

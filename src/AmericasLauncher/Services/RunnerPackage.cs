@@ -21,6 +21,43 @@ internal static class RunnerPackage
         }
     }
 
+    /// <summary>
+    /// The folder a link points to, following links in every part of the path. For the runner folder the player chose:
+    /// linking it to another drive is their setup, so the files go where it leads. Links found inside it are still refused.
+    /// </summary>
+    internal static string ResolveLinks(string path, int depth = 0)
+    {
+        if (depth > 16) throw new IOException("Too many linked folders at " + path);
+        var full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
+        var current = Path.GetPathRoot(full)!;
+        foreach (var part in full[current.Length..].Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries))
+        {
+            current = Path.Combine(current, part);
+            var dir = new DirectoryInfo(current);
+            // A link to a volume with no drive letter has no usable path; the install check refuses it as before.
+            if (dir.LinkTarget is not { } link || link.StartsWith(@"\\?\Volume", StringComparison.OrdinalIgnoreCase)) continue;
+            var target = dir.ResolveLinkTarget(returnFinalTarget: true)
+                ?? throw new IOException("Cannot follow the linked folder: " + current);
+            current = ResolveLinks(target.FullName, depth + 1);
+        }
+        return current;
+    }
+
+    /// <summary>
+    /// The launcher's own folder. A player can move it to another drive and leave a junction or symlink in its place
+    /// (mklink /J). That is their setup, so the launcher works in the folder the link leads to, and the checks that
+    /// refuse links (updating a source, installing, removing a build) see the real folder. Links inside it stay refused.
+    /// </summary>
+    internal static string RealFolder(string path)
+    {
+        try { return ResolveLinks(path); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        {
+            // A link that cannot be followed is refused later by the same checks as before.
+            return path;
+        }
+    }
+
     // Use the same spelling for wrapper detection, player-file protection and extraction.
     private static string EntryName(ZipArchiveEntry entry)
     {
@@ -83,7 +120,7 @@ internal static class RunnerPackage
         Action<string>? prepare = null)
     {
         if (!Path.IsPathFullyQualified(target)) throw new IOException("Choose a dedicated runner folder.");
-        target = Path.TrimEndingDirectorySeparator(Path.GetFullPath(target));
+        target = ResolveLinks(Path.TrimEndingDirectorySeparator(Path.GetFullPath(target)));
         var parent = Directory.GetParent(target) ?? throw new IOException("Choose a dedicated runner folder.");
         RequireRealFolder(target);
         var work = Path.Combine(parent.FullName, ".launcher-" + Guid.NewGuid().ToString("N"));

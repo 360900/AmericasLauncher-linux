@@ -40,8 +40,11 @@
     <Compile Include="..\AmericasLauncher\Models\**\*.cs" LinkBase="Shared\Models" />
     <Compile Include="..\AmericasLauncher\Services\**\*.cs" LinkBase="Shared\Services"
              Exclude="..\AmericasLauncher\Services\Localizer.Screen.cs;..\AmericasLauncher\Services\PersianMessageBox.cs;..\AmericasLauncher\Services\LarpCityDisplay.cs;..\AmericasLauncher\Services\ThemedMessageBox.cs;..\AmericasLauncher\Services\TooltipTemplateSelector.cs" />
-    <Compile Include="..\AmericasLauncher\Controls\LarpCitySettingsTabs.cs;..\AmericasLauncher\Controls\ActionLabelConverter.cs;..\AmericasLauncher\Controls\LaunchContentConverter.cs;..\AmericasLauncher\Controls\RunnerTemplateSelector.cs;..\AmericasLauncher\Controls\PortwatchBrowser.xaml.cs" LinkBase="Shared\Controls" />
-    <Compile Include="..\AmericasLauncher\MainWindow*.cs;..\AmericasLauncher\KeybindsWindow.xaml.cs" LinkBase="Shared" />
+    <Compile Include="..\AmericasLauncher\Controls\LarpCitySettingsTabs.cs;..\AmericasLauncher\Controls\ActionLabelConverter.cs;..\AmericasLauncher\Controls\LaunchContentConverter.cs;..\AmericasLauncher\Controls\RunnerTemplateSelector.cs;..\AmericasLauncher\Controls\PortwatchBrowser.xaml.cs;..\AmericasLauncher\Controls\LaunchGameCard.xaml.cs;..\AmericasLauncher\Controls\RunnerConsole.xaml.cs;..\AmericasLauncher\Controls\RunnerUpdates.xaml.cs;..\AmericasLauncher\Controls\PathChip.cs" LinkBase="Shared\Controls" />
+    <Compile Include="..\AmericasLauncher\MainWindow*.cs;..\AmericasLauncher\KeybindsWindow.xaml.cs;..\AmericasLauncher\WelcomeSetupWindow.xaml.cs;..\AmericasLauncher\LmbPanel.xaml.cs" LinkBase="Shared" />
+    <None Include="..\AmericasLauncher\assets\lmb\get-runtimes.ps1" Link="assets\lmb\get-runtimes.ps1">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <Content Include="..\AmericasLauncher\Data\runners.json" Link="Data\runners.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -56,5 +59,25 @@
     <AvaloniaResource Include="..\AmericasLauncher\assets\americas-logo.ico" Link="assets\americas-logo.ico" />
     <AvaloniaResource Include="assets\fonts\*.ttf" />
   </ItemGroup>
+
+  <Target Name="WriteBuildCommit" BeforeTargets="BeforeCompile;CoreCompile">
+    <Exec Command="git rev-parse --short HEAD" WorkingDirectory="$(MSBuildProjectDirectory)" EchoOff="true"
+          ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="low" StandardErrorImportance="low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_BuildCommitRaw" />
+      <Output TaskParameter="ExitCode" PropertyName="_BuildCommitExit" />
+    </Exec>
+    <PropertyGroup Condition="'$(_BuildCommitExit)' == '0' and $([System.Text.RegularExpressions.Regex]::IsMatch('$(_BuildCommitRaw)', '^[0-9a-f]{4,40}$'))">
+      <_BuildCommit>$(_BuildCommitRaw)</_BuildCommit>
+    </PropertyGroup>
+    <PropertyGroup>
+      <_BuildCommit Condition="'$(_BuildCommit)' == ''">unknown</_BuildCommit>
+      <_BuildCommitFile>$(IntermediateOutputPath)BuildCommit.g.cs</_BuildCommitFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_BuildCommitFile)" Overwrite="true" WriteOnlyWhenDifferent="true"
+      Lines="namespace AmericasLauncher%3B;%0Ainternal static class BuildInfo%0A{%0A    public const string Commit = &quot;$(_BuildCommit)&quot;%3B%0A}" />
+    <ItemGroup>
+      <Compile Include="$(_BuildCommitFile)" />
+    </ItemGroup>
+  </Target>
 
 </Project>

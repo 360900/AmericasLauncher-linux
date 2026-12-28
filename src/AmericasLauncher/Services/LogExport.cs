@@ -22,6 +22,16 @@ internal static partial class LogExport
     [GeneratedRegex(@"((?:https?|ssh|ftp)://[^\s?#""<>]+)[?#][^\s""<>]*", RegexOptions.IgnoreCase | RegexOptions.NonBacktracking)]
     private static partial Regex UrlQuery();
 
+    internal static string WithHeader(string log, string version, string runnerName)
+    {
+        if (string.IsNullOrWhiteSpace(log)) return "";
+        return string.Join(Environment.NewLine,
+            $"Americas Launcher v{version}",
+            $"Runner: {runnerName.ReplaceLineEndings(" ")}",
+            "----------------------------------------",
+            "", log);
+    }
+
     internal static string Preview(string log, string gameFolder, string launcherFolder, string userFolder)
     {
         var paths = new[] { (gameFolder, "<game>"), (launcherFolder, "<launcher>"), (userFolder, "<user>") };

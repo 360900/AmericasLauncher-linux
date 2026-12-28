@@ -46,23 +46,23 @@ public partial class MainWindow
     /// Install old: shows the three bundled versions, then every other release of the Darner releases page.
     /// Clicking one downloads its darner.exe into a folder the user picks.
     /// </summary>
-    private async Task ShowNvidiaOldReleasesAsync()
+    private async Task ShowDarnerOldReleasesAsync()
     {
-        if (_nvidiaBusy || _nvidiaRunning) return;
+        if (_darnerBusy || _darnerRunning) return;
 
-        _nvidiaBusy = true;
-        UpdateNvidiaState();
-        NvidiaStatusText.Text = "Loading releases...";
+        _darnerBusy = true;
+        UpdateDarnerState();
+        DarnerStatusText.Text = "Loading releases...";
         List<(string Tag, string Url)> releases;
         string? warning;
         try
         {
-            (releases, warning) = await GetNvidiaLinksAsync();
+            (releases, warning) = await GetDarnerLinksAsync();
         }
         finally
         {
-            _nvidiaBusy = false;
-            UpdateNvidiaState();
+            _darnerBusy = false;
+            UpdateDarnerState();
         }
         if (warning != null)
             LocBox.Show("Could not load the other releases from the release page: " + warning, "Install old", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -73,7 +73,7 @@ public partial class MainWindow
         var list = new StackPanel();
         foreach (var (tag, url) in releases)
         {
-            var installed = string.Equals(tag, _config.NvidiaTag, StringComparison.OrdinalIgnoreCase);
+            var installed = string.Equals(tag, _config.DarnerTag, StringComparison.OrdinalIgnoreCase);
             var label = tag.Contains("test", StringComparison.OrdinalIgnoreCase) ? tag + "  (experimental)" : tag;
             var button = new Button
             {
@@ -87,7 +87,7 @@ public partial class MainWindow
             button.Click += async (_, _) =>
             {
                 win.Close();
-                await NvidiaInstallAsync(tag, url);
+                await DarnerInstallAsync(tag, url);
             };
             list.Children.Add(button);
         }

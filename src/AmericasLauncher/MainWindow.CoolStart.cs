@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: GPL-2.0-only
-using System.IO;
 #if !AVALONIA
 using System.Windows;
 using System.Windows.Controls;
@@ -10,60 +9,57 @@ namespace AmericasLauncher;
 
 public partial class MainWindow
 {
+    private async void CoolStart_Click(object sender, RoutedEventArgs e)
+    {
+        if (!CanResetStorage()) return;
+        try
+        {
+            var targets = _storage.PlanReset();
+            if (targets.Count == 0)
+            {
+                LocBox.Show("No default builds or caches to remove. Custom folders are kept.", "Cool Start",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            if (!ConfirmCoolStart(targets.Select(t => t.Folder)) || !CanResetStorage()) return;
+            _storageDeleting = true;
+            IsEnabled = false;
+            try
+            {
+                foreach (var target in targets)
+                {
+                    if (!await _storage.ResetAsync(target)) continue;
+                    _configService.Save(_config);
+                }
+            }
+            finally
+            {
+                _storageDeleting = false;
+                IsEnabled = true;
+                RefreshLocationBars();
+                RefreshCnfPaths();
+                UpdateCnfState();
+                UpdateFoxHoundState();
+                LoadLaunchOptionsEditor();
+                _ = RefreshStorageAsync();
+                _ = CheckAllRunnersHealthAsync();
+                _ = RefreshVersionAsync();
+            }
+            LocBox.Show("Cool Start finished. Your save exports, data, mods and custom folders were kept.",
+                "Cool Start", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            LocBox.Show("Cool Start failed: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
     private bool CanResetStorage()
     {
         if (IsEnabled && !LauncherBusy) return true;
         LocBox.Show("Wait for the current operation or game to finish before resetting storage.",
             "Cool Start", MessageBoxButton.OK, MessageBoxImage.Information);
         return false;
-    }
-
-    // The local save library lives under Paths.Root. Never remove that root or a folder the
-    // user supplied for a cache, game or runner. Only consider known builds and default caches.
-    private Dictionary<string, Action> CoolStartTargets()
-    {
-        var targets = new Dictionary<string, Action>(StringComparer.OrdinalIgnoreCase);
-        void Add(string path, Action forget)
-        {
-            if (CanResetDirectory(path)) targets[path] = forget;
-        }
-
-        if (string.IsNullOrWhiteSpace(RunnerService.CustomRunnersRoot))
-        {
-            foreach (var profile in _profiles.Where(p => !p.IsPageRunner))
-            {
-                if (string.IsNullOrWhiteSpace(profile.Id) || profile.Id is "." or ".."
-                    || profile.Id.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) continue;
-                Add(RunnerService.SourceDir(profile), () => _config.InstalledVersions.Remove(profile.Id));
-            }
-        }
-        if (string.IsNullOrWhiteSpace(FoxHoundFolderOverride) && FoxHoundInstalled)
-            Add(FoxHoundRoot, () => _config.FoxHoundTag = "");
-        if (string.IsNullOrWhiteSpace(CnfFolderOverride) && CnfFilesPresentIn(CnfDefaultFolder))
-            Add(CnfDefaultFolder, () => _config.CnfTag = "");
-        if (string.IsNullOrWhiteSpace(CnfCommunityFolderOverride) && CnfFilesPresentIn(CnfCommunityDefaultFolder))
-            Add(CnfCommunityDefaultFolder, () => _config.CnfCommunityTag = "");
-        if (string.IsNullOrWhiteSpace(CnfAmdFolderOverride) && CnfFilesPresentIn(CnfAmdDefaultFolder))
-            Add(CnfAmdDefaultFolder, () => _config.CnfAmdTag = "");
-        if (!Paths.IsPortable && CnfFilesPresentIn(CnfGimzzyFolder)) Add(CnfGimzzyFolder, () => _config.CnfGimzzyTag = "");
-
-        var defaults = Paths.IsPortable ? new[] { "victory" } : new[] { "darner", "victory", "xcl", "revictory" };
-        foreach (var name in defaults)
-            Add(Path.Combine(Paths.DataHome, name, "cache"), () => { });
-        if (string.IsNullOrWhiteSpace(RunnerService.VodkaRoot)) Add(VodkaCacheDir(), () => { });
-        return targets;
-    }
-
-    private bool CanResetDirectory(string path)
-    {
-        if (!Directory.Exists(path) || !AtOrUnder(path, Paths.DataHome) || ProtectedStoragePath(path)) return false;
-        foreach (var other in new[] { _config.GameFolder, _config.GameExe, _config.NvidiaFolder, _config.ReVIctoryFolder,
-                     RunnerService.CustomCacheRoot, RunnerService.CustomRunnersRoot, RunnerService.VodkaRoot, FoxHoundFolderOverride,
-                     CnfFolderOverride, CnfCommunityFolderOverride, CnfAmdFolderOverride }.Concat(LinkedFolders()))
-        {
-            if (AtOrUnder(path, other) || AtOrUnder(other, path)) return false;
-        }
-        return Paths.IsPortable || !AtOrUnder(path, AppContext.BaseDirectory);
     }
 
     private bool ConfirmCoolStart(IEnumerable<string> targets)

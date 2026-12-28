@@ -47,7 +47,10 @@ public static class RuntimeCheck
     public static async Task<RuntimeResult> VerifyAsync(RuntimeSet set, string root)
     {
         var results = new List<ComponentResult>();
-        foreach (var group in set.Files.GroupBy(f => f.Component))
+        // A mixed-generation NVIDIA system may need both DLSS 5 Neural Rendering builds.
+        foreach (var group in set.Files
+                     .Where(f => f.Component != DlssNeuralRendering.Key || DlssNeuralRendering.Applies(f.Path))
+                     .GroupBy(f => f.Component))
         {
             int ok = 0;
             foreach (var file in group)

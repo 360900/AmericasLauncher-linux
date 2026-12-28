@@ -27,15 +27,14 @@ public partial class MainWindow
 #endif
     private static readonly TimeSpan PlayTick = TimeSpan.FromMinutes(1);
 
-    /// <summary>The key a CNF version's play time is saved under.</summary>
-    private static string PlayKey(CnfRunner runner) => "cnf:" + runner.ToString().ToLowerInvariant();
+    private void PlayTimeStart(BuiltInRunner runner) => PlayTimeStart(runner.Id, runner.Title);
 
     /// <summary>Starts counting for a runner. <paramref name="name"/> is shown on Home.</summary>
     private void PlayTimeStart(string key, string name)
     {
-#if !AVALONIA   // Linux holds its idle inhibit where the game is started (LaunchService)
         // Windows does not always count gamepad input as activity. This request belongs to the
         // dispatcher thread and lasts only while it is tracking a game. Leave the power plan alone.
+#if !AVALONIA   // Linux holds its idle inhibit where the game is started (LaunchService)
         if (_playRuns.Count == 0)
             _beforePlay = PInvoke.SetThreadExecutionState(EXECUTION_STATE.ES_CONTINUOUS |
                 EXECUTION_STATE.ES_DISPLAY_REQUIRED | EXECUTION_STATE.ES_SYSTEM_REQUIRED);
@@ -44,6 +43,7 @@ public partial class MainWindow
         _playRuns.TryAdd(key, new PlayRun(name, now));
         PlayTimeCount(key, now);
         UpdatePlayTimeViews();
+        SessionStarted(key);
         if (_playTimer == null)
         {
             _playTimer = new DispatcherTimer { Interval = PlayTick };
@@ -59,8 +59,11 @@ public partial class MainWindow
         var now = Stopwatch.GetTimestamp();
         PlayTimeCount(key, now);
         _playRuns.Remove(key);
+        _gameEnded[key] = Stopwatch.GetTimestamp();
+        EndSharedPlay(key);
         if (_playRuns.Count == 0) StopPlayTracking();
         SavePlayTime();
+        SessionEnded(key);
         SaveBackupAfterGame();   // the game's last save is backed up a few seconds later (MainWindow.SaveBackup.cs)
         var total = _config.PlayTime.TryGetValue(key, out var entry) ? entry.Seconds : 0;
         return $"Played {FormatPlayTime(run.Seconds)} this time, {FormatPlayTime(total)} in all.";
@@ -118,12 +121,12 @@ public partial class MainWindow
         return text;
     }
 
-    /// <summary>The play time line on the Launch page (selected runner) and the Play time card on Home.</summary>
+    /// <summary>Play time for the visible runner and the summary on Home.</summary>
     private void UpdatePlayTimeViews()
     {
         if (PlayTimeText != null)
         {
-            var key = Selected?.Id;
+            var key = _selection.Current?.RunnerId;
             PlayTimeText.Text = key != null && _config.PlayTime.TryGetValue(key, out var e) && e is { Seconds: > 0 }
                 ? Localizer.T($"Played: {FormatPlayTime(e.Seconds)}")
                 : "";

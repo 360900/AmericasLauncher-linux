@@ -67,13 +67,10 @@ public partial class MainWindow
         ReviewBeforeBuild_Changed(sender, e);
     }
 
-    private void ShowPreLaunchTips_Changed_CheckedChanged(object? sender, RoutedEventArgs e)
-    {
-        if (sender is not Avalonia.Controls.Primitives.ToggleButton b) return;
-        ShowPreLaunchTips_Changed(sender, e);
-    }
-
     private RotateTransform LaunchGroupChevron => (RotateTransform)LaunchGroupChevronOwner.RenderTransform!;
     private TranslateTransform CnfConsoleThumbOffset => (TranslateTransform)CnfConsoleThumb.RenderTransform!;
     private TranslateTransform MiniXsConsoleThumbOffset => (TranslateTransform)MiniXsConsoleThumbOffsetOwner.RenderTransform!;
+    private TranslateTransform VodkaConsoleThumbOffset => (TranslateTransform)VodkaConsoleThumbOwner.RenderTransform!;
+    private TranslateTransform VodkaConsole3ThumbOffset => (TranslateTransform)VodkaConsole3ThumbOwner.RenderTransform!;
+    private TranslateTransform BogdyGpuThumbOffset => (TranslateTransform)BogdyGpuThumbOwner.RenderTransform!;
 }

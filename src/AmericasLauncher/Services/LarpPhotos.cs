@@ -3,7 +3,9 @@ using System.IO;
 #if !AVALONIA
 using System.Windows.Media.Imaging;
 #else
+#if !AVALONIA
 using BitmapSource = Avalonia.Media.Imaging.Bitmap;
+#endif
 #endif
 
 namespace AmericasLauncher.Services;

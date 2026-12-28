@@ -32,7 +32,7 @@ public static partial class LaunchOptionsService
 
     /// <summary>
     /// Why a value cannot be passed to a process, or null when it is fine. Line breaks are allowed (a
-    /// {file:...} list can span lines, e.g. the nvidia runner's ray-tracing skip list); a null character or a
+    /// {file:...} list can span lines, e.g. the Darner runner's ray-tracing skip list); a null character or a
     /// value over Windows' limit would make starting the process fail.
     /// </summary>
     public static string? CheckValue(string? value)

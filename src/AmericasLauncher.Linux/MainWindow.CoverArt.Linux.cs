@@ -12,33 +12,30 @@ public partial class MainWindow
 {
     private const double ArtFeather = 0.26;   // the share of the picture that fades in from the banner's solid colour
     private bool _keyArtApplied;
+    private Bitmap? _keyArtCover;   // the same key art, reused by the LMB panel
 
     private void ApplyKeyArt(Bitmap cover)
     {
         if (_keyArtApplied) return;
         _keyArtApplied = true;
+        _keyArtCover = cover;
 
-        foreach (var view in new Control[] { LaunchView, CnfView, NvidiaView })
+        foreach (var view in new Control[] { RunnerView, DarnerView })
             view.Resources["Surface.BannerContent"] = Brushes.Transparent;
         AddKeyArt(LaunchBanner, LaunchBannerText, cover);
         AddKeyArt(CnfBanner, CnfBannerText, cover);
-        AddKeyArt(NvidiaBanner, NvidiaBannerText, cover);
-        LaunchRail.Background = Solid(0x14, 0x12, 0x1A);
-        CnfRail.Background = Solid(0x14, 0x12, 0x1A);
+        AddKeyArt(DarnerBanner, DarnerBannerText, cover);
+        RunnerRail.SetResourceReference(Border.BackgroundProperty, "Surface.CoverRail");
 
-        AddPortrait(CnfCardVodkaIcon, CnfCardVodkaTint, "vodka");
-        AddPortrait(CnfCardCommunityIcon, CnfCardCommunityTint, "cnf-community");
-        AddPortrait(CnfCardAmdIcon, CnfCardAmdTint, "cnf-amd");
-        AddPortrait(CnfCardGimzzyIcon, CnfCardGimzzyTint, "cnf-gimzzy");
-        AddPortrait(CnfCardOriginalIcon, CnfCardOriginalTint, "cnf-original");
-        UpdateCnfCards();   // the states were set before the portraits were there
+        foreach (var card in _launchGameCards.Values) card.ApplyCoverArt();
+        RefreshRunnerCards(); // Apply the installed state to the newly visible portraits.
     }
 
     private static SolidColorBrush Solid(byte r, byte g, byte b) => new(Color.FromRgb(r, g, b));
 
     /// <summary>The whole picture at the banner's right, at the banner's height, fading into a solid ground that carries
     /// the text. A banner too narrow for both shows the picture only as a faint background.</summary>
-    private static void AddKeyArt(Border banner, Control text, Bitmap cover)
+    internal static void AddKeyArt(Border banner, Control text, Bitmap cover)
     {
         var art = new Border
         {
@@ -139,8 +136,9 @@ public static class CoverPortraits
 
     private static readonly Dictionary<string, int> Known = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["custom"] = 0, ["custom2"] = 1, ["custom3"] = 9, ["nvidia"] = 2, ["sandbar"] = 3, ["victory-bogdy"] = 7,
-        ["vodka"] = 5, ["foxhound"] = 4, ["revictory"] = 8,
+        ["custom"] = 0, ["custom2"] = 1, ["custom3"] = 9, ["nvidia"] = 2, ["darner"] = 2, ["sandbar"] = 3, ["victory-bogdy"] = 7,
+        ["vodka"] = 5, ["vodka-rdna"] = 5, ["vodka-continued"] = 5, ["foxhound"] = 4, ["revictory"] = 8,
+        ["coroq"] = 8, ["pengvin"] = 1, ["tequila"] = 3, ["lmb"] = 6, ["xmem"] = 9, ["bazzite"] = 0,
         ["cnf-community"] = 6, ["cnf-amd"] = 9, ["cnf-gimzzy"] = 10, ["cnf-original"] = 0,
     };
 
@@ -148,7 +146,9 @@ public static class CoverPortraits
 
     public static bool HasArt => MainWindow.LoadCoverArt() != null;
     public static bool Plain => !HasArt;
-    public static IValueConverter Converter { get; } = new RunnerPortraitConverter();
+    public static Visibility PlainVisibility => Plain ? Visibility.Visible : Visibility.Collapsed;
+    public static Visibility ArtVisibility => HasArt ? Visibility.Visible : Visibility.Collapsed;
+    public static IMultiValueConverter Converter { get; } = new RunnerPortraitConverter();
 
     public static ImageBrush? Brush(string key)
     {
@@ -162,12 +162,26 @@ public static class CoverPortraits
         };
     }
 
-    private sealed class RunnerPortraitConverter : IValueConverter
+    /// <summary>The build's own picture from PortWatch, or else its cut of the cover.</summary>
+    internal static IBrush? Brush(RunnerCard card, string key)
     {
-        public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-            value is RunnerProfile runner ? Brush(runner.Id) : null;
+        if (card.Logo is not Bitmap logo) return Brush(key);
+        var tile = new RectangleGeometry(new Rect(0, 0, 44, 44));
+        var drawing = new DrawingGroup();
+        // Dark in both themes, so a see-through white logo stays visible.
+        drawing.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(Color.FromRgb(0x2A, 0x2A, 0x30)), Geometry = tile });
+        drawing.Children.Add(new GeometryDrawing { Brush = new ImageBrush(logo) { Stretch = Stretch.UniformToFill }, Geometry = tile });
+        return new DrawingBrush(drawing);
+    }
 
-        public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-            Avalonia.Data.BindingOperations.DoNothing;
+    // Bound to the card itself, and to its Logo so the square is drawn again when the picture arrives.
+    private sealed class RunnerPortraitConverter : IMultiValueConverter
+    {
+        public object? Convert(IList<object?> values, Type targetType, object? parameter, CultureInfo culture) => values[0] switch
+        {
+            RunnerCard card => Brush(card, card.RunnerId),
+            RunnerProfile runner => Brush(runner.Id),
+            _ => null,
+        };
     }
 }

@@ -8,16 +8,20 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using System.Windows.Input;
 #endif
 using AmericasLauncher.Models;
 using AmericasLauncher.Services;
+#if !AVALONIA
+using System.Windows.Input;
+#endif
 
 namespace AmericasLauncher;
 
 /// <summary>The MiniXS page under Launch: Play (Series S or X), the game exe, Install, Check for updates and Runtime.</summary>
 public partial class MainWindow
 {
+    private void MiniXsLog(string message) => _runnerLogs.Get(RunnerIds.MiniXs).Write(message);
+
     private bool _mxRunning;
 
     /// <summary>The result of the last Check for updates; it stays on the status line until the next install or check.</summary>
@@ -44,31 +48,34 @@ public partial class MainWindow
         else MiniXsStatusText.Text = $"Installed: {state.Tag ?? "unknown"} ({(state.Channel == "stable" ? "Stable" : "Selected version")})";
         if (_mxCheckNote != null) MiniXsStatusText.Text = _mxCheckNote;
 
-        if (Selected is { } shown && IsMiniXs(shown)) UpdatePageRunnerUi();
+        if (SelectedProfile is { } shown && IsMiniXs(shown)) UpdatePageRunnerUi();
     }
 
     /// <summary>The Launch panel's buttons for MiniXS: Play (or Install), Check, Runtime with its yellow dot, and its status.</summary>
     private void MiniXsApplyLaunchUi(bool installed, bool idle)
     {
         bool playable = installed && _mxReady && File.Exists(MiniXsGameExe);
-        LaunchButton.Content = installed ? "▶  Play" : "Install";
         LaunchButton.IsEnabled = installed ? idle && playable : idle;
-        PageRunnerReleasesButton.Visibility = Visibility.Collapsed;   // MiniXS releases are in Install ▾
         // MiniXS's own rows (Runtime, Install, Check for updates) sit under Play; the shared dock and Runtime button stay hidden.
         LaunchActionDock.Visibility = Visibility.Collapsed;
         RuntimeButton.Visibility = Visibility.Collapsed;
         MiniXsCardRows.Visibility = Visibility.Visible;
-        MiniXsNotesCard.Visibility = Visibility.Visible;
+        MiniXsNotesCard.Visibility = FirstLaunchNoticeShown(RunnerIds.MiniXs) ? Visibility.Visible : Visibility.Collapsed;
         MiniXsLaunchRuntimeDot.Visibility = _mxReady ? Visibility.Collapsed : Visibility.Visible;
         MiniXsInstallButton.IsEnabled = idle;
         MiniXsCheckButton.IsEnabled = installed && idle;
         MiniXsConsoleSwitch.Visibility = Visibility.Visible;
         ApplyMiniXsConsoleThumb(MiniXsService.LoadState().SeriesS);
+    }
+
+    private void BindMiniXsStatus()
+    {
 #if AVALONIA
         _miniXsLegend?.Dispose();
         _miniXsLegend = RunnerColorLegendText.Bind(TextBlock.TextProperty, MiniXsStatusText.GetObservable(TextBlock.TextProperty));
 #else
-        RunnerColorLegendText.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding(nameof(TextBlock.Text)) { Source = MiniXsStatusText });
+        RunnerColorLegendText.SetBinding(TextBlock.TextProperty,
+            new System.Windows.Data.Binding(nameof(TextBlock.Text)) { Source = MiniXsStatusText });
 #endif
     }
 
@@ -77,6 +84,8 @@ public partial class MainWindow
     /// <summary>Slides the Series S / Series X thumb to the console the switch shows (same travel as Larpcity's switch).</summary>
     private void ApplyMiniXsConsoleThumb(bool seriesS)
     {
+        MiniXsSeriesSButton.SetResourceReference(Control.ForegroundProperty, seriesS ? "Text.OnAccent" : "Text.Secondary");
+        MiniXsSeriesXButton.SetResourceReference(Control.ForegroundProperty, seriesS ? "Text.Secondary" : "Text.OnAccent");
         double target = seriesS ? 0 : 101;
         if (Math.Abs(MiniXsConsoleThumbOffset.X - target) < 0.5) return;
 #if AVALONIA
@@ -100,42 +109,44 @@ public partial class MainWindow
     /// <summary>The runtime files of MiniXS, checked by SHA-256 against Vodka's runtime list (the same files Vodka's script downloads).</summary>
     private static async Task<RuntimeCheck.RuntimeResult?> MiniXsRuntimeStatusAsync()
     {
-        if (!RuntimeCheck.Manifest().TryGetValue("vodka", out var vodka)) return null;
+        if (!RuntimeCheck.Manifest().TryGetValue(RunnerIds.Vodka, out var vodka)) return null;
         var keys = MiniXsService.Runtimes.Select(r => r.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var set = new RuntimeCheck.RuntimeSet("minixs", vodka.Files.Where(f => keys.Contains(f.Component)).ToList());
+        var set = new RuntimeCheck.RuntimeSet(RunnerIds.MiniXs, vodka.Files.Where(f => keys.Contains(f.Component)).ToList());
         return await RuntimeCheck.VerifyAsync(set, MiniXsService.Dir);
     }
 
     private async void MiniXsPlay_Click(object sender, RoutedEventArgs e)
     {
-        if (!MiniXsService.IsInstalled || !_mxReady || !File.Exists(MiniXsGameExe)) return;
+        if (_mxRunning || _mxBusy || !MiniXsService.IsInstalled || !_mxReady || !File.Exists(MiniXsGameExe) || BlockedByRunningGame()) return;
         var state = MiniXsService.LoadState();
+        if (!BeginSharedPlay(BuiltInRunners.MiniXs)) return;
         _mxRunning = true;
-        await RefreshMiniXsPageAsync();
-        Log($"MiniXS: play {MiniXsGameExe} ({(state.SeriesS ? "Series S" : "Series X")})");
         try
         {
+            await RefreshMiniXsPageAsync();
+            MiniXsLog($"Launching {MiniXsGameExe} ({(state.SeriesS ? "Series S" : "Series X")})");
             // MiniXS keeps its logs, saves and cache in its own folder, not in %LocalAppData%\victory.
             var env = new Dictionary<string, string?>
             {
-                // Proton.WinPath: on Linux a Windows program sees these under Z:.
-                ["VICTORY_HOME"] = Proton.WinPath(MiniXsService.Dir),
-                ["VICTORY_DATA_DIR"] = Proton.WinPath(Path.Combine(MiniXsService.Dir, "data")),
-                ["VICTORY_CACHE_DIR"] = Proton.WinPath(Path.Combine(MiniXsService.Dir, "cache")),
+                ["VICTORY_HOME"] = MiniXsService.Dir,
+                ["VICTORY_DATA_DIR"] = Path.Combine(MiniXsService.Dir, "data"),
+                ["VICTORY_CACHE_DIR"] = Path.Combine(MiniXsService.Dir, "cache"),
             };
             HideRunProblem();
             var diagnosis = new RunDiagnosis(MiniXsGameExe);
-            var code = await ProcessRunner.RunAsync(MiniXsService.Exe, MiniXsService.PlayArguments(Proton.WinPath(MiniXsGameExe), state.SeriesS), MiniXsService.Dir,
-                line => { Log(line); diagnosis.Watch(line); }, CancellationToken.None, environment: env);
-            ShowRunProblem(diagnosis.Finish(code), Log);
+            var code = await ProcessRunner.RunAsync(MiniXsService.Exe, MiniXsService.PlayArguments(MiniXsGameExe, state.SeriesS), MiniXsService.Dir,
+                line => { MiniXsLog(line); diagnosis.Watch(line); }, CancellationToken.None, environment: env);
+            ShowRunProblem(diagnosis.Finish(code), MiniXsLog);
         }
         catch (Exception ex)
         {
-            Log("ERROR: MiniXS: " + ex.Message);
+            MiniXsLog("ERROR: " + ex.Message);
         }
         finally
         {
+            EndSharedPlay(RunnerIds.MiniXs);
             _mxRunning = false;
+            SaveBackupAfterGame();
             await RefreshMiniXsPageAsync();
         }
     }
@@ -166,12 +177,12 @@ public partial class MainWindow
         MiniXsInstallMenu.IsOpen = false;
         List<MiniXsService.Release> releases;
         try { releases = await MiniXsService.GetReleasesAsync(); }
-        catch (Exception ex) { Log("ERROR: MiniXS releases: " + ex.Message); return; }
+        catch (Exception ex) { MiniXsLog("ERROR: Could not load releases: " + ex.Message); return; }
         var tag = PickMiniXsRelease(releases);
         if (tag != null) await MiniXsInstallAsync(stable: false, pickedTag: tag);
     }
 
-    private async Task MiniXsInstallAsync(bool stable, string? pickedTag)
+    private async Task<bool> MiniXsInstallAsync(bool stable, string? pickedTag)
     {
         _mxBusy = true;
         _mxCheckNote = null;
@@ -197,12 +208,14 @@ public partial class MainWindow
             state.Tag = tag;
             state.Channel = channel;
             MiniXsService.SaveState(state);
-            Log($"MiniXS: installed {tag} ({(channel == "stable" ? "Install Stable" : "Select Version")}).");
+            MiniXsLog($"Installed {tag} ({(channel == "stable" ? "Install Stable" : "Select Version")}).");
             SyncPageRunnerStates();   // the card turns green
+            return true;
         }
         catch (Exception ex)
         {
-            Log("ERROR: MiniXS install: " + ex.Message);
+            MiniXsLog("ERROR: Installation failed: " + ex.Message);
+            return false;
         }
         finally
         {
@@ -234,6 +247,7 @@ public partial class MainWindow
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             Background = ThemeBrushes.Get("Surface.Card"),
         };
+        ThemeService.ApplyWindowTheme(window);
         install.Click += (_, _) =>
         {
             if (list.SelectedIndex < 0) return;
@@ -245,7 +259,7 @@ public partial class MainWindow
         return picked;
     }
 
-    private async void MiniXsCheck_Click(object sender, RoutedEventArgs e)
+    private async Task CheckMiniXsAsync()
     {
         if (!MiniXsService.IsInstalled) { MiniXsStatusText.Text = "Not installed. Click Install."; return; }
         var state = MiniXsService.LoadState();
@@ -256,6 +270,8 @@ public partial class MainWindow
         {
             bool stable = state.Channel == "stable";
             var update = MiniXsService.FindUpdate(await MiniXsService.GetReleasesAsync(), state.Tag, state.Channel);
+            if (_runnerRegistry.FindProfile(RunnerIds.MiniXs) is { } profile)
+                SetPageUpdate(profile, update != null);
             _mxCheckNote = update == null
                 ? (stable
                     ? $"Up to date: {state.Tag} is the newest stable release."
@@ -277,48 +293,7 @@ public partial class MainWindow
 
     private void MiniXsRuntime_Click(object sender, RoutedEventArgs e)
     {
-        if (IsMiniXs(Selected)) ShowMiniXsRuntimeDialog();
-    }
-
-    /// <summary>Folders: Move folder. The minixs folder (MiniXS.exe, its runtimes and logs) moves into the folder picked.</summary>
-    private void MoveMiniXsFolder()
-    {
-        if (_mxBusy || _mxRunning)
-        {
-            LocBox.Show("Wait until MiniXS has finished.", "Folders", MessageBoxButton.OK, MessageBoxImage.Information);
-            return;
-        }
-        var current = string.IsNullOrWhiteSpace(MiniXsService.BaseFolder)
-            ? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)
-            : MiniXsService.BaseFolder;
-        var picked = PickFolder("Choose the folder for MiniXS (a minixs folder is created inside it)", current);
-        if (picked == null) return;
-        var target = Path.Combine(picked, "minixs");
-        if (string.Equals(Path.GetFullPath(target).TrimEnd('\\', '/'), Path.GetFullPath(MiniXsService.Dir).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase)) return;
-        try
-        {
-            if (Directory.Exists(target) && Directory.EnumerateFileSystemEntries(target).Any())
-            {
-                LocBox.Show("The minixs folder in that location is not empty. Pick another folder.", "Folders", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-            if (Directory.Exists(MiniXsService.Dir))
-            {
-                Directory.CreateDirectory(picked);
-                if (Directory.Exists(target)) Directory.Delete(target);
-                Directory.Move(MiniXsService.Dir, target);
-            }
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
-        {
-            LocBox.Show("Could not move the MiniXS folder: " + ex.Message, "Folders", MessageBoxButton.OK, MessageBoxImage.Error);
-            return;
-        }
-        MiniXsService.BaseFolder = picked;
-        _config.MiniXsFolder = picked;
-        try { _configService.Save(_config); } catch { }
-        RefreshLocationBars();
-        SyncPageRunnerStates();
+        if (IsMiniXs(SelectedProfile)) ShowMiniXsRuntimeDialog();
     }
 
     /// <summary>Downloads the given runtime components straight into the MiniXS folder, with Vodka's runtime script.</summary>
@@ -331,7 +306,7 @@ public partial class MainWindow
             return;
         }
         Directory.CreateDirectory(MiniXsService.Dir);
-        await DownloadVodkaRuntimesAsync(profile, keys, msg => Dispatcher.BeginInvoke(() => show(msg)), MiniXsService.Dir);
+        await DownloadVodkaRuntimesAsync(profile, keys, msg => Dispatcher.BeginInvoke(() => show(msg)), MiniXsService.Dir, RunnerIds.MiniXs);
     }
 
     private void ShowMiniXsRuntimeDialog()
@@ -378,6 +353,7 @@ public partial class MainWindow
             Background = ThemeBrushes.Get("Surface.Card"),
             Content = panel,
         };
+        ThemeService.ApplyWindowTheme(window);
 
         async Task Refresh()
         {

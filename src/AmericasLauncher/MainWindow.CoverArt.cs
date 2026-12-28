@@ -1,13 +1,12 @@
 // Windows only: src/AmericasLauncher.Linux has its own version.
 #if !AVALONIA
 // SPDX-License-Identifier: GPL-2.0-only
+using System.ComponentModel;
 using System.Globalization;
-#if !AVALONIA
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
-#endif
 using AmericasLauncher.Models;
 
 namespace AmericasLauncher;
@@ -18,47 +17,43 @@ public partial class MainWindow
 {
     private const double ArtFeather = 0.26;   // the share of the picture that fades in from the banner's solid colour
     private bool _keyArtApplied;
+    private ImageSource? _keyArtCover;   // the same key art, reused by the LMB panel
 
     private void ApplyKeyArt(ImageSource cover)
     {
         if (_keyArtApplied) return;
         _keyArtApplied = true;
+        _keyArtCover = cover;
 
-        foreach (var view in new FrameworkElement[] { LaunchView, CnfView, NvidiaView })
+        foreach (var view in new FrameworkElement[] { RunnerView, DarnerView })
             view.Resources["Surface.BannerContent"] = Brushes.Transparent;
         AddKeyArt(LaunchBanner, LaunchBannerText, cover);
         AddKeyArt(CnfBanner, CnfBannerText, cover);
-        AddKeyArt(NvidiaBanner, NvidiaBannerText, cover);
-        LaunchRail.Background = Solid(0x14, 0x12, 0x1A);
-        CnfRail.Background = Solid(0x14, 0x12, 0x1A);
+        AddKeyArt(DarnerBanner, DarnerBannerText, cover);
+        RunnerRail.SetResourceReference(Border.BackgroundProperty, "Surface.CoverRail");
 
-        AddPortrait(CnfCardVodkaIcon, CnfCardVodkaTint, "vodka");
-        AddPortrait(CnfCardCommunityIcon, CnfCardCommunityTint, "cnf-community");
-        AddPortrait(CnfCardAmdIcon, CnfCardAmdTint, "cnf-amd");
-        AddPortrait(CnfCardGimzzyIcon, CnfCardGimzzyTint, "cnf-gimzzy");
-        AddPortrait(CnfCardOriginalIcon, CnfCardOriginalTint, "cnf-original");
-        UpdateCnfCards();   // the rows may have been coloured before they had portraits
-    }
-
-    private static SolidColorBrush Solid(byte r, byte g, byte b)
-    {
-        var brush = new SolidColorBrush(Color.FromRgb(r, g, b));
-        brush.Freeze();
-        return brush;
+        foreach (var card in _launchGameCards.Values) card.ApplyCoverArt();
+        RefreshRunnerCards(); // Apply the installed state to the newly visible portraits.
     }
 
     /// <summary>The whole picture at the banner's right, at the banner's height, fading into a solid ground that carries
     /// the text. A banner too narrow for both shows the picture only as a faint background.</summary>
-    private static void AddKeyArt(Border banner, FrameworkElement text, ImageSource cover)
+    internal static void AddKeyArt(Border banner, FrameworkElement text, ImageSource cover)
     {
         var art = new Border
         {
             HorizontalAlignment = HorizontalAlignment.Right,
             CornerRadius = new CornerRadius(0, 16, 16, 0),
             IsHitTestVisible = false,
+        };
+        // In a right-to-left language the column mirrors (the fade still faces the text), the picture itself does not.
+        var picture = new Border
+        {
+            FlowDirection = FlowDirection.LeftToRight,
             Background = new ImageBrush(cover) { Stretch = Stretch.UniformToFill },
         };
-        RenderOptions.SetBitmapScalingMode(art, BitmapScalingMode.HighQuality);
+        art.Child = picture;
+        RenderOptions.SetBitmapScalingMode(picture, BitmapScalingMode.HighQuality);
         var feather = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(1, 0) };
         feather.GradientStops.Add(new GradientStop(Colors.Transparent, 0));
         feather.GradientStops.Add(new GradientStop(Color.FromArgb(0x59, 0, 0, 0), ArtFeather / 2));
@@ -69,7 +64,7 @@ public partial class MainWindow
         var host = new Grid();
         host.Children.Add(art);
         host.Children.Add(content);
-        banner.Background = Solid(0x18, 0x15, 0x20);
+        banner.SetResourceReference(Border.BackgroundProperty, "Surface.CoverBanner");
         banner.Child = host;
 
         void Place()
@@ -82,46 +77,17 @@ public partial class MainWindow
             var reference = banner.MinHeight > 0 ? banner.MinHeight : height;
             art.Width = beside ? Math.Min(reference * cover.Width / cover.Height, width * 0.62) : width;
             art.CornerRadius = beside ? new CornerRadius(0, 16, 16, 0) : new CornerRadius(16);
+            // The picture is not mirrored, so its rounded side swaps in a right-to-left layout.
+            var mirrored = banner.FlowDirection == FlowDirection.RightToLeft;
+            picture.CornerRadius = !beside ? art.CornerRadius : mirrored ? new CornerRadius(16, 0, 0, 16) : art.CornerRadius;
             art.Opacity = beside ? 1 : 0.1;
             art.OpacityMask = beside ? feather : null;
             // The text may reach into the fade, where the picture is still nearly the ground colour.
             text.MaxWidth = beside ? Math.Max(440, width - art.Width * (1 - ArtFeather / 2) - 32) : Math.Max(0, width - 52);
         }
         banner.SizeChanged += (_, _) => Place();
+        DependencyPropertyDescriptor.FromProperty(FrameworkElement.FlowDirectionProperty, typeof(Border)).AddValueChanged(banner, (_, _) => Place());
         Place();
-    }
-
-    /// <summary>Turns a CNF version row's status tile into its portrait, with the state icon as a corner badge.</summary>
-    private static void AddPortrait(TextBlock icon, Border tint, string key)
-    {
-        if (icon.Parent is not Grid tile || CoverPortraits.Brush(key) is not { } portrait) return;
-        tile.Width = tile.Height = 44;
-        tile.Children.Clear();
-        tile.Children.Add(new Border { CornerRadius = new CornerRadius(10), Background = portrait });
-        icon.FontSize = 9;
-        icon.HorizontalAlignment = HorizontalAlignment.Center;
-        icon.VerticalAlignment = VerticalAlignment.Center;
-        // The same badge as a Launch runner card: a dark disc, the state's colour on it, the state's icon on top.
-        var badge = new Grid
-        {
-            Width = 18, Height = 18,
-            HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom,
-            Margin = new Thickness(0, 0, -4, -4),
-        };
-        tint.Margin = new Thickness(2);
-        tint.CornerRadius = new CornerRadius(7);
-        tint.Opacity = 0.55;
-        badge.Children.Add(new Border { CornerRadius = new CornerRadius(9), Background = Solid(0x14, 0x12, 0x1A) });
-        badge.Children.Add(tint);
-        badge.Children.Add(icon);
-        tile.Children.Add(badge);
-    }
-
-    /// <summary>A version that is not installed has a dimmed portrait, as on Launch.</summary>
-    private static void DimPortrait(Border tint, bool installed)
-    {
-        if (tint.Parent is Grid { Parent: Grid tile } && tile.Children[0] is Border portrait)
-            portrait.Opacity = installed ? 1 : 0.6;
     }
 }
 
@@ -137,16 +103,16 @@ public static class CoverPortraits
 
     private static readonly Dictionary<string, int> Known = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["custom"] = 0, ["custom2"] = 1, ["custom3"] = 9, ["nvidia"] = 2, ["sandbar"] = 3, ["victory-bogdy"] = 7,
-        ["vodka"] = 5, ["foxhound"] = 4, ["revictory"] = 8,
-        ["cnf-community"] = 6, ["cnf-amd"] = 9, ["cnf-gimzzy"] = 10, ["cnf-original"] = 0,
+        [RunnerIds.Custom] = 0, [RunnerIds.Custom2] = 1, [RunnerIds.Custom3] = 9, [RunnerIds.Darner] = 2, [RunnerIds.Sandbar] = 3, [RunnerIds.Bogdy] = 7,
+        [RunnerIds.Vodka] = 5, [RunnerIds.VodkaRdna] = 9, [RunnerIds.VodkaContinued] = 5, [RunnerIds.FoxHound] = 4, [RunnerIds.ReVictory] = 8,
+        [RunnerIds.CnfCommunity] = 6, [RunnerIds.CnfAmd] = 9, [RunnerIds.CnfGimzzy] = 10, [RunnerIds.CnfOriginal] = 0,
     };
 
     private static readonly Dictionary<string, ImageBrush> Cache = new(StringComparer.OrdinalIgnoreCase);
 
     public static Visibility ArtVisibility => MainWindow.LoadCoverArt() != null ? Visibility.Visible : Visibility.Collapsed;
     public static Visibility PlainVisibility => MainWindow.LoadCoverArt() != null ? Visibility.Collapsed : Visibility.Visible;
-    public static IValueConverter Converter { get; } = new RunnerPortraitConverter();
+    public static IMultiValueConverter Converter { get; } = new RunnerPortraitConverter();
 
     public static ImageBrush? Brush(string key)
     {
@@ -164,13 +130,27 @@ public static class CoverPortraits
         return Cache[key] = brush;
     }
 
-    private sealed class RunnerPortraitConverter : IValueConverter
+    /// <summary>The build's own picture from PortWatch, or else its cut of the cover.</summary>
+    internal static Brush? Brush(RunnerCard card, string key)
     {
-        public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-            value is RunnerProfile runner ? Brush(runner.Id) : null;
+        if (card.Logo is not ImageSource logo) return Brush(key);
+        var tile = new RectangleGeometry(new Rect(0, 0, 44, 44));
+        var drawing = new DrawingGroup();
+        // Dark in both themes, so a see-through white logo stays visible.
+        drawing.Children.Add(new GeometryDrawing(new SolidColorBrush(Color.FromRgb(0x2A, 0x2A, 0x30)), null, tile));
+        drawing.Children.Add(new GeometryDrawing(new ImageBrush(logo) { Stretch = Stretch.UniformToFill }, null, tile));
+        RenderOptions.SetBitmapScalingMode(drawing, BitmapScalingMode.HighQuality);
+        return new DrawingBrush(drawing);
+    }
 
-        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-            Binding.DoNothing;
+    // Bound to the card itself, and to its Logo so the square is drawn again when the picture arrives.
+    private sealed class RunnerPortraitConverter : IMultiValueConverter
+    {
+        public object? Convert(object[] values, Type targetType, object? parameter, CultureInfo culture) =>
+            values[0] is RunnerCard card ? Brush(card, card.RunnerId) : null;
+
+        public object[] ConvertBack(object value, Type[] targetTypes, object? parameter, CultureInfo culture) =>
+            throw new NotSupportedException();
     }
 }
 #endif

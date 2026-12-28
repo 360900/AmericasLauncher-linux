@@ -16,7 +16,7 @@ public partial class MainWindow
 {
     private void AddLarpCityControls(string title, LarpCitySettingsTabs tabs)
     {
-        var folder = CnfFolderPath;
+        var folder = CnfCommunityFolder;
         var root = Path.Combine(folder, "controls.ini");
         var file = new[] { root, Path.Combine(folder, "data", "7952987A", "controls.ini"),
             Path.Combine(folder, "bin", "controls.ini"), Path.Combine(title, "controls.ini") }.FirstOrDefault(File.Exists) ?? root;
@@ -24,8 +24,7 @@ public partial class MainWindow
         // F10 writes the runner's in-memory copy of the entire file.
         void RequireGameClosed()
         {
-            // The process lookup cannot see a game running under Wine, so a Play from here counts too.
-            if (_cnfRunning || CnfGameRunning(folder))
+            if (CnfGameRunning(folder))
                 throw new IOException("Close LarpCity to save controls here, or change them in the game's F10 menu.");
         }
         var active = ReadCnfRows(file);
@@ -45,7 +44,7 @@ public partial class MainWindow
         AddChoice(tabs.For("profile"), profile, bindings.Profile, choice =>
         {
             bindings.Save(file, choice, beforeReplace: CheckBindingSave);
-            LoadCnfSettings();
+            PopulateCnfSettings(CnfRunner.Community);
         }, out var showProfile);
 
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "profile" };
@@ -172,7 +171,7 @@ public partial class MainWindow
         foreach (Button button in buttons.Children) NameCnfButton(button, caption);
         apply.Click += (_, _) => TryCnfSave(() =>
         {
-            var input = (box.Text ?? "").Trim();
+            var input = box.Text.Trim();
             LarpCityBindings.Validate(input);
             savedValue = save(input);
             box.Text = savedValue;

@@ -1,0 +1,31 @@
+<UserControl x:Class="AmericasLauncher.Controls.RunnerUpdates"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="False">
+    <StackPanel Margin="2,14,2,4">
+        <DockPanel Margin="8,0,8,7">
+            <TextBlock Text="Actions" Theme="{DynamicResource NavCategoryLabel}"/>
+            <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="10,1,0,0" VerticalAlignment="Center"/>
+        </DockPanel>
+        <Button x:Name="CheckButton" Theme="{DynamicResource SidebarActionStyle}" Content="Check for all updates"
+                ToolTip.Tip="Checks installed runners in this list">
+            <Button.ContentTemplate>
+                <DataTemplate>
+                    <DockPanel Margin="6,0,0,0">
+                        <TextBlock Theme="{StaticResource NavIcon}" Margin="0" Text="&#xE895;"/>
+                        <TextBlock Text="{Binding}" Margin="12,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </DockPanel>
+                </DataTemplate>
+            </Button.ContentTemplate>
+        </Button>
+        <Grid x:Name="StatusRow" Margin="8,4,8,0" MinHeight="16" IsVisible="False">
+            <TextBlock x:Name="Summary" FontSize="{StaticResource Type.Caption}" TextWrapping="Wrap"
+                       Foreground="{DynamicResource Text.Tertiary}" AutomationProperties.LiveSetting="Polite"/>
+            <DockPanel x:Name="ProgressRow" IsVisible="False">
+                <TextBlock x:Name="Count" DockPanel.Dock="Right" FontSize="{StaticResource Type.Caption}"
+                           Foreground="{DynamicResource Text.Secondary}" Margin="10,0,0,0"/>
+                <ProgressBar x:Name="Bar" Height="5" MinHeight="5" BorderThickness="0" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Grid>
+    </StackPanel>
+</UserControl>

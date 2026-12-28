@@ -12,8 +12,11 @@ using System.Windows.Shapes;
 using Polyline = Avalonia.Controls.Shapes.Polyline;
 using PointCollection = System.Collections.Generic.List<Avalonia.Point>;
 #endif
+using AmericasLauncher.Models;
 using AmericasLauncher.Services;
+#if !AVALONIA
 using Microsoft.Win32;
+#endif
 using Path = System.IO.Path;
 
 namespace AmericasLauncher;
@@ -31,19 +34,15 @@ public partial class MainWindow
         {
             var (path, version) = key switch
             {
-                "nvidia" => (NvidiaExe, _config.NvidiaTag),
-                "revictory" => (ReVIctoryExe, _config.ReVIctoryTag),
-                "minixs" => (MiniXsService.Exe, ""),
-                "cnf:community" => (CnfCommunityFolder, _config.CnfCommunityTag),
-                "cnf:amd" => (CnfAmdFolder, _config.CnfAmdTag),
-                "cnf:gimzzy" => (CnfGimzzyFolder, _config.CnfGimzzyTag),
-                "cnf:original" => (CnfOriginalFolder, _config.CnfTag),
+                RunnerIds.Darner => (DarnerExe, _config.DarnerTag),
+                RunnerIds.ReVictory => (ReVIctoryExe, _config.ReVIctoryTag),
+                RunnerIds.MiniXs => (MiniXsService.Exe, ""),
+                _ when SessionCnf(key) is { } cnf => (Path.Combine(CnfFolderFor(cnf), "bin", "larp.exe"), CnfInstalledTag(cnf)),
                 _ when _launchProfile?.Id == key =>
                     (RunnerService.ExePath(_launchProfile), _config.InstalledVersions.GetValueOrDefault(key, "")),
                 _ => ("", "")
             };
             if (string.IsNullOrWhiteSpace(path)) continue;
-            if (key.StartsWith("cnf:", StringComparison.Ordinal)) path = Path.Combine(path, "bin", "larp.exe");
             targets.AddRange(FrameCapture.Find($"{run.Name} {version}".Trim(), path));
         }
         return targets.DistinctBy(t => t.Pid).ToList();

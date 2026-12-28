@@ -1,6 +1,3 @@
-<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>OFFREZ-MOI UN CAFÉ</b></a></h1>
-<p align="center"><b>Vous pouvez m'offrir un café pour soutenir et développer Americas Launcher. N'oubliez pas : le Launcher est gratuit et le restera toujours !</b></p>
-
 <h3 align="center">🍺 <a href="https://buymeacoffee.com/americaslauncherlinux">OFFREZ-MOI UNE BIÈRE</a></h3>
 <p align="center"><b>Le jeu tourne sous Linux ? Santé ! La prochaine tournée de la version Linux est pour vous.</b></p>
 

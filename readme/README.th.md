@@ -1,6 +1,3 @@
-<h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>เลี้ยงกาแฟผมสักแก้ว</b></a></h1>
-<p align="center"><b>คุณสามารถเลี้ยงกาแฟผมเพื่อสนับสนุนและพัฒนา Americas Launcher ต่อไปได้ อย่าลืมว่า Launcher นี้ฟรี และจะฟรีตลอดไป!</b></p>
-
 <h3 align="center">🍺 <a href="https://buymeacoffee.com/americaslauncherlinux">เลี้ยงเบียร์ผมสักแก้ว</a></h3>
 <p align="center"><b>เกมรันบน Linux ได้แล้ว? ชนแก้ว! รอบต่อไปของเวอร์ชัน Linux คุณเลี้ยงนะ</b></p>
 

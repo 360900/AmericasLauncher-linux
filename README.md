@@ -49,10 +49,6 @@
   </tr>
 </table>
 
-<h3 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher">BUY ME A COFFEE</a></h3>
-<p align="center"><b>You can buy me a coffee to support and develop Americas Launcher. Remember, the Launcher is free and will always remain free!</b></p>
-<p align="center"><b><a href="https://github.com/isaac-btw/AmericasLauncher/blob/main/docs/bnb-wallet.txt">BNB Smart Chain wallet (BEP-20)</a></b> (Only for AI membership purchases.)</p>
-
 <h3 align="center">🍺 <a href="https://buymeacoffee.com/americaslauncherlinux">BUY ME A BEER</a></h3>
 <p align="center"><b>Game running on Linux? Cheers! The Linux port's next round can be on you.</b></p>
 

@@ -1225,13 +1225,17 @@ public sealed class RunnerService
                 // An old C++ workload is installed, but it cannot compile libdeflate. Do not silently modify it.
                 if (!await _dependencies.IsInstalledAsync(dependency, ct)
                     && !await _dependencies.EnsureAsync(dependency, log, ct)) return false;
-                vodkaTools = await DependencyService.FindVodkaToolsetAsync(ct);
-                if (vodkaTools == null)
+                // Only Windows builds with Visual Studio; on Linux the cross-compile tools above do the build.
+                if (OperatingSystem.IsWindows())
                 {
-                    log("[!!] This build requires Visual Studio 2019 16.8 or newer (MSVC 14.28+). Install or update the x64 C++ build tools in Visual Studio Installer, then click Build again.");
-                    return false;
+                    vodkaTools = await DependencyService.FindVodkaToolsetAsync(ct);
+                    if (vodkaTools == null)
+                    {
+                        log("[!!] This build requires Visual Studio 2019 16.8 or newer (MSVC 14.28+). Install or update the x64 C++ build tools in Visual Studio Installer, then click Build again.");
+                        return false;
+                    }
+                    log($"[ok] Using MSVC {vodkaTools.Version}.");
                 }
-                log($"[ok] Using MSVC {vodkaTools.Version}.");
                 continue;
             }
             if (!await _dependencies.EnsureAsync(dependency, log, ct)) return false;

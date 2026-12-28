@@ -72,4 +72,5 @@ public partial class MainWindow
     private TranslateTransform MiniXsConsoleThumbOffset => (TranslateTransform)MiniXsConsoleThumbOffsetOwner.RenderTransform!;
     private TranslateTransform VodkaConsoleThumbOffset => (TranslateTransform)VodkaConsoleThumbOwner.RenderTransform!;
     private TranslateTransform VodkaConsole3ThumbOffset => (TranslateTransform)VodkaConsole3ThumbOwner.RenderTransform!;
+    private TranslateTransform BogdyGpuThumbOffset => (TranslateTransform)BogdyGpuThumbOwner.RenderTransform!;
 }

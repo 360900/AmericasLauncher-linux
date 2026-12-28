@@ -25,19 +25,21 @@ public partial class MainWindow
     // Install offers individual runners. Export and Re-Save can also open the
     // common VIctory folder, which has no runner profile of its own.
     private static readonly BuiltInRunner[] AutoSaveRunners =
-    [
+    new BuiltInRunner[]
+    {
         BuiltInRunners.Darner, BuiltInRunners.Vodka, BuiltInRunners.VodkaRdna,
         BuiltInRunners.VodkaContinued,
         BuiltInRunners.CnfOriginal, BuiltInRunners.CnfCommunity, BuiltInRunners.CnfAmd,
         BuiltInRunners.CnfGimzzy, BuiltInRunners.Bogdy, BuiltInRunners.Lmb
-    ];
+    }.Where(runner => RunnerRegistry.IsOffered(runner.Id)).ToArray();
 
     private static readonly string[] AutoSaveSourceIds =
-    [
+    new string[]
+    {
         RunnerIds.Darner, SaveSourceIds.VictoryBased, RunnerIds.Vodka, RunnerIds.VodkaRdna, RunnerIds.VodkaContinued,
         RunnerIds.Lmb, RunnerIds.Bogdy, RunnerIds.CnfOriginal, RunnerIds.CnfCommunity,
         RunnerIds.CnfAmd, RunnerIds.CnfGimzzy
-    ];
+    }.Where(RunnerRegistry.IsOffered).ToArray();
 
     // Keep the names used in exported filenames and in the restore dialog.
     private static string SaveSourceLabel(string sourceId) => sourceId switch

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+using System.Net;
 using System.Net.Http;
 using System.Text.Json;
 
@@ -55,7 +56,8 @@ public sealed class PortStatusService
 
     private static HttpClient CreateClient()
     {
-        var client = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
+        // community.json is about 240 KB, and 10 KB compressed.
+        var client = new HttpClient(new HttpClientHandler { AutomaticDecompression = DecompressionMethods.All }) { Timeout = TimeSpan.FromSeconds(15) };
         client.DefaultRequestHeaders.UserAgent.ParseAdd($"AmericasLauncher/{LauncherUpdateService.CurrentVersionString}");
         return client;
     }
@@ -63,18 +65,21 @@ public sealed class PortStatusService
     private sealed record Ranked(JsonElement Build, string Name, string Repo, double Score, int Testers, int Evidence,
         string Reached, int Index, string Key);
 
-    public async Task<PortStatusReport> FetchAsync(CancellationToken ct = default)
+    /// <summary>community.json as text, from the site or else from its repository. RunnerLogos reads it too.</summary>
+    internal static async Task<string> DownloadAsync(CancellationToken ct = default)
     {
-        string? json = null;
         Exception? lastError = null;
         foreach (var url in CommunityUrls)
         {
-            try { json = await Http.GetStringAsync(url, ct); break; }
+            try { return await Http.GetStringAsync(url, ct); }
             catch (Exception ex) { lastError = ex; }
         }
-        if (json == null) throw lastError ?? new HttpRequestException("Failed to fetch PortWatch VI data.");
+        throw lastError ?? new HttpRequestException("Failed to fetch PortWatch VI data.");
+    }
 
-        using var doc = JsonDocument.Parse(json);
+    public async Task<PortStatusReport> FetchAsync(CancellationToken ct = default)
+    {
+        using var doc = JsonDocument.Parse(await DownloadAsync(ct));
         var root = doc.RootElement;
         var updated = Str(root, "updated", "");
 

@@ -81,7 +81,7 @@ Up to date ||| เป็นเวอร์ชันล่าสุด
 New update available ||| มีอัปเดตใหม่
 Could not check for updates ||| ไม่สามารถตรวจสอบอัปเดตได้
 Best with Both ||| เหมาะกับทั้งสองค่าย
-Best with AMD ||| เหมาะกับ AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| Runner เดียวสำหรับทั้งสองค่าย มีปุ่ม AMD | NVIDIA อยู่ด้านบน: จะตรวจหาการ์ดของคุณและเปิดรุ่นที่ถูกต้อง
 Best with Nvidia ||| เหมาะกับ NVIDIA
 Best with Unknown ||| ไม่ทราบการ์ดจอที่เหมาะสม
 Custom GitHub Repository ||| คลังซอร์สโค้ด GitHub แบบกำหนดเอง
@@ -1672,16 +1672,13 @@ Uninstall this CNF runner from your device. ||| ถอนการติดต�
 Delete FoxHound's installed files? ||| ลบไฟล์ที่ติดตั้งไว้ของ FoxHound หรือไม่
 The launcher did not download this copy, so it does not delete it. ||| ตัวเรียกใช้ไม่ได้ดาวน์โหลดสำเนานี้ จึงไม่ลบ
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| สภาพอากาศที่หลากหลายขึ้น
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| เมื่อมอดนี้ทำงาน การตั้งค่า Weather fix ของ Vodka จะถูกปิด
 Weather Settings ||| การตั้งค่าสภาพอากาศ
 Opens VarIableWeather.ini in the mods folder. ||| เปิด VarIableWeather.ini ในโฟลเดอร์มอด
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| สภาพอากาศมาเป็นช่วง: เริ่มด้วยสภาพอากาศของเกม แล้วตามด้วยสภาพอากาศไม่แน่นอนที่มีเมฆ ฝน ฟ้าร้อง และพายุ การติดตั้งจะถามว่าใช้กับรันเนอร์ใด การตั้งค่าสภาพอากาศแก้ไข VarIableWeather.ini (ความยาวของช่วง ความแปรปรวน เฮอริเคน)
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| กด F8 ในเกมเพื่อเปิดเมนู FasterMP เลือกเซิร์ฟเวอร์เพื่อเล่นด้วยกัน
 Host server ||| โฮสต์เซิร์ฟเวอร์
 Opens the hosting guide. ||| เปิดคู่มือการโฮสต์
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| มัลติเพลเยอร์สำหรับ Larp: เห็นกัน ขับ สู้ และคุยด้วยกัน การติดตั้งจะถามว่าใช้กับรันเนอร์ใด โฮสต์เซิร์ฟเวอร์อธิบายวิธีเปิดเซิร์ฟเวอร์
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| ธีม
@@ -2178,6 +2175,9 @@ Resolution and the game's graphics settings. ||| ความละเอีย�
 Install Release ▾ ||| ติดตั้งรุ่น ▾
 Choose a release ||| เลือกรุ่น
 Vodka - Nvidia Only ||| Vodka - Nvidia เท่านั้น
+Only for Nvidia ||| สำหรับ Nvidia เท่านั้น
+Experimental: Native PC renderer ||| ทดลอง: ตัวเรนเดอร์ PC แบบเนทีฟ
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| ต้องใช้ Vodka Continued 1.1.2 ขึ้นไป HDR, Ray Reconstruction, FSR, XeSS และม็อดยังใช้ร่วมกันไม่ได้ และอาจแครชบนการ์ดบางรุ่น ระบบจะสำรองเซฟก่อนเริ่ม
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| เมนู Trainer และ Online Co-Op สำหรับ runner DirectX 12 การติดตั้งจะถามว่าใช้กับ runner ใด
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| เพิ่มสถานีของคุณเองลงในวงล้อวิทยุ: เพลงในเครื่อง YouTube, Plex หรือ Spotify การติดตั้งจะรันตัวติดตั้งของผู้พัฒนาสำหรับแต่ละ runner ที่เลือก (ติดตั้ง VISE ด้วยหากยังไม่มี) การลบจะเก็บเพลง การตั้งค่า และ VISE ไว้
@@ -2343,7 +2343,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| ติดตั้ง {0} ไปยัง {1} แล้ว
 Removed from {0}. ||| ลบออกจาก {0} แล้ว
 No {0} in {1}. ||| ไม่มี {0} ใน {1}
-Delete FasterMP from {0}? ||| ลบ FasterMP จาก {0} หรือไม่
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| ลบ VarIable Weather Everywhere จาก {0} หรือไม่ การตั้งค่า VarIableWeather.ini จะถูกลบด้วย
 New Setup: {0} ||| การตั้งค่าใหม่: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Runner: {0} ตรวจสอบการอัปเดต แล้วกด Play Series S หรือ Series X
@@ -2400,6 +2399,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| ส่วนขยายเกม
+PC Specific and Fixes ||| เฉพาะ PC และการแก้ไข
 Game folder ||| โฟลเดอร์เกม
 Game settings ||| ตั้งค่าเกม
 Gimzzy ||| gimzzy
@@ -2674,5 +2674,18 @@ Downloading SDL3... ||| กำลังดาวน์โหลด SDL3...
 SDL3.dll is in the Darner folder. ||| SDL3.dll อยู่ในโฟลเดอร์ Darner แล้ว
 SDL3 download failed. See the log. ||| ดาวน์โหลด SDL3 ไม่สำเร็จ ดูบันทึก
 Download the DLSS, FSR and SDL3 files Darner can use. ||| ดาวน์โหลดไฟล์ DLSS, FSR และ SDL3 ที่ Darner ใช้ได้
+Graphics card ||| การ์ดจอ
+Move Runner folder to another location ||| ย้ายโฟลเดอร์ runner ไปที่อื่น
+Check updates for all mods ||| ตรวจหาอัปเดตของม็อดทั้งหมด
+Update all mods ||| อัปเดตม็อดทั้งหมด
+Another mod is being installed or checked. Wait for it to finish. ||| กำลังติดตั้งหรือตรวจสอบม็อดอื่นอยู่ โปรดรอให้เสร็จ
+Close the game first, then update the mods. ||| ปิดเกมก่อน แล้วจึงอัปเดตม็อด
+Checking {0}... ||| กำลังตรวจสอบ {0}...
+Updating {0}... ||| กำลังอัปเดต {0}...
+Updates available: ||| มีอัปเดต:
+Updated: ||| อัปเดตแล้ว:
+Could not check or update: ||| ตรวจสอบหรืออัปเดตไม่สำเร็จ:
+All installed mods are up to date. ||| ม็อดที่ติดตั้งทั้งหมดเป็นเวอร์ชันล่าสุด
+Music in the game's radio ||| เพลงในวิทยุของเกม
 """;
 }

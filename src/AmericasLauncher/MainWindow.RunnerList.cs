@@ -208,7 +208,11 @@ public partial class MainWindow
         profile.SetCustomName(null);
         _config.AddedCustomRunners.RemoveAll(x => SameId(x, id));
         _config.FavoriteRunnerIds.RemoveAll(x => SameId(x, id));
-        if (_runnerRegistry.FindCard(id) is { } card) card.IsFavorite = false;
+        if (_runnerRegistry.FindCard(id) is { } card)
+        {
+            card.IsFavorite = false;
+            card.Logo = null;
+        }
         profile.HealthState = RunnerHealthState.NotInstalled;
         if (SameId(_config.OneClickRunnerId, id))
         {
@@ -410,12 +414,13 @@ public partial class MainWindow
         if (_launchCts == null) SetLaunchButtonAction(primaryAction, actions.PlayLabel);
         LaunchButton.IsEnabled = idle || primaryAction == RunnerPrimaryAction.Stop;
         // Darner's Install goes to its page; FoxHound's and ReVIctory's opens their menu here (Install last / Install old).
-        InstallButton.Content = isDarner ? "Install / Update" : "Install ▾";
+        InstallButton.Content = isDarner ? "Install / Update"
+            : profile.Definition.Id == RunnerIds.PengVIn ? "Update" : "Install ▾";
         InstallButton.Tag = "\uE896";
         InstallButton.ToolTip = actions.InstallToolTip;
         InstallButton.Visibility = installed && !isDarner ? Visibility.Visible : Visibility.Collapsed;   // not installed: the primary button installs
         InstallButton.IsEnabled = idle;
-        var canUninstall = actions.CanUninstall?.Invoke() == true;
+        var canUninstall = actions.Remove != null || actions.Uninstall is { } removal && _storage.CanRemoveFromCard(removal);
         UninstallButton.Visibility = installed && canUninstall && RunnerService.LinkedExe(profile) == null
             ? Visibility.Visible : Visibility.Collapsed;
         UninstallButton.IsEnabled = idle;
@@ -464,7 +469,7 @@ public partial class MainWindow
 
     private void ApplySourceUninstallButton()
     {
-        UninstallButton.Visibility = SelectedProfile is { } profile && _runners.IsInstalled(profile) && HasRemovableBuild(profile)
+        UninstallButton.Visibility = SelectedProfile is { } profile && _runners.IsInstalled(profile) && _storage.CanRemoveBuild(profile)
             ? Visibility.Visible : Visibility.Collapsed;
         UninstallButton.IsEnabled = !RunnerOperationInProgress;
     }

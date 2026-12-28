@@ -40,6 +40,20 @@ internal sealed class RunnerCard : INotifyPropertyChanged
         }
     }
 
+    // The build's picture on PortWatch, filled in by RunnerLogos. Without one the card shows its cut of the cover.
+    // It is a WPF ImageSource, kept as an object because this model is also built without WPF.
+    private object? _logo;
+    public object? Logo
+    {
+        get => _logo;
+        set
+        {
+            if (_logo == value) return;
+            _logo = value;
+            Notify(nameof(Logo));
+        }
+    }
+
     public bool IsNew { get; private set; }
 
     public void MarkSeen()

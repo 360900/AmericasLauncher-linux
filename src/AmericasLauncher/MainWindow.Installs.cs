@@ -51,21 +51,6 @@ public partial class MainWindow
         return block;
     }
 
-    /// <summary>Folders the player brought: every delete and clean-up tool has to leave them alone.</summary>
-    private IEnumerable<string> LinkedFolders() =>
-        RunnerService.Linked.Values.Select(InstallFinder.RootOf)
-            .Concat([MiniXsService.LinkedDir, FoxHoundFolderOverride, CnfFolderOverride, CnfCommunityFolderOverride,
-                CnfAmdFolderOverride, _config.CnfTag == "manual" ? CnfDefaultFolder : "",
-                _config.CnfCommunityTag == "manual" ? CnfCommunityDefaultFolder : "",
-                _config.CnfAmdTag == "manual" ? CnfAmdDefaultFolder : ""])
-            .Concat(_config.PlayerRunnerFolders).Where(f => !string.IsNullOrWhiteSpace(f));
-
-    private void RememberPlayerRunnerFolder(string folder)
-    {
-        if (!_config.PlayerRunnerFolders.Contains(folder, StringComparer.OrdinalIgnoreCase))
-            _config.PlayerRunnerFolders.Add(folder);
-    }
-
     // ---- The location bar -----------------------------------------------------------------------------------------
 
     private void RefreshLocationBars()
@@ -116,7 +101,7 @@ public partial class MainWindow
         return new Spot(profile.Id, profile.DisplayName, folder, state,
             () => Pick(profile.Id, profile.DisplayName, link ?? ""),
             link != null ? () => SetLinkedRunner(profile, null) : null,
-            GetDataFolderActions(profile));
+            GetProfileFolderActions(profile));
     }
 
     private static SpotState InstallationState(bool installed, bool linked)
@@ -133,43 +118,6 @@ public partial class MainWindow
         if (installed && !linked) more.Insert(0, (folders.MoveLabel, folders.Move));
         return new Spot(profile.Id, profile.DisplayName, folders.GetFolder(), InstallationState(installed, linked),
             () => Pick(profile.Id, profile.DisplayName, folders.GetFolder()), linked ? folders.Unlink : null, more);
-    }
-
-    private Spot CnfSpot(CnfRunner runner)
-    {
-        var folder = CnfFolderFor(runner);
-        var installed = CnfFilesPresentIn(folder);
-        var state = installed ? SpotState.Installed : SpotState.NotInstalled;
-        var id = RunnerRegistry.CnfId(runner);
-        // Gimzzy reads its files from one fixed folder. There is nothing to choose.
-        if (RunnerRegistry.GetCnfDefinition(runner).ExistingInstallation.Kind == ExistingInstallationKind.None)
-            return new Spot(id, CnfDisplayName(runner), folder, state, null, null, []);
-
-        var more = new List<(string, Action)>();
-        if (installed) more.Add(("Move folder…", () =>
-        {
-            if (TryOpenCnfCard(runner)) CnfMoveFolder_Click(this, new RoutedEventArgs());
-        }));
-        if (!folder.Equals(CnfDefaultFolderOf(runner), StringComparison.OrdinalIgnoreCase))
-            more.Add(("Use the launcher's own folder", () => ResetCnfFolder(runner)));
-        var name = CnfDisplayName(runner);
-        return new Spot(id, name, folder, state, () => Pick(id, name, folder), null, more);
-    }
-
-    /// <summary>Vodka keeps saves, cache and mods apart from the runner: that folder has its own entries.</summary>
-    private List<(string, Action)> GetDataFolderActions(RunnerProfile profile)
-    {
-        if (RunnerService.SeparateDataRoot(profile) is not { } root) return [];
-        // Only Vodka supports moving its data folder. The other runners keep a fixed path.
-        if (profile.Definition.Id != RunnerIds.Vodka) return [("Open saves and mods folder", () => Reveal(root))];
-        var more = new List<(string, Action)>
-        {
-            ("Open saves and mods folder", () => Reveal(RunnerService.VodkaRootDirectory)),
-            ("Use another saves folder…", AddVodkaFolder),
-            ("Move runner folder…", MoveVodkaFolder),
-        };
-        if (!string.IsNullOrWhiteSpace(RunnerService.VodkaRoot)) more.Add(("Reset saves folder", ResetVodkaFolder));
-        return more;
     }
 
     private void FillLocationBar(Border host, Spot? spot)
@@ -379,9 +327,7 @@ public partial class MainWindow
     private void SetLinkedRunner(RunnerProfile profile, string? exe)
     {
         if (!CanChangeInstall()) return;
-        if (exe == null) RunnerService.Linked.Remove(profile.Id);
-        else RunnerService.Linked[profile.Id] = exe;
-        _config.LinkedRunners = new Dictionary<string, string>(RunnerService.Linked);
+        _storage.SetLinkedRunner(profile, exe);
         _configService.Save(_config);
 
         var installed = _runners.IsInstalled(profile);

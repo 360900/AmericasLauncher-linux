@@ -89,8 +89,10 @@ public partial class MainWindow
         LostSavesButton.Visibility = Visibility.Collapsed;
         BogdyGameSettingsButton.Visibility = IsBogdy(profile) ? Visibility.Visible : Visibility.Collapsed;
         CoroqGameSettingsButton.Visibility = profile?.Definition.Id == RunnerIds.Coroq ? Visibility.Visible : Visibility.Collapsed;
-        VodkaGameSettingsButton.Visibility = IsBogdy(profile) || profile?.Definition.Id == RunnerIds.Coroq ? Visibility.Collapsed : Visibility.Visible;   // VIctory - Bogdy has its own, on its action dock
+        VodkaGameSettingsButton.Visibility = IsBogdy(profile) || profile?.Definition.Id is RunnerIds.Coroq or RunnerIds.PengVIn
+            ? Visibility.Collapsed : Visibility.Visible;   // VIctory - Bogdy has its own, on its action dock
         ApplyConsolePicker(profile);
+        ApplyBogdyGpu(profile);
         UpdateRuntimeButtonColor(profile);
         RuntimeButton.Visibility = profile?.Supports(RunnerCapability.DirectRuntime) == true
             ? Visibility.Visible : Visibility.Collapsed;

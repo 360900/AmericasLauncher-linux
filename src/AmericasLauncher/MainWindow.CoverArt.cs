@@ -112,7 +112,7 @@ public static class CoverPortraits
 
     public static Visibility ArtVisibility => MainWindow.LoadCoverArt() != null ? Visibility.Visible : Visibility.Collapsed;
     public static Visibility PlainVisibility => MainWindow.LoadCoverArt() != null ? Visibility.Collapsed : Visibility.Visible;
-    public static IValueConverter Converter { get; } = new RunnerPortraitConverter();
+    public static IMultiValueConverter Converter { get; } = new RunnerPortraitConverter();
 
     public static ImageBrush? Brush(string key)
     {
@@ -130,13 +130,27 @@ public static class CoverPortraits
         return Cache[key] = brush;
     }
 
-    private sealed class RunnerPortraitConverter : IValueConverter
+    /// <summary>The build's own picture from PortWatch, or else its cut of the cover.</summary>
+    internal static Brush? Brush(RunnerCard card, string key)
     {
-        public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-            value is RunnerCard card ? Brush(card.RunnerId) : null;
+        if (card.Logo is not ImageSource logo) return Brush(key);
+        var tile = new RectangleGeometry(new Rect(0, 0, 44, 44));
+        var drawing = new DrawingGroup();
+        // Dark in both themes, so a see-through white logo stays visible.
+        drawing.Children.Add(new GeometryDrawing(new SolidColorBrush(Color.FromRgb(0x2A, 0x2A, 0x30)), null, tile));
+        drawing.Children.Add(new GeometryDrawing(new ImageBrush(logo) { Stretch = Stretch.UniformToFill }, null, tile));
+        RenderOptions.SetBitmapScalingMode(drawing, BitmapScalingMode.HighQuality);
+        return new DrawingBrush(drawing);
+    }
 
-        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-            Binding.DoNothing;
+    // Bound to the card itself, and to its Logo so the square is drawn again when the picture arrives.
+    private sealed class RunnerPortraitConverter : IMultiValueConverter
+    {
+        public object? Convert(object[] values, Type targetType, object? parameter, CultureInfo culture) =>
+            values[0] is RunnerCard card ? Brush(card, card.RunnerId) : null;
+
+        public object[] ConvertBack(object value, Type[] targetTypes, object? parameter, CultureInfo culture) =>
+            throw new NotSupportedException();
     }
 }
 #endif

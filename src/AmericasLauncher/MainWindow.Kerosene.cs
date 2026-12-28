@@ -31,20 +31,21 @@ public partial class MainWindow
     private sealed record KeroseneTarget(BuiltInRunner Runner, Func<string?> Folder, string Exe, KeroseneService.Kind Kind, bool ByName);
 
     private List<KeroseneTarget> KeroseneTargets() =>
+    Offered<KeroseneTarget>(
     [
         new(BuiltInRunners.Vodka, () => RuntimeVodkaProfile() is { } profile ? VodkaOutputDir(profile) : null,
             "vodka.exe", KeroseneService.Kind.Larp, false),
             new(BuiltInRunners.VodkaContinued, () => RuntimeVodkaContinuedProfile() is { } profile ? VodkaOutputDir(profile) : null,
                 "vodka-continued.exe", KeroseneService.Kind.Larp, false),
         new(BuiltInRunners.CnfCommunity, () => CnfCommunityFolder is { Length: > 0 } f ? f : null, Path.Combine("bin", "larp.exe"), KeroseneService.Kind.Larp, false),
-        new(BuiltInRunners.Lmb, () => LmbService.IsInstalled ? LmbService.Root : null, Path.Combine("bin", "larp.exe"), KeroseneService.Kind.Larp, false),
+        new(BuiltInRunners.Lmb, () => LmbService.IsInstalled ? LmbService.Root : null, Path.GetRelativePath(LmbService.Root, LmbService.EngineExe), KeroseneService.Kind.Larp, false),
         new(BuiltInRunners.CnfAmd, () => CnfAmdFolder is { Length: > 0 } f ? f : null, Path.Combine("bin", "larp.exe"), KeroseneService.Kind.Larp, false),
         new(BuiltInRunners.CnfOriginal, () => CnfOriginalFolder is { Length: > 0 } f ? f : null, Path.Combine("bin", "larp.exe"), KeroseneService.Kind.Larp, false),
         new(BuiltInRunners.CnfGimzzy, () => CnfGimzzyFolder is { Length: > 0 } f ? f : null, Path.Combine("bin", "larp.exe"), KeroseneService.Kind.Larp, false),
         new(BuiltInRunners.MiniXs, () => MiniXsService.Dir, "MiniXS.exe", KeroseneService.Kind.Larp, true),
         new(BuiltInRunners.Darner, () => _config.DarnerFolder, "darner.exe", KeroseneService.Kind.Victory, false),
         new(BuiltInRunners.ReVictory, () => _config.ReVIctoryFolder, "victory.exe", KeroseneService.Kind.Victory, false),
-    ];
+    ], target => target.Runner);
 
     /// <summary>Asks which runner to install Kerosene for. Null when cancelled or when no runner has its game exe.</summary>
     private (KeroseneTarget Target, string Folder)? KeroseneAskTarget()

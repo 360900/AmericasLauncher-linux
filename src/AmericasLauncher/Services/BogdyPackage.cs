@@ -9,13 +9,13 @@ using System.Text.RegularExpressions;
 namespace AmericasLauncher.Services;
 
 /// <summary>
-/// VIctory - Bogdy as a ready-made package, the way Darner is installed: the newest release tag that starts with "v"
-/// (launcher-* tags are the launcher, not the game) is downloaded as its zip parts, joined, unpacked into
+/// The AMD card installs the newest compatible VIctory - Bogdy package. Its zip parts are joined, unpacked into
 /// %LOCALAPPDATA%\VIctoryBogdy and played with that folder's PLAY.cmd. Nothing is built.
+/// The Nvidia choice installs the "-nvidia" releases into %LOCALAPPDATA%\victory-bogdy-n and plays with bogdy-cli.exe.
 /// </summary>
 internal static class BogdyPackage
 {
-    public const string ApiUrl = "https://git.victorybogdy.com/api/v1/repos/victory-bogdy/victory-bogdy/releases?limit=50";
+    public const string ApiUrl = "https://victorybogdy.xyz/git/api/v1/repos/victory-bogdy/victory-bogdy/releases?limit=50";
     public const string Exe = "victory-amd.exe";
     public const string Play = "PLAY.cmd";
     public const string GameFolderFile = "game-folder.txt";
@@ -26,24 +26,29 @@ internal static class BogdyPackage
 
     public static string ExePath => Path.Combine(Root, Exe);
 
+    public const string NvidiaExe = "bogdy-cli.exe";
+    public static string NvidiaRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "victory-bogdy-n");
+    public static string RootFor(bool nvidia) => nvidia ? NvidiaRoot : Root;
+    public static string ExeFor(bool nvidia) => nvidia ? NvidiaExe : Exe;
+    public static string ExePathFor(bool nvidia) => Path.Combine(RootFor(nvidia), ExeFor(nvidia));
+
     /// <summary>The F10 menu's settings file (the Game Settings window reads and writes it).</summary>
     public static string SettingsIni => Path.Combine(Root, "data", "7952987A", "settings.ini");
 
     /// <summary>The tag of the installed package, or null when none is installed.</summary>
-    public static string? InstalledTag
+    public static string? InstalledTag => InstalledTagFor(nvidia: false);
+
+    public static string? InstalledTagFor(bool nvidia)
     {
-        get
+        try
         {
-            try
-            {
-                var path = Path.Combine(Root, VersionFile);
-                if (!File.Exists(path)) return null;
-                var tag = File.ReadAllText(path).Trim();
-                return tag.Length == 0 ? null : tag;
-            }
-            catch (IOException) { return null; }
-            catch (UnauthorizedAccessException) { return null; }
+            var path = Path.Combine(RootFor(nvidia), VersionFile);
+            if (!File.Exists(path)) return null;
+            var tag = File.ReadAllText(path).Trim();
+            return tag.Length == 0 ? null : tag;
         }
+        catch (IOException) { return null; }
+        catch (UnauthorizedAccessException) { return null; }
     }
 
     public sealed record Asset(string Name, string Url, long Size);
@@ -51,10 +56,16 @@ internal static class BogdyPackage
     /// <summary>One release: its tag, the zip's file name and the zip's parts in order (one part for a single zip).</summary>
     public sealed record Release(string Tag, string ZipName, IReadOnlyList<Asset> Parts);
 
-    /// <summary>Every release with a package, newest first. Launcher and other tags, drafts and releases without a zip are left out.</summary>
-    public static async Task<IReadOnlyList<Release>> ListAsync(CancellationToken ct = default)
+    /// <summary>Packages for the chosen graphics card, newest first.</summary>
+    public static async Task<IReadOnlyList<Release>> ListAsync(bool nvidia, CancellationToken ct = default)
     {
         var json = await VodkaSource.Http.GetStringAsync(ApiUrl, ct);
+        return nvidia ? NvidiaReleases(json) : AmdReleases(json);
+    }
+
+    /// <summary>Only the releases tagged like v1.0.2-nvidia; the engine-catalog-nvidia release is not a package.</summary>
+    internal static IReadOnlyList<Release> NvidiaReleases(string json)
+    {
         using var doc = JsonDocument.Parse(json);
         var list = new List<Release>();
         if (doc.RootElement.ValueKind != JsonValueKind.Array) return list;
@@ -62,13 +73,43 @@ internal static class BogdyPackage
         {
             if (r.TryGetProperty("draft", out var draft) && draft.ValueKind == JsonValueKind.True) continue;
             var tag = Text(r, "tag_name");
-            if (tag.Length < 2 || tag[0] != 'v' || !char.IsDigit(tag[1])) continue;
+            if (tag.Length < 2 || tag[0] != 'v' || !char.IsDigit(tag[1]) ||
+                !tag.EndsWith("-nvidia", StringComparison.OrdinalIgnoreCase)) continue;
             var assets = new List<Asset>();
             if (r.TryGetProperty("assets", out var a) && a.ValueKind == JsonValueKind.Array)
                 foreach (var asset in a.EnumerateArray())
                 {
                     var size = asset.TryGetProperty("size", out var s) && s.TryGetInt64(out var n) ? n : 0;
                     assets.Add(new Asset(Text(asset, "name"), Text(asset, "browser_download_url"), size));
+                }
+            if (PartsOf(assets) is { } parts) list.Add(new Release(tag, parts.zip, parts.files));
+        }
+        return list;
+    }
+
+    internal static IReadOnlyList<Release> AmdReleases(string json)
+    {
+        // The same feed publishes bogdy-engine.exe for NVIDIA. This
+        // installer needs victory-amd.exe, even on a PC with both GPUs.
+        static bool IsNvidia(string value) =>
+            value.Split('-', '.', '_').Contains("nvidia", StringComparer.OrdinalIgnoreCase);
+
+        using var doc = JsonDocument.Parse(json);
+        var list = new List<Release>();
+        if (doc.RootElement.ValueKind != JsonValueKind.Array) return list;
+        foreach (var r in doc.RootElement.EnumerateArray())
+        {
+            if (r.TryGetProperty("draft", out var draft) && draft.ValueKind == JsonValueKind.True) continue;
+            var tag = Text(r, "tag_name");
+            if (tag.Length < 2 || tag[0] != 'v' || !char.IsDigit(tag[1]) || IsNvidia(tag)) continue;
+            var assets = new List<Asset>();
+            if (r.TryGetProperty("assets", out var a) && a.ValueKind == JsonValueKind.Array)
+                foreach (var asset in a.EnumerateArray())
+                {
+                    var name = Text(asset, "name");
+                    if (IsNvidia(name)) continue;
+                    var size = asset.TryGetProperty("size", out var s) && s.TryGetInt64(out var n) ? n : 0;
+                    assets.Add(new Asset(name, Text(asset, "browser_download_url"), size));
                 }
             if (PartsOf(assets) is { } parts) list.Add(new Release(tag, parts.zip, parts.files));
         }
@@ -97,12 +138,13 @@ internal static class BogdyPackage
 
     /// <summary>
     /// Downloads the release's parts into a temporary folder under the launcher's runner folder, joins them into the zip,
-    /// unpacks it and copies it into <see cref="Root"/>. Then writes the game folder and the installed tag, and deletes the
+    /// unpacks it and copies it into the chosen card's folder. Then writes the game folder and the installed tag, and deletes the
     /// temporary files. Files the player made (data, mods, game-folder.txt) are never overwritten or deleted.
     /// </summary>
-    public static async Task InstallAsync(Release release, string gameFolder, Action<string> log, CancellationToken ct = default)
+    public static async Task InstallAsync(Release release, bool nvidia, string gameFolder, Action<string> log, CancellationToken ct = default)
     {
-        var work = Path.Combine(RunnerService.EffectiveRunnersRoot, "downloads", "victory-bogdy");
+        var root = RootFor(nvidia);
+        var work = Path.Combine(RunnerService.EffectiveRunnersRoot, "downloads", nvidia ? "victory-bogdy-n" : "victory-bogdy");
         try
         {
             if (Directory.Exists(work)) Directory.Delete(work, recursive: true);
@@ -124,15 +166,15 @@ internal static class BogdyPackage
             var staging = Path.Combine(work, "package");
             ZipFile.ExtractToDirectory(zip, staging);
             File.Delete(zip);
-            var source = FindPackageRoot(staging) ?? throw new InvalidDataException($"{Exe} is not in the package.");
+            var source = FindPackageRoot(staging, ExeFor(nvidia)) ?? throw new InvalidDataException($"{ExeFor(nvidia)} is not in the package.");
 
-            log($"Copying into {Root}...");
-            Directory.CreateDirectory(Root);
-            var copied = Merge(source, Root, log);
-            File.WriteAllText(Path.Combine(Root, GameFolderFile), gameFolder);
-            File.WriteAllText(Path.Combine(Root, VersionFile), release.Tag);
+            log($"Copying into {root}...");
+            Directory.CreateDirectory(root);
+            var copied = Merge(source, root, log);
+            File.WriteAllText(Path.Combine(root, GameFolderFile), gameFolder);
+            File.WriteAllText(Path.Combine(root, VersionFile), release.Tag);
             log($"{copied} file(s) copied; the player's data and mods are kept.");
-            if (!File.Exists(Path.Combine(Root, Play))) log($"[!!] {Play} is not in this package.");
+            if (!nvidia && !File.Exists(Path.Combine(root, Play))) log($"[!!] {Play} is not in this package.");
         }
         finally
         {
@@ -141,11 +183,11 @@ internal static class BogdyPackage
         }
     }
 
-    /// <summary>The folder of the unpacked package: the one that holds victory-amd.exe (the zip's root or one folder below it).</summary>
-    private static string? FindPackageRoot(string staging)
+    /// <summary>The folder of the unpacked package: the one that holds its program (the zip's root or one folder below it).</summary>
+    private static string? FindPackageRoot(string staging, string exe)
     {
-        if (File.Exists(Path.Combine(staging, Exe))) return staging;
-        return Directory.GetDirectories(staging).FirstOrDefault(d => File.Exists(Path.Combine(d, Exe)));
+        if (File.Exists(Path.Combine(staging, exe))) return staging;
+        return Directory.GetDirectories(staging).FirstOrDefault(d => File.Exists(Path.Combine(d, exe)));
     }
 
     /// <summary>

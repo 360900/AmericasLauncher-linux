@@ -83,7 +83,7 @@ internal static class FolderTransfer
     }
 
     internal static void CopyThenRemove(string source, string target, IProgress<(long Done, long Total)> progress, long total,
-        bool allowEmpty = false, Action<string>? verifyCopy = null)
+        bool allowEmpty = false, Action<string>? verifyCopy = null, Action? commit = null)
     {
         CheckTarget(source, target, allowEmpty);
         var snapshot = ReadTree(source).OrderBy(entry => entry.RelativePath, StringComparer.Ordinal).ToArray();
@@ -130,6 +130,14 @@ internal static class FolderTransfer
         catch
         {
             RunnerService.DeleteDirectorySafe(staging);
+            throw;
+        }
+
+        // The caller records the new location here. If that fails, the original is still whole: drop the copy.
+        try { commit?.Invoke(); }
+        catch
+        {
+            RunnerService.DeleteDirectorySafe(target);
             throw;
         }
 

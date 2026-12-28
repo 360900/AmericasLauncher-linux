@@ -81,7 +81,7 @@ Up to date ||| Al dia
 New update available ||| Actualització disponible
 Could not check for updates ||| No es va poder buscar actualitzacions
 Best with Both ||| Millor amb ambdues
-Best with AMD ||| Millor amb AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| Un sol runner per a tots dos fabricants. A dalt hi ha un botó AMD | NVIDIA: troba la teva targeta i obre l’edició adequada.
 Best with Nvidia ||| Millor amb Nvidia
 Best with Unknown ||| Millor amb desconeguda
 Custom GitHub Repository ||| Repositori de GitHub personalitzat
@@ -1677,16 +1677,13 @@ Uninstall this CNF runner from your device. ||| Desinstal·la aquest runner CNF 
 Delete FoxHound's installed files? ||| Voleu suprimir els fitxers instal·lats de FoxHound?
 The launcher did not download this copy, so it does not delete it. ||| El llançador no ha baixat aquesta còpia, per això no la suprimeix.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Un temps més variat
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Quan s'executa aquest mod, la configuració Weather fix pròpia de Vodka es desactiva.
 Weather Settings ||| Configuració del temps
 Opens VarIableWeather.ini in the mods folder. ||| Obre VarIableWeather.ini a la carpeta de mods.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| El temps arriba en períodes: temps bo del joc, i després temps inestable amb núvols, pluja, trons i tempestes. La instal·lació pregunta per a quin runner és. Weather Settings edita VarIableWeather.ini (durada dels períodes, variància, huracans).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| Prem F8 al joc per obrir el menú de FasterMP. Tria un servidor per unir-te i jugar junts.
 Host server ||| Allotja un servidor
 Opens the hosting guide. ||| Obre la guia d'allotjament.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Multijugador per a Larp: veuràs els altres, conduiràs, lluitaràs i parlaràs junts. La instal·lació pregunta per a quin runner és. Allotjar un servidor explica com n'executes un.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| Tema
@@ -2177,6 +2174,9 @@ Resolution and the game's graphics settings. ||| Resolució i configuració grà
 Install Release ▾ ||| Instal·la versió ▾
 Choose a release ||| Tria una versió
 Vodka - Nvidia Only ||| Vodka - Només Nvidia
+Only for Nvidia ||| Només per a Nvidia
+Experimental: Native PC renderer ||| Experimental: renderitzador natiu de PC
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Requereix Vodka Continued 1.1.2 o més nou. HDR, Ray Reconstruction, FSR, XeSS i els mods encara no hi funcionen, i falla en algunes targetes. Es fa una còpia de les partides desades abans d'iniciar-lo.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| Menú Trainer i Co-op en línia per als runners de DirectX 12. Instal·la pregunta per a quin runner és.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Afegeix la teva pròpia emissora a la roda de ràdio: música local, YouTube, Plex o Spotify. Instal·la executa l'instal·lador de l'autor per a cada runner triat (VISE també s'instal·la si falta). Elimina conserva la teva música, la configuració i VISE.
@@ -2342,7 +2342,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| S'ha instal·lat {0} a {1}.
 Removed from {0}. ||| S'ha eliminat de {0}.
 No {0} in {1}. ||| No hi ha {0} a {1}.
-Delete FasterMP from {0}? ||| Vols eliminar FasterMP de {0}?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| Vols eliminar VarIable Weather Everywhere de {0}? També s'eliminaran els seus ajustos de VarIableWeather.ini.
 New Setup: {0} ||| Nova configuració: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Runner: {0}. Comprova l'actualització i després juga a Series S o Series X.
@@ -2399,6 +2398,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Extensió del joc
+PC Specific and Fixes ||| Específics de PC i correccions
 Game folder ||| Carpeta del joc
 Game settings ||| Ajustos del joc
 Gimzzy ||| gimzzy
@@ -2673,5 +2673,18 @@ Downloading SDL3... ||| S'està baixant SDL3...
 SDL3.dll is in the Darner folder. ||| SDL3.dll és a la carpeta de Darner.
 SDL3 download failed. See the log. ||| No s'ha pogut baixar SDL3. Consulta el registre.
 Download the DLSS, FSR and SDL3 files Darner can use. ||| Baixa els fitxers DLSS, FSR i SDL3 que Darner pot fer servir.
+Graphics card ||| Targeta gràfica
+Move Runner folder to another location ||| Mou la carpeta del runner a una altra ubicació
+Check updates for all mods ||| Comprova actualitzacions de tots els mods
+Update all mods ||| Actualitza tots els mods
+Another mod is being installed or checked. Wait for it to finish. ||| S'està instal·lant o comprovant un altre mod. Espera que acabi.
+Close the game first, then update the mods. ||| Tanca primer el joc i després actualitza els mods.
+Checking {0}... ||| S'està comprovant {0}...
+Updating {0}... ||| S'està actualitzant {0}...
+Updates available: ||| Actualitzacions disponibles:
+Updated: ||| Actualitzats:
+Could not check or update: ||| No s'ha pogut comprovar o actualitzar:
+All installed mods are up to date. ||| Tots els mods instal·lats estan al dia.
+Music in the game's radio ||| Música a la ràdio del joc
 """;
 }

@@ -83,7 +83,7 @@ Up to date ||| Al día
 New update available ||| Actualización disponible
 Could not check for updates ||| No se pudo buscar actualizaciones
 Best with Both ||| Mejor con ambas
-Best with AMD ||| Mejor con AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| Un solo runner para ambos fabricantes. Tiene un botón AMD | NVIDIA arriba: detecta tu tarjeta y abre la edición correcta.
 Best with Nvidia ||| Mejor con Nvidia
 Best with Unknown ||| Mejor con desconocida
 Custom GitHub Repository ||| Repositorio de GitHub personalizado
@@ -1681,16 +1681,13 @@ Uninstall this CNF runner from your device. ||| Desinstala este runner CNF de tu
 Delete FoxHound's installed files? ||| ¿Eliminar los archivos instalados de FoxHound?
 The launcher did not download this copy, so it does not delete it. ||| El launcher no descargó esta copia, así que no la elimina.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Clima más variado
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Cuando este mod se ejecuta, se desactiva la opción Weather fix propia de Vodka.
 Weather Settings ||| Ajustes del clima
 Opens VarIableWeather.ini in the mods folder. ||| Abre VarIableWeather.ini en la carpeta de mods.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| El clima llega en rachas: primero el clima del juego, luego clima inestable de nubes, lluvia, truenos y tormentas. La instalación pregunta para qué runner es. Ajustes del clima edita VarIableWeather.ini (duración de las rachas, variación, huracanes).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| Pulsa F8 en el juego para abrir el menú de FasterMP. Elige un servidor para unirte y jugar juntos.
 Host server ||| Alojar servidor
 Opens the hosting guide. ||| Abre la guía de alojamiento.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Multijugador para Larp: verse, conducir, luchar y hablar juntos. La instalación pregunta para qué runner es. Alojar servidor explica cómo ejecutar uno.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| Tema
@@ -2194,6 +2191,9 @@ Resolution and the game's graphics settings. ||| Resolución y opciones gráfica
 Install Release ▾ ||| Instalar versión ▾
 Choose a release ||| Elige una versión
 Vodka - Nvidia Only ||| Vodka - Solo NVIDIA
+Only for Nvidia ||| Solo para Nvidia
+Experimental: Native PC renderer ||| Experimental: renderizador nativo de PC
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Necesita Vodka Continued 1.1.2 o posterior. HDR, Ray Reconstruction, FSR, XeSS y los mods aún no funcionan con él, y falla en algunas tarjetas. Se hace una copia de tus partidas antes de iniciarlo.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| Menú de Trainer y Co-Op en línea para runners de DirectX 12. Instalar pregunta para qué runner es.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Añade tu propia emisora a la rueda de radio: música local, YouTube, Plex o Spotify. Instalar ejecuta el instalador del autor para cada runner elegido (VISE también se instala si falta). Eliminar conserva tu música, tus ajustes y VISE.
@@ -2359,7 +2359,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| {0} instalado en {1}.
 Removed from {0}. ||| Eliminado de {0}.
 No {0} in {1}. ||| No hay {0} en {1}.
-Delete FasterMP from {0}? ||| ¿Eliminar FasterMP de {0}?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| ¿Eliminar VarIable Weather Everywhere de {0}? Sus ajustes VarIableWeather.ini también se eliminan.
 New Setup: {0} ||| Nueva configuración: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Runner: {0}. Comprueba la actualización y luego pulsa Jugar Series S o Series X.
@@ -2416,6 +2415,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Extensión del juego
+PC Specific and Fixes ||| Específicos de PC y correcciones
 Game folder ||| Carpeta del juego
 Game settings ||| Ajustes del juego
 Gimzzy ||| gimzzy
@@ -2690,5 +2690,18 @@ Downloading SDL3... ||| Descargando SDL3...
 SDL3.dll is in the Darner folder. ||| SDL3.dll está en la carpeta de Darner.
 SDL3 download failed. See the log. ||| Error al descargar SDL3. Consulta el registro.
 Download the DLSS, FSR and SDL3 files Darner can use. ||| Descarga los archivos DLSS, FSR y SDL3 que Darner puede usar.
+Graphics card ||| Tarjeta gráfica
+Move Runner folder to another location ||| Mover la carpeta del runner a otra ubicación
+Check updates for all mods ||| Buscar actualizaciones de todos los mods
+Update all mods ||| Actualizar todos los mods
+Another mod is being installed or checked. Wait for it to finish. ||| Se está instalando o comprobando otro mod. Espera a que termine.
+Close the game first, then update the mods. ||| Cierra primero el juego y luego actualiza los mods.
+Checking {0}... ||| Comprobando {0}...
+Updating {0}... ||| Actualizando {0}...
+Updates available: ||| Actualizaciones disponibles:
+Updated: ||| Actualizados:
+Could not check or update: ||| No se pudo comprobar o actualizar:
+All installed mods are up to date. ||| Todos los mods instalados están al día.
+Music in the game's radio ||| Música en la radio del juego
 """;
 }

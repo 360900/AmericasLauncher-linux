@@ -25,6 +25,19 @@ public partial class MainWindow
 
     private LmbPanel? _lmbPanel;
 
+    /// <summary>
+    /// Whether LMB has this runtime file. The v0.9.0 package ships D3D12 and SDL3 in the install folder and NVIDIA's
+    /// DLSS files in bin\streamline, so those places count too.
+    /// </summary>
+    private static bool LmbRuntimeInstalled(VodkaRuntime runtime) =>
+        RuntimeInstalled(LmbService.BinDir, runtime)
+        || LmbService.UsesNativeSetup && runtime.Key switch
+        {
+            "D3D12" or "SDL3" => File.Exists(Path.Combine(LmbService.Root, runtime.Marker)),
+            "DLSS" or "DLSSRR" => File.Exists(Path.Combine(LmbService.BinDir, "streamline", Path.GetFileName(runtime.Marker))),
+            _ => false,
+        };
+
     private void SelectLmbRunner()
     {
         if (CnfHoldsPage)
@@ -87,6 +100,7 @@ public partial class MainWindow
         if (_lmbPanel != null) return;
         var log = _runnerLogs.Get(RunnerIds.Lmb);
         var panel = new LmbPanel(_keyArtCover, () => _config.GameFolder, ApiHttp, LmbPickVersion, log);
+        panel.MoveFolderRequested = MoveLmbFolder;
         panel.StateChanged += RefreshLmbCard;
         panel.RuntimeRequested += ShowLmbRuntimeDialog;
         panel.ShortcutRequested += LmbShortcut_Requested;
@@ -170,7 +184,7 @@ public partial class MainWindow
             status.Text = "Reading the NVIDIA shader heap...";
             try
             {
-                var current = await NvHeapService.ReadAsync(LmbService.Root, LmbService.BinDir);
+                var current = await NvHeapService.ReadAsync(LmbService.Root, LmbService.EngineDir);
                 if (current == null)
                 {
                     status.Text = "The NVIDIA shader heap cannot be read here. It needs an NVIDIA GPU and the game files.";
@@ -188,8 +202,8 @@ public partial class MainWindow
                     return;
                 }
                 status.Text = "Waiting for administrator permission...";
-                var accepted = await NvHeapService.SetAsync(LmbService.Root, LmbService.BinDir);
-                var after = await NvHeapService.ReadAsync(LmbService.Root, LmbService.BinDir);
+                var accepted = await NvHeapService.SetAsync(LmbService.Root, LmbService.EngineDir);
+                var after = await NvHeapService.ReadAsync(LmbService.Root, LmbService.EngineDir);
                 status.Text = accepted && after >= NvHeapService.TargetMb
                     ? $"The NVIDIA shader heap is set to {after} MB."
                     : "The shader heap was not set. Accept the administrator prompt and try again.";
@@ -306,7 +320,7 @@ public partial class MainWindow
                 {
                     MfgKey => File.Exists(LmbService.MfgPath),
                     DlssNeuralRendering.Key => DlssNeuralRendering.InstalledForLmb(LmbService.BinDir),
-                    _ => RuntimeInstalled(LmbService.BinDir, runtime),
+                    _ => LmbRuntimeInstalled(runtime),
                 };
                 var grid = new Grid { Margin = new Thickness(0, 0, 0, 8) };
                 grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });

@@ -6,7 +6,7 @@ using AmericasLauncher.Services;
 namespace AmericasLauncher;
 
 /// <summary>
-/// Vodka (NVIDIA) and Vodka-RDNA (AMD Radeon) share one profile panel on Launch Game.
+/// Vodka (NVIDIA, on Other Runners) and Vodka-RDNA (AMD Radeon, on Launch Game) share one profile panel.
 /// Switching cards changes the shader compilation warning. Dismissing it only affects that runner.
 /// </summary>
 public partial class MainWindow

@@ -83,7 +83,7 @@ Up to date ||| Aktualne
 New update available ||| Dostępna nowa aktualizacja
 Could not check for updates ||| Nie udało się sprawdzić aktualizacji
 Best with Both ||| Najlepszy z: oba
-Best with AMD ||| Najlepszy z: AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| Jeden runner dla obu producentów. U góry ma przycisk AMD | NVIDIA: wykrywa Twoją kartę i otwiera właściwą edycję.
 Best with Nvidia ||| Najlepszy z: Nvidia
 Best with Unknown ||| Najlepszy z: nieznane
 Custom GitHub Repository ||| Własne repozytorium GitHub
@@ -1681,16 +1681,13 @@ Uninstall this CNF runner from your device. ||| Odinstaluj ten runner CNF z urz�
 Delete FoxHound's installed files? ||| Usunąć zainstalowane pliki FoxHound?
 The launcher did not download this copy, so it does not delete it. ||| Launcher nie pobrał tej kopii, więc jej nie usuwa.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Bardziej zróżnicowana pogoda
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Gdy ten mod działa, własne ustawienie Weather fix w Vodka zostaje wyłączone.
 Weather Settings ||| Ustawienia pogody
 Opens VarIableWeather.ini in the mods folder. ||| Otwiera VarIableWeather.ini w folderze modów.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| Pogoda przychodzi w okresach: najpierw pogoda z gry, potem niestabilna z chmurami, deszczem, grzmotami i burzami. Instalacja pyta, dla którego runnera jest. Ustawienia pogody edytują VarIableWeather.ini (długość okresów, zmienność, huragany).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| W grze naciśnij F8, aby otworzyć menu FasterMP. Wybierz serwer i grajcie razem.
 Host server ||| Hostuj serwer
 Opens the hosting guide. ||| Otwiera przewodnik hostingu.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Tryb wieloosobowy dla Larp: zobaczcie się nawzajem, jeździjcie, walczcie i rozmawiajcie. Instalacja pyta, dla którego runnera jest. Hostuj serwer wyjaśnia, jak uruchomić serwer.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| Motyw
@@ -2187,6 +2184,9 @@ Resolution and the game's graphics settings. ||| Rozdzielczość i ustawienia gr
 Install Release ▾ ||| Zainstaluj wydanie ▾
 Choose a release ||| Wybierz wydanie
 Vodka - Nvidia Only ||| Vodka - tylko Nvidia
+Only for Nvidia ||| Tylko dla Nvidia
+Experimental: Native PC renderer ||| Eksperymentalne: natywny renderer PC
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Wymaga Vodka Continued 1.1.2 lub nowszego. HDR, Ray Reconstruction, FSR, XeSS i mody jeszcze z nim nie działają, a na niektórych kartach się zawiesza. Przed startem tworzona jest kopia zapisów.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| Menu Trainer i Online Co-Op dla runnerów DirectX 12. Zainstaluj pyta, dla którego runnera.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Dodaje Twoją własną stację do koła radia: lokalną muzykę, YouTube, Plex lub Spotify. Zainstaluj uruchamia instalator autora dla każdego wybranego runnera (VISE też zostanie zainstalowane, jeśli go brakuje). Usuń zachowuje Twoją muzykę, ustawienia i VISE.
@@ -2352,7 +2352,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| Zainstalowano {0} w {1}.
 Removed from {0}. ||| Usunięto z {0}.
 No {0} in {1}. ||| Brak {0} w {1}.
-Delete FasterMP from {0}? ||| Usunąć FasterMP z {0}?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| Usunąć VarIable Weather Everywhere z {0}? Jego ustawienia VarIableWeather.ini również zostaną usunięte.
 New Setup: {0} ||| Nowa konfiguracja: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Runner: {0}. Sprawdź aktualizację, a następnie Graj Series S lub Series X.
@@ -2409,6 +2408,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Rozszerzenie gry
+PC Specific and Fixes ||| Tylko PC i poprawki
 Game folder ||| Folder gry
 Game settings ||| Ustawienia gry
 Gimzzy ||| gimzzy
@@ -2683,5 +2683,18 @@ Downloading SDL3... ||| Pobieranie SDL3...
 SDL3.dll is in the Darner folder. ||| SDL3.dll jest w folderze Darner.
 SDL3 download failed. See the log. ||| Pobieranie SDL3 nie powiodło się. Sprawdź dziennik.
 Download the DLSS, FSR and SDL3 files Darner can use. ||| Pobierz pliki DLSS, FSR i SDL3, których może używać Darner.
+Graphics card ||| Karta graficzna
+Move Runner folder to another location ||| Przenieś folder runnera w inne miejsce
+Check updates for all mods ||| Sprawdź aktualizacje wszystkich modów
+Update all mods ||| Zaktualizuj wszystkie mody
+Another mod is being installed or checked. Wait for it to finish. ||| Inny mod jest instalowany lub sprawdzany. Poczekaj, aż się skończy.
+Close the game first, then update the mods. ||| Najpierw zamknij grę, a potem zaktualizuj mody.
+Checking {0}... ||| Sprawdzanie: {0}...
+Updating {0}... ||| Aktualizowanie: {0}...
+Updates available: ||| Dostępne aktualizacje:
+Updated: ||| Zaktualizowano:
+Could not check or update: ||| Nie udało się sprawdzić lub zaktualizować:
+All installed mods are up to date. ||| Wszystkie zainstalowane mody są aktualne.
+Music in the game's radio ||| Muzyka w radiu w grze
 """;
 }

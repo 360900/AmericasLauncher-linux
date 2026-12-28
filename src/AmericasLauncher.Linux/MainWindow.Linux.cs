@@ -6,6 +6,23 @@ namespace AmericasLauncher;
 // Linux-only MainWindow parts: the window chrome WPF's WindowChrome gives, and WPF event semantics.
 public partial class MainWindow
 {
+    private bool _uiScaleDragging;
+
+    // Scaling during a drag moves the slider away from the pointer: the number follows the drag, the window on release.
+    private void WireUiScaleSlider()
+    {
+        void Release()
+        {
+            if (!_uiScaleDragging) return;
+            _uiScaleDragging = false;
+            CommitUiScale();
+        }
+        UiScaleSlider.AddHandler(PointerPressedEvent, (_, _) => _uiScaleDragging = true, RoutingStrategies.Tunnel, handledEventsToo: true);
+        UiScaleSlider.AddHandler(PointerReleasedEvent, (_, _) => Release(), RoutingStrategies.Tunnel, handledEventsToo: true);
+        // Also covers a drag that ends without a button release, such as switching windows.
+        UiScaleSlider.AddHandler(Thumb.DragCompletedEvent, (_, _) => Release(), RoutingStrategies.Bubble, handledEventsToo: true);
+    }
+
     private void TitleBar_PointerPressed(object? sender, PointerPressedEventArgs e)
     {
         if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && e.ClickCount == 1) BeginMoveDrag(e);

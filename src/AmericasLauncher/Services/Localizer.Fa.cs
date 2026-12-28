@@ -84,7 +84,7 @@ Up to date ||| به‌روز است
 New update available ||| به‌روزرسانی جدید در دسترس است
 Could not check for updates ||| بررسی به‌روزرسانی‌ها ممکن نشد
 Best with Both ||| مناسب برای هر دو
-Best with AMD ||| مناسب‌تر برای AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| یک رانر برای هر دو سازنده. بالای آن دکمه AMD | NVIDIA وجود دارد: کارت شما را پیدا می‌کند و نسخه مناسب را باز می‌کند.
 Best with Nvidia ||| مناسب‌تر برای Nvidia
 Best with Unknown ||| سازگاری نامشخص
 Custom GitHub Repository ||| مخزن دلخواه GitHub
@@ -1660,6 +1660,9 @@ Direct3D Agility SDK is missing. Download it in Runtime to enable Play. ||| Dire
 Downloads the newest stable MiniXS.exe. ||| جدیدترین نسخهٔ پایدار MiniXS.exe را دریافت می‌کند.
 More runners will be added in the future. ||| اجراکننده‌های بیشتری در آینده اضافه می‌شوند.
 Vodka - Nvidia Only ||| Vodka - فقط Nvidia
+Only for Nvidia ||| فقط برای Nvidia
+Experimental: Native PC renderer ||| آزمایشی: رندرر بومی PC
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| به Vodka Continued 1.1.2 یا جدیدتر نیاز دارد. HDR، Ray Reconstruction، FSR، XeSS و مادها هنوز با آن کار نمی‌کنند و روی بعضی کارت‌ها از کار می‌افتد. پیش از اجرا از ذخیره‌ها پشتیبان گرفته می‌شود.
 Keyboard and mouse controls for Vodka, through the release's own installer. Install downloads the newest release and checks it. ||| کنترل با صفحه‌کلید و ماوس برای Vodka، از طریق نصب‌کنندهٔ خود نسخه. «نصب» جدیدترین نسخه را دریافت و بررسی می‌کند.
 Remove truekeys from Vodka ||| حذف truekeys از Vodka
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| منوی ترینر و بازی گروهی آنلاین (Co-Op) برای اجراکننده‌های DirectX 12. «نصب» می‌پرسد برای کدام اجراکننده است.
@@ -1940,16 +1943,13 @@ Edit your character in the game. Install asks which runner it is for. ||| شخص
 Latest release: {0} ||| آخرین انتشار: {0}
 Could not read latest version. ||| خواندن آخرین نسخه ممکن نشد.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| آب‌وهوای متنوع‌تر
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| وقتی این مود اجرا می‌شود، تنظیم Weather fix خود Vodka خاموش می‌شود.
 Weather Settings ||| تنظیمات آب‌وهوا
 Opens VarIableWeather.ini in the mods folder. ||| فایل VarIableWeather.ini را در پوشه مودها باز می‌کند.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| آب‌وهوا در دوره‌ها می‌آید: ابتدا آب‌وهوای خود بازی، سپس آب‌وهوای ناپایدار با ابر، باران، رعد و توفان. نصب می‌پرسد برای کدام runner است. تنظیمات آب‌وهوا فایل VarIableWeather.ini را ویرایش می‌کند (طول دوره‌ها، تنوع، طوفان‌های گردبادی).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| در بازی F8 را بزنید تا منوی FasterMP باز شود. یک سرور انتخاب کنید و با هم بازی کنید.
 Host server ||| میزبانی سرور
 Opens the hosting guide. ||| راهنمای میزبانی را باز می‌کند.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| چندنفره برای Larp: یکدیگر را ببینید، رانندگی کنید، بجنگید و با هم حرف بزنید. نصب می‌پرسد برای کدام runner است. میزبانی سرور توضیح می‌دهد چطور سرور را اجرا کنید.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| پوسته
@@ -2357,7 +2357,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| {0} در {1} نصب شد.
 Removed from {0}. ||| از {0} حذف شد.
 No {0} in {1}. ||| {0} در {1} وجود ندارد.
-Delete FasterMP from {0}? ||| FasterMP از {0} حذف شود؟
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| VarIable Weather Everywhere از {0} حذف شود؟ تنظیمات VarIableWeather.ini آن هم حذف می‌شود.
 New Setup: {0} ||| راه‌اندازی جدید: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| رانر: {0}. ابتدا Check Update را بزنید، سپس Play Series S یا Series X.
@@ -2414,6 +2413,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| افزونه بازی
+PC Specific and Fixes ||| ویژه رایانه و اصلاحات
 Game folder ||| پوشهٔ بازی
 Game settings ||| تنظیمات بازی
 Gimzzy ||| gimzzy
@@ -2766,5 +2766,18 @@ Downloading SDL3... ||| در حال دانلود SDL3...
 SDL3.dll is in the Darner folder. ||| فایل SDL3.dll در پوشه Darner است.
 SDL3 download failed. See the log. ||| دانلود SDL3 ناموفق بود. گزارش را ببینید.
 Download the DLSS, FSR and SDL3 files Darner can use. ||| فایل‌های DLSS، FSR و SDL3 قابل استفاده در Darner را دانلود کنید.
+Graphics card ||| کارت گرافیک
+Move Runner folder to another location ||| انتقال پوشهٔ اجراکننده به مکان دیگر
+Check updates for all mods ||| بررسی به‌روزرسانی همه مادها
+Update all mods ||| به‌روزرسانی همه مادها
+Another mod is being installed or checked. Wait for it to finish. ||| ماد دیگری در حال نصب یا بررسی است. منتظر بمانید تا تمام شود.
+Close the game first, then update the mods. ||| ابتدا بازی را ببندید، سپس مادها را به‌روزرسانی کنید.
+Checking {0}... ||| در حال بررسی {0}...
+Updating {0}... ||| در حال به‌روزرسانی {0}...
+Updates available: ||| به‌روزرسانی‌های موجود:
+Updated: ||| به‌روز شد:
+Could not check or update: ||| بررسی یا به‌روزرسانی ناموفق بود:
+All installed mods are up to date. ||| همه مادهای نصب‌شده به‌روز هستند.
+Music in the game's radio ||| موسیقی در رادیوی بازی
 """;
 }

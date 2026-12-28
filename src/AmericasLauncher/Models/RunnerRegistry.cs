@@ -3,6 +3,8 @@ using static AmericasLauncher.Models.InstallationKind;
 using static AmericasLauncher.Models.ExistingInstallationKind;
 using static AmericasLauncher.Models.RunnerCapability;
 
+using System.Text.RegularExpressions;
+
 namespace AmericasLauncher.Models;
 
 /// <summary>
@@ -36,7 +38,12 @@ internal sealed class RunnerRegistry
     // which page checks it for updates. Both lists open the same CNF panel.
     private static readonly RunnerDefinition[] ListedDefinitions =
     [
-        new(RunnerIds.Vodka, RunnerPage.LaunchGame, [GitHubRelease],
+#if AVALONIA
+        // A native Linux program with its own installer and settings window (PengVInService).
+        new(RunnerIds.PengVIn, RunnerPage.LaunchGame, [DedicatedRelease],
+            launcherOptions: new(CanCloseOnStart: false, CanCloseOnExit: false)),
+#endif
+        new(RunnerIds.Vodka, RunnerPage.OtherRunners, [GitHubRelease],
             launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true),
             capabilities: VodkaFamilyCapabilities | ProPreset | SharedQuickSetup | FirstLaunchNotice | FirstInstallPresets,
             launchOptions: LaunchOptionFormat.Larp,
@@ -47,7 +54,7 @@ internal sealed class RunnerRegistry
             launchOptions: LaunchOptionFormat.Larp, existingInstallation: new(Executable, "vodka.exe")),
         new(RunnerIds.VodkaContinued, RunnerPage.LaunchGame, [GitHubRelease],
             launcherOptions: new(CanCloseOnStart: true, CanCloseOnExit: true),
-            capabilities: VodkaFamilyCapabilities | SharedQuickSetup | FirstLaunchNotice | FirstInstallPresets,
+            capabilities: VodkaFamilyCapabilities | ProPreset | SharedQuickSetup | FirstLaunchNotice | FirstInstallPresets,
             launchOptions: LaunchOptionFormat.Larp, existingInstallation: new(Executable, "vodka-continued.exe")),
         CnfEntry(CnfRunner.Community, RunnerPage.LaunchGame),
         CnfEntry(CnfRunner.Amd, RunnerPage.LaunchGame),
@@ -99,6 +106,35 @@ internal sealed class RunnerRegistry
 
     public static RunnerDefinition Lmb => DefinitionsById[RunnerIds.Lmb];
 
+#if AVALONIA
+    // Windows programs that nothing shows running on Linux: their projects ask for Windows or say nothing of Linux,
+    // and no Linux player has reported them. The Linux launcher does not offer them. To offer one, take it out here.
+    private static readonly (string Id, string Title)[] NotOnLinux =
+    [
+        (RunnerIds.VodkaRdna, "Vodka-RDNA"), (RunnerIds.Lmb, "Larp More Better"), (RunnerIds.Coroq, "Coroq"),
+        (RunnerIds.Tequila, "Tequila"), (RunnerIds.Sandbar, "VIctory - SandBar")
+    ];
+
+    public static bool IsOffered(string? id) =>
+        !NotOnLinux.Any(runner => string.Equals(runner.Id, id, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>A comma-separated list of runner names without the ones not offered, such as a mod's "Works with"
+    /// line, in any language's commas.</summary>
+    public static string WithoutUnoffered(string text)
+    {
+        const string comma = @"(?:,\s*|\u060C\s*|\u3001|\uFF0C\s*)";
+        foreach (var (_, title) in NotOnLinux)
+        {
+            var name = Regex.Escape(title) + @"(?![\w-])";
+            text = Regex.Replace(text, comma + name, "");
+            text = Regex.Replace(text, name + comma, "");
+        }
+        return text;
+    }
+#else
+    public static bool IsOffered(string? id) => true;
+#endif
+
     private static CnfVariant GetCnfVariant(CnfRunner runner) =>
         CnfVariantsByRunner.TryGetValue(runner, out var variant) ? variant : throw new ArgumentOutOfRangeException(nameof(runner));
 
@@ -118,7 +154,7 @@ internal sealed class RunnerRegistry
     // Quick Play unselected instead of launching a different runner.
     private readonly Dictionary<string, RunnerCard> _cardsById = new(StringComparer.OrdinalIgnoreCase);
     public RunnerCard? FindCard(string? id) =>
-        string.IsNullOrWhiteSpace(id) ? null : _cardsById.GetValueOrDefault(id);
+        string.IsNullOrWhiteSpace(id) || !IsOffered(id) ? null : _cardsById.GetValueOrDefault(id);
 
     public RunnerCard CnfCard(CnfRunner runner) => _cardsById[CnfId(runner)];
     public RunnerCard LmbCard => _cardsById[RunnerIds.Lmb];
@@ -176,13 +212,13 @@ internal sealed class RunnerRegistry
     public IEnumerable<RunnerCard> LaunchGameCardsInDisplayOrder => LaunchGameCards.OrderByDescending(card => card.IsFavorite);
     // Opening Launch Game selects the row shown at the top: the first favourite, if any.
     public RunnerCard? DefaultLaunchGameCard => LaunchGameCardsInDisplayOrder.FirstOrDefault();
-    public IEnumerable<RunnerCard> Cards => _cardsById.Values;
+    public IEnumerable<RunnerCard> Cards => _cardsById.Values.Where(card => IsOffered(card.RunnerId));
 
     private IEnumerable<RunnerCard> SetupCardsInDisplayOrder()
     {
         foreach (var entry in CnfVariantsInSetupOrder)
             yield return CnfCard(entry.Variant);
-        yield return LmbCard;
+        if (IsOffered(RunnerIds.Lmb)) yield return LmbCard;
 
         // Keep runners.json order, then append missing dedicated downloads in
         // catalog order. A profile present in both keeps its position in the file.
@@ -223,6 +259,7 @@ internal sealed class RunnerRegistry
         var skipped = new List<SkippedProfile>();
         foreach (var profile in profiles)
         {
+            if (!IsOffered(profile.Id)) continue;
             if (ProfileIdConflict(profile.Id) is { } reason)
             {
                 skipped.Add(new(profile.Id, profile.Name, reason));
@@ -261,8 +298,18 @@ internal sealed class RunnerRegistry
         if (FindProfile(RunnerIds.Darner) is { } darner)
             darner.Author = "  by TrustNo1-Coder";
 
-        void AddDefault(RunnerProfile profile) => _profilesById.TryAdd(profile.Definition.Id, profile);
+        void AddDefault(RunnerProfile profile)
+        {
+            if (IsOffered(profile.Id)) _profilesById.TryAdd(profile.Definition.Id, profile);
+        }
 
+#if AVALONIA
+        AddDefault(new RunnerProfile
+        {
+            Id = RunnerIds.PengVIn, Author = "  by the PengVIn team", IsNew = true,
+            Notes = "Native Linux runner for AMD Radeon RX 6000, 7000 and 9000 cards. Install builds the newest signed release in a terminal window; Launch Game starts your Game Folder with the profile last picked in PengVIn's own window (the gear opens it)."
+        });
+#endif
         AddDefault(new RunnerProfile
         {
             Id = RunnerIds.FoxHound, Author = "  by readmet3xt-lab",
@@ -281,7 +328,7 @@ internal sealed class RunnerRegistry
         AddDefault(new RunnerProfile
         {
             Id = RunnerIds.Tequila, Author = "  by recompdev", IsNew = true, GitUrl = "https://github.com/recompdev/tequila",
-            Notes = "Runs launch.exe from %LocalAppData%\\tequila. Install downloads a Tequila release; Play starts the Game Folder from Settings in Series S or Series X mode."
+            Notes = "Only for Nvidia. Runs tequila.exe from %LocalAppData%\\tequila-n with the Game Folder from Settings. Install downloads tequila-win64.zip from a Tequila release."
         });
         AddDefault(new RunnerProfile
         {
@@ -312,7 +359,8 @@ internal sealed class RunnerRegistry
     // Discovery recognizes a build even if the player removed its profile. Only
     // configured profiles and the standalone CNF and LMB definitions can be used.
     public static IEnumerable<(string Id, string Exe)> DetectableExecutables =>
-        ListedDefinitions.Where(entry => entry.Cnf == null && entry.ExistingInstallation.RelativeExe != null)
+        ListedDefinitions.Where(entry => entry.Cnf == null && entry.ExistingInstallation.RelativeExe != null
+                && IsOffered(entry.Id))
             .Select(entry => (entry.Id, entry.ExistingInstallation.RelativeExe!));
 
     public RunnerDefinition? FindDefinition(string? id)

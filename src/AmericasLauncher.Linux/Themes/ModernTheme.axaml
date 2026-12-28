@@ -1634,8 +1634,9 @@
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
     </ControlTheme>
+    <LinearGradientBrush x:Key="Mod.Fun" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#D9971E" Offset="0"/><GradientStop Color="#7A4706" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.PcFixes" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#8E4BD0" Offset="0"/><GradientStop Color="#42186B" Offset="1"/></LinearGradientBrush>
     <LinearGradientBrush x:Key="Mod.Trainer" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#3A5BD9" Offset="0"/><GradientStop Color="#1A2A6B" Offset="1"/></LinearGradientBrush>
-    <LinearGradientBrush x:Key="Mod.Extension" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#E8803A" Offset="0"/><GradientStop Color="#8A3E12" Offset="1"/></LinearGradientBrush>
     <LinearGradientBrush x:Key="Mod.WorldSmith" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#1E7BC4" Offset="0"/><GradientStop Color="#0D3F66" Offset="1"/></LinearGradientBrush>
     <LinearGradientBrush x:Key="Mod.Leonida" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#6A9A2E" Offset="0"/><GradientStop Color="#2F4F14" Offset="1"/></LinearGradientBrush>
     <LinearGradientBrush x:Key="Mod.ViceX" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#8E3FB8" Offset="0"/><GradientStop Color="#3E1A56" Offset="1"/></LinearGradientBrush>
@@ -1647,6 +1648,6 @@
     <LinearGradientBrush x:Key="Mod.Modmee" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#7C6BD6" Offset="0"/><GradientStop Color="#352A73" Offset="1"/></LinearGradientBrush>
     <LinearGradientBrush x:Key="Mod.Achievements" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#C79225" Offset="0"/><GradientStop Color="#5F430C" Offset="1"/></LinearGradientBrush>
     <LinearGradientBrush x:Key="Mod.VarIable" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#7A8A99" Offset="0"/><GradientStop Color="#3A4550" Offset="1"/></LinearGradientBrush>
-    <LinearGradientBrush x:Key="Mod.Sixm" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#3FA37A" Offset="0"/><GradientStop Color="#1B4D3A" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Mod.Multiplayer" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#3FA37A" Offset="0"/><GradientStop Color="#1B4D3A" Offset="1"/></LinearGradientBrush>
     <LinearGradientBrush x:Key="Mod.Kerosene" StartPoint="0%,0%" EndPoint="100%,100%"><GradientStop Color="#D2622A" Offset="0"/><GradientStop Color="#672B0E" Offset="1"/></LinearGradientBrush>
 </ResourceDictionary>

@@ -81,7 +81,7 @@ Up to date ||| Ao día
 New update available ||| Actualización dispoñible
 Could not check for updates ||| Non se puido buscar actualizacións
 Best with Both ||| Mellor con ambas
-Best with AMD ||| Mellor con AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| Un só runner para os dous fabricantes. Ten un botón AMD | NVIDIA arriba: atopa a túa tarxeta e abre a edición correcta.
 Best with Nvidia ||| Mellor con Nvidia
 Best with Unknown ||| Mellor con descoñecida
 Custom GitHub Repository ||| Repositorio de GitHub personalizado
@@ -1677,16 +1677,13 @@ Uninstall this CNF runner from your device. ||| Desinstala este runner CNF do te
 Delete FoxHound's installed files? ||| Eliminar os ficheiros instalados de FoxHound?
 The launcher did not download this copy, so it does not delete it. ||| O lanzador non descargou esta copia, así que non a elimina.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Tempo máis variado
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Cando este mod se executa, a opción Weather fix propia de Vodka desactívase.
 Weather Settings ||| Axustes do tempo
 Opens VarIableWeather.ini in the mods folder. ||| Abre VarIableWeather.ini na cartafol de mods.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| O tempo chega en períodos: primeiro o tempo do xogo e despois un tempo inestable de nubes, chuvia, trebóns e tormentas. A instalación pregunta para que runner é. Axustes do tempo edita VarIableWeather.ini (duración dos períodos, variación, furacáns).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| Preme F8 no xogo para abrir o menú de FasterMP. Escolle un servidor para xogar xuntos.
 Host server ||| Aloxar servidor
 Opens the hosting guide. ||| Abre a guía de aloxamento.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Multixogador para Larp: velos, conducir, loitar e falar xuntos. A instalación pregunta para que runner é. Aloxar servidor explica como executar un.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| Tema
@@ -2177,6 +2174,9 @@ Resolution and the game's graphics settings. ||| Resolución e opcións gráfica
 Install Release ▾ ||| Instalar versión ▾
 Choose a release ||| Escolle unha versión
 Vodka - Nvidia Only ||| Vodka - Só Nvidia
+Only for Nvidia ||| Só para Nvidia
+Experimental: Native PC renderer ||| Experimental: renderizador nativo de PC
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Require Vodka Continued 1.1.2 ou posterior. HDR, Ray Reconstruction, FSR, XeSS e os mods aínda non funcionan con el, e falla nalgunhas tarxetas. Faise unha copia das túas partidas antes de inicialo.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| Menú de Trainer e Online Co-Op para runners de DirectX 12. Instalar pregunta para que runner é.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Engade a túa propia emisora á roda de radio: música local, YouTube, Plex ou Spotify. Instalar executa o instalador do autor para cada runner escollido (VISE instálase tamén se falta). Eliminar conserva a túa música, os teus axustes e VISE.
@@ -2342,7 +2342,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| Instalado {0} en {1}.
 Removed from {0}. ||| Eliminado de {0}.
 No {0} in {1}. ||| Non hai {0} en {1}.
-Delete FasterMP from {0}? ||| Eliminar FasterMP de {0}?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| Eliminar VarIable Weather Everywhere de {0}? Os seus axustes VarIableWeather.ini tamén se eliminan.
 New Setup: {0} ||| Nova configuración: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Runner: {0}. Comproba Actualizar e despois Jugar Series S ou Series X.
@@ -2399,6 +2398,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Extensión do xogo
+PC Specific and Fixes ||| Específicos de PC e correccións
 Game folder ||| Cartafol do xogo
 Game settings ||| Axustes do xogo
 Gimzzy ||| gimzzy
@@ -2673,5 +2673,18 @@ Downloading SDL3... ||| Descargando SDL3...
 SDL3.dll is in the Darner folder. ||| SDL3.dll está no cartafol de Darner.
 SDL3 download failed. See the log. ||| Fallou a descarga de SDL3. Consulta o rexistro.
 Download the DLSS, FSR and SDL3 files Darner can use. ||| Descarga os ficheiros DLSS, FSR e SDL3 que Darner pode usar.
+Graphics card ||| Tarxeta gráfica
+Move Runner folder to another location ||| Mover o cartafol do runner a outra localización
+Check updates for all mods ||| Buscar actualizacións de todos os mods
+Update all mods ||| Actualizar todos os mods
+Another mod is being installed or checked. Wait for it to finish. ||| Estase instalando ou comprobando outro mod. Agarda a que remate.
+Close the game first, then update the mods. ||| Pecha primeiro o xogo e despois actualiza os mods.
+Checking {0}... ||| Comprobando {0}...
+Updating {0}... ||| Actualizando {0}...
+Updates available: ||| Actualizacións dispoñibles:
+Updated: ||| Actualizados:
+Could not check or update: ||| Non se puido comprobar ou actualizar:
+All installed mods are up to date. ||| Todos os mods instalados están ao día.
+Music in the game's radio ||| Música na radio do xogo
 """;
 }

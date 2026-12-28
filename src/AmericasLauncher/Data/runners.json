@@ -137,7 +137,7 @@
   {
     "id": "victory-bogdy",
     "name": "VIctory - Bogdy",
-    "gitUrl": "https://git.victorybogdy.com/victory-bogdy/victory-bogdy.git",
+    "gitUrl": "https://victorybogdy.xyz/git/victory-bogdy/victory-bogdy",
     "branch": "main",
     "dependencies": [],
     "buildCommands": [
@@ -145,7 +145,7 @@
     ],
     "exe": "target\\release\\victory.exe",
     "launchArgs": "run \"{gameExe}\" --execute",
-    "notes": "Best with AMD"
+    "notes": "One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition."
   },
   {
     "id": "vodka",

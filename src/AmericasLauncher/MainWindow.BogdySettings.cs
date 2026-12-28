@@ -163,8 +163,13 @@ public partial class MainWindow
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "VIctoryBogdy", "data", "7952987A", "settings.ini");
 
-    private void BogdyGameSettings_Click(object sender, RoutedEventArgs e)
+    private async void BogdyGameSettings_Click(object sender, RoutedEventArgs e)
     {
+        if (RunnerService.BogdyNvidia)
+        {
+            await BogdyNvidiaGameSettingsAsync();
+            return;
+        }
         var path = BogdySettingsPath();
         if (!File.Exists(path))
         {

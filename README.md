@@ -53,6 +53,9 @@
 <p align="center"><b>You can buy me a coffee to support and develop Americas Launcher. Remember, the Launcher is free and will always remain free!</b></p>
 <p align="center"><b><a href="https://github.com/isaac-btw/AmericasLauncher/blob/main/docs/bnb-wallet.txt">BNB Smart Chain wallet (BEP-20)</a></b> (Only for AI membership purchases.)</p>
 
+<h3 align="center">🍺 <a href="https://buymeacoffee.com/americaslauncherlinux">BUY ME A BEER</a></h3>
+<p align="center"><b>Game running on Linux? Cheers! The Linux port's next round can be on you.</b></p>
+
 <p align="center">
   <b>English</b> | <a href="readme/README.tr.md">Türkçe</a> | <a href="readme/README.ru.md">Русский</a> | <a href="readme/README.zh.md">中文</a> | <a href="readme/README.es.md">Español</a> | <a href="readme/README.it.md">Italiano</a> | <a href="readme/README.pl.md">Polski</a> | <a href="readme/README.pt-BR.md">Português (BR)</a> | <a href="readme/README.hi.md">हिन्दी</a> | <a href="readme/README.uk.md">Українська</a> | <a href="readme/README.fr.md">Français</a> | <a href="readme/README.th.md">ไทย</a>
 </p>
@@ -79,7 +82,7 @@ Everything is managed from the sidebar: **Home**, **Launch Game**, **Other Runne
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/cnf-view.png" alt="Americas Launcher: Launch Game & Runners"><br><sub><b>Launch Game</b>: Vodka, Vodka-RDNA, Vodka Continued, LMB, Coroq, Darner, CNF and more</sub></td>
+    <td width="50%"><img src="docs/images/cnf-view.png" alt="Americas Launcher: Launch Game & Runners"><br><sub><b>Launch Game</b>: PengVIn, Vodka, Vodka Continued, Darner, CNF and more</sub></td>
     <td width="50%"><img src="docs/images/settings-view.png" alt="Americas Launcher: Settings"><br><sub><b>Settings</b>: launcher settings, game paths, Proton presets, Steam and storage</sub></td>
   </tr>
 </table>
@@ -130,11 +133,19 @@ The first **Install** of a runner fetches whatever is missing, so you do not hav
 
 Both builds update themselves like the Windows build.
 
+### Shortcuts and uninstalling
+
+- **App menu:** Settings > General > **Show in application menu** adds the launcher and its icon to your desktop's menu.
+- **Game shortcuts:** the **Shortcut** button on a runner puts a one-click start of the game in the application menu, on the Desktop or both.
+- **Uninstall PengVIn:** the **Uninstall** button on its page removes the program and keeps your saves, mods and settings.
+- **Uninstall the launcher:** Settings > General > **Uninstall Americas Launcher** removes the program, its menu entry and shortcuts. Its data (runners, save backups, and the Proton prefix with your saves and mods) is kept unless you tick **Also delete the launcher's data**.
+
 <details>
 <summary><b>How runners run on Linux</b></summary>
 
 &nbsp;
 
+- **Not offered on Linux:** Vodka-RDNA, Larp More Better, Coroq, Tequila and VIctory - SandBar. They are Windows programs whose projects ask for Windows or say nothing of Linux, and no Linux player has reported them running.
 - Runners are built for Windows with [cargo-xwin](https://github.com/rust-cross/cargo-xwin) and run with GE-Proton through [umu-launcher](https://github.com/Open-Wine-Components/umu-launcher), in the launcher's own prefix (`~/.local/share/AmericasLauncher/prefix`).
 - On NVIDIA the known vkd3d-proton fixes are set automatically.
 - With systemd, a game start may use the RAM that is free at that moment less 4 GB; past that it uses swap, so the rest of the system keeps its RAM. A game that also uses up the swap is stopped, and the log says so. Set `AL_KEEP_FREE_MB` in the runner's launch options to keep another amount free (`0`: no limit).
@@ -148,11 +159,11 @@ Both builds update themselves like the Windows build.
 <table>
   <tr>
     <td width="50%" valign="top"><b>🏠 Home</b><br>All-in-one front page with <b>Quick Play</b>, <b>Play time</b>, <b>Recommended Runners for now</b> per graphics card and <b>Planned / Future Updates</b>. First-start <b>Welcome Setup</b> guides new installs.</td>
-    <td width="50%" valign="top"><b>🚀 Launch Game & Other Runners</b><br>Dedicated cards for <b>Vodka</b>, <b>Vodka-RDNA</b>, <b>Vodka Continued</b>, <b>Larp More Better (LMB)</b>, <b>Coroq</b>, <b>Tequila</b>, <b>Darner</b>, <b>CNF</b>, <b>FoxHound</b>, <b>ReVIctory</b> and custom VIctory forks.</td>
+    <td width="50%" valign="top"><b>🚀 Launch Game & Other Runners</b><br>Dedicated cards for <b>Vodka</b>, <b>Vodka Continued</b>, <b>Darner</b>, <b>CNF</b>, <b>FoxHound</b>, <b>ReVIctory</b>, <b>PengVIn</b> (native Linux, AMD Radeon) and custom VIctory forks.</td>
   </tr>
   <tr>
     <td valign="top"><b>💾 Save & Shared Saves</b><br>Three-tab layout (<b>Backups</b>, <b>Library</b>, <b>Folders</b>) with automatic save backups and <b>Shared Saves</b> across runners using POSIX symlinks.</td>
-    <td valign="top"><b>🧩 Mods & Port Status</b><br>Two-column grouped mod browser (Trainers, Multiplayer, Game Extensions & Fixes, <b>VI:MP Servers</b>, <b>Portwatch</b>) plus live progress from <a href="https://portwatch-vi.xyz/">Portwatch VI</a>.</td>
+    <td valign="top"><b>🧩 Mods & Port Status</b><br>Two-column mod browser with group tabs (Trainers, PC Specific and Fixes, Phone Apps, Multiplayer), <b>Check updates for all mods</b>, <b>VI:MP Servers</b> and <b>Portwatch</b> plus live progress from <a href="https://portwatch-vi.xyz/">Portwatch VI</a>.</td>
   </tr>
   <tr>
     <td valign="top"><b>⚙️ Settings & Proton Presets</b><br>Category-based settings for game paths, <b>Proton presets</b> (Proton, NVIDIA, AMD RADV, universal Larp library paths), Steam shortcuts, MangoHud, themes (Dark/Light) and storage.</td>
@@ -184,6 +195,7 @@ Both builds update themselves like the Windows build.
 | **FoxHound** | Runs as a separate program. **Install** downloads its zip from the latest release and unpacks it. **Open FoxHound** starts `Foxhound.exe`, which has its own settings window. |
 | **ReVIctory** | Has its own page under **Launch**, with the same install, update and play steps as the other tabs. |
 | **CNF** | Has three models, described below. |
+| **PengVIn** | A [native Linux runner](https://radicle.network/nodes/oak.radicle.garden/rad%3Az2K8fticzSEZb5PF9YDFk2GHY3V3b), so it does not use Proton. It needs an x86-64 CPU with AVX2 and an AMD Radeon RX (RDNA 2 to 4) card. NVIDIA support is a preview that can freeze or restart the whole PC, and the launcher warns first. **Install** runs PengVIn's own installer in a terminal; **Check for updates**, **Update**, **Play** and **Game Settings** work from the launcher. Your Game Folder needs `game_scarlett_master.exe` and `shaders.rpf`. |
 
 ### CNF: the three models
 
@@ -232,7 +244,7 @@ The Home screen lists the runners recommended for each graphics card:
 | Community CNF-Larp | [github.com/gamingwithhomie/larp](https://github.com/gamingwithhomie/larp) |
 | Larp-AMD | [github.com/iceboerg00/larp-amd](https://github.com/iceboerg00/larp-amd) |
 | Leila | [github.com/tshadofr/Leila](https://github.com/tshadofr/Leila) |
-| VIctory - SandBar | [github.com/SandBar-developer/VIctory-SandBar](https://github.com/SandBar-developer/VIctory-SandBar) |
+| PengVIn (native Linux) | [Radicle: rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b](https://radicle.network/nodes/oak.radicle.garden/rad%3Az2K8fticzSEZb5PF9YDFk2GHY3V3b) |
 | Custom Runner 1, 2, 3 | The GitHub address you enter in Settings > Custom Runners |
 
 </details>
@@ -240,7 +252,7 @@ The Home screen lists the runners recommended for each graphics card:
 ### Save and Mods
 
 - **Save** has three tabs: **Backups** (auto-backup history & restore), **Library** (downloadable saves with search), and **Folders** (runner save folders + **Shared Saves** toggle via POSIX symlinks).
-- **Mods** lists Trainers, Multiplayer (**VI:MP** + **Servers**, **Sixm**, **FasterMP**), and Game Extensions & Fixes (**Menyoo DX12**, **Kerosene**, **TrueKeys**, **ViceX**, **x3GPS**, **JF PC Native Controls**, **Modmee**, **VarIable Weather**, **Leonida**, **PandaMart**, **Ober Driver**, **Custom Radio with VISE**, **Exit Game**, **Skip Player Inputs**, **Achievements**) alongside **Folders** and **Portwatch**.
+- **Mods** is grouped into tabs: **Trainers** (World Smith, MK Trainer, **Kerosene**, **ViceX**, **Vise Mod**, **Modmee**, **Custom Radio with VISE**), **PC Specific and Fixes** (**Exit Game**, **Skip Player Inputs**, **JF PC Native Controls**, **Achievements**, **x3GPS**, **TrueKeys**, **VarIable Weather**, VR Mod, No Star Glare, VI-Snow, All Garages99, x3Inferno), **Phone Apps** (**Leonida**, **PandaMart**, **Ober Driver**, AuxVI, Help Me-911) and **Multiplayer** (**VI:MP** + **Servers**, **Menyoo DX12**, Sawgrass), alongside **Folders** and **Portwatch**. Mods on Windows that install with their own PowerShell scripts or installer programs (Superhero, Vice Living, Real Brands, iPhone, Real Car Logos, Welcome to Miami) are not offered on Linux.
 
 ### Port Status
 

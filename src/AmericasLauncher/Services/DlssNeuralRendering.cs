@@ -63,10 +63,20 @@ internal static class DlssNeuralRendering
         return compat ? [Signed, Compat] : [Signed];
     }
 
+    /// <summary>The build is one this PC needs: its path in Vodka's layout or in LMB's bin folder (LmbPathOf).</summary>
     public static bool Applies(string relativePath) =>
-        Required.Value.Any(b => string.Equals(
-            relativePath.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar),
-            b.RelativePath, StringComparison.OrdinalIgnoreCase));
+        Required.Value.Any(b => SamePath(relativePath, b.RelativePath) || SamePath(relativePath, LmbRelativePath(b)));
+
+    /// <summary>
+    /// Where a build's file goes in Larp More Better's bin folder, from its path in Vodka's layout (runtimes.json).
+    /// LMB keeps both builds under dlssnr\, as InstallForLmbAsync puts them. Any other path is returned as it is.
+    /// </summary>
+    public static string LmbPathOf(string relativePath) =>
+        new[] { Signed, Compat }.FirstOrDefault(b => SamePath(relativePath, b.RelativePath)) is { } build
+            ? LmbRelativePath(build) : relativePath;
+
+    private static bool SamePath(string a, string b) =>
+        string.Equals(a.Replace('/', '\\'), b.Replace('/', '\\'), StringComparison.OrdinalIgnoreCase);
 
     public static bool Installed(string dir) =>
         Required.Value.All(b => File.Exists(Path.Combine(dir, b.RelativePath)));

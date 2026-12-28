@@ -23,10 +23,12 @@ public partial class LaunchGameCard : Button
 
     private static readonly Dictionary<string, CardAppearance> Appearances = new(StringComparer.OrdinalIgnoreCase)
     {
+        [RunnerIds.PengVIn] = new("Native Linux - AMD Radeon"),
         [RunnerIds.Vodka] = new("Vodka - Nvidia Only"),
         [RunnerIds.VodkaRdna] = new("Vodka - AMD Radeon"),
+        [RunnerIds.Tequila] = new("Only for Nvidia"),
         [RunnerIds.VodkaContinued] = new("Vodka Continued - Nvidia and AMD"),
-        [RunnerIds.Bogdy] = new("Best with AMD", PortraitKey: RunnerIds.FoxHound),
+        [RunnerIds.Bogdy] = new("AMD | NVIDIA", PortraitKey: RunnerIds.FoxHound),
         [RunnerIds.Coroq] = new("Direct launch (InternalEXE)", PortraitKey: RunnerIds.ReVictory),
         [RunnerIds.Lmb] = new(BuiltInRunners.Lmb.Title, PortraitKey: RunnerIds.ReVictory, ShortTitle: "LMB")
     };
@@ -38,12 +40,6 @@ public partial class LaunchGameCard : Button
         var appearance = AppearanceFor(runner);
         TitleText.Text = appearance.ShortTitle ?? runner.Title;
         DescriptionText.Text = appearance.Description;
-        // Tequila is temporarily unavailable: the card stays visible but cannot be clicked.
-        if (runner.Definition.Id == RunnerIds.Tequila)
-        {
-            IsEnabled = false;
-            DescriptionText.Text = "Fixed soon";
-        }
         AutomationProperties.SetName(this, runner.Title);
 #if AVALONIA
         NewBadge.Bind(IsVisibleProperty, new Avalonia.Data.Binding(nameof(RunnerCard.IsNew)) { Source = runner });
@@ -58,6 +54,7 @@ public partial class LaunchGameCard : Button
         runner.PropertyChanged += (_, change) =>
         {
             if (change.PropertyName == nameof(RunnerCard.HealthState)) UpdateStatusIcon();
+            if (change.PropertyName == nameof(RunnerCard.Logo) && _hasPortrait) TileBackground.Background = CoverPortraits.Brush(runner, _portraitKey);
         };
     }
 
@@ -65,7 +62,7 @@ public partial class LaunchGameCard : Button
     // icon and tint form a small badge in the bottom corner.
     internal void ApplyCoverArt()
     {
-        if (CoverPortraits.Brush(_portraitKey) is not { } portrait) return;
+        if (CoverPortraits.Brush(Runner, _portraitKey) is not { } portrait) return;
         _hasPortrait = true;
         Tile.Width = Tile.Height = 44;
         TileBackground.Background = portrait;

@@ -81,7 +81,7 @@ Up to date ||| 已是最新
 New update available ||| 有新版本可用
 Could not check for updates ||| 無法檢查更新
 Best with Both ||| 最佳搭配：兩者
-Best with AMD ||| 最佳搭配：AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| 一個 Runner 同時支援兩家廠商。頂部有 AMD | NVIDIA 按鈕：它會偵測你的顯示卡並開啟對應的版本。
 Best with Nvidia ||| 最佳搭配：Nvidia
 Best with Unknown ||| 最佳搭配：未知
 Custom GitHub Repository ||| 自訂 GitHub 存放庫
@@ -1677,16 +1677,13 @@ Uninstall this CNF runner from your device. ||| 從你的裝置解除安裝此 C
 Delete FoxHound's installed files? ||| 要刪除 FoxHound 的已安裝檔案嗎？
 The launcher did not download this copy, so it does not delete it. ||| 此副本不是啟動器下載的，因此不會刪除。
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| 更多樣的天氣
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| 執行此模組時，Vodka 自帶的 Weather fix 設定會被關閉。
 Weather Settings ||| 天氣設定
 Opens VarIableWeather.ini in the mods folder. ||| 在模組資料夾中開啟 VarIableWeather.ini。
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| 天氣以時段出現：先是遊戲自帶的天氣，接著是多雲、降雨、雷暴和暴風的多變天氣。安裝時會詢問用於哪個執行器。天氣設定用於編輯 VarIableWeather.ini（時段長度、變化程度、颶風）。
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| 在遊戲中按 F8 開啟 FasterMP 選單。選擇一個伺服器一起遊戲。
 Host server ||| 架設伺服器
 Opens the hosting guide. ||| 開啟架設指南。
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Larp 多人遊戲：彼此可見，一起駕駛、戰鬥和語音聊天。安裝時會詢問用於哪個執行器。架設伺服器說明如何執行伺服器。
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| 主題
@@ -2177,6 +2174,9 @@ Resolution and the game's graphics settings. ||| 解析度與遊戲的圖形設�
 Install Release ▾ ||| 安裝版本 ▾
 Choose a release ||| 選擇版本
 Vodka - Nvidia Only ||| Vodka - 僅限 Nvidia
+Only for Nvidia ||| 僅限 Nvidia
+Experimental: Native PC renderer ||| 實驗性：原生 PC 渲染器
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| 需要 Vodka Continued 1.1.2 或更新版本。HDR、Ray Reconstruction、FSR、XeSS 和模組目前無法使用，部分顯示卡會當機。啟動前會備份存檔。
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| 適用於 DirectX 12 Runner 的修改器與線上合作選單。安裝時會詢問要安裝於哪個 Runner。
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| 在電台輪盤中加入你自己的電台：本機音樂、YouTube、Plex 或 Spotify。安裝會為每個所選的 Runner 執行作者的安裝程式（若缺少 VISE 也會一併安裝）。刪除時會保留你的音樂、設定與 VISE。
@@ -2342,7 +2342,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| 已將 {0} 安裝至 {1}。
 Removed from {0}. ||| 已從 {0} 移除。
 No {0} in {1}. ||| {1} 中沒有 {0}。
-Delete FasterMP from {0}? ||| 要從 {0} 刪除 FasterMP 嗎？
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| 要從 {0} 刪除 VarIable Weather Everywhere 嗎？其 VarIableWeather.ini 設定也會一併刪除。
 New Setup: {0} ||| 新設定：{0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Runner：{0}。請檢查更新，然後遊玩 Series S 或 Series X。
@@ -2399,6 +2398,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| 遊戲擴充
+PC Specific and Fixes ||| PC 專屬與修正
 Game folder ||| 遊戲資料夾
 Game settings ||| 遊戲設定
 Gimzzy ||| gimzzy
@@ -2673,5 +2673,18 @@ Downloading SDL3... ||| 正在下載 SDL3...
 SDL3.dll is in the Darner folder. ||| SDL3.dll 已在 Darner 資料夾中。
 SDL3 download failed. See the log. ||| SDL3 下載失敗。請查看記錄。
 Download the DLSS, FSR and SDL3 files Darner can use. ||| 下載 Darner 可使用的 DLSS、FSR 和 SDL3 檔案。
+Graphics card ||| 顯示卡
+Move Runner folder to another location ||| 將執行器資料夾移至其他位置
+Check updates for all mods ||| 檢查所有模組的更新
+Update all mods ||| 更新所有模組
+Another mod is being installed or checked. Wait for it to finish. ||| 正在安裝或檢查另一個模組，請等待完成。
+Close the game first, then update the mods. ||| 請先關閉遊戲，再更新模組。
+Checking {0}... ||| 正在檢查 {0}...
+Updating {0}... ||| 正在更新 {0}...
+Updates available: ||| 有可用更新：
+Updated: ||| 已更新：
+Could not check or update: ||| 無法檢查或更新：
+All installed mods are up to date. ||| 所有已安裝的模組都是最新版本。
+Music in the game's radio ||| 遊戲電台中的音樂
 """;
 }

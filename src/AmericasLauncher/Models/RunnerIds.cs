@@ -20,6 +20,7 @@ internal static class RunnerIds
     public const string MiniXs = "minixs";
     public const string Tequila = "tequila";
     public const string Coroq = "coroq";
+    public const string PengVIn = "pengvin";
     public const string Lmb = "lmb";
     public const string CnfOriginal = "cnf-original";
     public const string CnfCommunity = "cnf-community";

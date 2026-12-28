@@ -30,6 +30,9 @@ internal static class VodkaFolderMigration
             if (!VodkaReleaseSwap.Exists(source)) continue;
             if ((File.GetAttributes(source) & FileAttributes.Directory) == 0)
                 throw new IOException("Expected a Vodka folder: " + source);
+            // Playing an older build already fills the cache in the new folder. Vodka can rebuild a cache,
+            // so leave the old one in place instead of holding back the saves.
+            if (name == "cache" && Directory.Exists(target)) continue;
             if (VodkaReleaseSwap.Exists(target))
                 throw new IOException("Both Vodka locations contain " + name + ". Keep both copies and choose the intended folder.");
             if (savesOnly && !Directory.EnumerateFileSystemEntries(source).Any()) continue;

@@ -75,8 +75,8 @@ public partial class MainWindow
         var bogdyData = RuntimeBogdyProfile() is { } bogdy ? VodkaDataHome(bogdy) : null;
         var redirectedVodka = RedirectedVodkaRoot(RuntimeVodkaProfile());
         var vodka = redirectedVodka ?? VodkaDataHome();
-        return
-        [
+        return new BackupSource[]
+        {
             RunnerSource(BuiltInRunners.Darner, FindSavesFolder(), Path.Combine(VictoryHome(), "data")),
             new("VIctory Based Runners", FindSavesFolderIn(victory), victory, false, SaveSourceId: SaveSourceIds.VictoryBased),
             RunnerSource(BuiltInRunners.Vodka, VodkaSavesFolder(), vodka ?? "Vodka's data folder (not set)", redirectedVodka != null),
@@ -90,9 +90,9 @@ public partial class MainWindow
             DataFolderSource(BuiltInRunners.CnfCommunity, Path.Combine(CnfCommunityFolder, "data")),
             DataFolderSource(BuiltInRunners.CnfAmd, Path.Combine(CnfAmdFolder, "data")),
             DataFolderSource(BuiltInRunners.CnfGimzzy, Path.Combine(GimzzyDataRoot, "data")),
-            DataFolderSource(BuiltInRunners.Tequila, Path.Combine(TequilaService.RunnerDir, "data")),
+            DataFolderSource(BuiltInRunners.Tequila, TequilaService.DataDir),
             DataFolderSource(BuiltInRunners.Coroq, Path.Combine(CoroqService.Dir, "data")),
-        ];
+        }.Where(source => RunnerRegistry.IsOffered(source.SaveSourceId)).ToList();
     }
 
     private List<BackupSource> SaveBackupSources()
@@ -187,7 +187,8 @@ public partial class MainWindow
     /// copied), so a save the game writes at that moment is never zipped half-written. Returns a line for the status.
     /// Call it with the gate held.
     /// </summary>
-    private Task<string> BackupSourceCoreAsync(BackupSource source, bool manual, string note = "") => Task.Run(() =>
+    private Task<string> BackupSourceCoreAsync(BackupSource source, bool manual, string note = "",
+        Action? secured = null) => Task.Run(() =>
     {
         var saves = source.Saves;
         if (saves == null || !Directory.Exists(saves)) return source.Label + ": no saves folder found.";
@@ -196,7 +197,10 @@ public partial class MainWindow
         else if (_sharedSaves.Protects(saves)) throw new IOException("The shared saves changed. Refresh and try again.");
         var now = SaveScanner.Quick(saves);
         if (!manual && _saveBackupSeen.TryGetValue(saves, out var seen) && seen == now)
+        {
+            secured?.Invoke();
             return source.Label + " has not changed since the last backup.";
+        }
 
         var snapshot = Path.Combine(Path.GetTempPath(), "AmericasLauncher-backup-" + Guid.NewGuid().ToString("N")[..8]);
         try
@@ -214,13 +218,19 @@ public partial class MainWindow
             if (!steady) return source.Label + " is being written by the game. The next check tries again.";
 
             var summary = SaveScanner.Scan(snapshot, identifySlots: source.Shared != null);
-            if (!summary.HasSaves && summary.FileCount == 0) return source.Label + ": the saves folder is empty.";
+            if (!summary.HasSaves && summary.FileCount == 0)
+            {
+                secured?.Invoke();
+                return source.Label + ": the saves folder is empty.";
+            }
             var hash = SaveScanner.ContentHash(snapshot);
             var result = source.Shared != null
                 ? _sharedSaves.BackUp(snapshot, saves, summary, hash, manual, note)
                 : BackupStore.Create(snapshot, source.Label, hash, summary, manual, note, saves);
             if (result.Outcome != SaveBackupStore.Outcome.AllLocked)
                 _saveBackupSeen[saves] = before;
+            if (result.Outcome is SaveBackupStore.Outcome.Created or SaveBackupStore.Outcome.Unchanged)
+                secured?.Invoke();
             return result.Outcome switch
             {
                 SaveBackupStore.Outcome.Created => "Backed up " + source.Label + DescribeSave(summary)

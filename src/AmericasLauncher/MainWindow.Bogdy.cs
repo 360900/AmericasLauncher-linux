@@ -9,7 +9,7 @@ using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
 
-/// <summary>VIctory - Bogdy as a ready-made package (BogdyPackage): install, check for updates and play with PLAY.cmd.</summary>
+/// <summary>VIctory - Bogdy as a ready-made package (BogdyPackage): install, check for updates and play, for AMD or Nvidia.</summary>
 public partial class MainWindow
 {
     private bool _bogdyBusy;
@@ -26,8 +26,9 @@ public partial class MainWindow
     {
         BogdyInstallMenu.IsOpen = false;
         if (_bogdyBusy || _launchCts != null) return;
+        var nvidia = RunnerService.BogdyNvidia;
         IReadOnlyList<BogdyPackage.Release> releases;
-        try { releases = await BogdyPackage.ListAsync(); }
+        try { releases = await BogdyPackage.ListAsync(nvidia); }
         catch (Exception ex)
         {
             BogdyLog("Could not load releases: " + ex.Message);
@@ -38,7 +39,8 @@ public partial class MainWindow
             LocBox.Show("No release with a zip was found on the release page.", BuiltInRunners.Bogdy.Title, MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
-        var installed = BogdyPackage.InstalledTag;
+        if (nvidia != RunnerService.BogdyNvidia) return;   // the card was switched while the list loaded
+        var installed = BogdyPackage.InstalledTagFor(nvidia);
         var win = NewDialog("Select Version - VIctory - Bogdy", 560, 560);
         var list = new StackPanel();
         foreach (var release in releases)
@@ -73,18 +75,19 @@ public partial class MainWindow
         if (!RequireGamePaths()) return false;
         _bogdyBusy = true;
         SetBusy(true);
+        var nvidia = RunnerService.BogdyNvidia;
         try
         {
-            var release = chosen ?? (await BogdyPackage.ListAsync()).FirstOrDefault();
+            var release = chosen ?? (await BogdyPackage.ListAsync(nvidia)).FirstOrDefault();
             if (release == null)
             {
                 BogdyLog("[!!] No release with a zip was found.");
                 return false;
             }
             BogdyLog($"=== Installing release {release.Tag} ===");
-            await BogdyPackage.InstallAsync(release, _config.GameFolder, BogdyLog);
-            UpdateBogdyCard(RunnerService.BogdyUpdate.Read(latestTag ?? release.Tag));
-            BogdyLog($"[ok] Installed release {release.Tag} in {BogdyPackage.Root}.");
+            await BogdyPackage.InstallAsync(release, nvidia, _config.GameFolder, BogdyLog);
+            UpdateBogdyCard(RunnerService.BogdyUpdate.Read(latestTag ?? release.Tag, nvidia));
+            BogdyLog($"[ok] Installed release {release.Tag} in {BogdyPackage.RootFor(nvidia)}.");
             return true;
         }
         catch (Exception ex)
@@ -134,15 +137,94 @@ public partial class MainWindow
         RuntimeButton.Visibility = Visibility.Collapsed;
         RunnerCheckButton.ToolTip = "Checks the newest VIctory - Bogdy release against the installed one. Nothing is downloaded.";
         BogdyGameSettingsButton.IsEnabled = true;
-        var installed = BogdyPackage.InstalledTag != null && File.Exists(BogdyPackage.ExePath);
+        var nvidia = RunnerService.BogdyNvidia;
+        var installed = BogdyPackage.InstalledTagFor(nvidia) != null && File.Exists(BogdyPackage.ExePathFor(nvidia));
         InstallButton.Content = installed ? "↻  Update" : "⬇  Install";
-        InstallButton.ToolTip = "Downloads the newest VIctory - Bogdy release and unpacks it into " + BogdyPackage.Root +
+        InstallButton.ToolTip = "Downloads the newest VIctory - Bogdy release and unpacks it into " + BogdyPackage.RootFor(nvidia) +
             ". Your saves, settings, data and mods are kept.";
+    }
+
+    /// <summary>Shows the AMD | NVIDIA switch on the Bogdy card.</summary>
+    private void ApplyBogdyGpu(RunnerProfile? profile)
+    {
+        BogdyGpuPanel.Visibility = IsBogdy(profile) ? Visibility.Visible : Visibility.Collapsed;
+        if (!IsBogdy(profile)) return;
+        var nvidia = RunnerService.BogdyNvidia;
+        BogdyAmdButton.SetResourceReference(ForegroundProperty, nvidia ? "Text.Secondary" : "Text.OnAccent");
+        BogdyNvidiaButton.SetResourceReference(ForegroundProperty, nvidia ? "Text.OnAccent" : "Text.Secondary");
+#if AVALONIA
+        Anim.Run(BogdyGpuThumbOffset, TranslateTransform.XProperty, null, nvidia ? 98 : 0, 180);
+#else
+        BogdyGpuThumbOffset.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty,
+            new System.Windows.Media.Animation.DoubleAnimation(nvidia ? 98 : 0, TimeSpan.FromMilliseconds(180)));
+#endif
+    }
+
+    private void BogdyGpu_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedProfile is not { } profile || !IsBogdy(profile)) return;
+        var nvidia = sender == BogdyNvidiaButton;
+        if (nvidia == RunnerService.BogdyNvidia) return;
+        if (_bogdyBusy || _launchCts != null || RunnerOperationInProgress) return;
+        RunnerService.BogdyNvidia = nvidia;
+        _config.RunnerGpu[RunnerIds.Bogdy] = nvidia ? "nvidia" : "amd";
+        _configService.Save(_config);
+        profile.HealthState = RunnerHealthState.NotInstalled;   // the other install's state does not apply
+        ApplyBogdyGpu(profile);
+        UpdateRunnerView();
+    }
+
+    /// <summary>
+    /// The Nvidia package has no PLAY.cmd. As its own launcher does, bogdy-cli.exe prepares the shaders and then
+    /// starts the game; exit code 3011 means the game's menu asked for a restart.
+    /// </summary>
+    private async Task BogdyNvidiaLaunchAsync(bool seriesX, CancellationToken ct)
+    {
+        var root = BogdyPackage.NvidiaRoot;
+        var cli = Path.Combine(root, BogdyPackage.NvidiaExe);
+        var game = BogdyNvidiaGame;
+        if (!File.Exists(game))
+        {
+            BogdyLog($"[!!] {game} was not found. Choose the game folder that holds it.");
+            return;
+        }
+        var environment = BogdyNvidiaEnvironment();
+        Task<int> Run(string command) => ProcessRunner.RunAsync(cli, $"{command} \"{game}\" --json", root, BogdyLog, ct, environment);
+
+        // Yellow (ANSI 33): the progress lines below can run for hours before the game window appears.
+        BogdyLog("\u001b[33mThe game is not frozen: shaders are being prepared before it starts. " +
+            "The progress lines below show how far it is. The first time can take hours; keep the launcher open.\u001b[0m");
+        await BogdyNvidiaApplyConsoleAsync(seriesX, ct);
+
+        for (var restarts = 0; restarts <= 5; restarts++)
+        {
+            BogdyLog("=== Preparing shaders ===");
+            var code = await Run("prepare --level essential");
+            if (code == 0)
+            {
+                code = await Run("prepare --level complete");
+                if (code != 0) code = await Run("prepare --level complete");
+            }
+            if (code != 0)
+            {
+                BogdyLog($"[!!] Shader preparation ended with code {code}. See the messages above.");
+                return;
+            }
+            BogdyLog($"=== Running {BogdyPackage.NvidiaExe} launch ===");
+            code = await Run("launch");
+            BogdyLog($"{BogdyPackage.NvidiaExe} exited with code {code}.");
+            if (code != 3011) return;
+        }
     }
 
     /// <summary>Starts the game with the package's own PLAY.cmd. Its output goes to the launcher's log, with no console window.</summary>
     private async Task BogdyLaunchAsync(RunnerProfile profile, CancellationToken ct)
     {
+        if (RunnerService.BogdyNvidia)
+        {
+            await BogdyNvidiaLaunchAsync(ConsoleModeFor(profile) == "x", ct);
+            return;
+        }
         var play = Path.Combine(BogdyPackage.Root, BogdyPackage.Play);
         if (!File.Exists(play))
         {

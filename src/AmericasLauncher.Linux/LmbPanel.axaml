@@ -134,12 +134,23 @@
                                            TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight"/>
                             </Border>
                         </StackPanel>
-                        <Button x:Name="OpenFolderButton" Grid.Column="2" Theme="{StaticResource DockButton}" Tag="&#xE8B7;" Content="Open"
-                                VerticalAlignment="Center" Margin="0" Click="OpenFolder_Click"/>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="OpenFolderButton" Theme="{StaticResource DockButton}" Tag="&#xE8B7;" Content="Open"
+                                    Margin="0" Click="OpenFolder_Click"/>
+                            <Button x:Name="ManageButton" Theme="{StaticResource DockButton}" Tag="&#xE712;" Content="Manage"
+                                    Margin="6,0,0,0" Click="Manage_Click"/>
+                        </StackPanel>
                     </Grid>
                 </Border>
             </Grid>
         </ScrollViewer>
+        <Popup x:Name="ManageMenu" Placement="Bottom" IsLightDismissEnabled="True">
+            <Border Theme="{StaticResource MenuSurface}">
+                <StackPanel MinWidth="220">
+                    <Button Theme="{StaticResource MenuItemButton}" Content="Move Runner folder to another location" Click="MoveFolder_Click"/>
+                </StackPanel>
+            </Border>
+        </Popup>
         <!-- Install menu: the themed popup, as Vodka's Install menu -->
         <Popup x:Name="InstallMenu" Placement="Bottom" IsLightDismissEnabled="True">
             <Border Theme="{StaticResource MenuSurface}">

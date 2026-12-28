@@ -83,7 +83,7 @@ Up to date ||| Актуально
 New update available ||| Доступно обновление
 Could not check for updates ||| Не удалось проверить обновления
 Best with Both ||| Лучше всего: оба
-Best with AMD ||| Лучше всего: AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| Один раннер для обоих производителей. Вверху есть кнопка AMD | NVIDIA: она определяет вашу видеокарту и открывает нужную версию.
 Best with Nvidia ||| Лучше всего: Nvidia
 Best with Unknown ||| Лучше всего: неизвестно
 Custom GitHub Repository ||| Свой репозиторий GitHub
@@ -1073,6 +1073,13 @@ Limit startup update checks to once every 10 hours ||| Проверять обн
 Uninstall Darner… ||| Удалить Darner…
 Uninstall ReVIctory… ||| Удалить ReVIctory…
 Saves, data and mods are kept by default. ||| По умолчанию сохранения, данные и моды остаются.
+Delete the custom {0} cache? This deletes the entire selected folder, including unrelated files in it. ||| Удалить кэш {0} из выбранной папки? Папка будет удалена целиком, включая файлы, которые не относятся к кэшу.
+Delete the {0} cache? This removes the entire folder and all files in it. ||| Удалить кэш {0}? Папка кэша будет удалена со всеми файлами.
+Delete {0}'s source and builds? Clearing the checkbox also removes saves, backups and mods. ||| Удалить исходный код и сборки {0}? Если снять флажок, также будут удалены сохранения, резервные копии и моды.
+Delete {0}'s whole source folder: the source, the builds and anything left in it? ||| Удалить всю папку исходного кода {0} вместе со сборками и всеми остальными файлами?
+Delete {0}'s installed release? Clearing the checkbox also removes saves, backups and mods. ||| Удалить установленную версию {0}? Если снять флажок, также будут удалены сохранения, резервные копии и моды.
+Delete {0}? Clearing the checkbox also deletes saves, settings and mods in this folder. ||| Удалить {0}? Если снять флажок, также будут удалены сохранения, настройки и моды из этой папки.
+Shared saves are in use. Close the other game or wait for the switch to finish. ||| Общие сохранения сейчас используются. Закройте другую игру или дождитесь завершения переключения.
 Delete only {0}? Other files are kept. ||| Удалить только {0}? Остальные файлы останутся.
 Remove {0} and its local files? The game folder is kept. ||| Удалить {0} и его локальные файлы? Папка игры останется.
 Clear this box to also delete saves, data and mods. ||| Снимите флажок, чтобы удалить также сохранения, данные и моды.
@@ -1625,6 +1632,24 @@ VIctory build (not recognised) ||| Сборка VIctory (не распознан
 Vodka now uses  ||| Vodka теперь использует 
 Wait for the current operation or game to finish before changing a Custom Runner. ||| Дождитесь завершения текущей операции или игры, прежде чем менять Custom Runner.
 Wait for the current operation or game to finish before changing the folder. ||| Дождитесь завершения текущей операции или игры, прежде чем менять папку.
+No cache folder was found at this location. ||| По этому пути папка кэша не найдена.
+The runner executable was not found. Check the selected runner folder. ||| Исполняемый файл раннера не найден. Проверьте выбранную папку раннера.
+The launcher does not support deleting this item from Storage & Cache. ||| Этот объект нельзя удалить через раздел «Хранилище и кэш».
+Deleting these files could affect a runner you linked manually. The launcher keeps those files. ||| Удаление может затронуть файлы сборки, подключённой вручную. Лаунчер сохраняет такие файлы.
+The launcher keeps runner folders that were moved or selected manually, including their caches. ||| Лаунчер не удаляет перенесённые или выбранные вручную папки сборок и их кэш.
+Deleting this folder could affect another runner or a custom storage location. Check the runner and cache folders. ||| Удаление папки может затронуть другой раннер или выбранное хранилище. Проверьте папки раннеров и кэша.
+The executable or a folder in its path is a link. Check the runner folder before deleting files. ||| Исполняемый файл или одна из папок в пути к нему является ссылкой. Перед удалением проверьте папку раннера.
+The files, path or protection changed. Refresh Storage & Cache and review the selection. ||| Файлы, путь или условия защиты изменились. Обновите список в разделе «Хранилище и кэш» и проверьте выбранные файлы.
+The launcher cannot verify this path. Check that the drive and folder are accessible. ||| Лаунчер не может проверить путь. Убедитесь, что диск и папка доступны.
+This path is the configured game or launcher executable. Check your folders first. ||| Этот путь ведёт к исполняемому файлу игры или лаунчера. Проверьте выбранные папки.
+The launcher cannot delete an entire drive. Check the selected folder. ||| Лаунчер не может удалить всё содержимое диска. Проверьте выбранную папку.
+Deleting these files could affect shared saves. Check the shared folder under Save → Folders. ||| Удаление может затронуть общие сохранения. Проверьте общую папку в разделе «Сохранения → Папки».
+This folder or a parent folder is a link. The launcher cannot safely delete files through it. ||| Эта папка или одна из родительских папок является ссылкой. Лаунчер не может безопасно удалить файлы по такому пути.
+This location may contain runner data or saves. Check the data folders for MiniXS, Darner and Vodka. ||| Здесь могут находиться данные или сохранения раннеров. Проверьте папки данных MiniXS, Darner и Vodka.
+Launch Options may direct runner data, mods or key bindings here. Check the paths in Launch Options. ||| В параметрах запуска эта папка может использоваться для данных, модов или привязок клавиш. Проверьте выбранные пути.
+A runner may use this location for files set through an environment variable. Check your environment settings. ||| Раннер может использовать эту папку для своих файлов. Проверьте пути в переменных среды.
+Deleting this folder could affect the game, launcher, system or personal files. Check the selected folder. ||| Удаление может затронуть игру, лаунчер, системные или личные файлы. Проверьте выбранную папку.
+Clearing this cache could delete launcher files, source code or runner data. Check the cache folder in Settings. ||| Очистка кэша может удалить файлы лаунчера, исходный код или данные раннера. Проверьте папку кэша в настройках.
 Wait for the current operation or game to finish before deleting files. ||| Дождитесь завершения текущей операции или игры, прежде чем удалять файлы.
 Wait for the current operation or game to finish before resetting storage. ||| Дождитесь завершения текущей операции или игры, прежде чем сбрасывать хранилище.
 Which CNF version should Quick Play use? ||| Какую версию CNF должен использовать Quick Play?
@@ -1681,16 +1706,13 @@ Uninstall this CNF runner from your device. ||| Удалить этот CNF-ра
 Delete FoxHound's installed files? ||| Удалить установленные файлы FoxHound?
 The launcher did not download this copy, so it does not delete it. ||| Лаунчер не скачивал эту копию, поэтому не удаляет её.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Более разнообразная погода
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Пока этот мод запущен, собственная настройка Weather fix в Vodka выключена.
 Weather Settings ||| Настройки погоды
 Opens VarIableWeather.ini in the mods folder. ||| Открывает VarIableWeather.ini в папке модов.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| Погода идёт периодами: сначала погода самой игры, затем неустойчивая погода с облаками, дождём, грозой и штормами. Установка спрашивает, для какого раннера мод. Настройки погоды редактируют VarIableWeather.ini (длительность периодов, изменчивость, ураганы).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| Нажмите F8 в игре, чтобы открыть меню FasterMP. Выберите сервер и играйте вместе.
 Host server ||| Хостить сервер
 Opens the hosting guide. ||| Открывает руководство по хостингу.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Мультиплеер для Larp: видеть друг друга, ездить, сражаться и общаться вместе. Установка спрашивает, для какого раннера мод. Хостинг сервера объясняет, как его запустить.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka — AMD Radeon
 Theme ||| Тема
@@ -2194,6 +2216,9 @@ Resolution and the game's graphics settings. ||| Разрешение и гра�
 Install Release ▾ ||| Установить релиз ▾
 Choose a release ||| Выберите релиз
 Vodka - Nvidia Only ||| Vodka - только NVIDIA
+Only for Nvidia ||| Только для Nvidia
+Experimental: Native PC renderer ||| Экспериментально: нативный PC-рендерер
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Нужен Vodka Continued 1.1.2 или новее. HDR, Ray Reconstruction, FSR, XeSS и моды с ним пока не работают, а на некоторых картах он вылетает. Перед запуском делается копия сохранений.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| Меню трейнера и онлайн-кооператива для раннеров DirectX 12. При установке спросит, для какого раннера.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Добавляет вашу станцию в колесо радио: локальная музыка, YouTube, Plex или Spotify. «Установить» запускает установщик автора для каждого выбранного раннера (VISE тоже устанавливается, если его нет). «Удалить» сохраняет вашу музыку, настройки и VISE.
@@ -2359,7 +2384,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| Установлено {0} в {1}.
 Removed from {0}. ||| Удалено из {0}.
 No {0} in {1}. ||| Нет {0} в {1}.
-Delete FasterMP from {0}? ||| Удалить FasterMP из {0}?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| Удалить VarIable Weather Everywhere из {0}? Его настройки VarIableWeather.ini тоже будут удалены.
 New Setup: {0} ||| Новая настройка: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Раннер: {0}. Проверьте обновление, затем запустите Series S или Series X.
@@ -2416,6 +2440,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Расширение игры
+PC Specific and Fixes ||| Для ПК и исправления
 Game folder ||| Папка игры
 Game settings ||| Настройки игры
 Gimzzy ||| gimzzy
@@ -2690,5 +2715,18 @@ Downloading SDL3... ||| Скачивание SDL3...
 SDL3.dll is in the Darner folder. ||| SDL3.dll находится в папке Darner.
 SDL3 download failed. See the log. ||| Не удалось скачать SDL3. См. журнал.
 Download the DLSS, FSR and SDL3 files Darner can use. ||| Скачивает файлы DLSS, FSR и SDL3, которые может использовать Darner.
+Graphics card ||| Видеокарта
+Move Runner folder to another location ||| Переместить папку раннера в другое место
+Check updates for all mods ||| Проверить обновления всех модов
+Update all mods ||| Обновить все моды
+Another mod is being installed or checked. Wait for it to finish. ||| Устанавливается или проверяется другой мод. Дождитесь окончания.
+Close the game first, then update the mods. ||| Сначала закройте игру, затем обновите моды.
+Checking {0}... ||| Проверка {0}...
+Updating {0}... ||| Обновление {0}...
+Updates available: ||| Доступны обновления:
+Updated: ||| Обновлено:
+Could not check or update: ||| Не удалось проверить или обновить:
+All installed mods are up to date. ||| Все установленные моды обновлены.
+Music in the game's radio ||| Музыка в игровом радио
 """;
 }

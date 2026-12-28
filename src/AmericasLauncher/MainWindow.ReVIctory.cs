@@ -32,10 +32,6 @@ public partial class MainWindow
 
     private void ReVIctoryLog(string msg) => _runnerLogs.Get(RunnerIds.ReVictory).Write(msg);
 
-    private string ReVIctoryExe => string.IsNullOrWhiteSpace(_config.ReVIctoryFolder) ? "" : Path.Combine(_config.ReVIctoryFolder, ReVIctoryExeName);
-
-    private bool ReVIctoryInstalled => ReVIctoryExe != "" && File.Exists(ReVIctoryExe);
-
     /// <summary>The line under its name on Launch: the last result or what it is doing, else where it is installed.</summary>
     private string ReVIctoryStatus =>
         _reviNote ?? (_reviBusy ? "Working..."
@@ -278,8 +274,6 @@ public partial class MainWindow
 
     private void ReVIctoryStop_Click(object sender, RoutedEventArgs e) => _reviCts?.Cancel();
 
-    private static string ReVIctoryLocalFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "revictory");
-
     /// <summary>Gear > Check manually added exe: a victory.exe put in place by hand. Its release is found by SHA-256.</summary>
     private async void ReVIctoryCheckManual_Click(object sender, RoutedEventArgs e)
     {
@@ -318,7 +312,7 @@ public partial class MainWindow
             tag = "unknown";
         }
 
-        SetPlayerReVictoryFolder(Path.GetDirectoryName(path)!);
+        _storage.UsePlayerFolder(RunnerIds.ReVictory, Path.GetDirectoryName(path)!);
         _config.ReVIctoryTag = tag;
         _configService.Save(_config);
         _reviNote = null;
@@ -344,51 +338,5 @@ public partial class MainWindow
             if (JsonText(release, "body").Contains(sha256, StringComparison.OrdinalIgnoreCase)) return tag;
         }
         return null;
-    }
-
-    /// <summary>Gear > Delete victory.exe in folder: removes only victory.exe from the game folder.</summary>
-    private void ReVIctoryDeleteExe_Click(object sender, RoutedEventArgs e)
-    {
-        ReVIctoryGearMenu.IsOpen = false;
-        if (_reviBusy || _reviRunning) { LocBox.Show("Stop the game before deleting victory.exe.", BuiltInRunners.ReVictory.Title, MessageBoxButton.OK, MessageBoxImage.Information); return; }
-        var exe = ReVIctoryExe;
-        if (exe == "" || !File.Exists(exe)) { LocBox.Show("There is no victory.exe to delete yet. Install the runner first.", BuiltInRunners.ReVictory.Title, MessageBoxButton.OK, MessageBoxImage.Information); return; }
-        if (RefusePlayerCopy(exe, BuiltInRunners.ReVictory.Title) || !StorageIdle()
-            || !ConfirmRemoval("Delete only victory.exe? Other files are kept.", exe)
-            || !StorageIdle() || exe != ReVIctoryExe || !CanDeleteRunnerExe(exe)) return;
-        try
-        {
-            File.Delete(exe);
-            _config.ReVIctoryTag = "";
-            _config.LauncherInstalledReVIctoryExe = "";
-            _configService.Save(_config);
-        }
-        catch (Exception ex) { LocBox.Show("Could not delete victory.exe: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
-        UpdateReVIctoryState();
-    }
-
-    /// <summary>Gear > Uninstall ReVIctory: keep player files by default.</summary>
-    private void ReVIctoryDeleteAll_Click(object sender, RoutedEventArgs e)
-    {
-        ReVIctoryGearMenu.IsOpen = false;
-        if (_reviBusy || _reviRunning) { LocBox.Show("Stop the game before deleting ReVIctory.", BuiltInRunners.ReVictory.Title, MessageBoxButton.OK, MessageBoxImage.Information); return; }
-        var local = ReVIctoryLocalFolder;
-        var exe = ReVIctoryExe;
-        if (exe == "" && !Directory.Exists(local)) { LocBox.Show("There is nothing to delete yet. Install the runner first.", BuiltInRunners.ReVictory.Title, MessageBoxButton.OK, MessageBoxImage.Information); return; }
-        try
-        {
-            bool MayDelete() => exe.Length == 0 || !IsPlayerRunnerPath(exe);
-            if (RefusePlayerCopy(exe, BuiltInRunners.ReVictory.Title) || !ConfirmRunnerRemoval(BuiltInRunners.ReVictory.Title, exe, local, out var preserve)
-                || exe != ReVIctoryExe || !MayDelete()) return;
-            if (exe != "" && File.Exists(exe)) File.Delete(exe);
-            if (preserve && Directory.Exists(local)) DeleteKeepingSavesAndMods(local);
-            else RunnerService.DeleteDirectorySafe(local);
-            _config.ReVIctoryTag = "";
-            _config.ReVIctoryFolder = "";
-            _config.LauncherInstalledReVIctoryExe = "";
-            _configService.Save(_config);
-        }
-        catch (Exception ex) { LocBox.Show("Could not delete everything about ReVIctory: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
-        UpdateReVIctoryState();
     }
 }

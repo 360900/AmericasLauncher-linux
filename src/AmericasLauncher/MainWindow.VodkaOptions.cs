@@ -185,6 +185,7 @@ public partial class MainWindow
         };
         skip.Click += (_, _) => SetVodkaSkipIntro(profile, skip.IsChecked == true);
         grid.Children.Add(skip);
+        if (profile.Id == RunnerIds.VodkaContinued) grid.Children.Add(VodkaContinuedNativeBox(profile));
 
         panel.Children.Add(grid);
     }

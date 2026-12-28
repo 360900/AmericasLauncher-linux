@@ -16,7 +16,7 @@ public partial class MainWindow
     private bool StorageIdle()
     {
         if (IsEnabled && !LauncherBusy) return true;
-        LocBox.Show("Wait for the current operation or game to finish before deleting files.", "Delete",
+        LocBox.Show(RemovalMessage(StorageBlockReason.Busy)!, "Delete",
             MessageBoxButton.OK, MessageBoxImage.Information);
         return false;
     }
@@ -42,214 +42,123 @@ public partial class MainWindow
         return win.ShowDialog() == true;
     }
 
-    // A pending F1 move can leave two valid homes. Windows overrides postpone the
-    // move, so check the file as well as the location in use for this launch.
-    private bool OverlapsDarnerFiles(string folder)
-    {
-        var original = DarnerFolders.DefaultHome;
-        var live = DarnerFolders.Read(_config.DarnerFolder);
-        var picked = DarnerFolders.Read(original, _config.DarnerFolder, _ => null);
-        if (picked.ChosenHome == null || live.ChosenHome == null) return true;
-        bool Overlaps(string path) => AtOrUnder(path, folder) || AtOrUnder(folder, path);
-        foreach (var path in new[] { live.ChosenHome, live.PreviousHome, picked.ChosenHome, picked.PreviousHome })
-            if (path != null && !path.Equals(original, StringComparison.OrdinalIgnoreCase) && Overlaps(path)) return true;
-        // The default home already has its own uninstall confirmation and Keep saves option.
-        return live.Data is { } data && !data.Equals(Path.Combine(original, "data"), StringComparison.OrdinalIgnoreCase)
-            && Overlaps(data);
-    }
-
-    private bool ProtectedStoragePath(string folder)
-    {
-        if (IsPlayerRunnerPath(folder) || string.IsNullOrWhiteSpace(folder) || !Path.IsPathFullyQualified(folder)) return true;
-        var dir = new DirectoryInfo(folder);
-        if (dir.Parent == null || _sharedSaves.Protects(folder, SaveRunners)) return true;
-        for (var part = dir; part != null; part = part.Parent)
-            if ((part.Attributes & FileAttributes.ReparsePoint) != 0) return true;
-        var root = Path.TrimEndingDirectorySeparator(dir.FullName);
-        if (AtOrUnder(root, MiniXsService.Dir) || AtOrUnder(MiniXsService.Dir, root) || OverlapsDarnerFiles(root)) return true;
-        if (VodkaDefaultSaves.ProtectsStorage(root, VodkaDataHome(),
-            RedirectedVodkaRoot(RuntimeVodkaProfile()))) return true;
-        // Launch Options are also supplied to the runner as environment variables.
-        foreach (var profile in _profiles)
-        {
-            var options = _launchStore.Get(profile.Id);
-            if (options == null) continue;
-            foreach (var key in new[] { "LARP_DATA_DIR", "LARP_MODS_DIR", "LARP_MNK_BINDINGS", "DARNER_DATA_DIR", "VICTORY_DATA_DIR" })
-                if (options.Env.TryGetValue(key, out var value) && !string.IsNullOrWhiteSpace(value)
-                    && (AtOrUnder(value, root) || AtOrUnder(root, value))) return true;
-        }
-        // These paths can be outside the runner's standard data folder. A source or cache folder
-        // must not silently take them with it, even if the user turned off "Keep saves".
-        foreach (var key in new[] { "DARNER_HOME", "DARNER_MENU_FILE", "DARNER_DATA_DIR", "VICTORY_HOME", "VICTORY_DATA_DIR",
-                     "LARP_DATA_DIR", "LARP_MODS_DIR", "LARP_MNK_BINDINGS" })
-        {
-            if (Environment.GetEnvironmentVariable(key) is not { Length: > 0 } path) continue;
-            if (AtOrUnder(path, root)) return true;
-            if ((key is "VICTORY_DATA_DIR" or "DARNER_DATA_DIR" or "LARP_DATA_DIR" or "LARP_MODS_DIR")
-                && AtOrUnder(root, path)) return true;
-        }
-        foreach (var path in new[] { _config.GameFolder, _config.GameExe, AppContext.BaseDirectory, Paths.Root,
-                     _config.DarnerFolder, _config.ReVIctoryFolder, LocalSavesRoot,
-                     Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
-                     Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-                     Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                     Environment.GetFolderPath(Environment.SpecialFolder.Windows) })
-        {
-            if (string.IsNullOrWhiteSpace(path)) continue;
-            var full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
-            if (full.Equals(root, StringComparison.OrdinalIgnoreCase)
-                || full.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) return true;
-        }
-        foreach (var path in new[] { _config.GameFolder, LocalSavesRoot, Environment.GetFolderPath(Environment.SpecialFolder.Windows) })
-        {
-            if (string.IsNullOrWhiteSpace(path)) continue;
-            var full = Path.GetFullPath(path).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
-            if (root.StartsWith(full, StringComparison.OrdinalIgnoreCase)) return true;
-        }
-        return false;
-    }
-
-    private static bool AtOrUnder(string path, string parent)
-    {
-        if (string.IsNullOrWhiteSpace(path) || string.IsNullOrWhiteSpace(parent)) return false;
-        var root = Path.GetFullPath(parent).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
-        return (Path.GetFullPath(path).TrimEnd('\\', '/') + Path.DirectorySeparatorChar)
-            .StartsWith(root, StringComparison.OrdinalIgnoreCase);
-    }
-
-    private bool IsPlayerRunnerPath(string path) => RunnerCleanup.OverlapsPlayerCopy(path, LinkedFolders());
-
-    /// <summary>
-    /// The Delete buttons are refused, with the reason, for a copy the player added. Settings from older versions do not
-    /// record who downloaded darner.exe or victory.exe, so those are still deleted after the confirmation, as before.
-    /// </summary>
-    private bool RefusePlayerCopy(string exe, string title)
-    {
-        if (exe.Length == 0 || !IsPlayerRunnerPath(exe)) return false;
-        LocBox.Show("The launcher did not download this copy, so it does not delete it.", title,
-            MessageBoxButton.OK, MessageBoxImage.Information);
-        return true;
-    }
-
-    private bool HasRemovableBuild(RunnerProfile profile) => RunnerService.LinkedExe(profile) == null
-        && new[] { RunnerService.SourceDir(profile), RunnerService.ReleaseDir(profile) }
-            .Any(path => Directory.Exists(path) && !IsPlayerRunnerPath(path));
-
-    private bool OwnsRunnerExecutable(string exe, string recorded) =>
-        !string.IsNullOrWhiteSpace(exe) && string.Equals(exe, recorded, StringComparison.OrdinalIgnoreCase)
-        && !IsPlayerRunnerPath(exe);
-
-    // A custom pipeline cache can be set to any directory. Never treat a runner's
-    // entire installation, its user data or the launcher's settings as a cache.
-    private bool ProtectedCachePath(string folder)
-    {
-        if (ProtectedStoragePath(folder) || AtOrUnder(folder, Paths.Root)
-            || (AtOrUnder(folder, AppContext.BaseDirectory) && !(Paths.IsPortable && AtOrUnder(folder, Paths.DataHome)))
-            || AtOrUnder(folder, Path.Combine(RunnerService.EffectiveRunnersRoot, "sources"))) return true;
-        var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        foreach (var path in new[] { CnfOriginalFolder, CnfCommunityFolder, CnfAmdFolder, CnfGimzzyFolder,
-                     RunnerService.VodkaRootDirectory, FoxHoundRoot, ReVIctoryLocalFolder,
-                     Path.Combine(local, "darner"), Path.Combine(local, "victory"), Path.Combine(local, "xcl"),
-                     Path.Combine(Paths.DataHome, "victory") })
-        {
-            if (AtOrUnder(path, folder)) return true;
-            if (AtOrUnder(folder, path) && !AtOrUnder(folder, Path.Combine(path, "cache"))) return true;
-        }
-        return false;
-    }
-
-    private bool SharedRunnerPath(string folder)
-    {
-        if (AtOrUnder(RunnerService.CustomCacheRoot, folder) || AtOrUnder(RunnerService.CustomRunnersRoot, folder)) return true;
-        var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        var paths = new[] { CnfOriginalFolder, CnfCommunityFolder, CnfAmdFolder, CnfGimzzyFolder, FoxHoundRoot,
-            ReVIctoryLocalFolder, RunnerService.VodkaRootDirectory, Path.Combine(local, "darner"),
-            Path.Combine(local, "victory"), Path.Combine(local, "xcl") };
-        var ownRoot = false;
-        foreach (var path in paths.Concat(_runnerRegistry.ProfilesWithSourceFolders.Select(RunnerService.SourceDir)))
-        {
-            var inside = AtOrUnder(folder, path);
-            var contains = AtOrUnder(path, folder);
-            if (!inside && !contains) continue;
-            // Only a single exact match can be the runner we're removing.
-            if (ownRoot || !inside || !contains) return true;
-            ownRoot = true;
-        }
-        return false;
-    }
-
-    private bool CanRemoveDirectory(string folder, bool cache = false)
-    {
-        if (!Directory.Exists(folder)) return false;
-        if (!(cache ? ProtectedCachePath(folder) : ProtectedStoragePath(folder) || SharedRunnerPath(folder))) return true;
-        LocBox.Show("This location cannot be removed by the launcher.\n\n" + folder, "Delete",
-            MessageBoxButton.OK, MessageBoxImage.Warning);
-        return false;
-    }
-
     private CheckBox KeepPlayerFiles() => new() { Content = "Keep saves, data and mods", IsChecked = true,
         Foreground = Themed("Text.Heading"), Margin = new Thickness(0, 8, 0, 0) };
 
-    private bool CanDeleteRunnerExe(string exe)
+    private readonly RunnerStorageService _storage;
+    // The launcher also resolves these locations from static launch/runtime callbacks.
+    private static RunnerStorageResolver StoragePaths { get; set; } = new(new AppConfig());
+
+    private static bool AtOrUnder(string path, string parent) => RunnerStoragePolicy.AtOrUnder(path, parent);
+
+    private static string RemovalDetail(RemovalPlan plan, string name)
     {
-        if (exe.Length == 0) return true;
-        if (!Path.IsPathFullyQualified(exe) || IsPlayerRunnerPath(exe)) return false;
-        var full = Path.GetFullPath(exe);
-        foreach (var path in new[] { _config.GameExe, Environment.ProcessPath })
+        return plan.Request.Target switch
         {
-            if (string.IsNullOrWhiteSpace(path)) continue;
-            var other = Path.GetFullPath(path);
-            if (other.Equals(full, StringComparison.OrdinalIgnoreCase))
-            {
-                LocBox.Show("This path is the configured game or launcher executable. Check your folders first.\n\n" + full,
-                    "Delete", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return false;
-            }
-        }
-        if (File.Exists(full) && (File.GetAttributes(full) & FileAttributes.ReparsePoint) != 0) return false;
-        for (var parent = new FileInfo(full).Directory; parent != null; parent = parent.Parent)
-        {
-            if (!parent.Exists || (parent.Attributes & FileAttributes.ReparsePoint) == 0) continue;
-            LocBox.Show("Cannot remove a runner through a linked folder.\n\n" + full, "Delete",
-                MessageBoxButton.OK, MessageBoxImage.Warning);
-            return false;
-        }
-        return true;
+            StorageTarget.Cache or StorageTarget.PipelineCache => AtOrUnder(plan.Folder, RunnerService.CustomCacheRoot)
+                ? $"Delete the custom {name} cache? This deletes the entire selected folder, including unrelated files in it."
+                : $"Delete the {name} cache? This removes the entire folder and all files in it.",
+            StorageTarget.Executable => $"Delete only {Path.GetFileName(plan.Executable)}? Other files are kept.",
+            StorageTarget.Source => plan.CanKeepPlayerFiles
+                ? $"Delete {name}'s source and builds? Clearing the checkbox also removes saves, backups and mods."
+                : $"Delete {name}'s whole source folder: the source, the builds and anything left in it?",
+            StorageTarget.Release => $"Delete {name}'s installed release? Clearing the checkbox also removes saves, backups and mods.",
+            StorageTarget.Installation when plan.Request.RunnerId == RunnerIds.Coroq =>
+                "Delete Coroq's installed files? Clearing the checkbox also deletes saves, settings and mods in this folder.",
+            StorageTarget.Installation when plan.Request.RunnerId == RunnerIds.FoxHound => "Delete FoxHound's installed files?",
+            StorageTarget.Installation when plan.Request.RunnerId is RunnerIds.Darner or RunnerIds.ReVictory =>
+                $"Remove {name} and its local files? The game folder is kept."
+                + (plan.CanKeepPlayerFiles ? "\nClear this box to also delete saves, data and mods." : ""),
+            _ => $"Delete {name}? Clearing the checkbox also deletes saves, settings and mods in this folder."
+        };
     }
 
-    private bool ConfirmRunnerRemoval(string runner, string exe, string local, out bool preserve)
+    private void InitializeUninstallTips()
     {
-        preserve = true;
-        if (!StorageIdle() || !CanDeleteRunnerExe(exe) || (Directory.Exists(local) && !CanRemoveDirectory(local))) return false;
-        var keep = Directory.Exists(local) ? KeepPlayerFiles() : null;
-        var paths = string.Join("\n", new[] { exe, local }.Where(p => !string.IsNullOrWhiteSpace(p)));
-        var detail = $"Remove {runner} and its local files? The game folder is kept.";
-        if (keep != null) detail += "\nClear this box to also delete saves, data and mods.";
-        if (!ConfirmRemoval(detail, paths, keep) || !StorageIdle() || !CanDeleteRunnerExe(exe)
-            || Directory.Exists(local) != (keep != null) || (keep != null && !CanRemoveDirectory(local))) return false;
-        preserve = keep?.IsChecked != false;
-        return true;
+        foreach (var button in new[] { UninstallButton, DarnerUninstallButton, CnfUninstallButton })
+        {
+            var normal = button.ToolTip;
+            ToolTipService.SetShowOnDisabled(button, true);
+            void UpdateTip() => button.ToolTip = button.IsEnabled ? normal : RemovalMessage(StorageBlockReason.Busy);
+#if AVALONIA
+            button.PropertyChanged += (_, e) => { if (e.Property == IsEnabledProperty) UpdateTip(); };
+#else
+            button.IsEnabledChanged += (_, _) => UpdateTip();
+#endif
+            UpdateTip();
+        }
     }
 
-    private async Task<bool> RemoveStorageFolderAsync(string folder, string detail, bool offerKeep = false, bool cache = false,
-        Func<bool>? stillOwned = null)
+    // Keep English originals on controls. Localizer translates ToolTip strings and
+    // restores them on a language change. LocBox handles the same text in dialogs.
+    private static string? RemovalMessage(StorageBlockReason reason, StorageTarget? target = null) => reason switch
     {
-        bool CanRemove() => StorageIdle() && stillOwned?.Invoke() != false && CanRemoveDirectory(folder, cache);
-        if (!CanRemove()) return false;
-        var keep = offerKeep ? KeepPlayerFiles() : null;
-        if (!ConfirmRemoval(detail, folder, keep) || !CanRemove()) return false;
-        var preserve = keep?.IsChecked == true;
+        StorageBlockReason.None or StorageBlockReason.Cancelled => null,
+        StorageBlockReason.Missing when target is StorageTarget.Cache or StorageTarget.PipelineCache =>
+            "No cache folder was found at this location.",
+        StorageBlockReason.Missing when target == StorageTarget.Executable =>
+            "The runner executable was not found. Check the selected runner folder.",
+        StorageBlockReason.Missing => "There is nothing to delete yet. Install the runner first.",
+        StorageBlockReason.Unsupported => "The launcher does not support deleting this item from Storage & Cache.",
+        StorageBlockReason.PlayerCopy => "Deleting these files could affect a runner you linked manually. The launcher keeps those files.",
+        StorageBlockReason.FolderOverride => "The launcher keeps runner folders that were moved or selected manually, including their caches.",
+        StorageBlockReason.Overlap => "Deleting this folder could affect another runner or a custom storage location. Check the runner and cache folders.",
+        StorageBlockReason.Linked => "The executable or a folder in its path is a link. Check the runner folder before deleting files.",
+        StorageBlockReason.Changed => "The files, path or protection changed. Refresh Storage & Cache and review the selection.",
+        StorageBlockReason.Busy => "Wait for the current operation or game to finish before deleting files.",
+        StorageBlockReason.InvalidPath => "The launcher cannot verify this path. Check that the drive and folder are accessible.",
+        StorageBlockReason.ProtectedExecutable => "This path is the configured game or launcher executable. Check your folders first.",
+        StorageBlockReason.DriveRoot => "The launcher cannot delete an entire drive. Check the selected folder.",
+        StorageBlockReason.SharedSaves => "Deleting these files could affect shared saves. Check the shared folder under Save → Folders.",
+        StorageBlockReason.LinkedDirectory => "This folder or a parent folder is a link. The launcher cannot safely delete files through it.",
+        StorageBlockReason.RunnerData => "This location may contain runner data or saves. Check the data folders for MiniXS, Darner and Vodka.",
+        StorageBlockReason.LaunchOptions => "Launch Options may direct runner data, mods or key bindings here. Check the paths in Launch Options.",
+        StorageBlockReason.EnvironmentPath => "A runner may use this location for files set through an environment variable. Check your environment settings.",
+        StorageBlockReason.SystemPath => "Deleting this folder could affect the game, launcher, system or personal files. Check the selected folder.",
+        StorageBlockReason.CacheLocation => "Clearing this cache could delete launcher files, source code or runner data. Check the cache folder in Settings.",
+        _ => throw new ArgumentOutOfRangeException(nameof(reason))
+    };
+
+    private static string? RemovalExplanation(StorageDecision decision)
+    {
+        var message = RemovalMessage(decision.Reason, decision.Plan?.Request.Target);
+        if (message == null || decision.Plan is not { } plan
+            || decision.Reason is StorageBlockReason.Busy or StorageBlockReason.Changed or StorageBlockReason.Missing)
+            return message;
+        var path = decision.Reason switch
+        {
+            StorageBlockReason.ProtectedExecutable or StorageBlockReason.Linked => Path.GetFullPath(plan.Executable),
+            StorageBlockReason.PlayerCopy => plan.DisplayPaths,
+            _ => plan.Location
+        };
+        return path.Length == 0 ? message : message + "\n\n" + path;
+    }
+
+    private static void ShowRemovalBlock(StorageDecision decision)
+    {
+        if (RemovalExplanation(decision) is { } message)
+            LocBox.Show(message, "Delete", MessageBoxButton.OK, MessageBoxImage.Warning);
+    }
+
+    private async Task<bool> ConfirmAndRemoveAsync(RemovalPlan plan, string name)
+    {
+        bool RunnerBusy() => plan.Request.RunnerId == RunnerIds.Coroq && (_coroqBusy || _coroqRunning);
+        if (RunnerBusy() || !StorageIdle()) return false;
+        var keep = plan.CanKeepPlayerFiles ? KeepPlayerFiles() : null;
+        var confirmed = ConfirmRemoval(RemovalDetail(plan, name), plan.DisplayPaths, keep);
+        var decision = RunnerStorageService.CheckConfirmation(confirmed,
+            isBusy: () => !IsEnabled || LauncherBusy || RunnerBusy() || _cnfConfiguring && RunnerRegistry.CnfFromId(plan.Request.RunnerId) != null);
+        if (decision == StorageBlockReason.Cancelled) return false;
+        if (decision != StorageBlockReason.None) { ShowRemovalBlock(new(decision)); return false; }
+
+        var mode = keep?.IsChecked == true ? RemovalMode.KeepPlayerFiles : RemovalMode.RemoveAll;
         _storageDeleting = true;
         IsEnabled = false;
         try
         {
-            await Task.Run(() =>
-            {
-                if (preserve) DeleteKeepingSavesAndMods(folder);
-                else RunnerService.DeleteDirectorySafe(folder);
-            });
-            return true;
+            var result = await _storage.RemoveAsync(plan, mode);
+            if (!result.Allowed) ShowRemovalBlock(result);
+            return result.Allowed;
         }
         finally
         {
@@ -258,19 +167,187 @@ public partial class MainWindow
         }
     }
 
-    private async Task DeleteCacheAsync(string folder, string name)
+    private async Task RemoveTargetAsync(StorageRequest request, string name, string? displayedPath = null)
     {
         try
         {
-            var detail = AtOrUnder(folder, RunnerService.CustomCacheRoot)
-                ? $"Delete the custom {name} cache? This deletes the entire selected folder, including unrelated files in it."
-                : $"Delete the {name} cache? This removes the entire folder and all files in it.";
-            if (await RemoveStorageFolderAsync(folder, detail, cache: true))
+            var decision = _storage.PlanRemoval(request);
+            if (!decision.Allowed || decision.Plan is not { } plan)
+            {
+                ShowRemovalBlock(decision);
+                return;
+            }
+            if (displayedPath != null && !plan.Location.Equals(displayedPath, StringComparison.OrdinalIgnoreCase))
+            {
+                ShowRemovalBlock(new(StorageBlockReason.Changed));
                 await RefreshStorageAsync();
+                return;
+            }
+            if (!await ConfirmAndRemoveAsync(plan, name)) return;
+            if (request.RunnerId == RunnerIds.Coroq)
+            {
+                _coroqStatus = "";
+                SyncPageRunnerStates();
+                RefreshLocationBars();
+                await RefreshStorageAsync();
+                await RefreshVersionAsync();
+                await CheckAllRunnersHealthAsync();
+                return;
+            }
+            if (request.Target is not (StorageTarget.Cache or StorageTarget.PipelineCache))
+            {
+                _configService.Save(_config);
+                RefreshRemovedRunner(request);
+            }
+            await RefreshStorageAsync();
         }
         catch (Exception ex)
         {
-            LocBox.Show($"Failed to delete the {name} cache: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            var detail = request.Target is StorageTarget.Cache or StorageTarget.PipelineCache
+                ? $"Failed to delete the {name} cache: " : $"Failed to delete {name}: ";
+            LocBox.Show(detail + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
+    }
+
+    private void RefreshRemovedRunner(StorageRequest request)
+    {
+        switch (request.RunnerId)
+        {
+            case RunnerIds.Darner:
+                UpdateDarnerState();
+                if (request.Target == StorageTarget.Installation) { RebuildAutoSaveList(); LoadDarnerSettings(); }
+                break;
+            case RunnerIds.ReVictory: UpdateReVIctoryState(); break;
+            case RunnerIds.FoxHound: UpdateFoxHoundState(); break;
+            default:
+                if (RunnerRegistry.CnfFromId(request.RunnerId) is { } runner) RefreshRemovedCnf(runner);
+                break;
+        }
+    }
+
+    private RunnerStorageItem StorageItem(StorageEntry entry)
+    {
+        var (plans, blocked) = _storage.GetRowRemovalOptions(entry);
+        if (plans.Length != 0) return new(entry, plans, null);
+
+        // A missing second resource should not obscure the reason for the one that exists.
+        var reasons = blocked.Where(d => d.Reason != StorageBlockReason.Missing)
+            .Select(d => RemovalMessage(d.Reason)).Distinct().ToArray();
+        var tip = reasons.Length == 0 ? RemovalMessage(StorageBlockReason.Missing) : string.Join("\n\n", reasons);
+        return new(entry, plans, tip);
+    }
+
+    private sealed record RunnerStorageItem(StorageEntry Entry, RemovalPlan[] Plans, string? DeleteTip)
+    {
+        public string Name => Entry.Name;
+        public string SizeText => Entry.Bytes is { } bytes ? RunnerService.FormatBytes(bytes) : "Not installed";
+        public string Location => Plans.FirstOrDefault()?.Location ?? Entry.Location;
+        public bool CanDelete => Plans.Length != 0;
+    }
+
+    private async void RefreshStorage_Click(object sender, RoutedEventArgs e) => await RefreshStorageAsync();
+
+    private async Task RefreshStorageAsync()
+    {
+        PipelineCacheLoadingText.Visibility = Visibility.Visible;
+        DarnerCacheLoadingText.Visibility = Visibility.Visible;
+        CnfOriginalCacheLoadingText.Visibility = Visibility.Visible;
+        CnfCacheLoadingText.Visibility = Visibility.Visible;
+        CnfAmdCacheLoadingText.Visibility = Visibility.Visible;
+        RunnerStorageLoadingText.Visibility = Visibility.Visible;
+
+        var entries = await _storage.InventoryAsync();
+        RunnerStorageList.ItemsSource = entries.Select(StorageItem).ToList();
+        RunnerStorageLoadingText.Visibility = Visibility.Collapsed;
+
+        await RefreshCacheRowAsync(new("", StorageTarget.PipelineCache), PipelineCachePathText, PipelineCacheSizeText, DeletePipelineCacheButton, PipelineCacheLoadingText);
+        await RefreshCacheRowAsync(new(RunnerIds.Vodka, StorageTarget.Cache), VodkaCachePathText, VodkaCacheSizeText, DeleteVodkaCacheButton);
+        await RefreshCacheRowAsync(new(RunnerIds.VodkaContinued, StorageTarget.Cache), VodkaContinuedCachePathText,
+            VodkaContinuedCacheSizeText, DeleteVodkaContinuedCacheButton);
+        await RefreshCacheRowAsync(new(RunnerIds.Darner, StorageTarget.Cache), DarnerCachePathText, DarnerCacheSizeText, DeleteDarnerCacheButton, DarnerCacheLoadingText);
+        await RefreshCacheRowAsync(new(RunnerIds.CnfOriginal, StorageTarget.Cache), CnfOriginalCachePathText, CnfOriginalCacheSizeText, DeleteCnfOriginalCacheButton, CnfOriginalCacheLoadingText);
+        await RefreshCacheRowAsync(new(RunnerIds.CnfCommunity, StorageTarget.Cache), CnfCachePathText, CnfCacheSizeText, DeleteCnfCacheButton, CnfCacheLoadingText);
+        await RefreshCacheRowAsync(new(RunnerIds.CnfAmd, StorageTarget.Cache), CnfAmdCachePathText, CnfAmdCacheSizeText, DeleteCnfAmdCacheButton, CnfAmdCacheLoadingText);
+    }
+
+    private async Task RefreshCacheRowAsync(StorageRequest request, Controls.PathChip pathText, TextBlock sizeText,
+        Button deleteButton, TextBlock? loadingText = null)
+    {
+        var cache = request.Target == StorageTarget.PipelineCache ? RunnerService.PipelineCacheDir : StoragePaths.Cache(request.RunnerId);
+        var bytes = await Task.Run(() => RunnerService.GetDirectorySize(cache));
+        pathText.Text = cache;
+        sizeText.Text = Directory.Exists(cache) ? RunnerService.FormatBytes(bytes) : "0 B";
+        var decision = _storage.PlanRemoval(request);
+        var changed = decision.Allowed && decision.Plan?.Folder != cache;
+        deleteButton.IsEnabled = decision.Allowed && !changed;
+        ToolTipService.SetShowOnDisabled(deleteButton, true);
+        deleteButton.ToolTip = RemovalMessage(changed ? StorageBlockReason.Changed : decision.Reason, request.Target);
+        if (loadingText != null) loadingText.Visibility = Visibility.Collapsed;
+    }
+
+    private async void DeletePipelineCache_Click(object sender, RoutedEventArgs e) =>
+        await RemoveTargetAsync(new("", StorageTarget.PipelineCache), "pipeline / shader", PipelineCachePathText.Text);
+
+    private async void DeleteRunner_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: RunnerStorageItem item }) return;
+        if (item.Plans.Length == 0) return;
+        if (item.Plans is [{ Request.Target: StorageTarget.Installation } installation])
+            await RemoveTargetAsync(installation.Request, item.Name, item.Location);
+        else if (_runnerRegistry.FindProfile(item.Entry.RunnerId) is { } profile)
+            await DeleteManagedBuildAsync(profile, item.Plans);
+    }
+
+    private async Task DeleteManagedBuildAsync(RunnerProfile profile, RemovalPlan[]? displayed = null)
+    {
+        try
+        {
+            // A protected source must not hide an independently removable release.
+            var plans = _storage.GetProfileRemovalOptions(profile.Id).Available;
+            if (displayed != null && !plans.SequenceEqual(displayed))
+            {
+                ShowRemovalBlock(new(StorageBlockReason.Changed));
+                await RefreshStorageAsync();
+                return;
+            }
+            var removed = false;
+            foreach (var plan in plans)
+            {
+                if (!await ConfirmAndRemoveAsync(plan, profile.DisplayName)) continue;
+                _configService.Save(_config);
+                removed = true;
+            }
+            if (!removed) return;
+            SyncCardInstallState(profile, installed: _runners.IsInstalled(profile));
+            LoadLaunchOptionsEditor();
+            await RefreshStorageAsync();
+            await RefreshVersionAsync();
+            await CheckAllRunnersHealthAsync();
+        }
+        catch (Exception ex)
+        {
+            LocBox.Show($"Failed to delete {profile.DisplayName}: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
+    private Task RemoveRunnerFilesAsync(StorageRequest request)
+    {
+        if (request.RunnerId == RunnerIds.Darner) DarnerGearMenu.IsOpen = false;
+        if (request.RunnerId == RunnerIds.ReVictory) ReVIctoryGearMenu.IsOpen = false;
+        return RemoveTargetAsync(request, BuiltInRunners.TitleFor(request.RunnerId));
+    }
+
+    private async void Uninstall_Click(object sender, RoutedEventArgs e)
+    {
+        if (SelectedProfile is not { } profile || RunnerService.LinkedExe(profile) != null
+            || RunnerOperationInProgress || !StorageIdle()) return;
+        if (DedicatedActionsFor(profile) is not { } actions)
+        {
+            if (_runners.IsInstalled(profile)) await DeleteManagedBuildAsync(profile);
+            return;
+        }
+        if (actions.IsBusy() || actions.IsRunning()) return;
+        if (actions.Remove is { } remove) remove();
+        else if (actions.Uninstall is { } request) await RemoveRunnerFilesAsync(request);
     }
 }

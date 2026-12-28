@@ -29,6 +29,7 @@ public partial class MainWindow
     private sealed record MenyooTarget(BuiltInRunner Runner, Func<string?> ExeDir, string ExeName);
 
     private List<MenyooTarget> MenyooTargets() =>
+    Offered<MenyooTarget>(
     [
         new(BuiltInRunners.Vodka, () => RuntimeVodkaProfile() is { } profile ? VodkaOutputDir(profile) : null, "vodka.exe"),
         new(BuiltInRunners.VodkaRdna, () => RuntimeVodkaRdnaProfile() is { } profile ? VodkaOutputDir(profile) : null, "vodka.exe"),
@@ -36,15 +37,15 @@ public partial class MainWindow
         new(BuiltInRunners.Kovak, () => RuntimeKovakProfile() is { } profile ? VodkaOutputDir(profile) : null, "kovak.exe"),
         new(BuiltInRunners.Bogdy, () => BogdyPackage.Root, "victory-amd.exe"),
         new(BuiltInRunners.CnfCommunity, () => CnfCommunityFolder is { Length: > 0 } f ? Path.Combine(f, "bin") : null, "larp.exe"),
-        new(BuiltInRunners.Lmb, () => LmbService.IsInstalled ? LmbService.BinDir : null, "larp.exe"),
+        new(BuiltInRunners.Lmb, () => LmbService.IsInstalled ? LmbService.EngineDir : null, "larp.exe"),
         new(BuiltInRunners.CnfAmd, () => CnfAmdFolder is { Length: > 0 } f ? Path.Combine(f, "bin") : null, "larp.exe"),
         new(BuiltInRunners.CnfOriginal, () => CnfOriginalFolder is { Length: > 0 } f ? Path.Combine(f, "bin") : null, "larp.exe"),
         new(BuiltInRunners.CnfGimzzy, () => CnfGimzzyFolder is { Length: > 0 } f ? Path.Combine(f, "bin") : null, "larp.exe"),
         new(BuiltInRunners.MiniXs, () => MiniXsService.Dir, "MiniXS.exe"),
         new(BuiltInRunners.Darner, () => _config.DarnerFolder, "darner.exe"),
         new(BuiltInRunners.ReVictory, () => _config.ReVIctoryFolder, "victory.exe"),
-        new(BuiltInRunners.Tequila, () => TequilaService.BinDir, "tequila.exe"),
-    ];
+        new(BuiltInRunners.Tequila, () => TequilaService.Dir, "tequila.exe"),
+    ], target => target.Runner);
 
     /// <summary>Runners where the given file is present in the runner's folder (the exe folder).</summary>
     private List<(MenyooTarget Target, string Dir)> MenyooWhere(Func<MenyooTarget, string, bool> usable)

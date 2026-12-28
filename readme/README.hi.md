@@ -1,6 +1,9 @@
 <h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>मुझे एक कॉफ़ी पिलाएँ</b></a></h1>
 <p align="center"><b>Americas Launcher को सपोर्ट करने और विकसित करने के लिए आप मुझे एक कॉफ़ी पिला सकते हैं। याद रखें, Launcher मुफ़्त है और हमेशा मुफ़्त ही रहेगा!</b></p>
 
+<h3 align="center">🍺 <a href="https://buymeacoffee.com/americaslauncherlinux">मुझे एक बीयर पिलाएँ</a></h3>
+<p align="center"><b>Linux पर गेम चल गया? चीयर्स! Linux पोर्ट का अगला राउंड आपकी तरफ़ से।</b></p>
+
 [English](../README.md) | [Türkçe](README.tr.md) | [Русский](README.ru.md) | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | **हिन्दी** | [Українська](README.uk.md) | [Français](README.fr.md)
 
 ## विषय-सूची

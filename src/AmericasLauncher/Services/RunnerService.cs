@@ -71,9 +71,14 @@ public sealed class RunnerService
     public static string EffectiveRunnersRoot =>
         !string.IsNullOrWhiteSpace(CustomRunnersRoot) ? CustomRunnersRoot : Paths.Root;
 
-    public static string VodkaContinuedRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "vodka-continued");
+    /// <summary>Where Vodka Continued's folder was moved to (Manage > Move Runner folder). Empty: the default folder.</summary>
+    public static string VodkaContinuedDir { get; set; } = "";
 
-    /// <summary>Vodka Continued lives in %LOCALAPPDATA%\vodka-continued: its build, data, cache and runtime files.</summary>
+    public static string DefaultVodkaContinuedRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "vodka-continued");
+
+    public static string VodkaContinuedRoot => string.IsNullOrWhiteSpace(VodkaContinuedDir) ? DefaultVodkaContinuedRoot : VodkaContinuedDir;
+
+    /// <summary>Vodka Continued lives in one folder (<see cref="VodkaContinuedRoot"/>): its build, data, cache and runtime files.</summary>
     public static string SourceDir(RunnerProfile p) => p.Id == RunnerIds.VodkaContinued
         ? VodkaContinuedRoot
         : Path.Combine(EffectiveRunnersRoot, "sources", p.Id);
@@ -90,13 +95,16 @@ public sealed class RunnerService
         Linked.TryGetValue(profile.Id, out var exe) && profile.Definition.ExistingInstallation.Kind == ExistingInstallationKind.Executable
             ? exe : null;
 
+    /// <summary>The graphics card chosen on the VIctory - Bogdy card; each choice has its own install.</summary>
+    public static bool BogdyNvidia { get; set; }
+
     /// <summary>
     /// The folder the runner runs from ({sourceDir} in launch options): the player's copy, else the installed release
     /// (<see cref="UsesRelease"/>), else the launcher's source folder.
     /// </summary>
     public static string RunDir(RunnerProfile profile)
     {
-        if (profile.Definition.DefaultInstallationMethod == InstallationKind.BogdyPackage) return BogdyPackage.Root;
+        if (profile.Definition.DefaultInstallationMethod == InstallationKind.BogdyPackage) return BogdyPackage.RootFor(BogdyNvidia);
         if (LinkedExe(profile) is { } exe) return InstallFinder.RootOf(exe);
         return UsesRelease(profile) ? ReleaseDir(profile) : SourceDir(profile);
     }
@@ -113,7 +121,7 @@ public sealed class RunnerService
     /// (<see cref="UsesRelease"/>), else the built one (<see cref="SourceExePath"/> returns the player's copy first).</summary>
     public static string ExePath(RunnerProfile profile)
     {
-        if (profile.Definition.DefaultInstallationMethod == InstallationKind.BogdyPackage) return BogdyPackage.ExePath;
+        if (profile.Definition.DefaultInstallationMethod == InstallationKind.BogdyPackage) return BogdyPackage.ExePathFor(BogdyNvidia);
         return GetActiveRelease(profile) is { } release
             ? Path.Combine(ReleaseDir(profile), release.Exe)
             : VodkaFolderExe(profile) ?? SourceExePath(profile);
@@ -620,17 +628,18 @@ public sealed class RunnerService
         }
 
         // Uninstalling or moving the executable can leave installed-version.txt behind.
-        public static BogdyUpdate Read(string? latestTag) =>
-            new(File.Exists(BogdyPackage.ExePath), BogdyPackage.InstalledTag, latestTag);
+        public static BogdyUpdate Read(string? latestTag, bool nvidia) =>
+            new(File.Exists(BogdyPackage.ExePathFor(nvidia)), BogdyPackage.InstalledTagFor(nvidia), latestTag);
     }
 
     internal static async Task<BogdyUpdate> CheckBogdyPackageAsync(CancellationToken ct = default)
     {
-        if (!File.Exists(BogdyPackage.ExePath)) return new BogdyUpdate(false, null, null);
+        var nvidia = BogdyNvidia;
+        if (!File.Exists(BogdyPackage.ExePathFor(nvidia))) return new BogdyUpdate(false, null, null);
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         cts.CancelAfter(TimeSpan.FromSeconds(20));
-        var latest = (await BogdyPackage.ListAsync(cts.Token)).FirstOrDefault();
-        return BogdyUpdate.Read(latest?.Tag);
+        var latest = (await BogdyPackage.ListAsync(nvidia, cts.Token)).FirstOrDefault();
+        return BogdyUpdate.Read(latest?.Tag, nvidia);
     }
 
     private async Task<UpdateStatus> CheckGitSourceAsync(RunnerProfile profile, bool sourceOnly, CancellationToken ct)

@@ -26,13 +26,6 @@ public partial class MainWindow
     private string _foxProgress = "";   // what it is doing while busy ("Downloading FoxHound...")
     private string? _foxNote;   // the last result or problem, shown instead of the default status line
 
-    /// <summary>The folder the user picked for FoxHound (location bar). Empty means the default folder.</summary>
-    internal static string FoxHoundFolderOverride = "";
-
-    private static string FoxHoundRoot => string.IsNullOrWhiteSpace(FoxHoundFolderOverride) ? Path.Combine(Paths.Root, "foxhound") : FoxHoundFolderOverride;
-    private static string FoxHoundExe => Path.Combine(FoxHoundRoot, "Foxhound.exe");
-    private static bool FoxHoundInstalled => File.Exists(FoxHoundExe);
-
     /// <summary>The line under its name on Launch: what it is doing, else the last result, else where it is installed.</summary>
     private string FoxHoundStatus =>
         _foxBusy ? _foxProgress

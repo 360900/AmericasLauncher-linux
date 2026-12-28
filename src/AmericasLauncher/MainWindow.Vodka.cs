@@ -192,6 +192,8 @@ public partial class MainWindow
         // Only cache and data move. Mods and other files stay in the old folder.
         var moved = VodkaFolderMigration.MovePlayerData(legacy, RunnerService.VodkaReleaseDir, lease);
         log($"Moved {moved} item(s) (cache, data) from {legacy} to {RunnerService.VodkaReleaseDir}.");
+        if (Directory.Exists(Path.Combine(legacy, "cache")))
+            log($"Kept the old cache in {legacy}: {RunnerService.VodkaReleaseDir} already has one.");
         if (!string.IsNullOrWhiteSpace(chosen))
         {
             RunnerService.VodkaRoot = "";
@@ -617,6 +619,19 @@ public partial class MainWindow
         ("timecycle_quality", "medium"),
     ];
 
+    /// <summary>Vodka Continued's own PS5 Pro values (its launcher, graphics-presets.ts proDetail), where they
+    /// differ from VODKA 0.8.0.</summary>
+    private static readonly (string Key, string Value)[] VodkaContinuedProSettings = VodkaProSettings
+        .Select(s => (s.Key, Value: s.Key switch
+        {
+            "reflection_quality" or "ped_max_texture_quality" or "ped_prop_max_texture_quality" => "ultra",
+            "volumetrics_quality" or "texture_streaming_quality" or "weapon_max_texture_quality" => "high",
+            "vrs_enabled" => "off",
+            _ => s.Value,
+        }))
+        .Append(("full_reflections", "on"))
+        .ToArray();
+
     /// <summary>Slides the three-way VODKA switch to the saved console.</summary>
     private void ApplyVodkaConsole3(string mode)
     {
@@ -646,13 +661,21 @@ public partial class MainWindow
             log("PS5 Pro: settings.ini is missing. Start the game once, then choose PS5 Pro again.");
             return;
         }
+        var continued = profile.Definition.Id == RunnerIds.VodkaContinued;
+        var nvidia = continued && HardwareDetect.Current.Gpu.Family == HardwareDetect.GpuFamily.Nvidia;
+        // Vodka Continued's launcher also sets Ray Reconstruction and Reflex with PS5 Pro, by graphics card.
+        (string Key, string Value)[] settings = continued
+            ? [.. VodkaContinuedProSettings, ("ray_reconstruction", nvidia ? "on" : "default"), ("reflex", nvidia ? "boost" : "default")]
+            : VodkaProSettings;
         WriteWithVodkaLease(profile, path, () => string.Equals(path, VodkaSettingsFile(profile), StringComparison.OrdinalIgnoreCase), () =>
         {
             var text = File.ReadAllText(path);
-            foreach (var (key, pro) in VodkaProSettings)
+            // As in its launcher, leaving PS5 Pro keeps Reflex on when DLSS is the upscaler.
+            var dlss = nvidia && ReadGameValue(text, "upscaler") is null or "default" or "dlss";
+            foreach (var (key, pro) in settings)
             {
                 if (on) WriteGameValue(path, key, pro);
-                else if (ReadGameValue(text, key) == pro) WriteGameValue(path, key, "default");
+                else if (ReadGameValue(text, key) == pro) WriteGameValue(path, key, key == "reflex" && dlss ? "on" : "default");
             }
         });
         log(on ? "PS5 Pro: its settings are set in settings.ini. They apply from this start." : "PS5 Pro settings set back to default.");
@@ -686,7 +709,7 @@ public partial class MainWindow
         _config.ConsoleMode[profile.Definition.Id] = mode;
         _configService.Save(_config);
         ApplyVodkaConsoleThumb(mode == "s");
-        if (IsBogdy(profile)) BogdyPackage.SaveConsole(BogdyPackage.PictureMode(mode == "s"));
+        if (IsBogdy(profile) && !RunnerService.BogdyNvidia) BogdyPackage.SaveConsole(BogdyPackage.PictureMode(mode == "s"));
         _runnerLogs.Get(profile.Id).Write($"Console: {(mode == "x" ? "Xbox Series X" : "Xbox Series S")}. It applies from the next launch.");
     }
 

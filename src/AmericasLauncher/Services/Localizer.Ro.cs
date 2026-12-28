@@ -62,7 +62,7 @@ Up to date ||| La zi
 New update available ||| Este disponibilă o actualizare nouă
 Could not check for updates ||| Nu s-au putut verifica actualizările
 Best with Both ||| Cel mai bun cu ambele
-Best with AMD ||| Cel mai bun cu AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| Un singur runner pentru ambii producători. Are sus un buton AMD | NVIDIA: îți găsește placa și deschide ediția potrivită.
 Best with Nvidia ||| Cel mai bun cu Nvidia
 Best with Unknown ||| Cel mai bun cu necunoscut
 Custom GitHub Repository ||| Depozit GitHub personalizat
@@ -1910,16 +1910,13 @@ Uninstall this CNF runner from your device. ||| Dezinstalează acest runner CNF 
 Delete FoxHound's installed files? ||| Ștergi fișierele instalate ale FoxHound?
 The launcher did not download this copy, so it does not delete it. ||| Lansatorul nu a descărcat această copie, așa că nu o șterge.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Vreme mai variată
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Când rulează acest mod, setarea proprie Weather fix a Vodka este dezactivată.
 Weather Settings ||| Setări vreme
 Opens VarIableWeather.ini in the mods folder. ||| Deschide VarIableWeather.ini din folderul de moduri.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| Vremea vine în perioade: întâi vremea jocului, apoi vreme instabilă, cu nori, ploaie, tunete și furtuni. Instalarea întreabă pentru ce runner este. Setări vreme editează VarIableWeather.ini (durata perioadelor, variație, uragane).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| Apasă F8 în joc ca să deschizi meniul FasterMP. Alege un server și jucați împreună.
 Host server ||| Găzduiește un server
 Opens the hosting guide. ||| Deschide ghidul de găzduire.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Multiplayer pentru Larp: vă vedeți, conduceți, luptați și vorbiți împreună. Instalarea întreabă pentru ce runner este. Găzduiește un server explică cum rulezi unul.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| Temă
@@ -2170,6 +2167,9 @@ Resolution and the game's graphics settings. ||| Rezoluția și setările grafic
 Install Release ▾ ||| Instalează versiunea ▾
 Choose a release ||| Alege o versiune
 Vodka - Nvidia Only ||| Vodka - Doar Nvidia
+Only for Nvidia ||| Numai pentru Nvidia
+Experimental: Native PC renderer ||| Experimental: randare nativă PC
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Necesită Vodka Continued 1.1.2 sau mai nou. HDR, Ray Reconstruction, FSR, XeSS și modurile nu funcționează încă, iar pe unele plăci se blochează. Salvările sunt copiate înainte de pornire.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| Meniu Trainer și Co-Op online pentru runner-ele DirectX 12. Instalarea întreabă pentru ce runner este.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Adaugă propria ta stație la roata radio: muzică locală, YouTube, Plex sau Spotify. Instalarea rulează programul autorului pentru fiecare runner ales (VISE se instalează și el dacă lipsește). Ștergerea păstrează muzica, setările și VISE.
@@ -2335,7 +2335,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| {0} a fost instalat în {1}.
 Removed from {0}. ||| Eliminat din {0}.
 No {0} in {1}. ||| Niciun {0} în {1}.
-Delete FasterMP from {0}? ||| Ștergi FasterMP din {0}?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| Ștergi VarIable Weather Everywhere din {0}? Setările sale VarIableWeather.ini vor fi șterse și ele.
 New Setup: {0} ||| Configurare nouă: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Runner: {0}. Verifică actualizările, apoi joacă Series S sau Series X.
@@ -2398,6 +2397,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Extensie joc
+PC Specific and Fixes ||| Specifice PC și remedieri
 Game folder ||| Folderul jocului
 Game settings ||| Setările jocului
 Gimzzy ||| gimzzy
@@ -2672,5 +2672,18 @@ Downloading SDL3... ||| Se descarcă SDL3...
 SDL3.dll is in the Darner folder. ||| SDL3.dll se află în folderul Darner.
 SDL3 download failed. See the log. ||| Descărcarea SDL3 a eșuat. Vezi jurnalul.
 Download the DLSS, FSR and SDL3 files Darner can use. ||| Descarcă fișierele DLSS, FSR și SDL3 pe care Darner le poate folosi.
+Graphics card ||| Placă grafică
+Move Runner folder to another location ||| Mută folderul runnerului în altă locație
+Check updates for all mods ||| Caută actualizări pentru toate modurile
+Update all mods ||| Actualizează toate modurile
+Another mod is being installed or checked. Wait for it to finish. ||| Alt mod este instalat sau verificat. Așteaptă să termine.
+Close the game first, then update the mods. ||| Închide întâi jocul, apoi actualizează modurile.
+Checking {0}... ||| Se verifică {0}...
+Updating {0}... ||| Se actualizează {0}...
+Updates available: ||| Actualizări disponibile:
+Updated: ||| Actualizate:
+Could not check or update: ||| Nu s-a putut verifica sau actualiza:
+All installed mods are up to date. ||| Toate modurile instalate sunt la zi.
+Music in the game's radio ||| Muzică în radioul jocului
 """;
 }

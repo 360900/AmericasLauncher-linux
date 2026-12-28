@@ -18,6 +18,7 @@ public partial class MainWindow
     private sealed record ViceXTarget(BuiltInRunner Runner, string ModsFolder);
 
     private static List<ViceXTarget> ViceXTargets() =>
+    Offered<ViceXTarget>(
     [
         new(BuiltInRunners.Vodka, RunnerService.VodkaModsDirectory),
         new(BuiltInRunners.VodkaRdna, Path.Combine(RunnerService.VodkaRdnaRoot, "mods")),
@@ -25,7 +26,10 @@ public partial class MainWindow
         new(BuiltInRunners.CnfCommunity, CnfCommunityModsPath),
         new(BuiltInRunners.Lmb, LmbModsPath),
         new(BuiltInRunners.Darner, Path.Combine(VictoryHome(), "mods")),
-    ];
+    ], target => target.Runner);
+
+    private static List<T> Offered<T>(List<T> targets, Func<T, BuiltInRunner> runner) =>
+        targets.Where(target => RunnerRegistry.IsOffered(runner(target).Id)).ToList();
 
     /// <summary>Asks which runner ViceX is for. Null when cancelled.</summary>
     private ViceXTarget? AskViceXTarget()

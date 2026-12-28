@@ -54,7 +54,7 @@ public partial class MainWindow
             list.Add(new JfTarget(BuiltInRunners.Bogdy, BogdyPackage.Root, Path.Combine(BogdyPackage.Root, "mods"), true));
 
         if (TequilaService.IsInstalled)
-            list.Add(new JfTarget(BuiltInRunners.Tequila, TequilaService.RunnerDir, TequilaService.ModsDir, false));
+            list.Add(new JfTarget(BuiltInRunners.Tequila, TequilaService.Dir, TequilaService.ModsDir, false));
         return list;
     }
 

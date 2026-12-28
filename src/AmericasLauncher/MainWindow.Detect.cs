@@ -56,7 +56,7 @@ public partial class MainWindow
         // Larp More Better runs larp.exe, or the engine build its launcher picks from bin
         if (LmbService.IsInstalled)
             foreach (var exe in new[] { "larp.exe", "larp-znver5.exe", "larp-alderlake.exe" })
-                AddBuiltIn(BuiltInRunners.Lmb, () => Path.Combine(LmbService.BinDir, exe));
+                AddBuiltIn(BuiltInRunners.Lmb, () => Path.Combine(LmbService.EngineDir, exe));
         return known;
     }
 

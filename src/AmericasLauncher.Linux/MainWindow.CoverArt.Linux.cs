@@ -138,7 +138,7 @@ public static class CoverPortraits
     {
         ["custom"] = 0, ["custom2"] = 1, ["custom3"] = 9, ["nvidia"] = 2, ["darner"] = 2, ["sandbar"] = 3, ["victory-bogdy"] = 7,
         ["vodka"] = 5, ["vodka-rdna"] = 5, ["vodka-continued"] = 5, ["foxhound"] = 4, ["revictory"] = 8,
-        ["coroq"] = 8, ["tequila"] = 3, ["lmb"] = 6, ["xmem"] = 9, ["bazzite"] = 0,
+        ["coroq"] = 8, ["pengvin"] = 1, ["tequila"] = 3, ["lmb"] = 6, ["xmem"] = 9, ["bazzite"] = 0,
         ["cnf-community"] = 6, ["cnf-amd"] = 9, ["cnf-gimzzy"] = 10, ["cnf-original"] = 0,
     };
 
@@ -148,7 +148,7 @@ public static class CoverPortraits
     public static bool Plain => !HasArt;
     public static Visibility PlainVisibility => Plain ? Visibility.Visible : Visibility.Collapsed;
     public static Visibility ArtVisibility => HasArt ? Visibility.Visible : Visibility.Collapsed;
-    public static IValueConverter Converter { get; } = new RunnerPortraitConverter();
+    public static IMultiValueConverter Converter { get; } = new RunnerPortraitConverter();
 
     public static ImageBrush? Brush(string key)
     {
@@ -162,16 +162,26 @@ public static class CoverPortraits
         };
     }
 
-    private sealed class RunnerPortraitConverter : IValueConverter
+    /// <summary>The build's own picture from PortWatch, or else its cut of the cover.</summary>
+    internal static IBrush? Brush(RunnerCard card, string key)
     {
-        public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => value switch
+        if (card.Logo is not Bitmap logo) return Brush(key);
+        var tile = new RectangleGeometry(new Rect(0, 0, 44, 44));
+        var drawing = new DrawingGroup();
+        // Dark in both themes, so a see-through white logo stays visible.
+        drawing.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(Color.FromRgb(0x2A, 0x2A, 0x30)), Geometry = tile });
+        drawing.Children.Add(new GeometryDrawing { Brush = new ImageBrush(logo) { Stretch = Stretch.UniformToFill }, Geometry = tile });
+        return new DrawingBrush(drawing);
+    }
+
+    // Bound to the card itself, and to its Logo so the square is drawn again when the picture arrives.
+    private sealed class RunnerPortraitConverter : IMultiValueConverter
+    {
+        public object? Convert(IList<object?> values, Type targetType, object? parameter, CultureInfo culture) => values[0] switch
         {
-            RunnerCard card => Brush(card.Definition.Id),
+            RunnerCard card => Brush(card, card.RunnerId),
             RunnerProfile runner => Brush(runner.Id),
             _ => null,
         };
-
-        public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-            Avalonia.Data.BindingOperations.DoNothing;
     }
 }

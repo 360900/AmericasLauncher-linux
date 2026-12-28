@@ -50,7 +50,9 @@ public partial class MainWindow : Window
         InitializeComponent();
 #if AVALONIA
         WireFolderDrop();
+        WireUiScaleSlider();
 #endif
+        InitializeUninstallTips();
         ShowBuildCommit();
         _runners.ConfirmReplaceLocalChanges = AskReplaceLocalChanges;
         WireProgressSweep();
@@ -75,16 +77,10 @@ public partial class MainWindow : Window
             _config.WelcomeSetupDone = !freshInstall;
             _configService.Save(_config);
         }
-        MiniXsService.BaseFolder = _config.MiniXsFolder;
-        MiniXsService.LinkedDir = _config.MiniXsLinkedDir;
-        foreach (var (id, exe) in _config.LinkedRunners) RunnerService.Linked[id] = exe;
         ApplySidebarState(animate: false);
         Loaded += (_, _) => StartSidebarGlow();
         _configService.SaveFailed += ConfigSaveFailed;
-        CnfFolderOverride = _config.CnfFolder;
-        CnfCommunityFolderOverride = _config.CnfCommunityFolder;
-        CnfAmdFolderOverride = _config.CnfAmdFolder;
-        FoxHoundFolderOverride = _config.FoxHoundFolder;
+        StoragePaths = new(_config);
         _runnerRegistry = new RunnerRegistry(profiles);
         foreach (var card in _runnerRegistry.Cards)
         {
@@ -94,6 +90,10 @@ public partial class MainWindow : Window
         _cnfReleases = new CnfReleaseChecks(CnfInstallationFor, ReadCnfReleaseAsync);
         _installationMatcher = new InstallationMatcher(_runnerRegistry);
         _profiles = _runnerRegistry.ConfiguredProfiles;
+        _launchStore = startup.LaunchOptions;
+        _storage = new(_config, StoragePaths, _runnerRegistry, _launchStore, _sharedSaves, SaveRunners,
+            () => (VodkaDataHome(), RedirectedVodkaRoot(RuntimeVodkaProfile())));
+        _storage.ApplyLocations();
         _pageRunnerActions = CreatePageRunnerActions();
         foreach (var id in RunnerIds.CustomSlots)
         {
@@ -104,14 +104,8 @@ public partial class MainWindow : Window
             var (box, _) = CustomUi(id);
             if (box != null) box.Text = url;
         }
-        _launchStore = startup.LaunchOptions;
 
         ApplyCustomRunnerNames();
-        RunnerService.CustomRunnersRoot = _config.CustomRunnersDir;
-        RunnerService.CustomCacheRoot = _config.CustomCacheDir;
-        RunnerService.VodkaRoot = _config.VodkaRoot;
-        RunnerService.VodkaInstallDir = _config.VodkaInstallDir;
-
         MigrateAddedCustomRunners();
         _selection.CurrentChanged += UpdateRunnerView;
         InitializeLaunchGameCards();
@@ -140,6 +134,9 @@ public partial class MainWindow : Window
         // Interface size: a 4K TV at 300% Windows scaling has less room than the default window needs.
         UiScaleSlider.Value = Math.Clamp(_config.UiScale, 50, 100);
         StartMaximizedToggle.IsChecked = _config.StartMaximized;
+#if AVALONIA
+        InitDesktopSettings();
+#endif
         ApplyUiScale(UiScaleSlider.Value);
 #if AVALONIA
         InitMangoHud();
@@ -178,6 +175,7 @@ public partial class MainWindow : Window
         Loaded += async (_, _) => await AutoCheckUpdateAsync();
 
         Loaded += async (_, _) => await CheckAllRunnersHealthAsync();
+        Loaded += async (_, _) => await RunnerLogos.LoadAsync(_runnerRegistry.Cards);
         Loaded += (_, _) => StartWelcomeIntroIfPending();   // MainWindow.Welcome.cs
         Loaded += async (_, _) => await FindGameOnFirstStartAsync();
         Loaded += (_, _) => UpdateTitleSection(HomeNavButton);
@@ -350,6 +348,7 @@ public partial class MainWindow : Window
             _customReleases.Invalidate(id);
             custom.GitUrl = url;
             custom.HealthState = RunnerHealthState.NotInstalled;
+            _ = RunnerLogos.LoadAsync(_runnerRegistry.Cards.Where(card => card.Profile == custom));
         }
 
         if (status != null)
@@ -376,140 +375,6 @@ public partial class MainWindow : Window
         LocBox.Show("Wait for the current operation or game to finish before changing a Custom Runner.",
             "Custom Runner", MessageBoxButton.OK, MessageBoxImage.Information);
         return true;
-    }
-
-    private void UpdateCustomDirBoxes()
-    {
-        if (CustomRunnersDirBox != null)
-            CustomRunnersDirBox.Text = string.IsNullOrWhiteSpace(_config.CustomRunnersDir) ? Paths.Root : _config.CustomRunnersDir;
-        if (CustomCacheDirBox != null)
-            CustomCacheDirBox.Text = string.IsNullOrWhiteSpace(_config.CustomCacheDir) ? RunnerService.PipelineCacheDir : _config.CustomCacheDir;
-    }
-
-    private static string GetFolderDialogInitialDirectory(string? candidate)
-    {
-        if (!string.IsNullOrWhiteSpace(candidate))
-        {
-            try
-            {
-                var fullPath = Path.GetFullPath(candidate);
-                if (Directory.Exists(fullPath)) return fullPath;
-
-                var parent = Path.GetDirectoryName(fullPath);
-                if (!string.IsNullOrWhiteSpace(parent) && Directory.Exists(parent)) return parent;
-            }
-            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
-            {
-                // A stale or malformed saved path should not prevent the folder picker from opening.
-            }
-        }
-
-        var userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-        return Directory.Exists(userProfile) ? userProfile : AppContext.BaseDirectory;
-    }
-    private void BrowseCustomRunnersDir_Click(object sender, RoutedEventArgs e)
-    {
-        var dlg = new OpenFolderDialog
-        {
-            Title = Localizer.T("Select Custom Runners Directory"),
-            InitialDirectory = GetFolderDialogInitialDirectory(CustomRunnersDirBox?.Text)
-        };
-        if (dlg.ShowDialog() == true)
-        {
-            _config.CustomRunnersDir = dlg.FolderName;
-            RunnerService.CustomRunnersRoot = dlg.FolderName;
-            _configService.Save(_config);
-            UpdateCustomDirBoxes();
-            RefreshStorage_Click(this, new RoutedEventArgs());
-            _ = CheckAllRunnersHealthAsync();
-            _ = RefreshVersionAsync();
-        }
-    }
-
-    private void ResetCustomRunnersDir_Click(object sender, RoutedEventArgs e)
-    {
-        _config.CustomRunnersDir = "";
-        RunnerService.CustomRunnersRoot = "";
-        _configService.Save(_config);
-        UpdateCustomDirBoxes();
-        RefreshStorage_Click(this, new RoutedEventArgs());
-        _ = CheckAllRunnersHealthAsync();
-        _ = RefreshVersionAsync();
-    }
-
-    private void BrowseCustomCacheDir_Click(object sender, RoutedEventArgs e)
-    {
-        var dlg = new OpenFolderDialog
-        {
-            Title = Localizer.T("Select Custom Pipeline / Shader Cache Directory"),
-            InitialDirectory = GetFolderDialogInitialDirectory(CustomCacheDirBox?.Text)
-        };
-        if (dlg.ShowDialog() == true)
-        {
-            _config.CustomCacheDir = dlg.FolderName;
-            RunnerService.CustomCacheRoot = dlg.FolderName;
-            _configService.Save(_config);
-            UpdateCustomDirBoxes();
-            RefreshStorage_Click(this, new RoutedEventArgs());
-        }
-    }
-
-    private void ResetCustomCacheDir_Click(object sender, RoutedEventArgs e)
-    {
-        _config.CustomCacheDir = "";
-        RunnerService.CustomCacheRoot = "";
-        _configService.Save(_config);
-        UpdateCustomDirBoxes();
-        RefreshStorage_Click(this, new RoutedEventArgs());
-    }
-
-    private static void DeleteKeepingSavesAndMods(string dir) => RunnerCleanup.RemoveBuild(dir);
-
-    private async void CoolStart_Click(object sender, RoutedEventArgs e)
-    {
-        if (!CanResetStorage()) return;
-        try
-        {
-            var targets = CoolStartTargets();
-            if (targets.Count == 0)
-            {
-                LocBox.Show("No default builds or caches to remove. Custom folders are kept.", "Cool Start",
-                    MessageBoxButton.OK, MessageBoxImage.Information);
-                return;
-            }
-            if (!ConfirmCoolStart(targets.Keys) || !CanResetStorage()) return;
-            _storageDeleting = true;
-            IsEnabled = false;
-            try
-            {
-                foreach (var (path, forget) in targets)
-                {
-                    if (!CanResetDirectory(path)) continue;
-                    await Task.Run(() => DeleteKeepingSavesAndMods(path));
-                    forget();
-                    _configService.Save(_config);
-                }
-            }
-            finally
-            {
-                _storageDeleting = false;
-                IsEnabled = true;
-                RefreshLocationBars();
-                RefreshCnfPaths();
-                UpdateCnfState();
-                UpdateFoxHoundState();
-                LoadLaunchOptionsEditor();
-                _ = RefreshStorageAsync();
-                _ = CheckAllRunnersHealthAsync();
-                _ = RefreshVersionAsync();
-            }
-            LocBox.Show("Cool Start finished. Your save exports, data, mods and custom folders were kept.",
-                "Cool Start", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
-        catch (Exception ex)
-        {
-            LocBox.Show("Cool Start failed: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-        }
     }
 
     // The game accepts Series S or Series X. Vodka's Pro preset starts from Series X
@@ -581,10 +446,6 @@ public partial class MainWindow : Window
         return client;
     }
 
-    private string DarnerExe => string.IsNullOrWhiteSpace(_config.DarnerFolder) ? "" : Path.Combine(_config.DarnerFolder, "darner.exe");
-
-    private bool DarnerInstalled => DarnerExe != "" && File.Exists(DarnerExe);
-
     private bool _darnerBusy;
     private bool _darnerRunning;
     private bool _preloadOnce;   // the Preload shaders button: for the next launch only
@@ -613,7 +474,7 @@ public partial class MainWindow : Window
         DarnerStopButton.IsEnabled = _darnerRunning;
         DarnerPreloadButton.IsEnabled = !_darnerBusy && !_darnerRunning && installed;
         DarnerRuntimeButton.IsEnabled = !_darnerBusy && !_darnerRunning && installed;
-        DarnerUninstallButton.Visibility = installed && OwnsRunnerExecutable(DarnerExe, _config.LauncherInstalledDarnerExe)
+        DarnerUninstallButton.Visibility = installed && _storage.CanRemoveFromCard(DarnerRemoval)
             ? Visibility.Visible : Visibility.Collapsed;
         DarnerUninstallButton.IsEnabled = !_darnerBusy && !_darnerRunning;
         SetPagePill(DarnerPill, DarnerPillDot, DarnerLineDot, _darnerRunning, _darnerBusy, installed);
@@ -692,77 +553,6 @@ public partial class MainWindow : Window
     }
 
     private void DarnerGear_Click(object sender, RoutedEventArgs e) => DarnerGearMenu.IsOpen = true;
-
-    /// <summary>Gear > Delete darner.exe in folder: removes the darner.exe of the folder chosen at Install.</summary>
-    private void DarnerDeleteExe_Click(object sender, RoutedEventArgs e)
-    {
-        DarnerGearMenu.IsOpen = false;
-        if (_darnerBusy || _darnerRunning)
-        {
-            LocBox.Show("Stop the game before deleting darner.exe.", BuiltInRunners.Darner.Title, MessageBoxButton.OK, MessageBoxImage.Information);
-            return;
-        }
-        var exe = DarnerExe;
-        if (exe == "" || !File.Exists(exe))
-        {
-            LocBox.Show("There is no darner.exe to delete yet. Install the runner first.", BuiltInRunners.Darner.Title, MessageBoxButton.OK, MessageBoxImage.Information);
-            return;
-        }
-        if (RefusePlayerCopy(exe, BuiltInRunners.Darner.Title) || !StorageIdle()
-            || !ConfirmRemoval("Delete only darner.exe? Other files are kept.", exe)
-            || !StorageIdle() || exe != DarnerExe || !CanDeleteRunnerExe(exe)) return;
-        try
-        {
-            File.Delete(exe);
-            _config.DarnerTag = "";
-            _config.LauncherInstalledDarnerExe = "";
-            _configService.Save(_config);
-        }
-        catch (Exception ex)
-        {
-            LocBox.Show("Could not delete darner.exe: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-        }
-        UpdateDarnerState();
-    }
-
-    /// <summary>Gear > Uninstall Darner: keep player files by default.</summary>
-    private void DarnerDeleteAll_Click(object sender, RoutedEventArgs e)
-    {
-        DarnerGearMenu.IsOpen = false;
-        if (_darnerBusy || _darnerRunning)
-        {
-            LocBox.Show("Stop the game before deleting darner.", BuiltInRunners.Darner.Title, MessageBoxButton.OK, MessageBoxImage.Information);
-            return;
-        }
-        var localDarner = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "darner");
-        var exe = DarnerExe;
-        if (exe == "" && !Directory.Exists(localDarner))
-        {
-            LocBox.Show("There is nothing to delete yet. Install the runner first.", BuiltInRunners.Darner.Title, MessageBoxButton.OK, MessageBoxImage.Information);
-            return;
-        }
-        try
-        {
-            bool MayDelete() => exe.Length == 0 || !IsPlayerRunnerPath(exe);
-            if (RefusePlayerCopy(exe, BuiltInRunners.Darner.Title) || !ConfirmRunnerRemoval(BuiltInRunners.Darner.Title, exe, localDarner, out var preserve)
-                || exe != DarnerExe || !MayDelete()) return;
-            if (exe != "" && File.Exists(exe)) File.Delete(exe);
-            if (preserve && Directory.Exists(localDarner)) DeleteKeepingSavesAndMods(localDarner);
-            else RunnerService.DeleteDirectorySafe(localDarner);
-            _config.DarnerTag = "";
-            _config.DarnerFolder = "";
-            _config.LauncherInstalledDarnerExe = "";
-            if (!preserve) _config.AutoSaveInstalled.Remove(RunnerIds.Darner);
-            _configService.Save(_config);
-            RebuildAutoSaveList();
-        }
-        catch (Exception ex)
-        {
-            LocBox.Show("Could not delete everything about darner: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-        }
-        UpdateDarnerState();
-        LoadDarnerSettings();
-    }
 
     private async void DarnerInstallLast_Click(object sender, RoutedEventArgs e)
     {
@@ -906,32 +696,6 @@ public partial class MainWindow : Window
     /// <summary>Gear > Check manually added exe: uses a darner.exe the user put in place, as if it had been downloaded.
     /// Its release is found by its SHA-256 among all releases (asset digest or a hash in the release notes); when no
     /// release has that hash, the version is "unknown".</summary>
-    /// <summary>Gear > Change folder: sets the folder darner.exe is kept in. Nothing is downloaded or moved.</summary>
-    private void DarnerChangeFolder_Click(object sender, RoutedEventArgs e)
-    {
-        DarnerGearMenu.IsOpen = false;
-        if (_darnerBusy || _darnerRunning)
-        {
-            LocBox.Show("Wait until darner has finished.", BuiltInRunners.Darner.Title, MessageBoxButton.OK, MessageBoxImage.Information);
-            return;
-        }
-        var dlg = new OpenFolderDialog
-        {
-            Title = Localizer.T("Choose the folder with your game files and exe"),
-            InitialDirectory = Directory.Exists(_config.DarnerFolder) ? _config.DarnerFolder
-                : Directory.Exists(_config.GameFolder) ? _config.GameFolder : ""
-        };
-        if (dlg.ShowDialog(this) != true || string.IsNullOrWhiteSpace(dlg.FolderName)) return;
-
-        _config.DarnerFolder = dlg.FolderName;
-        if (File.Exists(DarnerExe) && !OwnsRunnerExecutable(DarnerExe, _config.LauncherInstalledDarnerExe))
-            RememberPlayerRunnerFolder(dlg.FolderName);
-        _configService.Save(_config);
-        if (!File.Exists(DarnerExe))
-            LocBox.Show("No darner.exe is in that folder yet. Click Install to download it there.", BuiltInRunners.Darner.Title, MessageBoxButton.OK, MessageBoxImage.Information);
-        UpdateDarnerState();
-    }
-
     private async void DarnerCheckManual_Click(object sender, RoutedEventArgs e)
     {
         DarnerGearMenu.IsOpen = false;
@@ -982,7 +746,7 @@ public partial class MainWindow : Window
             tag = "unknown";
         }
 
-        SetPlayerDarnerFolder(Path.GetDirectoryName(path)!);
+        _storage.UsePlayerFolder(RunnerIds.Darner, Path.GetDirectoryName(path)!);
         _config.DarnerTag = tag;
         _configService.Save(_config);
         if (!File.Exists(Path.Combine(_config.DarnerFolder, "game_scarlett_master.exe")))
@@ -1916,248 +1680,6 @@ public partial class MainWindow : Window
         LaunchOptionsStatusText.SetResourceReference(TextBlock.ForegroundProperty, brushKey);
     }
 
-    private sealed record RunnerStorageItem(RunnerProfile? Profile, string Name, string SizeText, bool CanDelete,
-        string Location = "", CnfRunner? Cnf = null);
-
-    private async void RefreshStorage_Click(object sender, RoutedEventArgs e) => await RefreshStorageAsync();
-
-    private async Task RefreshStorageAsync()
-    {
-        var cacheDir = RunnerService.PipelineCacheDir;
-        PipelineCachePathText.Text = cacheDir;
-        PipelineCacheLoadingText.Visibility = Visibility.Visible;
-        DarnerCacheLoadingText.Visibility = Visibility.Visible;
-        CnfOriginalCacheLoadingText.Visibility = Visibility.Visible;
-        CnfCacheLoadingText.Visibility = Visibility.Visible;
-        CnfAmdCacheLoadingText.Visibility = Visibility.Visible;
-        RunnerStorageLoadingText.Visibility = Visibility.Visible;
-
-        var (cacheBytes, items) = await Task.Run(() =>
-        {
-            var cBytes = RunnerService.GetDirectorySize(cacheDir);
-            // Built-in runners first, then the CNF variants, then Custom Runners that have a GitHub link (last).
-            // A Custom Runner without a link is not shown here.
-            var list = _profiles.Where(profile => !profile.IsCustom).Select(StorageItemFor).ToList();
-            list.AddRange(Enum.GetValues<CnfRunner>().Select(CnfStorageItem));
-            list.AddRange(_profiles.Where(profile => profile.IsCustom && !string.IsNullOrWhiteSpace(profile.GitUrl)).Select(StorageItemFor));
-            return (cBytes, list);
-        });
-
-        PipelineCacheSizeText.Text = Directory.Exists(cacheDir) ? RunnerService.FormatBytes(cacheBytes) : "0 B";
-        DeletePipelineCacheButton.IsEnabled = Directory.Exists(cacheDir);
-        PipelineCacheLoadingText.Visibility = Visibility.Collapsed;
-
-        var vodkaCache = VodkaCacheDir();
-        var vodkaCacheBytes = await Task.Run(() => RunnerService.GetDirectorySize(vodkaCache));
-        VodkaCachePathText.Text = vodkaCache;
-        VodkaCacheSizeText.Text = Directory.Exists(vodkaCache) ? RunnerService.FormatBytes(vodkaCacheBytes) : "0 B";
-        DeleteVodkaCacheButton.IsEnabled = Directory.Exists(vodkaCache);
-        RunnerStorageList.ItemsSource = items.Select(item => item with
-        {
-            CanDelete = item.CanDelete && (item.Profile is { } profile
-                ? HasRemovableBuild(profile) : !IsPlayerRunnerPath(item.Location))
-        }).ToList();
-        RunnerStorageLoadingText.Visibility = Visibility.Collapsed;
-
-        var darnerCache = DarnerCacheDir;
-        var darnerBytes = await Task.Run(() => RunnerService.GetDirectorySize(darnerCache));
-        DarnerCachePathText.Text = darnerCache;
-        DarnerCacheSizeText.Text = Directory.Exists(darnerCache) ? RunnerService.FormatBytes(darnerBytes) : "0 B";
-        DeleteDarnerCacheButton.IsEnabled = Directory.Exists(darnerCache);
-        DarnerCacheLoadingText.Visibility = Visibility.Collapsed;
-
-        await RefreshCacheRowAsync(CnfOriginalFolder, CnfOriginalCachePathText, CnfOriginalCacheSizeText, DeleteCnfOriginalCacheButton, CnfOriginalCacheLoadingText);
-        await RefreshCacheRowAsync(CnfCommunityFolder, CnfCachePathText, CnfCacheSizeText, DeleteCnfCacheButton, CnfCacheLoadingText);
-        await RefreshCacheRowAsync(CnfAmdFolder, CnfAmdCachePathText, CnfAmdCacheSizeText, DeleteCnfAmdCacheButton, CnfAmdCacheLoadingText);
-    }
-
-    private static RunnerStorageItem StorageItemFor(RunnerProfile profile)
-    {
-        // Match the Folders page. Bogdy's package contains player data and is
-        // outside the source/release folders that the generic Delete button owns.
-        if (IsBogdy(profile))
-        {
-            var root = BogdyPackage.Root;
-            var size = File.Exists(BogdyPackage.ExePath)
-                ? RunnerService.FormatBytes(RunnerService.GetDirectorySize(root)) : "Not installed";
-            return new RunnerStorageItem(profile, profile.DisplayName, size, CanDelete: false, Location: root);
-        }
-
-        // The source folder, and for a Custom Runner the release installed from GitHub too. The row's location is the
-        // source folder, or the release folder when only that one is there.
-        var dir = RunnerService.SourceDir(profile);
-        var release = RunnerService.ReleaseDir(profile);
-        var dirs = new[] { dir, release }.Where(Directory.Exists).ToList();
-        var exists = dirs.Count > 0;
-        return new RunnerStorageItem(profile, profile.DisplayName,
-            exists ? RunnerService.FormatBytes(dirs.Sum(RunnerService.GetDirectorySize)) : "Not installed", exists,
-            Directory.Exists(dir) || !Directory.Exists(release) ? dir : release);
-    }
-
-    /// <summary>One CNF runner's row in Installed Runners: its own folder, deletable when it exists.</summary>
-    private static RunnerStorageItem CnfStorageItem(CnfRunner runner)
-    {
-        var folder = CnfFolderFor(runner);
-        // A retained data or mods directory by itself is not an installed runner.
-        var exists = CnfFilesPresentIn(folder);
-        return new RunnerStorageItem(null, CnfDisplayName(runner),
-            exists ? RunnerService.FormatBytes(RunnerService.GetDirectorySize(folder)) : "Not installed",
-            exists, folder, runner);
-    }
-
-    /// <summary>Shows one shared cache row: the cache folder inside a CNF runner's folder.</summary>
-    private static async Task RefreshCacheRowAsync(string folder, Controls.PathChip pathText, TextBlock sizeText, Button deleteButton, TextBlock loadingText)
-    {
-        var cache = Path.Combine(folder, "cache");
-        var bytes = await Task.Run(() => RunnerService.GetDirectorySize(cache));
-        pathText.Text = cache;
-        sizeText.Text = Directory.Exists(cache) ? RunnerService.FormatBytes(bytes) : "0 B";
-        deleteButton.IsEnabled = Directory.Exists(cache);
-        loadingText.Visibility = Visibility.Collapsed;
-    }
-
-    private async void DeleteCnfCache_Click(object sender, RoutedEventArgs e) => await DeleteCnfCacheAsync(CnfCommunityFolder, CnfDisplayName(CnfRunner.Community));
-    private async void DeleteCnfOriginalCache_Click(object sender, RoutedEventArgs e) => await DeleteCnfCacheAsync(CnfOriginalFolder, CnfDisplayName(CnfRunner.Original));
-    private async void DeleteCnfAmdCache_Click(object sender, RoutedEventArgs e) => await DeleteCnfCacheAsync(CnfAmdFolder, CnfDisplayName(CnfRunner.Amd));
-
-    private Task DeleteCnfCacheAsync(string folder, string name) => DeleteCacheAsync(Path.Combine(folder, "cache"), name);
-
-    /// <summary>%LOCALAPPDATA%\darner\cache: the shared cache folder inside the Darner folder.</summary>
-    private static string DarnerCacheDir =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "darner", "cache");
-
-    private async void DeleteDarnerCache_Click(object sender, RoutedEventArgs e) => await DeleteCacheAsync(DarnerCacheDir, BuiltInRunners.Darner.Title);
-
-    private async void DeleteVodkaCache_Click(object sender, RoutedEventArgs e) => await DeleteCacheAsync(VodkaCacheDir(), BuiltInRunners.Vodka.Title);
-
-    private async void DeletePipelineCache_Click(object sender, RoutedEventArgs e) =>
-        await DeleteCacheAsync(RunnerService.PipelineCacheDir, "pipeline / shader");
-
-    private async void DeleteRunner_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is not Button { Tag: RunnerStorageItem item }) return;
-        if (item.Profile is null)
-        {
-            await DeleteCnfFolderAsync(item);
-            return;
-        }
-        await DeleteManagedBuildAsync(item.Profile, item.Location);
-    }
-
-    private async Task DeleteManagedBuildAsync(RunnerProfile profile, string? displayedPath = null)
-    {
-        if (RunnerService.LinkedExe(profile) != null) return;
-        try
-        {
-            var dir = RunnerService.SourceDir(profile);
-            var release = RunnerService.ReleaseDir(profile);
-            if (string.IsNullOrWhiteSpace(profile.Id) || profile.Id is "." or ".."
-                || profile.Id.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) return;
-            if (displayedPath != null && !dir.Equals(displayedPath, StringComparison.OrdinalIgnoreCase)
-                && !release.Equals(displayedPath, StringComparison.OrdinalIgnoreCase))
-            { await RefreshStorageAsync(); return; }
-            bool StillOwned(string path, Func<RunnerProfile, string> getPath) =>
-                RunnerService.LinkedExe(profile) == null && path.Equals(getPath(profile), StringComparison.OrdinalIgnoreCase)
-                && !IsPlayerRunnerPath(path);
-            var removed = false;
-            // Offer to keep saves and mods when the source folder can contain them.
-        // Vodka, Vodka-RDNA and Project-Kovak keep player data in separate directories.
-            var dataOutsideSource = RunnerService.SeparateDataRoot(profile) != null;
-            if (Directory.Exists(dir) && StillOwned(dir, RunnerService.SourceDir))
-                removed |= await RemoveStorageFolderAsync(dir,
-                    dataOutsideSource ? $"Delete {profile.DisplayName}'s whole source folder: the source, the builds and anything left in it?"
-                        : $"Delete {profile.DisplayName}'s source and builds? Clearing the checkbox also removes saves, backups and mods.",
-                    offerKeep: !dataOutsideSource, stillOwned: () => StillOwned(dir, RunnerService.SourceDir));
-            // A Custom Runner's release from GitHub (releases\<id>) is its own folder.
-            if (Directory.Exists(release) && StillOwned(release, RunnerService.ReleaseDir))
-                removed |= await RemoveStorageFolderAsync(release,
-                    $"Delete {profile.DisplayName}'s installed release? Clearing the checkbox also removes saves, backups and mods.",
-                    offerKeep: true, stillOwned: () => StillOwned(release, RunnerService.ReleaseDir));
-            if (!removed) return;
-            _config.InstalledVersions.Remove(profile.Id);
-            _configService.Save(_config);
-
-            // Show it as not installed right away: card colour, its launch-options gear, and the Launch Options list.
-            SyncCardInstallState(profile, installed: false);
-            LoadLaunchOptionsEditor();
-
-            await RefreshStorageAsync();
-            await RefreshVersionAsync();
-            await CheckAllRunnersHealthAsync();   // also refreshes anything else that counts installed runners
-        }
-        catch (Exception ex)
-        {
-            LocBox.Show($"Failed to delete {profile.DisplayName}: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-        }
-    }
-
-    /// <summary>Removes a CNF install, keeping data and mods unless the user opts out.</summary>
-    private async Task DeleteCnfFolderAsync(RunnerStorageItem item)
-    {
-        var folder = item.Location;
-        if (_cnfConfiguring || string.IsNullOrEmpty(folder) || !Directory.Exists(folder) || IsPlayerRunnerPath(folder)) return;
-        var matches = Enum.GetValues<CnfRunner>()
-            .Where(runner => AtOrUnder(CnfFolderFor(runner), folder) || AtOrUnder(folder, CnfFolderFor(runner)))
-            .ToArray();
-        if (matches.Length > 1)
-        {
-            LocBox.Show("Several runners use this folder. Check the folder shown under each runner's Play button before deleting it.",
-                "Delete", MessageBoxButton.OK, MessageBoxImage.Warning);
-            return;
-        }
-        if (matches.Length != 1) { await RefreshStorageAsync(); return; }
-        var runner = matches[0];
-        bool StillOwned() => !_cnfConfiguring && folder.Equals(CnfFolderFor(runner), StringComparison.OrdinalIgnoreCase)
-            && item.Cnf == runner && CnfFilesPresentIn(folder) && !IsPlayerRunnerPath(folder);
-        try
-        {
-            if (!StillOwned() || !await RemoveStorageFolderAsync(folder,
-                    $"Delete {item.Name}? Clearing the checkbox also deletes saves, settings and mods in this folder.",
-                    offerKeep: true, stillOwned: StillOwned)) return;
-            ForgetCnfInstall(folder);
-            _configService.Save(_config);
-            await RefreshStorageAsync();
-            RefreshCnfPaths();
-            UpdateCnfState();
-        }
-        catch (Exception ex)
-        {
-            LocBox.Show($"Failed to delete {item.Name}: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-        }
-    }
-
-    private void DarnerUninstall_Click(object sender, RoutedEventArgs e) => DarnerDeleteExe_Click(sender, e);
-
-    private async void Uninstall_Click(object sender, RoutedEventArgs e)
-    {
-        if (SelectedProfile is not { } profile || RunnerService.LinkedExe(profile) != null
-            || RunnerOperationInProgress || !StorageIdle()) return;
-        if (DedicatedActionsFor(profile) is not { } actions)
-        {
-            if (_runners.IsInstalled(profile)) await DeleteManagedBuildAsync(profile);
-            return;
-        }
-        if (actions.IsBusy() || actions.IsRunning()) return;
-        if (IsDarnerProfile(profile)) { DarnerDeleteExe_Click(sender, e); return; }
-        if (IsReVIctory(profile)) { ReVIctoryDeleteExe_Click(sender, e); return; }
-        if (!IsFoxHound(profile) || !FoxHoundInstalled) return;
-        var folder = FoxHoundRoot;
-        bool StillOwned() => FoxHoundInstalled && folder == FoxHoundRoot && !IsPlayerRunnerPath(folder);
-        try
-        {
-            if (!await RemoveStorageFolderAsync(folder, "Delete FoxHound's installed files?",
-                    offerKeep: true, stillOwned: StillOwned)) return;
-            _config.FoxHoundTag = "";
-            _configService.Save(_config);
-            UpdateFoxHoundState();
-            await RefreshStorageAsync();
-        }
-        catch (Exception ex)
-        {
-            LocBox.Show("Failed to delete FoxHound: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-        }
-    }
-
     private void GithubPageButton_Click(object sender, RoutedEventArgs e) =>
         AmericasLauncher.Services.ExternalLink.Open("https://github.com/isaac-btw/AmericasLauncher");
 
@@ -2460,7 +1982,12 @@ public partial class MainWindow : Window
 
     private void Coffee_Click(object sender, RoutedEventArgs e)
     {
-        try { AmericasLauncher.Services.ExternalLink.Open("https://buymeacoffee.com/americaslauncher"); }
+#if AVALONIA
+        const string support = "https://buymeacoffee.com/americaslauncherlinux";
+#else
+        const string support = "https://buymeacoffee.com/americaslauncher";
+#endif
+        try { AmericasLauncher.Services.ExternalLink.Open(support); }
         catch (Exception ex) { LocBox.Show("Could not open browser: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
     }
 
@@ -2509,7 +2036,32 @@ public partial class MainWindow : Window
 #endif
     {
         if (!IsLoaded || UiScaleSlider == null) return;
-        var pct = Math.Round(e.NewValue / 5) * 5;
+        // Scaling while the mouse is down moves the slider away from the pointer: show the number and scale on release.
+#if AVALONIA
+        if (_uiScaleDragging)
+#else
+        if (System.Windows.Input.Mouse.LeftButton == System.Windows.Input.MouseButtonState.Pressed
+            && (UiScaleSlider.IsMouseOver || UiScaleSlider.IsMouseCaptureWithin))
+#endif
+        {
+            if (UiScaleText != null) UiScaleText.Text = $"{Math.Round(e.NewValue / 5) * 5:0}%";
+            return;
+        }
+        CommitUiScale();
+    }
+
+#if !AVALONIA
+    private void UiScale_MouseReleased(object sender, System.Windows.Input.MouseButtonEventArgs e) => CommitUiScale();
+
+    // Also covers a drag that ends without a button release, such as switching windows.
+    private void UiScale_CaptureLost(object sender, System.Windows.Input.MouseEventArgs e) => CommitUiScale();
+#endif
+
+    private void CommitUiScale()
+    {
+        if (!IsLoaded) return;
+        var pct = Math.Round(UiScaleSlider.Value / 5) * 5;
+        if (pct == _config.UiScale) { if (UiScaleText != null) UiScaleText.Text = $"{pct:0}%"; return; }
         _config.UiScale = pct;
         _configService.Save(_config);
         ApplyUiScale(pct);
@@ -2676,7 +2228,8 @@ public partial class MainWindow : Window
             ("CNF", CnfRepositoryUrl(CnfRunner.Original)),
             (BuiltInRunners.Sandbar.Title, "https://github.com/SandBar-developer/VIctory-SandBar"),
         })
-            links.Add(new RunnerLink(name, url, url));
+            if (name != BuiltInRunners.Sandbar.Title || RunnerRegistry.IsOffered(RunnerIds.Sandbar))
+                links.Add(new RunnerLink(name, url, url));
         return links;
     }
 
@@ -2773,7 +2326,7 @@ public partial class MainWindow : Window
                 // A Bogdy package or a legacy Vodka build can run without a GitHub release marker.
                 var installed = RunnerInstalled(profile);
                 SyncCardInstallState(profile, installed);
-                VersionText.Text = installed && IsBogdy(profile) && BogdyPackage.InstalledTag is { } tag ? $"Release: {tag}" : "";
+                VersionText.Text = installed && IsBogdy(profile) && BogdyPackage.InstalledTagFor(RunnerService.BogdyNvidia) is { } tag ? $"Release: {tag}" : "";
                 if (profile.HealthState == RunnerHealthState.UpdateAvailable)
                     ShowRunnerUpdateStatus(hasUpdate: true, needsBuild: false);
                 else SetStatus(installed ? "Installed" : "Not installed", installed ? "Status.SuccessVivid" : "Text.StatusIdle");
@@ -3273,10 +2826,17 @@ public partial class MainWindow : Window
 
         // Vodka cannot start without the Direct3D 12 runtime next to vodka.exe: get it first (#625, #647).
         if (profile.Supports(RunnerCapability.RequiresD3D12) && !await EnsureVodkaD3D12Async(profile)) return;
-        if (IsBogdy(profile) && !File.Exists(BogdyPackage.ExePath))
+        if (IsBogdy(profile) && !File.Exists(RunnerService.ExePath(profile)))
         {
             LocBox.Show("Install VIctory - Bogdy first (Install / Update).", "Not Installed", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
+        }
+
+        // Before the shared saves session: the backup reads the saves as they are now.
+        if (VodkaContinuedNative.IsChosen(profile, _launchStore.Get(profile.Id)))
+        {
+            if (!await ReadyVodkaContinuedNativeAsync(profile, log)) return;
+            if (SelectedProfile != profile || _launchCts != null || RunnerOperationInProgress || BlockedByRunningGame()) return;
         }
 
         var guardedRoot = GuardedVodkaRoot(profile);

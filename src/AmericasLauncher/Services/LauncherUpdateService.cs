@@ -67,6 +67,11 @@ public sealed class LauncherUpdateService
     private static string? AppImage =>
         OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("APPIMAGE") is { Length: > 0 } a && File.Exists(a) ? a : null;
 
+    /// <summary>The program that starts this launcher again: the AppImage, whose mounted files vanish on exit, else the exe.</summary>
+    public static string? LauncherPath => AppImage ?? Environment.ProcessPath;
+
+    public static bool IsAppImage => AppImage != null;
+
     /// <summary>Where portable.txt and LauncherData go: next to the AppImage file (its contents are read-only), else next to the launcher.</summary>
     public static string PortableDir => AppImage is { } image ? Path.GetDirectoryName(image)! : InstallDir;
 

@@ -82,7 +82,7 @@ Up to date ||| Aktuell
 New update available ||| Neues Update verfügbar
 Could not check for updates ||| Updates konnten nicht geprüft werden
 Best with Both ||| Am besten mit beiden
-Best with AMD ||| Am besten mit AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| Ein Runner für beide Hersteller. Oben gibt es eine Taste AMD | NVIDIA: Sie erkennt Ihre Grafikkarte und öffnet die passende Ausgabe.
 Best with Nvidia ||| Am besten mit Nvidia
 Best with Unknown ||| Am besten mit Unbekannt
 Custom GitHub Repository ||| Eigenes GitHub-Repository
@@ -1663,16 +1663,13 @@ Uninstall this CNF runner from your device. ||| Diesen CNF-Runner von deinem Ger
 Delete FoxHound's installed files? ||| Die installierten Dateien von FoxHound löschen?
 The launcher did not download this copy, so it does not delete it. ||| Diese Kopie wurde nicht vom Launcher heruntergeladen, deshalb löscht er sie nicht.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Abwechslungsreicheres Wetter
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Wenn dieser Mod läuft, wird die eigene Weather-fix-Einstellung von Vodka ausgeschaltet.
 Weather Settings ||| Wettereinstellungen
 Opens VarIableWeather.ini in the mods folder. ||| Öffnet VarIableWeather.ini im Mod-Ordner.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| Das Wetter kommt in Phasen: zuerst das Wetter des Spiels, dann unbeständiges Wetter mit Wolken, Regen, Donner und Stürmen. Die Installation fragt, für welchen Runner sie ist. Wettereinstellungen bearbeitet VarIableWeather.ini (Phasenlänge, Varianz, Hurrikane).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| Drücke im Spiel F8, um das FasterMP-Menü zu öffnen. Wähle einen Server, um gemeinsam zu spielen.
 Host server ||| Server hosten
 Opens the hosting guide. ||| Öffnet die Anleitung zum Hosten.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Mehrspieler für Larp: einander sehen, fahren, kämpfen und zusammen reden. Die Installation fragt, für welchen Runner sie ist. Server hosten erklärt, wie man einen Server betreibt.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| Design
@@ -2181,6 +2178,9 @@ Resolution and the game's graphics settings. ||| Auflösung und Grafikeinstellun
 Install Release ▾ ||| Version installieren ▾
 Choose a release ||| Version wählen
 Vodka - Nvidia Only ||| Vodka - Nur Nvidia
+Only for Nvidia ||| Nur für Nvidia
+Experimental: Native PC renderer ||| Experimentell: nativer PC-Renderer
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Benötigt Vodka Continued 1.1.2 oder neuer. HDR, Ray Reconstruction, FSR, XeSS und Mods funktionieren damit noch nicht, und auf manchen Karten stürzt er ab. Vor dem Start werden deine Spielstände gesichert.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| Trainer- und Online-Koop-Menü für DirectX-12-Runner. Installieren fragt, für welchen Runner es ist.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Fügt deinen eigenen Sender zum Radiorad hinzu: lokale Musik, YouTube, Plex oder Spotify. Installieren führt den Installer des Autors für jeden gewählten Runner aus (VISE wird ebenfalls installiert, falls es fehlt). Löschen behält deine Musik, Einstellungen und VISE.
@@ -2341,7 +2341,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| {0} nach {1} installiert.
 Removed from {0}. ||| Aus {0} entfernt.
 No {0} in {1}. ||| Kein {0} in {1}.
-Delete FasterMP from {0}? ||| FasterMP aus {0} löschen?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| VarIable Weather Everywhere aus {0} löschen? Die Einstellungen in VarIableWeather.ini werden ebenfalls gelöscht.
 New Setup: {0} ||| Neues Setup: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Runner: {0}. Prüfe auf Update, dann Series S oder Series X spielen.
@@ -2399,6 +2398,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Spiel-Erweiterung
+PC Specific and Fixes ||| PC-spezifisch und Korrekturen
 Game folder ||| Spielordner
 Game settings ||| Spieleinstellungen
 Gimzzy ||| gimzzy
@@ -2673,5 +2673,18 @@ Downloading SDL3... ||| SDL3 wird heruntergeladen...
 SDL3.dll is in the Darner folder. ||| SDL3.dll liegt im Darner-Ordner.
 SDL3 download failed. See the log. ||| SDL3-Download fehlgeschlagen. Siehe Protokoll.
 Download the DLSS, FSR and SDL3 files Darner can use. ||| Lädt die DLSS-, FSR- und SDL3-Dateien, die Darner nutzen kann.
+Graphics card ||| Grafikkarte
+Move Runner folder to another location ||| Runner-Ordner an einen anderen Ort verschieben
+Check updates for all mods ||| Alle Mods auf Updates prüfen
+Update all mods ||| Alle Mods aktualisieren
+Another mod is being installed or checked. Wait for it to finish. ||| Ein anderer Mod wird installiert oder geprüft. Warte, bis er fertig ist.
+Close the game first, then update the mods. ||| Schließe zuerst das Spiel und aktualisiere dann die Mods.
+Checking {0}... ||| {0} wird geprüft...
+Updating {0}... ||| {0} wird aktualisiert...
+Updates available: ||| Updates verfügbar:
+Updated: ||| Aktualisiert:
+Could not check or update: ||| Prüfen oder Aktualisieren fehlgeschlagen:
+All installed mods are up to date. ||| Alle installierten Mods sind aktuell.
+Music in the game's radio ||| Musik im Spielradio
 """;
 }

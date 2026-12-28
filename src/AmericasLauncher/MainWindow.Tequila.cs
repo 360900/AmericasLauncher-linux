@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -17,7 +18,7 @@ namespace AmericasLauncher;
 
 /// <summary>
 /// Tequila on Launch Game. The card uses the shared Install, Play and Check buttons (see PageRunnerActions).
-/// Install offers Install Stable or Select Version. Play writes the Game Folder to runner\game_dir.txt, then starts launch.exe.
+/// Install offers Install Stable or Select Version. Play starts tequila.exe on the Game Folder from Settings.
 /// </summary>
 public partial class MainWindow
 {
@@ -30,7 +31,7 @@ public partial class MainWindow
         IsInstalled: () => TequilaService.IsInstalled,
         IsBusy: () => _tqBusy || _tqRunning,
         IsRunning: () => _tqRunning,
-        GetExecutablePath: () => TequilaService.LauncherExe,
+        GetExecutablePath: () => TequilaService.EngineExe,
         GetVersionTag: () => TequilaService.LoadState().Tag ?? "",
         CheckInstalledVersionAsync: CheckTequilaChannelAsync,
         ShowStatus: _ => { },
@@ -150,7 +151,7 @@ public partial class MainWindow
                 ? TequilaService.LatestStable(releases) ?? throw new InvalidOperationException("No stable release was found.")
                 : releases.FirstOrDefault(r => r.Tag == pickedTag) ?? throw new InvalidOperationException("No version was picked.");
 
-            await TequilaService.InstallAsync(chosen, _config?.GameFolder ?? "", msg => Dispatcher.BeginInvoke(() => TequilaLog(msg)));
+            await TequilaService.InstallAsync(chosen, msg => Dispatcher.BeginInvoke(() => TequilaLog(msg)));
 
             var state = TequilaService.LoadState();
             state.Channel = stable ? "stable" : "select";
@@ -212,10 +213,7 @@ public partial class MainWindow
         return picked;
     }
 
-    /// <summary>
-    /// Play: writes the Game Folder to runner\game_dir.txt (so a changed folder is used at each start),
-    /// then runs launch.exe with the Series S or Series X flag.
-    /// </summary>
+    /// <summary>Play: runs tequila.exe on the Game Folder's executable with the options of Game Settings.</summary>
     private async void TequilaPlay_Click(object sender, RoutedEventArgs e)
     {
         if (_tqRunning || _tqBusy || !TequilaService.IsInstalled || BlockedByRunningGame()) return;
@@ -232,13 +230,14 @@ public partial class MainWindow
         {
             // Starts the play-time count and the session screen (MainWindow.Session.cs), as for the other runners.
             PlayTimeStart(BuiltInRunners.Tequila);
-            TequilaTryWriteGameDir(gameFolder);
+            TequilaService.PrepareFolder();
             var state = TequilaService.LoadState();
-            TequilaLog($"Launching Tequila ({(state.SeriesS ? "Series S" : "Series X")}) for {gameFolder}");
+            var (arguments, environment) = TequilaService.PlayStart(state, gameFolder);
+            TequilaLog($"Launching Tequila ({(state.SeriesS ? "Series S" : "Series X")}{(state.Native ? ", native" : "")}) for {gameFolder}");
             HideRunProblem();
-            var code = await ProcessRunner.RunAsync(TequilaService.LauncherExe, state.SeriesS ? "--series-s" : "--series-x",
-                TequilaService.Dir, line => TequilaLog(line), _tqCts.Token);
-            TequilaLog($"launch.exe exited with code {code}.");
+            var code = await ProcessRunner.RunAsync(TequilaService.EngineExe, arguments,
+                TequilaService.Dir, line => TequilaLog(line), _tqCts.Token, environment);
+            TequilaLog($"tequila.exe exited with code {code}.");
         }
         catch (Exception ex)
         {
@@ -258,62 +257,38 @@ public partial class MainWindow
 
     private CancellationTokenSource? _tqCts;
 
-    /// <summary>Session screen's Stop: cancels the launch.exe process.</summary>
+    /// <summary>Session screen's Stop: cancels the tequila.exe process.</summary>
     private void TequilaStop() => _tqCts?.Cancel();
 
     /// <summary>The "Installed in" bar: the Tequila folder, with Open only.</summary>
     private Spot TequilaSpot() => new(RunnerIds.Tequila, "Tequila", TequilaService.Dir,
         TequilaService.IsInstalled ? SpotState.Installed : SpotState.NotInstalled, null, null, []);
 
-    /// <summary>
-    /// Which runtime components are in runner\bin. Tequila ships its own builds, so a component counts when its
-    /// folder there has files (the hashes of Vodka's copies would not match).
-    /// </summary>
-    private static Dictionary<string, bool> TequilaRuntimePresence()
-    {
-        var found = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
-        var vodka = RuntimeCheck.Manifest().GetValueOrDefault(RunnerIds.Vodka);
-        foreach (var (key, _) in TequilaService.Runtimes)
-        {
-            var files = vodka?.Files.Where(f => f.Component == key).ToList() ?? new List<RuntimeCheck.RuntimeFile>();
-            if (key == "MFG")
-            {
-                // The MFG-Unlocker counts as installed when its DLL is in runner\mods.
-                found[key] = File.Exists(TequilaService.MfgDll);
-                continue;
-            }
-            found[key] = files.Any(f => File.Exists(Path.Combine(TequilaService.BinDir, f.Path)))
-                || files.Select(f => Path.GetDirectoryName(Path.Combine(TequilaService.BinDir, f.Path))).Distinct()
-                    .Any(dir => dir != null && Directory.Exists(dir) && Directory.EnumerateFiles(dir).Any());
-        }
-        return found;
-    }
-
-    /// <summary>Downloads runtime files into Tequila's runner folder (runner\bin), with Vodka's runtime script.</summary>
+    /// <summary>Downloads runtime files into the Tequila folder with the release's own scripts\get-runtimes.ps1.</summary>
     private async Task DownloadTequilaRuntimeAsync(string[] keys, Action<string> show)
     {
-        var profile = RuntimeVodkaProfile();
-        if (profile == null)
+        if (!TequilaService.IsInstalled)
         {
-            show("Vodka's source is not downloaded. Pick Install Stable in the Vodka Install Source menu first.");
+            show("Install Tequila first. Its runtime script comes with it.");
             return;
         }
-        Directory.CreateDirectory(TequilaService.BinDir);
-        await DownloadVodkaRuntimesAsync(profile, keys, msg => Dispatcher.BeginInvoke(() => show(msg)), TequilaService.BinDir, RunnerIds.Tequila);
-
-        // The MFG-Unlocker DLL goes into runner\mods (no sub-folder), where the check looks for it.
-        if (keys.Contains("MFG"))
+        _tqBusy = true;
+        UpdatePageRunnerUi();
+        try
         {
-            var dll = Path.Combine(TequilaService.BinDir, "mfg", "MFGUnlocker.dll");
-            if (File.Exists(dll))
-            {
-                Directory.CreateDirectory(TequilaService.ModsDir);
-                File.Copy(dll, TequilaService.MfgDll, true);
-            }
-            else
-            {
-                show("MFG-Unlocker was not found after the download: " + dll);
-            }
+            void Log(string line) => Dispatcher.BeginInvoke(() => { show(line); TequilaLog(line); });
+            if (await RuntimeScript.RunAsync(TequilaService.RuntimeScriptPath, TequilaService.Dir, TequilaService.Dir,
+                    keys, Log, CancellationToken.None))
+                Log("[ok] Downloaded and verified.");
+        }
+        catch (Exception ex)
+        {
+            show("ERROR: " + ex.Message);
+            TequilaLog("ERROR: " + ex.Message);
+        }
+        finally
+        {
+            _tqBusy = false;
         }
     }
 
@@ -340,10 +315,10 @@ public partial class MainWindow
         async Task Refresh()
         {
             rows.Children.Clear();
-            var presence = TequilaRuntimePresence();
-            foreach (var (key, label) in TequilaService.Runtimes)
+            foreach (var runtime in TequilaService.Runtimes)
             {
-                bool done = presence.GetValueOrDefault(key);
+                var (key, label) = (runtime.Key, runtime.Label);
+                bool done = TequilaService.HasRuntime(runtime);
 
                 var line = new Grid { Margin = new Thickness(0, 5, 0, 5) };
                 line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -352,7 +327,7 @@ public partial class MainWindow
                 line.Children.Add(new TextBlock { Text = label, FontSize = 13, Foreground = ThemeBrushes.Get("Text.Body"), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
                 var status = new TextBlock
                 {
-                    Text = done ? "✓ found in runner\\bin" : "✗ not found",
+                    Text = done ? "✓ installed" : "✗ not found",
                     FontSize = 12, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0),
                     Foreground = ThemeBrushes.Get(done ? "Status.Success" : "Status.Attention"),
                 };
@@ -377,7 +352,7 @@ public partial class MainWindow
         downloadAll.Click += async (_, _) =>
         {
             downloadAll.IsEnabled = false;
-            await DownloadTequilaRuntimeAsync(TequilaService.Runtimes.Select(r => r.Key).ToArray(), msg => note.Text = msg);
+            await DownloadTequilaRuntimeAsync(TequilaService.Runtimes.Where(r => !r.Optional).Select(r => r.Key).ToArray(), msg => note.Text = msg);
             downloadAll.IsEnabled = true;
             await Refresh();
         };
@@ -459,14 +434,5 @@ public partial class MainWindow
 
         // Install and Check live in LaunchActionDock, which was sized before these buttons became visible.
         SyncActionDock(LaunchActionDock);
-    }
-
-    private void TequilaTryWriteGameDir(string gameFolder)
-    {
-        try { TequilaService.WriteGameDir(gameFolder); }
-        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException or ArgumentException)
-        {
-            TequilaLog("Could not write runner\\game_dir.txt: " + ex.Message);
-        }
     }
 }

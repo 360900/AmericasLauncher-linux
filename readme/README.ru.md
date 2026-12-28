@@ -1,6 +1,9 @@
 <h1 align="center">☕ <a href="https://buymeacoffee.com/americaslauncher"><b>УГОСТИТЕ МЕНЯ КОФЕ</b></a></h1>
 <p align="center"><b>Вы можете угостить меня кофе, чтобы поддержать и развивать Americas Launcher. Помните: лаунчер бесплатный и всегда останется бесплатным!</b></p>
 
+<h3 align="center">🍺 <a href="https://buymeacoffee.com/americaslauncherlinux">УГОСТИТЕ МЕНЯ ПИВОМ</a></h3>
+<p align="center"><b>Игра запустилась на Linux? Ваше здоровье! Следующий раунд за Linux-версию — с вас.</b></p>
+
 [English](../README.md) | [Türkçe](README.tr.md) | **Русский** | [中文](README.zh.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Polski](README.pl.md) | [Português (BR)](README.pt-BR.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md) | [Français](README.fr.md)
 
 ## Содержание

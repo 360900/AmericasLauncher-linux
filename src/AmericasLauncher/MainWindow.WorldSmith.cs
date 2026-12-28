@@ -175,6 +175,7 @@ public partial class MainWindow
     {
         CheckBox RunnerBox(BuiltInRunner runner) => new()
         {
+            Visibility = RunnerRegistry.IsOffered(runner.Id) ? Visibility.Visible : Visibility.Collapsed,
             Content = runner.Title,
             IsChecked = preselected.Contains(runner.Id) && WorldSmithRunnerReady(runner.Id),
             IsEnabled = WorldSmithRunnerReady(runner.Id),

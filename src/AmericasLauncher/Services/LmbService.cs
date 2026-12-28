@@ -22,11 +22,15 @@ public static class LmbService
     public const string PageUrl = "https://github.com/larp-more-better/larp-more-better";
     public const string ReleasesUrl = PageUrl + "/releases";
 
-    // LarpMoreBetter-0.8.0.zip (current) and larp-more-better-v0.6.3-universal.zip (older releases)
-    private static readonly Regex ZipName = new(@"^(?:LarpMoreBetter-|larp-more-better-v)(\d+\.\d+\.\d+)(?:-universal)?\.zip$", RegexOptions.CultureInvariant);
+    // LarpMoreBetter-0.9.0-Moonshot.zip (the codename changes), LarpMoreBetter-0.8.1.zip and larp-more-better-v0.6.3-universal.zip
+    private static readonly Regex ZipName = new(@"^(?:LarpMoreBetter-|larp-more-better-v)(\d+\.\d+\.\d+)(?:-[A-Za-z]+)?\.zip$", RegexOptions.CultureInvariant);
     private static readonly Regex DropinName = new(@"^LarpMoreBetter-(\d+\.\d+\.\d+)-dropin-from-(\d+\.\d+\.\d+)\.zip$", RegexOptions.CultureInvariant);
 
-    public static string Root => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "larp-more-better");
+    /// <summary>Where the LMB folder was moved to (Manage > Move Runner folder). Empty: the default folder.</summary>
+    public static string MovedDir { get; set; } = "";
+
+    public static string DefaultRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "larp-more-better");
+    public static string Root => string.IsNullOrWhiteSpace(MovedDir) ? DefaultRoot : MovedDir;
     public static string BinDir => Path.Combine(Root, "bin");
 
     /// <summary>LMB's mods folder. The Universal MFG-Unlocker's DLL goes here, not into bin.</summary>
@@ -38,6 +42,33 @@ public static class LmbService
     /// <summary>The preset the launcher applied last. Its --profile overwrites lmb.toml, so it is passed only when it changes.</summary>
     private static string AppliedProfileFile => Path.Combine(Root, "al-applied-profile.txt");
 
+    /// <summary>Written by an update: LMB's setup has to run again before the game can start.</summary>
+    private static string SetupNeededFile => Path.Combine(Root, "al-setup-needed.txt");
+
+    /// <summary>Opens LMB's own window, which runs the setup, and waits until it is closed.</summary>
+    private static async Task RunSetupAsync(Action<string> log)
+    {
+        var started = DateTime.UtcNow.AddSeconds(-2);
+        var engine = EngineStamp();
+        using var setup = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(LauncherExe)
+        { WorkingDirectory = Root, UseShellExecute = true });
+        if (setup != null) await FollowLogsAsync(setup.WaitForExitAsync(), log);
+
+        // Closing the window without running the setup keeps the mark, so the next start opens it again.
+        var setupLog = new FileInfo(Path.Combine(Root, "logs", "native-setup.log"));
+        if (File.Exists(EngineExe) && (EngineStamp() != engine || setupLog.Exists && setupLog.LastWriteTimeUtc >= started))
+        {
+            try { File.Delete(SetupNeededFile); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+    }
+
+    private static (DateTime, long) EngineStamp()
+    {
+        var info = new FileInfo(EngineExe);
+        return info.Exists ? (info.LastWriteTimeUtc, info.Length) : default;
+    }
+
     /// <summary>
     /// Starts LMB like its own window does: the hardware is read first and passed as --hardware (the window passes its
     /// own reading, and without it frame generation is not offered), and --profile is passed only when the preset
@@ -45,6 +76,15 @@ public static class LmbService
     /// </summary>
     public static async Task<int> PlayAsync(string profile, Action<string> log, string pauseMessage)
     {
+        // Before Native Setup there is no game to start, and after an update larp.exe is the old one:
+        // open LMB's own window, which runs the setup.
+        if (UsesNativeSetup && (!File.Exists(EngineExe) || File.Exists(SetupNeededFile)))
+        {
+            log("Larp More Better needs its setup first. Finish it in the LMB window, then press Play again.");
+            await RunSetupAsync(log);
+            return 0;
+        }
+
         var args = new List<string> { "--play" };
         if (await HardwareFactsAsync(log) is { } facts)
         {
@@ -56,9 +96,79 @@ public static class LmbService
             args.Add("--profile");
             args.Add(profile);
         }
-        var code = await LmbProcess.RunExeAsync(LauncherExe, args, Root, log, pauseMessage);
+        // An update made outside this launcher is only known from LMB's own error message.
+        var outdated = false;
+        void Watch(string line)
+        {
+            if (line.Contains("run setup again", StringComparison.OrdinalIgnoreCase)) outdated = true;
+            log(line);
+        }
+        var run = LmbProcess.RunExeAsync(LauncherExe, args, Root, Watch, pauseMessage);
+        await FollowLogsAsync(run, Watch);
+        var code = await run;
+        if (outdated && UsesNativeSetup)
+        {
+            log("Larp More Better was updated and needs its setup again. Finish it in the LMB window, then press Play again.");
+            try { File.WriteAllText(SetupNeededFile, InstalledVersion() ?? ""); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            await RunSetupAsync(log);
+            return code;
+        }
         if (code == 0) MarkProfileApplied(profile);
         return code;
+    }
+
+    /// <summary>
+    /// Copies what LMB writes to its own log files (logs\ in the install folder) into the launcher's log until
+    /// <paramref name="until"/> finishes. Only what is written from now on is shown.
+    /// </summary>
+    private static async Task FollowLogsAsync(Task until, Action<string> log)
+    {
+        var folder = Path.Combine(Root, "logs");
+        var started = DateTime.UtcNow.AddSeconds(-2);
+        // launcher.log is appended to. The other logs are new files for each setup or start, and the game's own
+        // startup log is in the install folder itself, not in logs\.
+        var appended = new FileInfo(Path.Combine(folder, "launcher.log"));
+        var positions = new Dictionary<string, long>
+        {
+            [appended.Name] = appended.Exists ? appended.Length : 0,
+            ["native-setup.log"] = 0,
+            ["play.log"] = 0,
+            ["play.log.err"] = 0,
+            [Path.Combine("..", "larp-startup.log")] = 0,
+        };
+
+        while (true)
+        {
+            var last = until.IsCompleted;
+            foreach (var name in new List<string>(positions.Keys))
+                positions[name] = CopyNewLines(Path.Combine(folder, name), positions[name], started, log);
+            if (last) return;
+            await Task.WhenAny(until, Task.Delay(1000));
+        }
+    }
+
+    /// <summary>Logs the complete lines after <paramref name="position"/> and returns the new position.</summary>
+    private static long CopyNewLines(string path, long position, DateTime started, Action<string> log)
+    {
+        try
+        {
+            var info = new FileInfo(path);
+            if (!info.Exists || info.LastWriteTimeUtc < started) return position;
+            // Delete sharing lets LMB rename the file while it is being read.
+            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            if (stream.Length < position) position = 0;
+            if (stream.Length - position > 65536) position = stream.Length - 65536;
+            stream.Position = position;
+            var bytes = new byte[stream.Length - position];
+            var read = stream.ReadAtLeast(bytes, bytes.Length, throwOnEndOfStream: false);
+            var end = read > 0 ? Array.LastIndexOf(bytes, (byte)'\n', read - 1, read) : -1;
+            if (end < 0) return position;
+            foreach (var line in System.Text.Encoding.UTF8.GetString(bytes, 0, end).Split('\n'))
+                if (line.Trim().Length > 0) log($"[{Path.GetFileName(path)}] {line.TrimEnd()}");
+            return position + end + 1;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return position; }
     }
 
     /// <summary>The hardware reading of larp-launcher.exe --hardware-json, or null when it cannot be read.</summary>
@@ -109,8 +219,19 @@ public static class LmbService
     public static string LauncherExe => Path.Combine(Root, "larp-launcher.exe");
     private static string VersionFile => Path.Combine(Root, "installed-version.txt");
 
-    /// <summary>True when the files of a release are in place: larp-launcher.exe and the game exe in bin.</summary>
-    public static bool IsInstalled => File.Exists(LauncherExe) && File.Exists(Path.Combine(BinDir, "larp.exe"));
+    /// <summary>
+    /// True from v0.9.0 on: larp.exe is no longer in the zip. LMB's own Native Setup creates it in the install
+    /// folder itself, not in bin.
+    /// </summary>
+    public static bool UsesNativeSetup => Version.TryParse(InstalledVersion(), out var v) && v >= new Version(0, 9, 0);
+
+    /// <summary>The folder larp.exe is in: the install folder from v0.9.0 on, bin before that.</summary>
+    public static string EngineDir => UsesNativeSetup ? Root : BinDir;
+
+    public static string EngineExe => Path.Combine(EngineDir, "larp.exe");
+
+    /// <summary>True when the files of a release are in place.</summary>
+    public static bool IsInstalled => File.Exists(LauncherExe) && (UsesNativeSetup || File.Exists(EngineExe));
 
     /// <summary>The newest release seen by the last <see cref="ListAsync"/>, or null before any check.</summary>
     public static string? LatestVersion { get; private set; }
@@ -210,8 +331,15 @@ public static class LmbService
             while (Directory.GetFiles(source).Length == 0 && Directory.GetDirectories(source).Length == 1)
                 source = Directory.GetDirectories(source)[0];
             log("Copying files...");
+            var previous = InstalledVersion();
             CopyTree(source, Root);
             File.WriteAllText(VersionFile, release.Version);
+            // An update over a set-up install leaves the old larp.exe behind: run the setup again.
+            if (previous != null && previous != release.Version && UsesNativeSetup && File.Exists(EngineExe))
+            {
+                File.WriteAllText(SetupNeededFile, release.Version);
+                log("The setup runs again the next time you press Launch.");
+            }
         }
         finally
         {

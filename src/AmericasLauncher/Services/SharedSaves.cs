@@ -155,6 +155,9 @@ internal sealed partial class SharedSaves(string root)
     // runner can name the same folder, and another launcher can use different options.
     internal PrivateMutation BeginPrivateMutation() => new(this, Lock());
 
+    internal sealed class ProtectedTargetException(string target)
+        : IOException("Cannot replace a shared saves folder. " + target);
+
     internal sealed class PrivateMutation(SharedSaves store, FileStream gate) : IDisposable
     {
         internal void VerifyVodkaMigration()
@@ -169,7 +172,7 @@ internal sealed partial class SharedSaves(string root)
             ObjectDisposedException.ThrowIf(!gate.CanRead, this);
             var protects = store.Protection();
             if (protects(target) || protects(RunnerCleanup.ResolveFolderAliases(target)))
-                throw new IOException("Cannot replace a shared saves folder. " + target);
+                throw new ProtectedTargetException(target);
         }
 
         internal void Replace(string ready, string target, string asideSuffix)

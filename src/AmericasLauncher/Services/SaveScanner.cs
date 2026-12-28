@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.Buffers.Binary;
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Security.Cryptography;
@@ -10,8 +11,9 @@ namespace AmericasLauncher.Services;
 /// <summary>
 /// Reads a saves folder (data\TITLE_ID\saves) and says how far its game is and when it was last saved.
 ///
-/// The layout is saves\&lt;user&gt;\&lt;profile&gt;\&lt;container&gt;\v&lt;N&gt;\{0, 1, manifest}. The SARC0000 ... SARC0015
-/// containers are the save slots (SARC0015 is the autosave). File "1" of the newest v&lt;N&gt; is the 296-byte save header:
+/// The layout is saves\&lt;user&gt;\&lt;profile&gt;\&lt;container&gt;\v&lt;N&gt;\{0..M, manifest}. The SARC0000 ... SARC0015
+/// containers are the save slots (SARC0015 is the autosave). The "Save Game Header" blob listed by "manifest"
+/// (blob "1" in older saves, or a higher index when extra blobs such as photos are present) is the 296-byte header:
 ///   offset 16: the time of the save, Unix seconds (64 bit)
 ///   offset 24: story progress, a 32-bit fraction of the whole story (0xFFFC8600 at "The End of the Road")
 ///   offset 36: the slot title, UTF-16, the last mission ("(Autosave) Dubious Provenance")
@@ -23,6 +25,9 @@ public static class SaveScanner
     private const int TimeOffset = 16;
     private const int ProgressOffset = 24;
     private const int TitleOffset = 36;
+    private const int MaxManifestBytes = 1024 * 1024;
+    private const string ManifestFileName = "manifest";
+    private const string HeaderBlobDisplayName = "Save Game Header";
     private static readonly DateTime MinSaneTime = new(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
     /// <summary>One save slot: the header of the newest version of a SARC container.</summary>
@@ -78,7 +83,8 @@ public static class SaveScanner
         {
             var (version, folder) = NewestVersion(container);
             if (folder == null) continue;
-            var header = Path.Combine(folder, "1");
+            var header = FindHeaderFile(folder);
+            if (header == null) continue;
             byte[] data;
             try
             {
@@ -103,7 +109,7 @@ public static class SaveScanner
         long bytes = 0;
         var newest = DateTime.MinValue;
         // Newest version of each container: key = the container path in the zip.
-        var best = new Dictionary<string, (int Version, ZipArchiveEntry Entry)>(StringComparer.OrdinalIgnoreCase);
+        var best = new Dictionary<string, (int Version, ZipArchiveEntry? Manifest, Dictionary<string, ZipArchiveEntry> Blobs)>(StringComparer.OrdinalIgnoreCase);
         using var zip = ZipFile.OpenRead(zipPath);
         foreach (var entry in zip.Entries)
         {
@@ -113,17 +119,31 @@ public static class SaveScanner
             bytes += entry.Length;
             if (entry.LastWriteTime.UtcDateTime > newest) newest = entry.LastWriteTime.UtcDateTime;
             var parts = name.Split('/');
-            // .../SARCxxxx~hash/vN/1
-            if (parts.Length < 3 || parts[^1] != "1") continue;
+            // .../SARCxxxx~hash/vN/<blob|manifest>
+            if (parts.Length < 3) continue;
             var container = parts[^3];
             if (!container.StartsWith("SARC", StringComparison.OrdinalIgnoreCase)) continue;
             if (!TryVersion(parts[^2], out var version)) continue;
+            var leaf = parts[^1];
             var key = string.Join('/', parts[..^2]);
-            if (!best.TryGetValue(key, out var have) || version > have.Version) best[key] = (version, entry);
+            if (!best.TryGetValue(key, out var have) || version > have.Version)
+            {
+                have = (version, null, new Dictionary<string, ZipArchiveEntry>(StringComparer.Ordinal));
+                best[key] = have;
+            }
+            else if (version < have.Version)
+            {
+                continue;
+            }
+            if (string.Equals(leaf, ManifestFileName, StringComparison.OrdinalIgnoreCase))
+                best[key] = (have.Version, entry, have.Blobs);
+            else if (TryBlobNumber(leaf, out _))
+                have.Blobs[leaf] = entry;
         }
-        foreach (var (key, (version, entry)) in best)
+        foreach (var (key, (version, manifest, blobs)) in best)
         {
-            if (entry.Length != HeaderSize) continue;
+            var entry = FindHeaderZipEntry(manifest, blobs);
+            if (entry == null || entry.Length != HeaderSize) continue;
             var data = new byte[HeaderSize];
             using (var s = entry.Open()) s.ReadExactly(data);
             var slot = ReadHeader(data, ContainerName(key.Split('/')[^1]), version, entry.LastWriteTime.UtcDateTime);
@@ -261,6 +281,111 @@ public static class SaveScanner
     {
         version = 0;
         return name.Length > 1 && (name[0] == 'v' || name[0] == 'V') && int.TryParse(name.AsSpan(1), out version);
+    }
+
+    private static string? FindHeaderFile(string folder)
+    {
+        var manifestPath = Path.Combine(folder, ManifestFileName);
+        try
+        {
+            var manifestInfo = new FileInfo(manifestPath);
+            if (manifestInfo.Exists && manifestInfo.Length <= MaxManifestBytes)
+            {
+                if (FindHeaderBlobInManifest(File.ReadAllBytes(manifestPath)) is { } blobName)
+                {
+                    var fromManifest = Path.Combine(folder, blobName);
+                    if (File.Exists(fromManifest)) return fromManifest;
+                }
+            }
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+
+        var legacy = Path.Combine(folder, "1");
+        try
+        {
+            var info = new FileInfo(legacy);
+            if (info.Exists && info.Length == HeaderSize) return legacy;
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+
+        string? best = null;
+        int bestNumber = int.MaxValue;
+        try
+        {
+            foreach (var file in Directory.EnumerateFiles(folder))
+            {
+                var name = Path.GetFileName(file);
+                if (!TryBlobNumber(name, out var number) || number >= bestNumber) continue;
+                var info = new FileInfo(file);
+                if (info.Length != HeaderSize) continue;
+                bestNumber = number;
+                best = file;
+            }
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+        return best;
+    }
+
+    private static ZipArchiveEntry? FindHeaderZipEntry(ZipArchiveEntry? manifest, Dictionary<string, ZipArchiveEntry> blobs)
+    {
+        if (manifest != null && manifest.Length is > 0 and <= MaxManifestBytes)
+        {
+            var data = new byte[manifest.Length];
+            using (var s = manifest.Open()) s.ReadExactly(data);
+            if (FindHeaderBlobInManifest(data) is { } blobName && blobs.TryGetValue(blobName, out var fromManifest))
+                return fromManifest;
+        }
+
+        if (blobs.TryGetValue("1", out var legacy) && legacy.Length == HeaderSize)
+            return legacy;
+
+        ZipArchiveEntry? best = null;
+        int bestNumber = int.MaxValue;
+        foreach (var (name, entry) in blobs)
+        {
+            if (entry.Length != HeaderSize || !TryBlobNumber(name, out var number) || number >= bestNumber) continue;
+            bestNumber = number;
+            best = entry;
+        }
+        return best;
+    }
+
+    /// <summary>
+    /// Parses a SARC vN manifest ([int32 length, UTF-8 string] * N: container id, container name, then blob 0..M names)
+    /// and returns the filename of the "Save Game Header" blob, or null when missing or malformed.
+    /// </summary>
+    internal static string? FindHeaderBlobInManifest(ReadOnlySpan<byte> manifest)
+    {
+        int offset = 0, index = 0;
+        while (offset + 4 <= manifest.Length)
+        {
+            int len = BinaryPrimitives.ReadInt32LittleEndian(manifest.Slice(offset, 4));
+            offset += 4;
+            if (len < 0 || len > manifest.Length - offset) return null;
+            if (index >= 2)
+            {
+                var name = Encoding.UTF8.GetString(manifest.Slice(offset, len));
+                if (string.Equals(name, HeaderBlobDisplayName, StringComparison.OrdinalIgnoreCase))
+                    return (index - 2).ToString(CultureInfo.InvariantCulture);
+            }
+            offset += len;
+            index++;
+        }
+        return null;
+    }
+
+    private static bool TryBlobNumber(string name, out int number)
+    {
+        number = 0;
+        if (name.Length == 0) return false;
+        foreach (var c in name)
+        {
+            if (!char.IsAsciiDigit(c)) return false;
+        }
+        return int.TryParse(name, NumberStyles.None, CultureInfo.InvariantCulture, out number);
     }
 
     /// <summary>"SARC0015~f3ad35e1a05a7da0" -> "SARC0015".</summary>

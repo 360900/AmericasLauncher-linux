@@ -124,6 +124,7 @@ public partial class LmbPanel : UserControl
         VersionText.Text = installed == null ? "Version: -" : $"Version: v{installed}";
         PathText.Text = LmbService.Root;
         PathText.ToolTip = LmbService.Root;
+        ManageButton.Visibility = installed == null ? Visibility.Collapsed : Visibility.Visible;
         StateChanged?.Invoke();
     }
 
@@ -194,6 +195,24 @@ public partial class LmbPanel : UserControl
             return;
         }
         LmbToml.WriteGameDir(folder);
+    }
+
+    /// <summary>Set by the window: moves the whole LMB folder.</summary>
+    internal Action? MoveFolderRequested { get; set; }
+
+    /// <summary>Shows the folder and install state again.</summary>
+    internal void Refresh() => ShowState();
+
+    private void Manage_Click(object sender, RoutedEventArgs e)
+    {
+        ManageMenu.PlacementTarget = ManageButton;
+        ManageMenu.IsOpen = true;
+    }
+
+    private void MoveFolder_Click(object sender, RoutedEventArgs e)
+    {
+        ManageMenu.IsOpen = false;
+        if (!_busy) MoveFolderRequested?.Invoke();
     }
 
     private void SeriesS_Click(object sender, RoutedEventArgs e) => SetSelection("S");

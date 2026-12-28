@@ -60,7 +60,7 @@ public partial class MainWindow
             return;
         }
 
-        var exe = Environment.ProcessPath;
+        var exe = LauncherUpdateService.LauncherPath;
         if (string.IsNullOrWhiteSpace(exe))
         {
             LocBox.Show("Could not determine the launcher executable path.",

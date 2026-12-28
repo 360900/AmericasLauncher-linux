@@ -18,6 +18,7 @@ public partial class MainWindow
     private sealed record X3GpsTarget(BuiltInRunner Runner, string ModsFolder);
 
     private static List<X3GpsTarget> X3GpsTargets() =>
+    Offered<X3GpsTarget>(
     [
         new(BuiltInRunners.Vodka, RunnerService.VodkaModsDirectory),
         new(BuiltInRunners.VodkaRdna, Path.Combine(RunnerService.VodkaRdnaRoot, "mods")),
@@ -25,7 +26,7 @@ public partial class MainWindow
         new(BuiltInRunners.CnfCommunity, CnfCommunityModsPath),
         new(BuiltInRunners.Lmb, LmbModsPath),
         new(BuiltInRunners.Darner, Path.Combine(VictoryHome(), "mods")),
-    ];
+    ], target => target.Runner);
 
     /// <summary>Asks which runner x3GPS is for. Null when cancelled.</summary>
     private X3GpsTarget? AskX3GpsTarget()

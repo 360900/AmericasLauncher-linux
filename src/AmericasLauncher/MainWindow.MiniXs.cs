@@ -296,47 +296,6 @@ public partial class MainWindow
         if (IsMiniXs(SelectedProfile)) ShowMiniXsRuntimeDialog();
     }
 
-    /// <summary>Folders: Move folder. The minixs folder (MiniXS.exe, its runtimes and logs) moves into the folder picked.</summary>
-    private void MoveMiniXsFolder()
-    {
-        if (_mxBusy || _mxRunning)
-        {
-            LocBox.Show("Wait until MiniXS has finished.", "Folders", MessageBoxButton.OK, MessageBoxImage.Information);
-            return;
-        }
-        var current = string.IsNullOrWhiteSpace(MiniXsService.BaseFolder)
-            ? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)
-            : MiniXsService.BaseFolder;
-        var picked = PickFolder("Choose the folder for MiniXS (a minixs folder is created inside it)", current);
-        if (picked == null) return;
-        var target = Path.Combine(picked, "minixs");
-        if (string.Equals(Path.GetFullPath(target).TrimEnd('\\'), Path.GetFullPath(MiniXsService.Dir).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) return;
-        try
-        {
-            if (Directory.Exists(target) && Directory.EnumerateFileSystemEntries(target).Any())
-            {
-                LocBox.Show("The minixs folder in that location is not empty. Pick another folder.", "Folders", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-            if (Directory.Exists(MiniXsService.Dir))
-            {
-                Directory.CreateDirectory(picked);
-                if (Directory.Exists(target)) Directory.Delete(target);
-                Directory.Move(MiniXsService.Dir, target);
-            }
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
-        {
-            LocBox.Show("Could not move the MiniXS folder: " + ex.Message, "Folders", MessageBoxButton.OK, MessageBoxImage.Error);
-            return;
-        }
-        MiniXsService.BaseFolder = picked;
-        _config.MiniXsFolder = picked;
-        try { _configService.Save(_config); } catch { }
-        RefreshLocationBars();
-        SyncPageRunnerStates();
-    }
-
     /// <summary>Downloads the given runtime components straight into the MiniXS folder, with Vodka's runtime script.</summary>
     private async Task DownloadMiniXsRuntimeAsync(string[] keys, Action<string> show)
     {

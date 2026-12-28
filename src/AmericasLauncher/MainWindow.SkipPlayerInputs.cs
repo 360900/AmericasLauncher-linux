@@ -53,7 +53,7 @@ public partial class MainWindow
         if (File.Exists(BogdyPackage.ExePath))
             list.Add(new SkipInputsTarget(BuiltInRunners.Bogdy, Path.Combine(BogdyPackage.Root, "mods")));
 
-        if (File.Exists(Path.Combine(TequilaService.BinDir, "tequila.exe")))
+        if (File.Exists(TequilaService.EngineExe))
             list.Add(new SkipInputsTarget(BuiltInRunners.Tequila, TequilaService.ModsDir));
         return list;
     }

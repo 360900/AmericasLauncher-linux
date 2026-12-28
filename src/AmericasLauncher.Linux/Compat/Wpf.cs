@@ -24,7 +24,7 @@ public enum MouseButtonState { Released, Pressed }
 
 public static class ToolTipService
 {
-    public static void SetShowOnDisabled(Control element, bool value) { }
+    public static void SetShowOnDisabled(Control element, bool value) => Avalonia.Controls.ToolTip.SetShowOnDisabled(element, value);
     public static void SetToolTip(Control element, object? value) => Avalonia.Controls.ToolTip.SetTip(element, value);
 }
 
@@ -367,7 +367,9 @@ public class WpfWindow : Avalonia.Controls.Window
         foreach (var button in this.GetVisualDescendants().OfType<Button>())
         {
             if (button.IsCancel && _cancelWired.Add(button))
-                button.Click += (_, _) => { if (!button.IsDefault) DialogResult ??= false; };
+                // As in WPF, a Cancel button closes its dialog even when it is also the default one. Its own handler
+                // runs first and may have closed it already.
+                button.Click += (_, _) => { if (IsVisible) DialogResult ??= false; };
         }
         Avalonia.Threading.Dispatcher.UIThread.Post(() => ContentRendered?.Invoke(this, EventArgs.Empty), Avalonia.Threading.DispatcherPriority.Background);
     }

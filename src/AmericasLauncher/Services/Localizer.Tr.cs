@@ -81,7 +81,7 @@ Up to date ||| Güncel
 New update available ||| Yeni güncelleme var
 Could not check for updates ||| Güncellemeler kontrol edilemedi
 Best with Both ||| En iyisi: İkisi de
-Best with AMD ||| En iyisi: AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| İki üretici için tek runner. Üstte bir AMD | NVIDIA düğmesi var: ekran kartınızı bulur ve doğru sürümü açar.
 Best with Nvidia ||| En iyisi: Nvidia
 Best with Unknown ||| En iyisi: Bilinmiyor
 Custom GitHub Repository ||| Özel GitHub deposu
@@ -1671,16 +1671,13 @@ Uninstall this CNF runner from your device. ||| Bu CNF çalıştırıcısını c
 Delete FoxHound's installed files? ||| FoxHound'un kurulu dosyaları silinsin mi?
 The launcher did not download this copy, so it does not delete it. ||| Bu kopyayı başlatıcı indirmedi, bu yüzden silmiyor.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Daha çeşitli hava durumu
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Bu mod çalıştığında Vodka'nın kendi Weather fix ayarı kapatılır.
 Weather Settings ||| Hava durumu ayarları
 Opens VarIableWeather.ini in the mods folder. ||| Mod klasöründeki VarIableWeather.ini dosyasını açar.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| Hava durumu dönemler halinde gelir: önce oyunun kendi havası, ardından bulutlu, yağmurlu, gök gürültülü ve fırtınalı değişken hava. Kurulum hangi runner için olduğunu sorar. Hava durumu ayarları VarIableWeather.ini dosyasını düzenler (dönem uzunluğu, değişkenlik, kasırgalar).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| Oyunda FasterMP menüsünü açmak için F8'e bas. Birlikte oynamak için bir sunucu seç.
 Host server ||| Sunucu barındır
 Opens the hosting guide. ||| Barındırma rehberini açar.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Larp için çok oyunculu mod: birbirinizi görün, araç kullanın, savaşın ve birlikte konuşun. Kurulum hangi runner için olduğunu sorar. Sunucu barındır, bir sunucunun nasıl çalıştırılacağını anlatır.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| Tema
@@ -2184,6 +2181,9 @@ Resolution and the game's graphics settings. ||| Çözünürlük ve oyunun grafi
 Install Release ▾ ||| Sürümü Kur ▾
 Choose a release ||| Bir sürüm seçin
 Vodka - Nvidia Only ||| Vodka - Yalnızca Nvidia
+Only for Nvidia ||| Yalnızca Nvidia
+Experimental: Native PC renderer ||| Deneysel: Yerel PC oluşturucu
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Vodka Continued 1.1.2 veya daha yenisi gerekir. HDR, Ray Reconstruction, FSR, XeSS ve modlar henüz bununla çalışmaz; bazı ekran kartlarında çöker. Başlamadan önce kayıtların yedeklenir.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| DirectX 12 runner'ları için Trainer ve Online Co-Op menüsü. Kur, hangi runner için olduğunu sorar.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Radyo çarkına kendi istasyonunuzu ekler: yerel müzik, YouTube, Plex veya Spotify. Kur, seçilen her runner için yazarın kurucusunu çalıştırır (eksikse VISE de kurulur). Sil, müziğinizi, ayarlarınızı ve VISE'yi korur.
@@ -2349,7 +2349,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| {0} dosyası {1} konumuna kuruldu.
 Removed from {0}. ||| {0} konumundan kaldırıldı.
 No {0} in {1}. ||| {1} içinde {0} yok.
-Delete FasterMP from {0}? ||| FasterMP {0} konumundan silinsin mi?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| VarIable Weather Everywhere {0} konumundan silinsin mi? VarIableWeather.ini ayarları da silinir.
 New Setup: {0} ||| Yeni Kurulum: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Runner: {0}. Güncellemeyi kontrol edin, sonra Series S veya Series X ile Oyna.
@@ -2406,6 +2405,35 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Oyun Uzantısı
+MK Trainer VI is a single-player trainer menu that opens inside the game: spawn and customise vehicles, teleport, change weapons, police, money, weather and time, control the radio and see ESP information. It works with keyboard and controller. Install copies mktrainervi.dll into the mods folder of each runner you choose. Restart the game, then press F11 (on a controller, RB + D-pad Left). ||| MK Trainer VI, oyunun içinde açılan tek oyunculu bir trainer menüsüdür: araç çağırıp özelleştir, ışınlan, silahları, polisi, parayı, havayı ve saati değiştir, radyoyu kontrol et ve ESP bilgilerini gör. Klavye ve kontrolcüyle çalışır. Kur, seçtiğin her runner'ın mods klasörüne mktrainervi.dll dosyasını kopyalar. Oyunu yeniden başlat, sonra F11'e bas (kontrolcüde RB + D-pad Sol).
+Single player only. Back up your saves before using a trainer. ||| Yalnızca tek oyunculu. Trainer kullanmadan önce kayıtlarını yedekle.
+VR Mod shows the game in a VR headset: the camera follows your head, and you can aim and drive with the headset controllers. It is made for Meta Quest 3 with Virtual Desktop (VDXR as the OpenXR runtime); other headsets are untested. Install copies the mod files into the mods folder of each runner you choose. Connect the headset before you start the game. With NumLock on, Numpad0 turns VR on or off, Numpad5 recenters and Ctrl+Alt+M opens the VR menu. ||| VR Mod oyunu bir VR gözlüğünde gösterir: kamera kafanı takip eder, gözlüğün kontrolcüleriyle nişan alıp araç sürebilirsin. Virtual Desktop kullanan Meta Quest 3 için yapılmıştır (OpenXR runtime olarak VDXR); diğer gözlükler denenmemiştir. Kur, mod dosyalarını seçtiğin her runner'ın mods klasörüne kopyalar. Oyunu başlatmadan önce gözlüğü bağla. NumLock açıkken Numpad0 VR'ı açıp kapatır, Numpad5 ortalar, Ctrl+Alt+M VR menüsünü açar.
+Experimental, expect crashes. Needs game build 1.0.2.1. Turn frame generation and HDR off (F10). The author supports larp and VODKA; other runners are not tested by the author. ||| Deneyseldir, çökmeler olabilir. Oyunun 1.0.2.1 sürümü gerekir. Kare üretimini ve HDR'ı kapat (F10). Yapımcı larp ve VODKA'yı destekliyor; diğer runner'ları denememiştir.
+Sawgrass is an unofficial fan-made multiplayer platform. Its launcher lists servers: pick one and press Play, and it downloads and checks the files that server needs. Friends can join a server with its SG- code, and you can host your own on a Linux server. Install downloads SawgrassLauncher.exe and Launch opens it. You need your own copy of the game that already reaches free roam. ||| Sawgrass, hayranların yaptığı resmi olmayan bir çok oyunculu platformdur. Başlatıcısı sunucuları listeler: birini seçip Play'e bas, sunucunun istediği dosyaları indirip kontrol eder. Arkadaşların SG- koduyla sunucuya katılabilir, kendi sunucunu bir Linux sunucuda barındırabilirsin. Kur, SawgrassLauncher.exe dosyasını indirir, Başlat onu açar. Serbest dolaşıma ulaşabilen kendi oyun kopyan gerekir.
+Unofficial and early. The launcher updates itself. ||| Resmi değildir ve erken aşamadadır. Başlatıcı kendini günceller.
+Multiplayer launcher ||| Çok oyunculu başlatıcı
+Play in a VR headset ||| VR gözlüğünde oyna
+Install mktrainervi.dll into: ||| mktrainervi.dll şuraya kurulsun:
+Install the VR mod into: ||| VR mod şuraya kurulsun:
+Delete mktrainervi.dll from: ||| mktrainervi.dll şuradan silinsin:
+Delete the VR mod (your .toml settings are kept) from: ||| VR mod şuradan silinsin (.toml ayarların korunur):
+Delete the Sawgrass launcher? Its own settings are kept. ||| Sawgrass başlatıcısı silinsin mi? Kendi ayarları korunur.
+None of the supported runners is installed. ||| Desteklenen runner'ların hiçbiri kurulu değil.
+Downloads the newest mktrainervi.dll. ||| En yeni mktrainervi.dll dosyasını indirir.
+Choose a version to download: ||| İndirilecek sürümü seç:
+A single-player superhero mod: levitate, fly at high speed, punch, use heat vision, and grab and throw people and cars. It is a VISE mod, so the runner needs Vise Mod first. Install opens the mod's own installer in a console window for each runner you choose; answer its questions there. In the game, M opens its menu (on a controller, RB + D-pad Up): choose Powers there, or press P to turn the powers on and off. Delete runs the mod's own remover. ||| Tek oyunculu bir süper kahraman modu: havada süzül, çok hızlı uç, yumruk at, ısı görüşü kullan, insanları ve arabaları tutup fırlat. Bir VISE modudur, bu yüzden önce runner'a Vise Mod kurulmalı. Kur, seçtiğin her runner için modun kendi kurucusunu konsol penceresinde açar; sorularını orada yanıtla. Oyunda menüsü M ile açılır (kontrolcüde RB + D-pad Yukarı): oradan Powers'ı seç ya da güçleri açıp kapatmak için P'ye bas. Silme tuşu modun kendi kaldırıcısını çalıştırır.
+Single player only. Windows may ask whether to run the installer. ||| Yalnızca tek oyunculu. Windows kurucuyu çalıştırmak isteyip istemediğini sorabilir.
+Works with: the runners Vise Mod supports ||| Uyumlu: Vise Mod'un desteklediği runner'lar
+VISE is not installed. Install Vise Mod (Trainers group) into a runner first. ||| VISE yüklü değil. Önce bir runner'a Vise Mod (Trainers grubu) kur.
+Install the Superhero Mod into: ||| Superhero Mod şuraya kurulsun:
+Real car brands ||| Gerçek araba markaları
+Replaces the made-up car badges of the game with those of real brands, on traffic cars too, and 179 vehicles show their real names, in all 13 game languages. Your game files are not changed: the installer builds the mod from your game into the mods folder of each runner you choose, which takes a few minutes per runner. It opens in a console window; answer its questions there. Delete runs the mod's own remover. ||| Oyunun uydurma araba logolarını gerçek markalarınkiyle değiştirir (trafikteki arabalarda da) ve 179 araç gerçek adını gösterir, oyunun 13 dilinin hepsinde. Oyun dosyaların değişmez: kurucu, modu oyunundan üretip seçtiğin her runner'ın mods klasörüne koyar; runner başına birkaç dakika sürer. Konsol penceresinde açılır, sorularını orada yanıtla. Silme tuşu modun kendi kaldırıcısını çalıştırır.
+Single player only. Needs game build 1.0.2.1 and about 3 GB of free space per runner. The program is not signed, so Windows may show a warning. ||| Yalnızca tek oyunculu. Oyunun 1.0.2.1 sürümü ve runner başına yaklaşık 3 GB boş alan gerekir. Program imzasız olduğu için Windows uyarı gösterebilir.
+Real city brands ||| Gerçek şehir markaları
+Replaces the made-up brands of the city with real ones on signs, shop fronts, gas stations and billboards, and turns Vice City and Leonida into Miami and Florida. Your game files are not changed: the installer builds the mod from your game into the mods folder of each runner you choose, which takes about ten minutes per runner. It opens in a console window; answer its questions there. For cars, add Real Car Logos. Delete runs the mod's own remover. ||| Şehrin uydurma markalarını tabelalarda, vitrinlerde, benzin istasyonlarında ve reklam panolarında gerçekleriyle değiştirir; Vice City ve Leonida, Miami ve Florida olur. Oyun dosyaların değişmez: kurucu, modu oyunundan üretip seçtiğin her runner'ın mods klasörüne koyar; runner başına yaklaşık on dakika sürer. Konsol penceresinde açılır, sorularını orada yanıtla. Arabalar için Real Car Logos'u ekle. Silme tuşu modun kendi kaldırıcısını çalıştırır.
+Single player only. Needs game build 1.0.2.1 and about 12 GB of free space per runner. After installing, empty the runner's dstorage cache if it has one. The program is not signed, so Windows may show a warning. ||| Yalnızca tek oyunculu. Oyunun 1.0.2.1 sürümü ve runner başına yaklaşık 12 GB boş alan gerekir. Kurulumdan sonra runner'ın dstorage önbelleği varsa boşalt. Program imzasız olduğu için Windows uyarı gösterebilir.
+Set the game folder (the one with game_scarlett_master.exe) in the launcher's settings first. ||| Önce launcher ayarlarından oyun klasörünü (game_scarlett_master.exe'nin olduğu klasör) seç.
+PC Specific and Fixes ||| PC'ye Özel ve Düzeltmeler
 Game folder ||| Oyun klasörü
 Game settings ||| Oyun ayarları
 Gimzzy ||| gimzzy
@@ -2680,5 +2708,43 @@ Downloading SDL3... ||| SDL3 indiriliyor...
 SDL3.dll is in the Darner folder. ||| SDL3.dll Darner klasöründe.
 SDL3 download failed. See the log. ||| SDL3 indirilemedi. Günlüğe bakın.
 Download the DLSS, FSR and SDL3 files Darner can use. ||| Darner'ın kullanabileceği DLSS, FSR ve SDL3 dosyalarını indirin.
+Graphics card ||| Ekran kartı
+Move Runner folder to another location ||| Runner klasörünü başka bir konuma taşı
+Check updates for all mods ||| Tüm modlar için güncellemeleri denetle
+Update all mods ||| Tüm modları güncelle
+Another mod is being installed or checked. Wait for it to finish. ||| Başka bir mod kuruluyor veya denetleniyor. Bitmesini bekleyin.
+Close the game first, then update the mods. ||| Önce oyunu kapatın, ardından modları güncelleyin.
+Checking {0}... ||| {0} denetleniyor...
+Updating {0}... ||| {0} güncelleniyor...
+Updates available: ||| Güncelleme var:
+Updated: ||| Güncellendi:
+Could not check or update: ||| Denetlenemedi veya güncellenemedi:
+All installed mods are up to date. ||| Yüklü tüm modlar güncel.
+Music in the game's radio ||| Oyunun radyosunda müzik
+Real names and logos ||| Gerçek isimler ve logolar
+Needs VISE 1.0.0 or newer and game build 1.0.2.1. The download is large. Pictures cannot load when the runner folder is on drive G:. ||| VISE 1.0.0 veya üstü ve oyun sürümü 1.0.2.1 gerekir. İndirme boyutu büyüktür. Runner klasörü G: sürücüsündeyse resimler yüklenemez.
+Puts real brands on the things the game made up: real car, bike, boat, helicopter, gun and clothing names, real badges on 3D cars, and real clothes, shoes, team jerseys, drinks, snacks and ammo boxes. It is a VISE mod, so only runners with VISE installed are offered. Install copies it into the folder with vise_core.dll of each runner you pick, in a console window: press Enter when it is done. Your game files are not changed. Delete runs the mod's own uninstaller. ||| Oyunun uydurma markalarını gerçekleriyle değiştirir: gerçek araba, motosiklet, tekne, helikopter, silah ve kıyafet isimleri, 3D arabalarda gerçek logolar ve gerçek kıyafet, ayakkabı, takım forması, içecek, atıştırmalık ve mermi kutuları. Bir VISE modudur, bu yüzden yalnızca VISE kurulu runner'lar sunulur. Install, modu seçtiğiniz her runner'ın vise_core.dll bulunan klasörüne bir konsol penceresinde kurar: bitince Enter'a basın. Oyun dosyalarınız değiştirilmez. Silme, modun kendi kaldırıcısını çalıştırır.
+No lamp star glare ||| Lambalarda yıldız parlaması yok
+iPhone 18 Pro in game ||| Oyunda iPhone 18 Pro
+Removes the ugly star-shaped glare around bright lamps. It is a single VISE script that is copied into the scripts folder of each runner you pick, and your game files are not changed. In game, press Ctrl+L to switch between: flares off (the default), lamp flares and halos off, flares, halos and bloom off, and the original look. Delete removes the script. ||| Parlak lambaların etrafındaki çirkin yıldız şeklindeki parlamayı kaldırır. Seçtiğiniz her runner'ın scripts klasörüne kopyalanan tek bir VISE scriptidir; oyun dosyalarınız değiştirilmez. Oyunda Ctrl+L ile modlar arasında geçiş yapın: parlamalar kapalı (varsayılan), lamba parlamaları ve haleler kapalı, parlama, hale ve bloom kapalı, ve orijinal görünüm. Silme, scripti kaldırır.
+Turns the phone in GTA VI into a white iPhone 18 Pro: a new 3D model, an iOS home screen, official icons and screens for the apps, iPhone wallpapers and the Apple logo in shops. It is a VISE mod, so only runners with VISE installed are offered. Install copies it into the folder with vise_core.dll of each runner you pick, in a console window: press Enter when it is done. Your game files are not changed. Delete runs the mod's own uninstaller. ||| GTA VI'daki telefonu beyaz bir iPhone 18 Pro'ya dönüştürür: yeni 3D model, iOS ana ekranı, uygulamalar için resmi simgeler ve ekranlar, iPhone duvar kağıtları ve mağazalarda Apple logosu. Bir VISE modudur, bu yüzden yalnızca VISE kurulu runner'lar sunulur. Install, modu seçtiğiniz her runner'ın vise_core.dll bulunan klasörüne bir konsol penceresinde kurar: bitince Enter'a basın. Oyun dosyalarınız değiştirilmez. Silme, modun kendi kaldırıcısını çalıştırır.
+Needs VISE 0.9 or newer. Turn it on or off with Ctrl+L while playing. ||| VISE 0.9 veya üstü gerekir. Oyun sırasında Ctrl+L ile açıp kapatın.
+Needs game build 1.0.2.1 and VISE 1.0.0 or newer for the iOS home screen. Signal, Wi-Fi and battery are part of the wallpaper and do not change. ||| iOS ana ekranı için oyun sürümü 1.0.2.1 ve VISE 1.0.0 veya üstü gerekir. Sinyal, Wi-Fi ve pil duvar kağıdının parçasıdır, değişmez.
+Snow in Leonida, F11 ||| Leonida'da kar, F11
+Turns on the snow system the game has but never uses: roads, grass, roofs, trees and parked cars turn white, and rain falls as snow. Press F11 in game to turn the snow on or off. Nothing goes into your save or game files. Install copies VI-Snow.dll into the mods folder of each runner you choose. ||| Oyunda olan ama hiç kullanılmayan kar sistemini açar: yollar, çimenler, çatılar, ağaçlar ve park halindeki arabalar beyaza döner, yağmur kar olarak yağar. Karı açıp kapatmak için oyunda F11'e basın. Kaydınıza veya oyun dosyalarınıza hiçbir şey yazılmaz. Install, VI-Snow.dll dosyasını seçtiğiniz her runner'ın mods klasörüne kopyalar.
+Key: F11. Works on game build 1.0.2.1 only. Distant fields can stay green, and falling flakes can look dark at night. ||| Tuş: F11. Yalnızca oyun sürümü 1.0.2.1'de çalışır. Uzaktaki tarlalar yeşil kalabilir, kar taneleri gece koyu görünebilir.
+99 spots in every garage ||| Her garajda 99 yer
+Expands every base garage to 99 spots and raises the limit of registered vehicles from 40 to 400 (one tower garage keeps its original size). It is a VISE mod: AllGarages99.asi is copied into the plugins folder of each runner you pick. It works by itself, with no key to press. Delete removes the file. ||| Tüm ana garajları 99 yere genişletir ve kayıtlı araç sınırını 40'tan 400'e çıkarır (bir kule garajı orijinal boyutunda kalır). Bir VISE modudur: AllGarages99.asi, seçtiğiniz her runner'ın plugins klasörüne kopyalanır. Kendiliğinden çalışır, tuşa basmanız gerekmez. Silme, dosyayı kaldırır.
+Needs VISE 0.6.0 or newer. Back up your save before you install or delete it. Tested by its author with VODKA. ||| VISE 0.6.0 veya üstü gerekir. Kurmadan veya silmeden önce kaydınızı yedekleyin. Yazarı tarafından VODKA ile test edildi.
+Call 911 from your phone ||| Telefondan 911'i arayın
+Adds a 911 app to your phone in GTA VI: call the police, the fire department or an ambulance, and they drive to you and deal with what is happening around you. A Tow Truck contact sends a tow truck for your car or the nearest wreck. It is a VISE script that is copied with its sounds into the scripts folder of each runner you pick. Delete removes them. ||| GTA VI'daki telefonunuza bir 911 uygulaması ekler: polisi, itfaiyeyi veya ambulansı arayın; yanınıza gelip etrafınızda olanlarla ilgilenirler. Tow Truck kişisi, arabanız veya en yakın hurda için çekici gönderir. Sesleriyle birlikte seçtiğiniz her runner'ın scripts klasörüne kopyalanan bir VISE scriptidir. Silme, bunları kaldırır.
+Needs VISE 0.9.0 or newer and game build 1.0.2.1. ||| VISE 0.9.0 veya üstü ve oyun sürümü 1.0.2.1 gerekir.
+Back up your save first: without this mod the game may drop vehicles above its normal garage limit. ||| Önce kaydınızı yedekleyin: bu mod olmadan oyun, normal garaj sınırının üstündeki araçları silebilir.
+Burning plane wrecks ||| Yanan uçak enkazları
+Makes a crashed plane burn: a line of fire along the wreck and a tall black smoke column that stands for minutes, a slower fireball and effects you can see from far away. Helicopters too. Press Insert in game to open its menu and change the burn time and size. Install copies x3Inferno.dll into the mods folder of each runner you choose. Delete removes the DLL and keeps your x3inferno.ini settings. ||| Düşen uçağın yanmasını sağlar: enkaz boyunca bir ateş hattı, dakikalarca kalan uzun bir siyah duman sütunu, daha yavaş bir ateş topu ve uzaktan görülebilen efektler. Helikopterler de dahil. Menüsünü açıp yanma süresini ve boyutu değiştirmek için oyunda Insert'e basın. Install, x3Inferno.dll dosyasını seçtiğiniz her runner'ın mods klasörüne kopyalar. Silme, DLL'i kaldırır ve x3inferno.ini ayarlarınızı korur.
+Key: Insert opens and closes the menu; arrows and Enter change it. Works on game build 1.0.2.1 only. ||| Tuş: Insert menüyü açıp kapatır; oklar ve Enter ile değiştirilir. Yalnızca oyun sürümü 1.0.2.1'de çalışır.
+Homes, cars and businesses ||| Evler, arabalar ve işletmeler
+Live in Vice City: buy homes, furniture, garages, businesses, cars, clothes and pets from the game's own phone, then live in them, with a career and an underworld. It is a VISE mod for the phone apps, so only runners with VISE installed are offered. Install runs the mod's own installer in a console window for each runner you pick: answer its questions and press Enter when it is done. Delete removes the mod and keeps what you own. ||| Vice City'de yaşayın: oyunun telefonundan ev, mobilya, garaj, işletme, araba, kıyafet ve evcil hayvan satın alıp onlarla yaşayın; kariyer ve yeraltı dünyası da var. Telefon uygulamaları için bir VISE modudur, bu yüzden yalnızca VISE kurulu runner'lar sunulur. Install, seçtiğiniz her runner için modun kendi kurucusunu bir konsol penceresinde çalıştırır: sorularını yanıtlayın ve bitince Enter'a basın. Silme, modu kaldırır ve sahip olduklarınızı korur.
+Needs VISE 0.6 or newer (skip 0.9.0) and Microsoft Edge WebView2. The download is about 330 MB. Tested by its developer only on VODKA, larp-more-better and Tequila; other runners with VISE are offered but untested. ||| VISE 0.6 veya üstü (0.9.0 hariç) ve Microsoft Edge WebView2 gerekir. İndirme yaklaşık 330 MB. Geliştiricisi yalnızca VODKA, larp-more-better ve Tequila'da test etti; VISE kurulu diğer runner'lar da sunulur ama test edilmedi.
 """;
 }

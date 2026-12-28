@@ -82,7 +82,7 @@ Up to date ||| Up-to-date
 New update available ||| Nieuwe update beschikbaar
 Could not check for updates ||| Kon niet controleren op updates
 Best with Both ||| Best met beide
-Best with AMD ||| Best met AMD
+One runner for both makers. It has an AMD | NVIDIA button at the top: it finds your card and opens the right edition. ||| Eén runner voor beide fabrikanten. Bovenaan zit een knop AMD | NVIDIA: die vindt je kaart en opent de juiste editie.
 Best with Nvidia ||| Best met Nvidia
 Best with Unknown ||| Best met Onbekend
 Custom GitHub Repository ||| Aangepaste GitHub-repository
@@ -1664,16 +1664,13 @@ Uninstall this CNF runner from your device. ||| Verwijder deze CNF-runner van je
 Delete FoxHound's installed files? ||| De geïnstalleerde bestanden van FoxHound verwijderen?
 The launcher did not download this copy, so it does not delete it. ||| De launcher heeft deze kopie niet gedownload en verwijdert die daarom niet.
 VarIable Weather Everywhere ||| VarIable Weather Everywhere
-FasterMP ||| FasterMP
 More varied weather ||| Gevarieerder weer
 When this mod runs, Vodka's own Weather fix setting is turned off. ||| Wanneer deze mod draait, wordt de eigen Weather fix-instelling van Vodka uitgeschakeld.
 Weather Settings ||| Weerinstellingen
 Opens VarIableWeather.ini in the mods folder. ||| Opent VarIableWeather.ini in de modmap.
 Weather comes in spells: fair weather from the game, then unsettled weather of clouds, rain, thunder and storms. Install asks which runner it is for. Weather Settings edits VarIableWeather.ini (spell lengths, variance, hurricanes). ||| Het weer komt in periodes: eerst het weer van het spel, daarna onrustig weer met wolken, regen, donder en stormen. Installeren vraagt voor welke runner het is. Weerinstellingen bewerkt VarIableWeather.ini (duur van periodes, variatie, orkanen).
-Press F8 in the game to open the FasterMP menu. Choose a server to join and play together. ||| Druk in het spel op F8 om het FasterMP-menu te openen. Kies een server om samen te spelen.
 Host server ||| Server hosten
 Opens the hosting guide. ||| Opent de hostinggids.
-Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Multiplayer voor Larp: elkaar zien, rijden, vechten en samen praten. Installeren vraagt voor welke runner het is. Server hosten legt uit hoe je een server draait.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka - AMD Radeon
 Theme ||| Thema
@@ -2181,6 +2178,9 @@ Resolution and the game's graphics settings. ||| Resolutie en de grafische inste
 Install Release ▾ ||| Release installeren ▾
 Choose a release ||| Kies een release
 Vodka - Nvidia Only ||| Vodka - alleen Nvidia
+Only for Nvidia ||| Alleen voor Nvidia
+Experimental: Native PC renderer ||| Experimenteel: native pc-renderer
+Needs Vodka Continued 1.1.2 or newer. HDR, Ray Reconstruction, FSR, XeSS and mods do not work with it yet, and it crashes on some cards. Your saves are backed up before it starts. ||| Vereist Vodka Continued 1.1.2 of nieuwer. HDR, Ray Reconstruction, FSR, XeSS en mods werken er nog niet mee, en op sommige kaarten crasht het. Voor de start wordt een reservekopie van je saves gemaakt.
 Trainer and Online Co-Op menu for DirectX 12 runners. Install asks which runner it is for. ||| Trainer- en Online Co-Op-menu voor DirectX 12-runners. Bij installeren wordt gevraagd voor welke runner het is.
 Custom Radio with Vise Mod ||| Custom Radio with Vise Mod
 Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music, settings and VISE. ||| Voegt je eigen zender toe aan het radiowiel: lokale muziek, YouTube, Plex of Spotify. Installeren voert het installatieprogramma van de maker uit voor elke gekozen runner (VISE wordt ook geïnstalleerd als het ontbreekt). Verwijderen behoudt je muziek, instellingen en VISE.
@@ -2341,7 +2341,6 @@ The CPU needs AVX2. If you built the runner yourself, clear any RUSTFLAGS target
 Installed {0} to {1}. ||| {0} geïnstalleerd in {1}.
 Removed from {0}. ||| Verwijderd uit {0}.
 No {0} in {1}. ||| Geen {0} in {1}.
-Delete FasterMP from {0}? ||| FasterMP uit {0} verwijderen?
 Delete VarIable Weather Everywhere from {0}? Its VarIableWeather.ini settings are deleted too. ||| VarIable Weather Everywhere uit {0} verwijderen? De instellingen in VarIableWeather.ini worden ook verwijderd.
 New Setup: {0} ||| Nieuwe setup: {0}
 Runner: {0}. Check Update, then Play Series S or Series X. ||| Runner: {0}. Controleer op Update en speel daarna Series S of Series X.
@@ -2399,6 +2398,7 @@ For Darner, enable mods when asked during install. You can also change Load mods
 Français ||| Français
 Galego ||| Galego
 Game Extension ||| Game-extensie
+PC Specific and Fixes ||| Pc-specifiek en fixes
 Game folder ||| Spelmap
 Game settings ||| Spelinstellingen
 Gimzzy ||| gimzzy
@@ -2673,5 +2673,18 @@ Downloading SDL3... ||| SDL3 downloaden...
 SDL3.dll is in the Darner folder. ||| SDL3.dll staat in de Darner-map.
 SDL3 download failed. See the log. ||| Downloaden van SDL3 mislukt. Zie het logboek.
 Download the DLSS, FSR and SDL3 files Darner can use. ||| Download de DLSS-, FSR- en SDL3-bestanden die Darner kan gebruiken.
+Graphics card ||| Videokaart
+Move Runner folder to another location ||| Runnermap naar een andere locatie verplaatsen
+Check updates for all mods ||| Alle mods op updates controleren
+Update all mods ||| Alle mods bijwerken
+Another mod is being installed or checked. Wait for it to finish. ||| Er wordt al een andere mod geïnstalleerd of gecontroleerd. Wacht tot dit klaar is.
+Close the game first, then update the mods. ||| Sluit eerst het spel en werk dan de mods bij.
+Checking {0}... ||| {0} controleren...
+Updating {0}... ||| {0} bijwerken...
+Updates available: ||| Updates beschikbaar:
+Updated: ||| Bijgewerkt:
+Could not check or update: ||| Controleren of bijwerken mislukt:
+All installed mods are up to date. ||| Alle geïnstalleerde mods zijn bijgewerkt.
+Music in the game's radio ||| Muziek op de radio in het spel
 """;
 }

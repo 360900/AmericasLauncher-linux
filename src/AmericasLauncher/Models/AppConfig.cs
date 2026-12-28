@@ -190,6 +190,8 @@ public sealed class AppConfig
     /// <summary>Vodka's folder (data and cache). Empty = %LOCALAPPDATA%\larp.</summary>
     public string VodkaRoot { get; set; } = "";
     public string VodkaInstallDir { get; set; } = "";
+    public string VodkaContinuedDir { get; set; } = "";
+    public string LmbDir { get; set; } = "";
     public string CustomRunnerGitUrl { get; set; } = "";
     public string OneClickCnfConsole { get; set; } = "";
     public string CnfCommunityPlatform { get; set; } = "Windows-Nvidia";
@@ -232,6 +234,23 @@ public sealed class AppConfig
     /// <summary>World Smith Trainer VI: runner ID -> installed release tag.</summary>
     public Dictionary<string, string> WorldSmithInstalled { get; set; } = new();
     public Dictionary<string, string> MfgUnlockerInstalled { get; set; } = new();
+
+    /// <summary>MK Trainer VI: runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> MkTrainerInstalled { get; set; } = new();
+    public Dictionary<string, string> SnowInstalled { get; set; } = new();
+    public Dictionary<string, string> InfernoInstalled { get; set; } = new();
+
+    /// <summary>Superhero Mod (SuperGTA): runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> SuperheroInstalled { get; set; } = new();
+
+    /// <summary>Real Car Logos: runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> CarLogosInstalled { get; set; } = new();
+
+    /// <summary>Welcome to Miami: runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> WelcomeToMiamiInstalled { get; set; } = new();
+
+    /// <summary>VR Mod: runner ID -> installed release tag.</summary>
+    public Dictionary<string, string> VrModInstalled { get; set; } = new();
 
     /// <summary>SumoNoir Achievements: runner ID -> installed release tag.</summary>
     public Dictionary<string, string> AchievementsInstalled { get; set; } = new();

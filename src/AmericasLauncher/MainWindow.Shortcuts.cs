@@ -57,7 +57,7 @@ public partial class MainWindow
     private void CreatePlayShortcut(RunnerCard card, string? console, string? preset = null)
     {
 #if AVALONIA
-        LocBox.Show("Desktop shortcuts (.lnk) are only supported on Windows.", ShortcutCaption, MessageBoxButton.OK, MessageBoxImage.Information);
+        CreateLinuxShortcut(card, console, preset);
 #else
         var runnerName = preset == null ? card.Title : $"{card.Title} - {preset}";
         var exe = Environment.ProcessPath;

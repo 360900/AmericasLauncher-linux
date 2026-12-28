@@ -24,11 +24,12 @@ public partial class MainWindow
     private readonly LeonidaService _leonida = new(new LeonidaManifestStore(ModInstallRecords.Root));
 
     private static readonly BuiltInRunner[] LeonidaRunners =
-    [
+    new BuiltInRunner[]
+    {
         BuiltInRunners.Vodka, BuiltInRunners.VodkaRdna, BuiltInRunners.Bogdy,
         BuiltInRunners.VodkaContinued,
         BuiltInRunners.CnfCommunity, BuiltInRunners.Lmb, BuiltInRunners.CnfAmd
-    ];
+    }.Where(runner => RunnerRegistry.IsOffered(runner.Id)).ToArray();
 
     // The card lists every supported runner. The menu narrows that list to
     // executables found on this machine, so it can be empty on a fresh install.

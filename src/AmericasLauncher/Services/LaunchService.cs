@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.Diagnostics;
 using System.IO;
-using System.Text.RegularExpressions;
 using AmericasLauncher.Models;
 
 namespace AmericasLauncher.Services;
@@ -112,6 +111,14 @@ public sealed class LaunchService
             log($"Console: {(consoleMode == "off" ? "OFF" : consoleMode == "s" ? "Xbox Series S" : "Xbox Series X")}");
         // Project-Kovak takes the skip only as a game argument after "--" (its CLI has no environment switch).
         if (skipIntro && profile.Definition.LaunchOptions == LaunchOptionFormat.Larp) env["LARP_SKIP_INTRO"] = "1";
+        // Not a variable of the game: it only says which of the two programs to start.
+        env.Remove(VodkaContinuedNative.OptionName);
+        if (VodkaContinuedNative.IsChosen(profile, options))
+        {
+            (exe, args) = VodkaContinuedNative.Start(workDir, gameExe, options.ExtraArgs, consoleMode,
+                HardwareDetect.Current.Gpu.VendorId == 0x10DE, env);
+            log("Native PC renderer (experimental). The first start prepares shaders and can take a long time.");
+        }
         log($"> {args}");
 
         Directory.CreateDirectory(Path.GetDirectoryName(GameLogPath)!);
@@ -321,20 +328,64 @@ public sealed class LaunchService
 
     /// <summary>
     /// The runner's command line (without the exe): its launch arguments, the user's extra arguments and the console.
-    /// <paramref name="skipIntro"/> is true when -skipToIIS was moved behind "--".
+    /// <paramref name="skipIntro"/> is true when the game receives -skipToIIS after "--".
     /// </summary>
     internal static string CommandLine(RunnerProfile profile, RunnerLaunchOptions options, string gameFolder, string gameExe,
         string consoleMode, out bool skipIntro)
     {
         var args = FormatArgs(LaunchOptionsService.ComposeArgs(profile.LaunchArgs, options), gameFolder, gameExe, profile.IsNativeLinux);
-        if (profile.SupportsConsole && !profile.UsesConsoleEnv && !profile.IsNativeLinux && consoleMode != "off")
-            args += consoleMode == "s" ? " --console series-s" : " --console series-x";
-        // Vodka reads its own options before "--"; everything after it goes to the game. -skipToIIS is a game argument,
-        // so it must come after "--" (before it, the parser reads "-skipToIIS" as short flags and fails on "-s").
-        skipIntro = profile.Definition.LaunchOptions != LaunchOptionFormat.Default && Regex.IsMatch(args, @"(^|\s)-skipToIIS(?=\s|$)");
-        if (skipIntro)
-            args = Regex.Replace(args, @"(^|\s)-skipToIIS(?=\s|$)", " ").Trim() + " -- -skipToIIS";
-        return args;
+        var addConsole = profile.SupportsConsole && !profile.UsesConsoleEnv && !profile.IsNativeLinux && consoleMode != "off";
+        var console = consoleMode == "s" ? "--console series-s" : "--console series-x";
+        skipIntro = false;
+        if (profile.Definition.LaunchOptions == LaunchOptionFormat.Default)
+            return addConsole ? args + " " + console : args;
+
+        // The first standalone "--" separates the runner's arguments from the game's.
+        // Keep --console on the runner side and give the game one -skipToIIS, even if
+        // the saved options already contain a separator.
+        var runner = new List<string>();
+        var game = new List<string>();
+        bool separated = false, gameHasSkip = false;
+        foreach (string word in LaunchWords(args))
+        {
+            if (!separated && word is ("--" or "\"--\""))
+            {
+                separated = true;
+                continue;
+            }
+            if (word is "-skipToIIS" or "\"-skipToIIS\"")
+            {
+                skipIntro = true;
+                if (!separated || gameHasSkip) continue;
+                gameHasSkip = true;
+            }
+            (separated ? game : runner).Add(word);
+        }
+        if (!skipIntro && !addConsole) return args;
+        if (addConsole) runner.Add(console);
+        if (separated || skipIntro) runner.Add("--");
+        if (skipIntro && !gameHasSkip) game.Add("-skipToIIS");
+        return string.Join(' ', runner.Concat(game));
+    }
+
+    // Retain the original spelling and spacing inside quoted paths and option values.
+    // A double quote after an odd number of backslashes is literal.
+    private static IEnumerable<string> LaunchWords(string args)
+    {
+        int i = 0;
+        while (i < args.Length)
+        {
+            if (args[i] is ' ' or '\t') { i++; continue; }
+            int start = i, slashes = 0;
+            bool quoted = false;
+            while (i < args.Length && (quoted || args[i] is not (' ' or '\t')))
+            {
+                var c = args[i++];
+                if (c == '"' && slashes % 2 == 0) quoted = !quoted;
+                slashes = c == '\\' ? slashes + 1 : 0;
+            }
+            yield return args[start..i];
+        }
     }
 
     /// <summary>XCL reads the console from XCL_DEVICE_TYPE; null for the other runners or when the console is off.</summary>

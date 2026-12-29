@@ -221,6 +221,9 @@ internal static class PengVInService
         work=$1
         rid=rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b
         seed=z6MkoD4tKh4U8QKLQi5c91QMrAPJNVKsXEmfXEWHnZN5YenP
+        # The installer of PengVIn 0.3.3, for when the seed is down.
+        pinned=868b0c824a88fde6517187d9b02a0397a2e3ffbc
+        pinned_sha256=ec0fbd976d9eebe1699b94cf6c76419d4484da77c708b84a4f37c9622ee55795
         export PATH="$HOME/.radicle/bin:$HOME/.cargo/bin:$PATH"
         echo $$ >"$work/install.pid"
 
@@ -309,10 +312,20 @@ internal static class PengVInService
         rad node connect --timeout 4s "$seed@hkm0b4ywrts.sn.mynetname.net:8776" || :
         source=$work/PengVIn
         rm -rf -- "$source"
-        rad clone --seed "$seed" --scope followed --timeout 90s --signed-refs-feature-level parent "$rid" "$source" || exit 20
+        install=(bash "$source/install.sh")
+        if ! rad clone --seed "$seed" --scope followed --timeout 90s --signed-refs-feature-level parent "$rid" "$source"; then
+          echo
+          echo "PengVIn's Radicle seed did not answer. Downloading over HTTPS..."
+          rm -rf -- "$source"
+          mkdir -p "$source"
+          curl --proto '=https' --tlsv1.2 -sSfL "https://oak.radicle.garden/raw/$rid/$pinned/install.sh" -o "$source/install.sh" &&
+            sha256sum -c --quiet - <<<"$pinned_sha256  $source/install.sh" || exit 20
+          # Fetches the newest release itself and checks its signature.
+          install+=(--update --installer)
+        fi
 
         echo
         echo "Building and installing PengVIn. This takes a while."
-        bash "$source/install.sh" || exit $?
+        "${install[@]}" || exit $?
         """;
 }
